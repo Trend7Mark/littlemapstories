@@ -2,8 +2,8 @@ KORE SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 =====================================================================
 
 Dosyalar
-- Video: out/kore_kapakli.mp4 (dikey; ilk kare secilen kapak)
-- Kapak: out/kapak/<secilen>_1080x1920.png (YouTube ve Reels), <secilen>_grid_3x4.png (Instagram izgarasi)
+- Video: out/kore_kapakli.mp4 (dikey; ilk kare K2 kapagi)
+- Kapak: out/kapak/K2_line_vs_border_1080x1920.png (YouTube ve Reels), K2_line_vs_border_grid_3x4.png (Instagram izgarasi)
 - Altyazilar: out/altyazi/kore_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt (sese gore zamanli)
 
 YOUTUBE'DA DILLER (yukledikten sonra, YouTube Studio > Altyazilar > videoyu sec):
