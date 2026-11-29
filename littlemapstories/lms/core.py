@@ -1,0 +1,425 @@
+"""Little Map Stories engine: one continuous tilted map, big-head sprites standing on real places,
+bubbles / stickers / stamps / big numbers for the jokes, word-pinned timing, sound and final mux.
+
+A story module does:
+    import lms.core as C
+    C.setup_map(lon0, lon1, lat_top, lat_bot)          # map extent (degrees)
+    S = C.Story(here)                                  # loads metin.txt, words.json, voice, sprites/
+    WT = S.WT                                          # WT("word", n) -> time of the n-th occurrence
+    C.KEYS = [C.K(t, (lon, lat, span), "ease"), ...]   # camera
+    def frame(t): fr = C.base(t) ... ; return C.finish(fr, t)
+    C.main(S, frame, audio)
+"""
+import os, sys, math, json, re, functools, subprocess, time
+import numpy as np, soundfile as sf
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from shapely.geometry import box
+from . import vecmap as V
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W, H, FPS = 1080, 1920, 30
+INK = (52, 36, 30)
+FD = os.path.join(ROOT, "fonts")
+YEL, RED, GRN, BLU, CREAM = (255, 214, 72), (226, 46, 40), (96, 170, 90), (70, 120, 205), (255, 250, 238)
+
+# ------------------------------------------------------------------ fonts / easing
+@functools.lru_cache(None)
+def nunito(sz, wt=1000):
+    f = ImageFont.truetype(os.path.join(FD, "Nunito.ttf"), max(1, int(sz))); f.set_variation_by_axes([wt]); return f
+@functools.lru_cache(None)
+def caveat(sz):
+    f = ImageFont.truetype(os.path.join(FD, "Caveat.ttf"), max(1, int(sz))); f.set_variation_by_axes([700]); return f
+def cl(x): return max(0.0, min(1.0, x))
+def ease(x): x = cl(x); return x * x * (3 - 2 * x)
+def eout(x): x = cl(x); return 1 - (1 - x) ** 3
+def eback(x): x = cl(x); c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+
+# ------------------------------------------------------------------ map extent + projection
+def mercs(lat): lat = max(-80, min(80, lat)); return math.degrees(math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)))
+MAP = dict(K=100.0, LON0=18.0, LON1=46.0, MTOP=mercs(36.0), MBOT=mercs(8.0))
+def setup_map(lon0, lon1, lat_top, lat_bot, K=100.0, fill_holes=(), exclude=()):
+    """Map window (a little wider than everything the story shows). fill_holes: countries drawn without holes."""
+    MAP.update(K=K, LON0=lon0, LON1=lon1, MTOP=mercs(lat_top), MBOT=mercs(lat_bot))
+    V.setup(sys.modules[__name__], exclude=exclude, fill_holes=fill_holes)
+def uv(lon, lat): return ((lon - MAP["LON0"]) * MAP["K"], (MAP["MTOP"] - mercs(lat)) * MAP["K"])
+
+TILT = math.radians(10); FOV = math.radians(50); F = (H / 2) / math.tan(FOV / 2)
+class Cam:
+    def __init__(s, lon, lat, span):
+        s.tu, s.tv = uv(lon, lat); s.s = W / (span * MAP["K"]); D = F / s.s
+        st, ct = math.sin(TILT), math.cos(TILT)
+        s.C = np.array([s.tu, s.tv + D * st, D * ct]); s.f = np.array([0, -st, -ct]); s.r = np.array([1.0, 0, 0]); s.u = np.array([0, -ct, st])
+    def proj(s, u, v, z=0.0):
+        d = np.array([u, v, z]) - s.C; zz = d @ s.f
+        return W / 2 + F * (d @ s.r) / zz, H / 2 - F * (d @ s.u) / zz, F / zz
+    def projn(s, P):
+        d = np.column_stack([P[:, 0] - s.C[0], P[:, 1] - s.C[1], -s.C[2] * np.ones(len(P))]); zz = d @ s.f
+        return np.column_stack([W / 2 + F * (d @ s.r) / zz, H / 2 - F * (d @ s.u) / zz])
+    def unproj(s, x, y):
+        dr = s.f + ((x - W / 2) / F) * s.r - ((y - H / 2) / F) * s.u
+        t = -s.C[2] / dr[2]; P = s.C + t * dr; return P[0], P[1]
+def persp_coeffs(src, dst):
+    A, B = [], []
+    for (x, y), (U, Vv) in zip(dst, src):
+        A.append([x, y, 1, 0, 0, 0, -U * x, -U * y]); B.append(U)
+        A.append([0, 0, 0, x, y, 1, -Vv * x, -Vv * y]); B.append(Vv)
+    return np.linalg.solve(np.array(A, float), np.array(B, float)).tolist()
+def scr(cam, lon, lat): x, y, _ = cam.proj(*uv(lon, lat)); return x, y
+
+# ------------------------------------------------------------------ camera keys: (t, lon, lat, span_degrees, mode)
+KEYS = []
+def K(t, v, mode): return (t, v[0], v[1] + v[2] * 0.02, v[2], mode)
+def camera(t):
+    for i in range(len(KEYS) - 1):
+        a, b = KEYS[i], KEYS[i + 1]
+        if a[0] <= t <= b[0]: break
+    else:
+        a = b = KEYS[-1]
+    u = (t - a[0]) / max(1e-6, b[0] - a[0]); mode = b[4]
+    A = (a[1], mercs(a[2]), math.log(a[3])); B = (b[1], mercs(b[2]), math.log(b[3]))
+    k = u if mode == "lin" else (u * u * u * (u * (u * 6 - 15) + 10))
+    lon = A[0] + (B[0] - A[0]) * k; my = A[1] + (B[1] - A[1]) * k; ls = A[2] + (B[2] - A[2]) * k
+    if mode == "fly":
+        dist = math.hypot(B[0] - A[0], B[1] - A[1]); ls += math.sin(math.pi * u) * min(1.0, math.log(max(1.0, dist / 18.0)) * 0.8)
+    lat = math.degrees(2 * math.atan(math.exp(math.radians(my))) - math.pi / 2)
+    return Cam(lon, lat, math.exp(ls))
+def hold(lon, lat, span):
+    """fixed camera (covers, stills)"""
+    KEYS[:] = [K(0, (lon, lat, span), "lin"), K(10000, (lon, lat, span), "lin")]
+
+NOW = {"t": 0.0, "cam": None}
+def base(t):
+    """map ground for time t (sets NOW; draw everything else on top)"""
+    NOW["t"] = t; cam = camera(t); NOW["cam"] = cam
+    return V.ground(cam).convert("RGBA")
+
+# ------------------------------------------------------------------ geometry overlays
+def view_box(cam):
+    pts = []
+    for x, y in ((0, 0), (W, 0), (W, H), (0, H), (W / 2, 0)):
+        u, v = cam.unproj(x, y); lon = u / MAP["K"] + MAP["LON0"]; my = MAP["MTOP"] - v / MAP["K"]
+        pts.append((lon, math.degrees(2 * math.atan(math.exp(math.radians(my))) - math.pi / 2)))
+    lo = [p[0] for p in pts]; la = [p[1] for p in pts]; mx = (max(lo) - min(lo)) * 0.15 + 0.2; my_ = (max(la) - min(la)) * 0.15 + 0.2
+    return box(min(lo) - mx, max(-80, min(la) - my_), max(lo) + mx, min(80, max(la) + my_))
+def rings(g, min_area=0.0):
+    gs = g.geoms if hasattr(g, "geoms") else [g]
+    return [np.array(p.exterior.coords) for p in gs if p.geom_type == "Polygon" and p.area > min_area]
+def fill(fr, cam, G, col, a):
+    """flat owner colour over a shapely geometry (lon/lat), clipped to the view"""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for P in rings(G.intersection(view_box(cam))):
+        Q = [scr(cam, lo, la) for lo, la in P[::max(1, len(P) // 900)]]
+        if len(Q) > 2: d.polygon(Q, fill=col + (int(255 * a),))
+    fr.alpha_composite(lay)
+def stripes(fr, cam, G, c1, c2, a):
+    """disputed area: two-colour stripes"""
+    m = Image.new("L", (W, H), 0); d = ImageDraw.Draw(m)
+    for P in rings(G.intersection(view_box(cam))): d.polygon([scr(cam, lo, la) for lo, la in P], fill=255)
+    st = Image.new("RGBA", (W, H), c1 + (255,)); ds = ImageDraw.Draw(st)
+    for x in range(-H, W, 44): ds.line((x, H, x + H, 0), fill=c2 + (255,), width=20)
+    st.putalpha(m.point(lambda v: int(v * a))); fr.alpha_composite(st)
+def poly_fill(fr, cam, P, col, a, hatch=False):
+    """small polygon (array of lon/lat) with ink outline; hatch = the 'nobody's land' look"""
+    Q = [scr(cam, lo, la) for lo, la in P]
+    m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).polygon(Q, fill=int(255 * a))
+    lay = Image.new("RGBA", (W, H), col + (0,)); lay.putalpha(m)
+    if hatch:
+        st = Image.new("L", (W, H), 0); d = ImageDraw.Draw(st)
+        for x in range(-H, W, 34): d.line((x, H, x + H, 0), fill=255, width=10)
+        hm = Image.fromarray(np.minimum(np.asarray(st), np.asarray(m)).astype(np.uint8)); lay2 = Image.new("RGBA", (W, H), (255, 250, 236, 0)); lay2.putalpha(hm.point(lambda v: int(v * 0.55)))
+        fr.alpha_composite(lay); fr.alpha_composite(lay2)
+    else: fr.alpha_composite(lay)
+    ImageDraw.Draw(fr).line(Q + [Q[0]], fill=INK + (255,), width=5, joint="curve")
+def outline(fr, cam, G, w=4):
+    d = ImageDraw.Draw(fr)
+    for P in rings(G): d.line([scr(cam, lo, la) for lo, la in P], fill=INK + (255,), width=w)
+def path_line(fr, cam, P, col, prog=1.0, w=12, dash=False, glow=0.0):
+    """a border line drawn as it is spoken (prog 0..1); glow highlights the line being discussed"""
+    Q = []
+    for (a, b), (c, d) in zip(P[:-1], P[1:]):
+        n = max(2, int(math.hypot(c - a, d - b) * 12))
+        for i in range(n): Q.append(scr(cam, a + (c - a) * i / n, b + (d - b) * i / n))
+    Q.append(scr(cam, *P[-1])); Q = Q[:max(2, int(len(Q) * prog))]
+    if glow > 0:
+        g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).line(Q, fill=(255, 214, 90, int(220 * glow)), width=w * 4, joint="curve"); fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(fr)
+    if dash:
+        for i in range(0, len(Q) - 2, 6): d.line(Q[i:i + 4], fill=col + (255,), width=w)
+    else:
+        d.line(Q, fill=(255, 250, 236, 255), width=w + 8, joint="curve"); d.line(Q, fill=col + (255,), width=w, joint="curve")
+def smooth(P, n=3):
+    A = np.array(P, float)
+    for _ in range(n):
+        Bq = [A[0]]
+        for p, q in zip(A[:-1], A[1:]): Bq += [0.75 * p + 0.25 * q, 0.25 * p + 0.75 * q]
+        Bq.append(A[-1]); A = np.array(Bq)
+    return A
+def river(fr, cam, P, w=5, col=(88, 158, 196)):
+    k = max(0.6, min(1.1, cam.s * MAP["K"] / 110)); Q = [scr(cam, lo, la) for lo, la in smooth(P)]
+    d = ImageDraw.Draw(fr); d.line(Q, fill=(70, 120, 150, 255), width=int(w * k) + 4, joint="curve"); d.line(Q, fill=col + (255,), width=int(w * k), joint="curve")
+def dot(fr, x, y, r=13):
+    ImageDraw.Draw(fr).ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, 255), outline=INK + (255,), width=4)
+
+# ------------------------------------------------------------------ sprites
+SP = os.path.join(ROOT, "konular")
+@functools.lru_cache(None)
+def spr(name): return Image.open(os.path.join(SP, name + ".png")).convert("RGBA")
+def paste(fr, im, x, y):
+    x, y = int(round(x)), int(round(y)); w, h = im.size
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    if x1 <= x0 or y1 <= y0: return
+    fr.alpha_composite(im.crop((x0 - x, y0 - y, x1 - x, y1 - y)), (x0, y0))
+def fade(im, a):
+    if a >= 0.999: return im
+    al = im.getchannel("A").point(lambda v: int(v * a)); im = im.copy(); im.putalpha(al); return im
+@functools.lru_cache(maxsize=512)
+def _shadow(w, hf, a):
+    im = Image.new("RGBA", (w + 24, int(w * hf) + 24), (0, 0, 0, 0))
+    ImageDraw.Draw(im).ellipse((12, 12, w + 12, int(w * hf) + 12), fill=(36, 30, 52, a)); return im.filter(ImageFilter.GaussianBlur(5))
+def sprite_at(fr, img, x, foot, h, shadow=True, alpha=1.0):
+    """sprite with its feet at (x, foot), h pixels tall"""
+    if h < 4: return
+    w = h * img.width / img.height
+    im = img.resize((max(2, int(w)), max(2, int(h))), Image.BICUBIC)
+    if alpha < 1: im = fade(im, alpha)
+    if shadow:
+        sh = _shadow(int(w * 0.75) // 2 * 2, 0.16, 85); paste(fr, sh, x - sh.width / 2, foot - sh.height / 2)
+    paste(fr, im, x - im.width / 2, foot - im.height)
+def put(fr, name, anc, dx, dy, h, t0, t1=1e9, flip=False, bob=False, shadow=True):
+    """character/icon that pops in at t0 and out at t1, feet at anc: (lon, lat) tuple or [x, y] screen list.
+    Returns the head-top point (x, y) for bubbles, or None while hidden."""
+    t, cam = NOW["t"], NOW["cam"]
+    if not (t0 - 0.05 <= t < t1 + 0.3): return None
+    k = eback((t - t0) / 0.4) * (1 - ease((t - t1) / 0.3))
+    if k < 0.03: return None
+    x, y = scr(cam, *anc) if isinstance(anc, tuple) else tuple(anc); x += dx; y += dy
+    if bob: y -= abs(math.sin((t - t0) * 7)) * 10
+    img = spr(name)
+    if flip: img = img.transpose(Image.FLIP_LEFT_RIGHT)
+    sprite_at(fr, img, x, y, h * k, shadow=shadow); return x, y - h * k
+
+# ------------------------------------------------------------------ jokes: bubbles, tags, stickers, numbers, stamps
+def bubble(fr, x, y, text, ds, burst=False, size=44):
+    """speech bubble (or yellow burst for shouts) appearing ds seconds ago"""
+    k = eback(ds / 0.3)
+    if k < 0.05: return
+    f = nunito(int(size * k)); d = ImageDraw.Draw(fr); tw = d.textlength(text, font=f); x = min(max(x, tw / 2 + 60), W - tw / 2 - 60)
+    if burst:
+        r1, r2, n = (tw / 2 + 44) * k, (tw / 2 + 14) * k, 14
+        P = [(x + (r1 if i % 2 == 0 else r2) * math.cos(math.pi * i / n), y + (r1 if i % 2 == 0 else r2) * 0.6 * math.sin(math.pi * i / n)) for i in range(2 * n)]
+        d.polygon(P, fill=YEL + (255,), outline=INK + (255,), width=5)
+    else:
+        bw, bh = tw / 2 + 26, size * 0.85 * k
+        d.polygon([(x - 18, y + bh - 2), (x + 10, y + bh - 2), (x - 26, y + bh + 34 * k)], fill=(255, 252, 244, 255), outline=INK + (255,))
+        d.rounded_rectangle((x - bw, y - bh, x + bw, y + bh), 22, fill=(255, 252, 244, 255), outline=INK + (255,), width=5)
+    d.text((x, y + 2), text, font=f, fill=INK, anchor="mm")
+def tag(fr, x, y, text, col, ds, size=48):
+    """place-name label"""
+    k = eback(ds / 0.3)
+    if k < 0.05: return
+    f = nunito(int(size * k)); d = ImageDraw.Draw(fr); tw = d.textlength(text, font=f); x = min(max(x, tw / 2 + 50), W - tw / 2 - 50)
+    d.rounded_rectangle((x - tw / 2 - 22, y - size * 0.8 * k, x + tw / 2 + 22, y + size * 0.8 * k), 16, fill=col + (255,), outline=INK + (255,), width=5)
+    d.text((x, y + 2), text, font=f, fill=(255, 250, 240), anchor="mm")
+def sticker(fr, text, style, ds, slot):
+    """top-of-screen sticker; style y/r/g/b/note; slot 1..4 stacks them"""
+    if ds < 0: return
+    a = eback(ds / 0.32)
+    if style == "note": f = caveat(84); col = (200, 50, 40); bx = None
+    else: f = nunito(82); col = {"y": YEL, "r": (226, 72, 56), "g": (120, 190, 90), "b": BLU}[style]; bx = col
+    dd = ImageDraw.Draw(Image.new("RGBA", (1, 1))); tw = dd.textlength(text, font=f)
+    while tw > W * 0.84: f = (caveat if style == "note" else nunito)(f.size - 4); tw = dd.textlength(text, font=f)
+    hh = f.size * 1.25; im = Image.new("RGBA", (int(tw + 90), int(hh + 60)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if bx:
+        d.rounded_rectangle((12, 12, im.width - 12, im.height - 12), 22, fill=bx + (255,), outline=INK + (255,), width=6)
+        d.text((im.width / 2, im.height / 2 + 2), text, font=f, fill=(40, 28, 24) if style == "y" else (255, 250, 240), anchor="mm")
+    else:
+        d.text((im.width / 2, im.height / 2), text, font=f, fill=col + (255,), anchor="mm", stroke_width=8, stroke_fill=(255, 250, 240, 255))
+    rot = (-4 if slot % 2 == 0 else 3)
+    sc = max(0.05, a); im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.BICUBIC).rotate(rot, expand=True, resample=Image.BICUBIC)
+    paste(fr, im, W / 2 - im.width / 2, 250 + slot * 150 - im.height / 2)
+def bigtext(fr, text, ds, dur, y=330, size=170, col=CREAM):
+    """big number/word that pops for dur seconds (years, counters, x10)"""
+    if ds < 0 or ds > dur: return
+    k = eback(ds / 0.35) * (1 - ease((ds - dur + 0.3) / 0.3))
+    if k < 0.03: return
+    ImageDraw.Draw(fr).text((W / 2, y), text, font=nunito(int(size * k)), fill=col, anchor="mm", stroke_width=12, stroke_fill=INK)
+def stamp(fr, text, ds, x=W / 2, y=1150, size=84, rot=-12):
+    """red rubber stamp slammed down (NO OWNER, NOT RECOGNISED)"""
+    if ds < 0: return
+    k = 1 + 1.5 * (1 - eout(ds / 0.25)); f = nunito(int(size * k)); tw = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textlength(text, font=f)
+    im = Image.new("RGBA", (int(tw + 80), int(size * k * 1.8)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((6, 6, im.width - 6, im.height - 6), 18, outline=(210, 40, 40, 235), width=int(10 * k))
+    d.text((im.width / 2, im.height / 2), text, font=f, fill=(210, 40, 40, 235), anchor="mm")
+    im = im.rotate(rot, expand=True, resample=Image.BICUBIC); paste(fr, im, x - im.width / 2, y - im.height / 2)
+def red_x(fr, x, y, ds, s=70):
+    k = eback(ds / 0.25)
+    if k < 0.03: return
+    d = ImageDraw.Draw(fr); s *= k
+    for a_, b_ in (((x - s, y - s), (x + s, y + s)), ((x - s, y + s), (x + s, y - s))):
+        d.line((a_, b_), fill=INK + (255,), width=30); d.line((a_, b_), fill=(220, 50, 40, 255), width=20)
+def mini_shape(fr, P, center, cx, cy, s, col=(240, 200, 90)):
+    """small copy of a lon/lat polygon at screen (cx, cy), s px per degree (for x10 comparisons)"""
+    Q = (np.array(P) - np.array(center)) * np.array([1, -1]) * s
+    ImageDraw.Draw(fr).polygon([(cx + p[0], cy + p[1]) for p in Q], fill=col + (255,), outline=INK + (255,))
+
+# flags: stripes top->bottom, optional hoist triangle / centre disc; add more as stories need them
+FLAGS = {
+    "egypt": dict(stripes=[(206, 17, 38), (255, 255, 255), (20, 20, 20)], disc=(196, 160, 40)),
+    "sudan": dict(stripes=[(206, 17, 38), (255, 255, 255), (20, 20, 20)], tri=(0, 114, 41)),
+    "uk": "uk",
+}
+def flag(fr, x, y, kind, s=1.0):
+    """flag on a pole, pole foot at (x, y)"""
+    w, h = int(70 * s), int(46 * s); im = Image.new("RGBA", (w + 8, h + 8), (0, 0, 0, 0)); d = ImageDraw.Draw(im); spec = FLAGS[kind]
+    if spec == "uk":
+        d.rectangle((4, 4, 4 + w, 4 + h), fill=(1, 33, 105))
+        for a, b in (((4, 4), (4 + w, 4 + h)), ((4, 4 + h), (4 + w, 4))): d.line((a, b), fill=(255, 255, 255), width=int(9 * s)); d.line((a, b), fill=(200, 16, 46), width=int(3 * s))
+        d.rectangle((4, 4 + h / 2 - 7 * s, 4 + w, 4 + h / 2 + 7 * s), fill=(255, 255, 255)); d.rectangle((4 + w / 2 - 7 * s, 4, 4 + w / 2 + 7 * s, 4 + h), fill=(255, 255, 255))
+        d.rectangle((4, 4 + h / 2 - 4 * s, 4 + w, 4 + h / 2 + 4 * s), fill=(200, 16, 46)); d.rectangle((4 + w / 2 - 4 * s, 4, 4 + w / 2 + 4 * s, 4 + h), fill=(200, 16, 46))
+    else:
+        n = len(spec["stripes"])
+        for i, c in enumerate(spec["stripes"]): d.rectangle((4, 4 + i * h / n, 4 + w, 4 + (i + 1) * h / n), fill=c)
+        if "disc" in spec: d.ellipse((4 + w / 2 - 6 * s, 4 + h / 2 - 6 * s, 4 + w / 2 + 6 * s, 4 + h / 2 + 6 * s), fill=spec["disc"])
+        if "tri" in spec: d.polygon([(4, 4), (4 + w * 0.42, 4 + h / 2), (4, 4 + h)], fill=spec["tri"])
+    d.rectangle((3, 3, 5 + w, 5 + h), outline=INK, width=3)
+    ImageDraw.Draw(fr).line((x, y, x, y - 110 * s), fill=INK + (255,), width=int(5 * s)); paste(fr, im, x, y - 112 * s)
+
+# ------------------------------------------------------------------ words, captions
+def norm(w): return re.sub(r"[^a-z0-9]", "", w.lower())
+WORDS = []
+CAP_Y = 1800
+def caption(fr, t):
+    """bottom caption: 3-word chunks, current word yellow"""
+    chunks, cur = [], []
+    for w in WORDS:
+        cur.append(w)
+        if len(cur) >= 3 or w[2][-1] in ".,?!": chunks.append(cur); cur = []
+    if cur: chunks.append(cur)
+    for i, c in enumerate(chunks):
+        end = chunks[i + 1][0][0] if i + 1 < len(chunks) else c[-1][1] + 0.6
+        end = min(end, c[-1][1] + 0.7)
+        if c[0][0] - 0.05 <= t < end:
+            d = ImageDraw.Draw(fr); f = nunito(66); txt = [w[2] for w in c]
+            tot = d.textlength(" ".join(txt), font=f); x = W / 2 - tot / 2
+            for a, b, w in c:
+                col = YEL if (a - 0.03 <= t < b + 0.05) else (255, 252, 244)
+                d.text((x, CAP_Y), w, font=f, fill=col + (255,), anchor="lm", stroke_width=9, stroke_fill=INK + (255,))
+                x += d.textlength(w + " ", font=f)
+            return
+def finish(fr, t):
+    caption(fr, t); return fr.convert("RGB")
+
+SEP = "-" * 64
+class Story:
+    """konular/<name>/: metin.txt (voice text between two lines of 64 dashes), words.json, voice.flac|voice.wav, sprites/"""
+    def __init__(s, here, out=None):
+        global SP, WORDS
+        s.dir = here; s.out = out or os.path.join(here, "out"); os.makedirs(s.out, exist_ok=True)
+        SP = os.path.join(here, "sprites"); spr.cache_clear()
+        s.text = open(os.path.join(here, "metin.txt"), encoding="utf-8").read().split(SEP)[1].strip()
+        s.tokens = s.text.split()
+        s.voice = next((os.path.join(here, n) for n in ("voice.flac", "voice.wav") if os.path.exists(os.path.join(here, n))), None)
+        wj = os.path.join(here, "words.json")
+        if os.path.exists(wj): s.words = [tuple(w) for w in json.load(open(wj))]
+        else:   # placeholder timing until the voice arrives (~2.5 words/s)
+            s.words = []; t = 0.2
+            for w in s.tokens:
+                d = 0.2 + 0.028 * len(w); s.words.append((round(t, 2), round(t + d, 2), w)); t += d + (0.4 if w[-1] in ".:!?" else 0.15 if w[-1] == "," else 0.02)
+        assert len(s.words) == len(s.tokens), ("words.json does not match metin.txt; re-run araclar/ses_hazirla.py", len(s.words), len(s.tokens))
+        WORDS = s.words
+        s.total = round((sf.info(s.voice).duration if s.voice else s.words[-1][1]) + 2.2, 2)
+    def WT(s, word, n=1, end=False):
+        k = 0
+        for a, b, w in s.words:
+            if norm(w) == norm(word):
+                k += 1
+                if k == n: return b if end else a
+        raise KeyError((word, n))
+
+# ------------------------------------------------------------------ sound
+class Sfx:
+    """sfx track: s.add(kind, at, gain); kinds: whoosh pop thud boing scratch ding wind waves"""
+    SR = 44100
+    def __init__(s, total):
+        s.n = int(total * s.SR); s.buf = np.zeros(s.n, np.float32); s.r = np.random.default_rng(7)
+    def T(s, d): return np.arange(int(d * s.SR)) / s.SR
+    def lp(s, x, k): return np.convolve(x, np.ones(k) / k, "same")
+    def sig(s, kind, d=None):
+        SR, r = s.SR, s.r
+        if kind == "whoosh": m = int((d or 0.8) * SR); return (s.lp(r.standard_normal(m), 14) * np.sin(np.linspace(0, np.pi, m)) ** 2 * 0.07).astype(np.float32)
+        if kind == "pop": t = s.T(0.12); return (0.2 * np.sin(2 * np.pi * (500 + 900 * t) * t) * np.exp(-t * 30)).astype(np.float32)
+        if kind == "thud": t = s.T(0.3); return (0.4 * np.sin(2 * np.pi * (95 - 60 * t) * t) * np.exp(-t * 14)).astype(np.float32)
+        if kind == "boing": t = s.T(0.35); return (0.25 * np.sin(2 * np.pi * (300 - 180 * t) * t) * np.exp(-t * 8)).astype(np.float32)
+        if kind == "ding": t = s.T(1.2); return (0.18 * sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, k in ((880, 4), (1320, 6)))).astype(np.float32)
+        if kind == "scratch":
+            m = int((d or 2.4) * SR); x = r.standard_normal(m) * 0.05; x = x - s.lp(x, 6)
+            return (x * np.minimum(1, np.minimum(np.arange(m), m - np.arange(m)) / (0.05 * SR))).astype(np.float32)
+        if kind in ("wind", "waves"):
+            m = int((d or 4.0) * SR); a, b, g, fq, fd = (90, 60, 0.5, 0.25, 0.6) if kind == "wind" else (60, 40, 0.45, 0.4, 0.5)
+            x = s.lp(s.lp(r.standard_normal(m), a), b) * g
+            x *= (0.55 + 0.45 * np.sin(2 * np.pi * fq * np.arange(m) / SR)) * np.minimum(1, np.minimum(np.arange(m), m - np.arange(m)) / (fd * SR)); return x.astype(np.float32)
+        raise KeyError(kind)
+    def add(s, kind, at, g=1.0, d=None):
+        x = s.sig(kind, d); st = int(at * s.SR); e = min(s.n, st + len(x))
+        if 0 <= st < s.n: s.buf[st:e] += g * x[:e - st]
+    def camera_whooshes(s):
+        for k in KEYS:
+            if k[4] in ("ease", "fly") and k[0] > 0.5: s.add("whoosh", k[0] - 0.8)
+    def write(s, path): sf.write(path, np.clip(s.buf, -1, 1), s.SR); return path
+
+def make_music(total, path):
+    """light, neutral background loop (generated, royalty-free)"""
+    SR = 44100; n = int(total * SR); t = np.arange(n) / SR; out = np.zeros(n, np.float32)
+    bpm = 92; beat = 60 / bpm
+    prog = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59]]
+    mel = [69, 72, 74, 72, 69, 67, 69, 64]
+    for b in range(int(total / beat)):
+        st = int(b * beat * SR); ch = prog[(b // 4) % 4]
+        if b % 2 == 0:
+            f = 440 * 2 ** ((ch[0] - 12 - 69) / 12); L = min(int(0.5 * SR), n - st); tt = np.arange(L) / SR; out[st:st + L] += 0.10 * np.sin(2 * np.pi * f * tt) * np.exp(-tt * 5)
+        if b % 2 == 1:
+            nt = mel[(b // 2) % len(mel)]; f = 440 * 2 ** ((nt - 69) / 12); L = min(int(0.35 * SR), n - st); tt = np.arange(L) / SR
+            out[st:st + L] += 0.05 * (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt)) * np.exp(-tt * 7)
+        L = min(int(0.05 * SR), n - st); out[st:st + L] += 0.03 * np.random.default_rng(b).standard_normal(L) * np.exp(-np.arange(L) / SR * 80)
+    fade_ = np.minimum(1, np.minimum(t / 2, (t[-1] - t) / 3)); sf.write(path, (out * fade_).astype(np.float32), SR); return path
+
+# ------------------------------------------------------------------ render
+MIX = ("[1:a]aresample=48000,asplit=2[v][vsc];[2:a]aresample=48000,volume=0.13[m];[3:a]aresample=48000,volume=0.75[x];"
+       "[m][vsc]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=300[md];[v][md][x]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[a]")
+def render(story, frame, sfx_path, music_path, name):
+    mp4 = os.path.join(story.out, name + ".mp4"); T = story.total
+    ins = ["-i", story.voice] if story.voice else ["-f", "lavfi", "-t", str(T), "-i", "anullsrc=r=48000:cl=mono"]
+    proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+        *ins, "-i", music_path, "-i", sfx_path, "-filter_complex", MIX,
+        "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-t", str(T), mp4], stdin=subprocess.PIPE)
+    t0 = time.time()
+    for fi in range(int(T * FPS)):
+        proc.stdin.write(frame(fi / FPS).tobytes())
+        if fi % 300 == 0: print(f"{fi}/{int(T * FPS)} frames, {round(time.time() - t0)} s", flush=True)
+    proc.stdin.close(); proc.wait(); print(mp4, T); return mp4
+def stills(story, frame, times, scale=0.5):
+    out = []
+    for x in times:
+        p = os.path.join(story.out, f"kare_{x:06.2f}.jpg"); frame(x).resize((int(W * scale), int(H * scale)), Image.LANCZOS).save(p, quality=88); out.append(p)
+    return out
+def sheet(paths, out, cols=10, w=270):
+    ims = [Image.open(p).convert("RGB") for p in paths]; h = int(w * H / W); rows = (len(ims) + cols - 1) // cols
+    sh = Image.new("RGB", (cols * w, rows * h), (30, 30, 36))
+    for i, im in enumerate(ims): sh.paste(im.resize((w, h)), ((i % cols) * w, (i // cols) * h))
+    sh.save(out, quality=88); return out
+def cover_first_frame(mp4, png, out):
+    """put a cover image on the first 2 frames (platforms use it as the default thumbnail)"""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-loop", "1", "-i", png, "-filter_complex",
+                    "[1:v]format=yuv420p[c];[0:v][c]overlay=0:0:enable='lt(t,0.07)':shortest=1[v]", "-map", "[v]", "-map", "0:a",
+                    "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", out], check=True)
+    return out
+def main(story, frame, audio, name):
+    """CLI: python story.py            -> full render
+            python story.py kare 4 12  -> stills at those seconds + a contact sheet"""
+    a = sys.argv[1:]
+    if a and a[0] == "kare":
+        ts = [float(x) for x in a[1:]] or [round(story.total * i / 20, 1) for i in range(20)]
+        p = stills(story, frame, ts); print(sheet(p, os.path.join(story.out, "kareler.jpg")))
+    else:
+        sp, mp = audio(); render(story, frame, sp, mp, name)

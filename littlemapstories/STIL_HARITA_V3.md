@@ -1,6 +1,6 @@
 # Little Map Stories: house style (since Bir Tawil v3)
 
-The user approved this style ("Bu tarzı çok beğendim artık bu tarzda ilerleyelim"). **Every new video is made in this style.** The reference implementation is `motor/tomato2/render_bt3.py`; the finished example is Bir Tawil v3 (1:52, English).
+The user approved this style ("Bu tarzı çok beğendim artık bu tarzda ilerleyelim"). **Every new video is made in this style.** The reference implementation is `konular/bir_tawil/story.py`; the finished example is Bir Tawil v3 (1:52, English).
 
 ## Channel rules (unchanged)
 - English history-on-a-map Shorts and Reels, account `@littlemapstories`. Talk to the user in Turkish.
@@ -41,12 +41,12 @@ The user approved this style ("Bu tarzı çok beğendim artık bu tarzda ilerley
 ## Covers
 - **In-video cover:** choose a strong frame from inside the video (the hook with NO bubbles, THAT'S YOURS, the crown, the summary stickers).
 - **Out-of-video cover:** a frame of the same map scene plus a big title (white with thick ink, or a coloured pill). The title must stay inside the 3:4 grid area (y 240–1680) and must not cover any character.
-- Example: `motor/tomato2/covers_bt3.py`.
+- Example: `konular/bir_tawil/kapak.py` (C3 was chosen: contrast + red rings + arrow).
 
-## Engine notes
-- Python with PIL and numpy writes raw frames to ffmpeg (libx264, 1080×1920, 30 fps).
-- External assets are not in the repo:
-  - `ne10/countries10.geojson` (Natural Earth 10m admin-0);
-  - `fonts/Nunito.ttf` and `fonts/Caveat.ttf` (Google Fonts).
-- Directory layout: `tomato2/`, `coffee/`, `ne10/`, `fonts/` and `<topic>/bh` (sprites) live side by side.
-- Big-head sprites: `karakterler/<topic>/`, transparent PNGs cropped to their alpha bounding box.
+## Engine
+- How to use it: see `README.md`.
+- Code: `lms/` (engine), `araclar/` (voice and subtitles), `konular/<konu>/` (one folder per video).
+- The reference implementation is `konular/bir_tawil/story.py`.
+- Big-head sprites live in `konular/<konu>/sprites/`, as transparent PNGs cropped to their alpha bounding box.
+  - The characters' style is similar to the reference videos but not the same: a big head, a small body, thick brown outlines, soft shading.
+  - Ask the user for them by ChatGPT prompt or zip, then crop them.

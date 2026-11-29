@@ -1,0 +1,6 @@
+numpy
+pillow
+scipy
+shapely>=2.0
+soundfile
+faster-whisper

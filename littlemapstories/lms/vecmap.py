@@ -1,10 +1,8 @@
-"""Vector map ground: draws the illustrated map at screen resolution every frame.
+"""Vector map ground: draws the map at screen resolution every frame from Natural Earth 10m polygons.
 
-Coasts, borders and country fills come from Natural Earth 10m polygons, projected through the
-tilted camera and drawn at 2x supersampling, so they stay sharp at any zoom.  Sea depth, paper
-noise and the graticule are anchored to map coordinates, so nothing slides with the camera.
-
-Use:  import vecmap as V;  V.setup(M, MB, exclude=[(lon0, lon1, lat0, lat1), ...]);  M.ground = V.ground
+Coasts and country fills are projected through the tilted camera and drawn at 2x supersampling, so they
+stay sharp at any zoom. Sea depth and paper noise are anchored to map coordinates, so nothing slides
+with the camera. Defaults are the house style (soft, flat, one land colour, no graticule or borders).
 """
 import os, math, json, hashlib, pickle
 import numpy as np
@@ -13,22 +11,27 @@ from scipy import ndimage
 import shapely
 from shapely.geometry import Polygon, box
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "..", "ne10", "countries10.geojson")
-CACHE = os.path.join(HERE, "..", "ne10", "poly10.pkl")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.environ.get("LMS_DATA", os.path.join(ROOT, "data"))
+SRC = os.path.join(DATA, "countries10.geojson")
+CACHE = os.path.join(DATA, "poly10.pkl")
 
 def merc(lat): return np.degrees(np.log(np.tan(np.pi / 4 + np.radians(np.clip(lat, -80, 80)) / 2)))
 def imerc(my): return np.degrees(2 * np.arctan(np.exp(np.radians(my))) - np.pi / 2)
 
-STORY = {"Mexico": (226, 196, 120), "United Kingdom": (196, 214, 150), "Italy": (232, 190, 128), "Spain": (230, 200, 130),
-         "United States of America": (206, 208, 150)}
-PAL = [(214, 202, 150), (200, 204, 146), (222, 196, 146), (196, 196, 140), (216, 206, 160)]
-DEEP = np.array([62, 138, 176], np.float32); SHAL = np.array([120, 192, 204], np.float32); FOAM = np.array([214, 236, 228], np.float32)
-INKC = np.array([74, 54, 44], np.float32); BORC = np.array([150, 120, 92], np.float32); GREEN = np.array([150, 178, 112], np.float32)
+# ---- style (house defaults; a story may change them before rendering)
+LANDC = (226, 212, 178)
+STORY = {}                 # country name -> own ground colour (normally empty: owners are shown with overlays)
+PAL = [LANDC]              # ground colours for all other countries
+DEEP = np.array([92, 138, 150], np.float32); SHAL = np.array([108, 156, 166], np.float32); FOAM = np.array([150, 196, 206], np.float32)
+INKC = np.array([78, 128, 150], np.float32); BORC = np.array([150, 120, 92], np.float32); GREEN = np.array(LANDC, np.float32)
+RAWFILL = True             # unrounded fill underneath the rounded one: closes the gaps rounding leaves at tripoints
+GRAT = 0.0; BORDER = 0.0   # graticule / internal border strength
 NAME_FIX = {"Russian Federation": "Russia", "United States": "United States of America"}
 
 def _load():
     if os.path.exists(CACHE): return pickle.load(open(CACHE, "rb"))
+    if not os.path.exists(SRC): raise SystemExit(f"Natural Earth data missing: {SRC}\nRun:  bash setup.sh")
     d = json.load(open(SRC)); parts = []
     for f in d["features"]:
         name = NAME_FIX.get(f["properties"]["ADMIN"], f["properties"]["ADMIN"]); g = f["geometry"]
@@ -51,14 +54,20 @@ def _load():
                 parts.append((name, P))
     pickle.dump(parts, open(CACHE, "wb")); return parts
 
-PARTS = None; LODS = None; TREE = None; NEAR = None; M = MB = None; NOISE = None
+def countries(names):
+    """{name: shapely geometry in lon/lat} straight from the geojson (for fills, centroids, clipping)."""
+    from shapely.geometry import shape
+    d = json.load(open(SRC)); want = set(names)
+    return {f["properties"]["ADMIN"]: shape(f["geometry"]) for f in d["features"] if f["properties"]["ADMIN"] in want}
+
+PARTS = None; LODS = None; TREE = None; NEAR = None; C = None; NOISE = None
 TOL = [0.0, 0.004, 0.015, 0.05, 0.15]   # degrees
 
-def setup(Mmod, MBmod, exclude=()):
-    """exclude: boxes (lon0, lon1, lat0, lat1); parts fully inside are dropped (e.g. islands drawn by hand)."""
-    global PARTS, LODS, TREE, NEAR, M, MB, NOISE
-    M, MB = Mmod, MBmod
-    parts = _load()
+def setup(core, exclude=(), fill_holes=()):
+    """exclude: boxes (lon0, lon1, lat0, lat1) whose parts are dropped; fill_holes: countries drawn without interior holes."""
+    global PARTS, LODS, TREE, NEAR, C, NOISE
+    C = core
+    parts = [(n, Polygon(P.exterior) if n in fill_holes and P.geom_type == "Polygon" else P) for n, P in _load()]
     ex = [(a, b, merc(c), merc(d)) for a, b, c, d in exclude]
     def keep(P):
         x0, y0, x1, y1 = P.bounds
@@ -66,7 +75,6 @@ def setup(Mmod, MBmod, exclude=()):
     PARTS = [(n, P) for n, P in parts if keep(P)]
     LODS = [[P if t == 0 else P.simplify(t, preserve_topology=True) for n, P in PARTS] for t in TOL]
     TREE = shapely.STRtree([P for n, P in PARTS])
-    # low-frequency "near land" field in map space (only drives the sea colour, so a raster is fine)
     RK = 10.0; L0, L1, Y0, Y1 = -280.0, 280.0, -140.0, 140.0
     w, h = int((L1 - L0) * RK), int((Y1 - Y0) * RK)
     im = Image.new("L", (w, h), 0); d = ImageDraw.Draw(im)
@@ -79,20 +87,12 @@ def setup(Mmod, MBmod, exclude=()):
     rng = np.random.default_rng(7); n = rng.random((24, 24)).astype(np.float32)
     big = np.asarray(Image.fromarray((np.tile(n, (3, 3)) * 255).astype(np.uint8)).resize((768, 768), Image.BICUBIC)).astype(np.float32) / 255
     NOISE = big[256:512, 256:512]
-    # same format as render_coffee.POLY, for overlays that fill countries
-    poly = {}
-    for nme, P in PARTS:
-        for g in getattr(P, "geoms", [P]):
-            o = np.array(g.exterior.coords); poly.setdefault(nme, []).append((o, [np.array(i.coords) for i in g.interiors], o[:, 0].min(), o[:, 0].max(), o[:, 1].min(), o[:, 1].max()))
-    return poly
 
 def _tint(name):
     if name in STORY: return STORY[name]
     return PAL[int(hashlib.md5(name.encode()).hexdigest()[:6], 16) % len(PAL)]
 
-RAWFILL = False
-GRAT = 0.18; BORDER = 0.45
-def chaikin(P, closed=True):
+def chaikin(P):
     """Round off long straight segments (data vertices are far apart in close-ups)."""
     for _ in range(4):
         if len(P) < 3: break
@@ -103,12 +103,11 @@ def chaikin(P, closed=True):
     return P
 
 def _homog(cam):
-    """screen (x, y) -> (lon, mercY)."""
-    W, H = M.W, M.H; cs = [(0, 0), (W, 0), (W, H), (0, H)]
+    W, H = C.W, C.H; cs = [(0, 0), (W, 0), (W, H), (0, H)]
     src = []
     for x, y in cs:
-        u, v = cam.unproj(x, y); src.append((u / MB.K + MB.LON0, MB.MTOP - v / MB.K))
-    return M.persp_coeffs(src, cs), src
+        u, v = cam.unproj(x, y); src.append((u / C.MAP["K"] + C.MAP["LON0"], C.MAP["MTOP"] - v / C.MAP["K"]))
+    return C.persp_coeffs(src, cs), src
 
 def _grid(co, w, h, step):
     a, b, c, d, e, f, g, hh = co
@@ -117,15 +116,15 @@ def _grid(co, w, h, step):
     return (a * xs + b * ys + c) / den, (d * xs + e * ys + f) / den
 
 def ground(cam):
-    W, H = M.W, M.H; S = 2
+    W, H = C.W, C.H; S = 2; K, LON0, MTOP = C.MAP["K"], C.MAP["LON0"], C.MAP["MTOP"]
     co, src = _homog(cam)
     lons = [p[0] for p in src]; mys = [p[1] for p in src]
     mx = (max(lons) - min(lons)) * 0.5; my_ = (max(mys) - min(mys)) * 0.5
     view = box(min(lons) - mx, min(mys) - my_, max(lons) + mx, max(mys) + my_)
-    px_deg = MB.K * cam.s                         # screen px per degree at the focus
+    px_deg = K * cam.s
     tol = 0.6 / px_deg; li = max(i for i, t in enumerate(TOL) if t <= tol)
     def proj(xy):
-        u = (xy[:, 0] - MB.LON0) * MB.K; v = (MB.MTOP - xy[:, 1]) * MB.K
+        u = (xy[:, 0] - LON0) * K; v = (MTOP - xy[:, 1]) * K
         return cam.projn(np.column_stack([u, v])) * S
     mask = Image.new("L", (W * S, H * S), 0); dm = ImageDraw.Draw(mask)
     tint = Image.new("RGB", (W * S, H * S), (0, 0, 0)); dt = ImageDraw.Draw(tint)
@@ -139,7 +138,7 @@ def ground(cam):
             raw = proj(np.array(g.exterior.coords)[:-1])
             ext = [tuple(p) for p in chaikin(raw)]
             if len(ext) < 3: continue
-            if RAWFILL and len(raw) > 2:   # unrounded fill underneath: closes the gaps rounding leaves at border tripoints
+            if RAWFILL and len(raw) > 2:
                 rr = [tuple(p) for p in raw]; dm.polygon(rr, fill=255); dt.polygon(rr, fill=col)
             dm.polygon(ext, fill=255); dt.polygon(ext, fill=col)
             for r in g.interiors:
@@ -147,17 +146,15 @@ def ground(cam):
             db.line(ext + [ext[0]], fill=255, width=3)
     L = np.asarray(mask.reduce(S)).astype(np.float32) / 255
     T = np.asarray(tint.reduce(S)).astype(np.float32)
-    Lsafe = np.maximum(L, 1e-3)[..., None]; T = np.where(L[..., None] > 0.02, T / Lsafe, 0)   # un-premultiply the AA edge
+    Lsafe = np.maximum(L, 1e-3)[..., None]; T = np.where(L[..., None] > 0.02, T / Lsafe, 0)
     B = np.asarray(bord.reduce(S)).astype(np.float32) / 255
-    # map-anchored fields at half resolution
     hs = 2; gw, gh = W // hs, H // hs
     LON, MY = _grid(co, gw, gh, hs)
     near, near2, RK, L0, Y1 = NEAR
     rr = (Y1 - MY) * RK; cc = (LON - L0) * RK
     N1 = ndimage.map_coordinates(near, [rr, cc], order=1, mode="nearest")
     N2 = ndimage.map_coordinates(near2, [rr, cc], order=1, mode="nearest")
-    # paper noise: octaves in map units, weighted by their size on screen so the grain stays constant while zooming
-    U = LON * MB.K; V = MY * MB.K; noise = np.zeros_like(U); wsum = 0.0
+    U = LON * K; V = MY * K; noise = np.zeros_like(U); wsum = 0.0
     for k in range(-10, 14):
         Lk = 2.0 ** k; ls = Lk * cam.s
         if ls < 6 or ls > 2000: continue
@@ -175,21 +172,18 @@ def ground(cam):
     sea = sea * (1 - 0.5 * rim) + FOAM * 0.5 * rim
     land = (T * (1 - green[..., None]) + GREEN * green[..., None]) * (0.86 + 0.24 * noise[..., None])
     img = sea * (1 - L[..., None]) + land * L[..., None]
-    # graticule every 15 degrees, on the sea only
-    gr = Image.new("L", (W * S, H * S), 0); dg = ImageDraw.Draw(gr)
-    lo0, lo1, y0, y1 = min(lons), max(lons), min(mys), max(mys)
-    for lon in range(int(lo0 // 15 * 15), int(lo1) + 15, 15):
-        P = proj(np.column_stack([np.full(60, lon), np.linspace(y0, y1, 60)])); dg.line([tuple(p) for p in P], fill=255, width=4)
-    for la in range(-75, 90, 15):
-        y = float(merc(la))
-        if y0 <= y <= y1:
-            P = proj(np.column_stack([np.linspace(lo0, lo1, 60), np.full(60, y)])); dg.line([tuple(p) for p in P], fill=255, width=4)
-    G = (np.asarray(gr.reduce(S)).astype(np.float32) / 255 * (1 - L) * GRAT)[..., None]
-    img = img * (1 - G) + 255 * G
-    # borders (light) and coast ink (dark) at screen resolution
+    if GRAT > 0:
+        gr = Image.new("L", (W * S, H * S), 0); dg = ImageDraw.Draw(gr)
+        lo0, lo1, y0, y1 = min(lons), max(lons), min(mys), max(mys)
+        for lon in range(int(lo0 // 15 * 15), int(lo1) + 15, 15):
+            P = proj(np.column_stack([np.full(60, lon), np.linspace(y0, y1, 60)])); dg.line([tuple(p) for p in P], fill=255, width=4)
+        for la in range(-75, 90, 15):
+            y = float(merc(la))
+            if y0 <= y <= y1:
+                P = proj(np.column_stack([np.linspace(lo0, lo1, 60), np.full(60, y)])); dg.line([tuple(p) for p in P], fill=255, width=4)
+        G = (np.asarray(gr.reduce(S)).astype(np.float32) / 255 * (1 - L) * GRAT)[..., None]
+        img = img * (1 - G) + 255 * G
     Bn = (B * BORDER)[..., None]; img = img * (1 - Bn) + BORC * Bn
     ink = np.clip(ndimage.maximum_filter(L, 4) - ndimage.minimum_filter(L, 2), 0, 1)[..., None]
     img = img * (1 - ink) + INKC * ink
-    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
-    bl = im.filter(ImageFilter.GaussianBlur(5)); im = Image.composite(bl, im, M.TOPMASK)
-    return Image.composite(M.HAZE, im, M.HAZEMASK)
+    return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
