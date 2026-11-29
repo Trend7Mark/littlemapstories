@@ -1,0 +1,59 @@
+BIR TAWIL - "The Land Nobody Wants"  (Short, ~95 sn, esprili v2)
+====================================================
+Baslik: The Only Land No Country Wants 🏜️ (Bir Tawil)
+Kapak yazisi: FREE LAND... NOBODY WANTS IT?!
+
+SESLENDIRME (ElevenReader, Alex Wright, Expressiveness ~%70)
+Metni oldugu gibi kopyala. Paragraflar arasinda kisa durak olur.
+----------------------------------------------------------------
+There's a piece of land in Africa that two countries are fighting... NOT to own.
+
+Free land. No catch. And nobody wants it.
+
+This is Bir Tawil. Two thousand square kilometres of sand, rocks, and absolutely no takers. Egypt doesn't want it. Sudan doesn't want it. Nobody on Earth claims it.
+
+So what's wrong with it? Nothing. The problem is two lines.
+
+Line one: 1899. The British grab a ruler and draw a perfectly straight border along the twenty-second parallel. Simple. Neat. Done.
+
+Line two: 1902. The British look again and say: "Hmm, the local tribes don't really care about our ruler." So they draw a new, wiggly line, based on who actually used the land.
+
+And the new line swaps two pieces of land.
+
+Up by the Red Sea, the big Halaib Triangle goes to Sudan.
+
+Down here, the tiny Bir Tawil goes to Egypt.
+
+Now here's the trap.
+
+Halaib is ten times bigger. It has a coast. It has towns. Bir Tawil has... rocks.
+
+So Egypt says: "Line one counts!" That makes Halaib Egyptian, and Bir Tawil Sudanese.
+
+And Sudan says: "No, line two counts!" That makes Halaib Sudanese, and Bir Tawil Egyptian.
+
+See the problem? If either country claims Bir Tawil, it admits the other line is right. And it loses Halaib.
+
+So both of them point at the desert and say: "That's yours."
+
+Over the years, adventurers have shown up, planted flags and crowned themselves kings. Not one country has recognised them. Not even a little bit.
+
+Two lines. Two triangles. And one piece of land that nobody wants. Any takers?
+----------------------------------------------------------------
+
+AKIS (rakip kanal sablonu)
+- 0-6 sn   SORU: "Bedava toprak, kimse istemiyor" - harita, cizgili ucgen
+- 6-15 sn  KURULUM: Bir Tawil, Misir-Sudan, ~2.060 km2, sahipsiz
+- 15-32 sn PROBLEM: iki cizgi -> 1899 duz cizgi (Ingiliz haritaci), 1902 egri cizgi (gocebe kabileler)
+- 32-40 sn Iki parca yer degistiriyor: Halaib -> Sudan, Bir Tawil -> Misir
+- 40-62 sn TUZAK: Halaib 10 kat buyuk + kiyi; iki ulke iki cizgi (yetkililer haritayi cekistiriyor)
+- 62-70 sn SONUC: "Bizim degil" - ikisi de reddediyor
+- 70-78 sn Bayrak diken maceracilar, tanınmayan krallıklar
+- 78-   OZET KARTI: 1899 CIZGISI -> HALAIB MISIR'IN / 1902 CIZGISI -> HALAIB SUDAN'IN / BIR TAWIL -> KIMSENIN
+
+KAYNAK NOTLARI
+- Bir Tawil ~2.060 km2, Halaib ucgeni ~20.580 km2 (yaklasik 10 kat), Kizildeniz kiyisi var.
+- 1899 Ingiliz-Misir antlasmasi: siyasi sinir 22. paralel.
+- 1902 idari sinir: Halaib Sudan yonetimine, Bir Tawil (Ababda kabilesinin otlagi) Misir yonetimine.
+- Misir 1899 cizgisini, Sudan 1902 cizgisini savunuyor; Bir Tawil'i kimse talep etmiyor.
+- Bayrak dikip "krallik" ilan edenler oldu; hicbiri tanınmadi (gercek kisi adi kullanmiyoruz).
