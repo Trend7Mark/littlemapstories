@@ -37,10 +37,11 @@ def eback(x): x = cl(x); c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1
 # ------------------------------------------------------------------ map extent + projection
 def mercs(lat): lat = max(-80, min(80, lat)); return math.degrees(math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)))
 MAP = dict(K=100.0, LON0=18.0, LON1=46.0, MTOP=mercs(36.0), MBOT=mercs(8.0))
-def setup_map(lon0, lon1, lat_top, lat_bot, K=100.0, fill_holes=(), exclude=()):
-    """Map window (a little wider than everything the story shows). fill_holes: countries drawn without holes."""
+def setup_map(lon0, lon1, lat_top, lat_bot, K=100.0, fill_holes=(), exclude=(), patches=()):
+    """Map window (a little wider than everything the story shows). fill_holes: countries drawn without holes;
+    patches: detailed land for a close-up (see vecmap.setup)."""
     MAP.update(K=K, LON0=lon0, LON1=lon1, MTOP=mercs(lat_top), MBOT=mercs(lat_bot))
-    V.setup(sys.modules[__name__], exclude=exclude, fill_holes=fill_holes)
+    V.setup(sys.modules[__name__], exclude=exclude, fill_holes=fill_holes, patches=patches)
 def uv(lon, lat): return ((lon - MAP["LON0"]) * MAP["K"], (MAP["MTOP"] - mercs(lat)) * MAP["K"])
 
 TILT = math.radians(10); FOV = math.radians(50); F = (H / 2) / math.tan(FOV / 2)

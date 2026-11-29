@@ -1,0 +1,56 @@
+ISTANBUL 1453 - "They Sailed Ships Over a Hill"  (Short, ~100 sn, esprili, harita v3 stili)
+====================================================
+Baslik: They Sailed Warships Over a Hill 🚢⛰️ (Istanbul, 1453)
+Kapak yazisi: SHIPS... OVER A HILL?!
+
+SESLENDIRME (ElevenReader, Alex Wright, Expressiveness ~%70)
+Iki cizgi arasindaki metni oldugu gibi kopyala. Paragraflar arasinda kisa durak olur.
+----------------------------------------------------------------
+How do you get a fleet past a giant iron chain? Easy. You don't. You sail it... over a hill.
+
+1453. This is Constantinople. Capital of the Byzantine Empire. Over a thousand years old. Huge walls. Very confident.
+
+And this is the young Ottoman sultan, Mehmed. Twenty-one years old. And he wants the city.
+
+Problem one: the walls. Problem two: the harbour.
+
+The harbour is called the Golden Horn. And across its mouth, the defenders stretch a giant iron chain, floating on logs.
+
+Ottoman ships sail up. Bonk. Chain. Turn around.
+
+The defenders relax. "Nobody gets past the chain."
+
+Mehmed looks at the map. Water here. Water there. And in between... just a hill.
+
+So he says: "If my ships can't go through the water... they'll go over the land."
+
+His men build a road of wooden planks behind the hills of Galata. Then they grease it with fat. Lots of fat.
+
+And in a single night, dozens of ships leave the Bosphorus. Pulled by oxen and men. Up the hill. Over the top. And down the other side.
+
+Splash. Splash. Splash.
+
+In the morning, the defenders look out at their safe, chained harbour... and see an Ottoman fleet. Inside it. Behind the chain.
+
+The chain is still there. It just isn't protecting anything anymore.
+
+Five weeks later, on the twenty-ninth of May, the city fell.
+
+Constantinople became the Ottoman capital. And in time... Istanbul.
+
+A thousand years of walls. One giant chain. And it all ended with ships that sailed over a hill.
+----------------------------------------------------------------
+
+KAYNAK NOTLARI
+- Kusatma 6 Nisan - 29 Mayis 1453; sehir 29 Mayis 1453'te dustu.
+- II. Mehmed 30 Mart 1432 dogumlu -> kusatmada 21 yasinda.
+- Konstantinopolis 330'da baskent oldu -> 1453'te 1100 yildan fazla ("over a thousand years").
+- Halic zinciri: Bizanslilar Halic agzini kutuklar/yuzen sallar uzerinde tasinan buyuk bir zincirle kapatti (sehirden Galata'ya).
+  Osmanli donanmasinin zinciri asma denemeleri basarisiz oldu.
+- Gemilerin karadan gecisi: 21-22 Nisan 1453 gecesi; Bogaz kiyisindan (Tophane/Dolmabahce civari) Galata'nin arkasindaki tepelerden
+  Kasimpasa'ya. Yaglanmis kizaklar/tahtalar, okuz ve insan gucu.
+- Gemi sayisi kaynaklara gore 67-80 arasi -> metinde "dozens of ships".
+- 22 Nisan -> 29 Mayis = yaklasik 5 hafta.
+- "Istanbul" adi zamanla yerlesti (resmi tek ad 1930) -> "in time, Istanbul".
+- Harita: modern OSM kiyi cizgisi (c) OpenStreetMap contributors (ODbL); 1453 kiyisi dolgular nedeniyle biraz farkli.
+- II. Mehmed gercek kisi: gorselde portre DEGIL, donemin genel "genc padisah" karakteri.

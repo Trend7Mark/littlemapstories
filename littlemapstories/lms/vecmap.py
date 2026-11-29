@@ -8,7 +8,7 @@ import os, math, json, hashlib, pickle
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
-import shapely
+import shapely, shapely.ops
 from shapely.geometry import Polygon, box
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -63,11 +63,22 @@ def countries(names):
 PARTS = None; LODS = None; TREE = None; NEAR = None; C = None; NOISE = None
 TOL = [0.0, 0.004, 0.015, 0.05, 0.15]   # degrees
 
-def setup(core, exclude=(), fill_holes=()):
-    """exclude: boxes (lon0, lon1, lat0, lat1) whose parts are dropped; fill_holes: countries drawn without interior holes."""
+def to_merc(g):
+    """shapely geometry lon/lat -> lon/mercY (the space PARTS live in)"""
+    return shapely.ops.transform(lambda x, y, z=None: (x, merc(np.asarray(y))), g)
+
+def setup(core, exclude=(), fill_holes=(), patches=()):
+    """exclude: boxes (lon0, lon1, lat0, lat1) whose parts are dropped; fill_holes: countries drawn without interior holes;
+    patches: (lon0, lon1, lat0, lat1, land_geometry_lonlat, name): inside the box, Natural Earth land is replaced by this
+    (more detailed) land, e.g. OSM coastline for a city close-up where 1:10m is too coarse."""
     global PARTS, LODS, TREE, NEAR, C, NOISE
     C = core
     parts = [(n, Polygon(P.exterior) if n in fill_holes and P.geom_type == "Polygon" else P) for n, P in _load()]
+    for lo0, lo1, la0, la1, geom, pname in patches:
+        bx = box(lo0, float(merc(la0)), lo1, float(merc(la1)))
+        parts = [(n, P.difference(bx)) if P.intersects(bx) else (n, P) for n, P in parts]
+        parts = [(n, P) for n, P in parts if not P.is_empty]
+        parts.append((pname, to_merc(geom).intersection(bx).buffer(0)))
     ex = [(a, b, merc(c), merc(d)) for a, b, c, d in exclude]
     def keep(P):
         x0, y0, x1, y1 = P.bounds

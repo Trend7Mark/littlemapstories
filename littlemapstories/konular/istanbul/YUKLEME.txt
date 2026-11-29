@@ -1,0 +1,127 @@
+ISTANBUL 1453 SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar
+- Video: out/istanbul_kapakli.mp4 (dikey; ilk kare secilen kapak)
+- Kapak: out/kapak/<secilen>_1080x1920.png (YouTube ve Reels), <secilen>_grid_3x4.png (Instagram izgarasi)
+- Altyazilar: out/altyazi/istanbul_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt (sese gore zamanli)
+
+YOUTUBE'DA DILLER (yukledikten sonra, YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde:
+   - "Altyazilar" sutunu > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi.
+   - "Baslik ve aciklama" sutunu > Ekle > asagidaki baslik ve aciklamayi yapistir > Yayinla.
+4. Ingilizce icin de istanbul_en.srt yukle (otomatik altyazidan daha dogru).
+
+INSTAGRAM: Reels'e .srt yuklenemiyor. Paylasirken Gelismis ayarlar > "Otomatik olusturulan altyazilari goster" acik olsun.
+
+
+=====================================================================
+ENGLISH (ana dil)
+=====================================================================
+Title: They Sailed Warships Over a Hill 🚢⛰️ (Istanbul, 1453)
+
+Description:
+A giant iron chain closed the harbour... so the ships went over the land. 🗺️
+
+In 1453 the young Ottoman sultan Mehmed besieged Constantinople, the Byzantine capital for over a thousand years. The defenders had closed the Golden Horn with a huge iron chain floating on logs, and the Ottoman fleet could not get in. So in a single night (21-22 April 1453), dozens of ships were pulled out of the Bosphorus on a greased road of wooden planks, over the hills behind Galata, and down into the Golden Horn, behind the chain. Five weeks later, on 29 May 1453, the city fell. It became the Ottoman capital and, in time, Istanbul.
+
+Follow for more history, explained on a map.
+Instagram: https://www.instagram.com/littlemapstories/
+
+Map data: Natural Earth; Istanbul coastline © OpenStreetMap contributors (ODbL).
+
+#history #geography #maps #istanbul #constantinople #1453 #ottoman #byzantine #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: Llevaron barcos de guerra por encima de una colina 🚢⛰️ (Estambul, 1453)
+
+Descripcion:
+Una cadena de hierro gigante cerraba el puerto... así que los barcos fueron por tierra. 🗺️
+
+En 1453, el joven sultán otomano Mehmed sitió Constantinopla, capital bizantina durante más de mil años. Los defensores habían cerrado el Cuerno de Oro con una enorme cadena de hierro que flotaba sobre troncos, y la flota otomana no podía entrar. Así que en una sola noche (21-22 de abril de 1453), decenas de barcos salieron del Bósforo por un camino de tablones engrasados, cruzaron las colinas detrás de Gálata y bajaron al Cuerno de Oro, detrás de la cadena. Cinco semanas después, el 29 de mayo de 1453, la ciudad cayó. Se convirtió en la capital otomana y, con el tiempo, en Estambul.
+
+Síguenos para más historia explicada en un mapa.
+
+Datos del mapa: Natural Earth; costa de Estambul © colaboradores de OpenStreetMap (ODbL).
+
+#historia #geografia #mapas #estambul #constantinopla #1453 #otomanos #bizancio #shorts
+
+
+=====================================================================
+PORTUGUÊS (Brasil)
+=====================================================================
+Titulo: Eles levaram navios de guerra por cima de um morro 🚢⛰️ (Istambul, 1453)
+
+Descricao:
+Uma corrente de ferro gigante fechava o porto... então os navios foram por terra. 🗺️
+
+Em 1453, o jovem sultão otomano Mehmed cercou Constantinopla, capital bizantina havia mais de mil anos. Os defensores tinham fechado o Chifre de Ouro com uma enorme corrente de ferro flutuando sobre troncos, e a frota otomana não conseguia entrar. Então, em uma única noite (21-22 de abril de 1453), dezenas de navios saíram do Bósforo por uma estrada de tábuas engorduradas, passaram pelos morros atrás de Gálata e desceram no Chifre de Ouro, atrás da corrente. Cinco semanas depois, em 29 de maio de 1453, a cidade caiu. Virou a capital otomana e, com o tempo, Istambul.
+
+Siga para mais história explicada no mapa.
+
+Dados do mapa: Natural Earth; litoral de Istambul © colaboradores do OpenStreetMap (ODbL).
+
+#historia #geografia #mapas #istambul #constantinopla #1453 #otomanos #bizantino #shorts
+
+
+=====================================================================
+FRANÇAIS
+=====================================================================
+Titre : Ils ont fait passer des navires de guerre par-dessus une colline 🚢⛰️ (Istanbul, 1453)
+
+Description :
+Une chaîne de fer géante fermait le port... alors les navires sont passés par la terre. 🗺️
+
+En 1453, le jeune sultan ottoman Mehmed assiège Constantinople, capitale byzantine depuis plus de mille ans. Les défenseurs ont fermé la Corne d'Or avec une énorme chaîne de fer flottant sur des troncs, et la flotte ottomane ne peut pas entrer. Alors, en une seule nuit (21-22 avril 1453), des dizaines de navires sont tirés hors du Bosphore sur une route de planches graissées, par-dessus les collines derrière Galata, jusqu'à la Corne d'Or, derrière la chaîne. Cinq semaines plus tard, le 29 mai 1453, la ville tombe. Elle devient la capitale ottomane et, avec le temps, Istanbul.
+
+Abonnez-vous pour plus d'histoire racontée sur une carte.
+
+Données cartographiques : Natural Earth ; côte d'Istanbul © contributeurs d'OpenStreetMap (ODbL).
+
+#histoire #geographie #cartes #istanbul #constantinople #1453 #ottomans #byzance #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Sie segelten Kriegsschiffe über einen Hügel 🚢⛰️ (Istanbul, 1453)
+
+Beschreibung:
+Eine riesige Eisenkette sperrte den Hafen... also fuhren die Schiffe über Land. 🗺️
+
+1453 belagerte der junge osmanische Sultan Mehmed Konstantinopel, seit über tausend Jahren die byzantinische Hauptstadt. Die Verteidiger hatten das Goldene Horn mit einer riesigen Eisenkette auf schwimmenden Baumstämmen gesperrt, und die osmanische Flotte kam nicht hinein. Also wurden in einer einzigen Nacht (21./22. April 1453) Dutzende Schiffe aus dem Bosporus auf einer gefetteten Bohlenstraße über die Hügel hinter Galata gezogen und ins Goldene Horn hinabgelassen, hinter die Kette. Fünf Wochen später, am 29. Mai 1453, fiel die Stadt. Sie wurde osmanische Hauptstadt und mit der Zeit Istanbul.
+
+Folge uns für mehr Geschichte, erklärt auf einer Karte.
+
+Kartendaten: Natural Earth; Küstenlinie Istanbul © OpenStreetMap-Mitwirkende (ODbL).
+
+#geschichte #geografie #karten #istanbul #konstantinopel #1453 #osmanen #byzanz #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+istanbul 1453, fall of constantinople, ships over land, golden horn chain, mehmed the conqueror, ottoman navy, byzantine empire, constantinople siege, map history, history explained, animated history, history shorts, little map stories
+
+AYARLAR
+- Kitle: Cocuklar icin yapilmamis
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+They couldn't get past the chain... so they sailed over a hill 🚢⛰️
+Istanbul, 1453: an iron chain blocks the Golden Horn ➜ one night, dozens of ships are dragged over the hills of Galata on greased planks ➜ the fleet appears behind the chain ➜ five weeks later the city falls.
+Follow @littlemapstories for more history on a map!
+#history #geography #maps #istanbul #constantinople #1453 #reels #didyouknow #mapfacts
+
+SABIT YORUM
+Would you have dragged a ship over a hill? 🚢⛰️ Which "impossible" move in history should we map next? 👇
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
