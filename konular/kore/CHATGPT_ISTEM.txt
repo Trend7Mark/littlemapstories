@@ -1,0 +1,53 @@
+You are the art department for an animated YouTube Short about how Korea was divided at the 38th parallel in August 1945.
+I attached a STYLE REFERENCE image: match that exact cartoon style (big heads, thick brown outlines, soft shading, colors).
+Do NOT copy those characters; make the new characters below.
+
+WORKFLOW
+- Generate the images in batches of 4, in the order listed. After each batch, list the finished file names and wait for me to type "next".
+- Save every image with EXACTLY the file name given (lowercase, underscores, .png).
+- At the end, put all images into ONE zip file named kore_assets.zip (flat, no folders) and give me the download link.
+  If a zip is not possible, give me a download link for each image.
+
+STYLE (identical for every image)
+- Cute "big head" sticker cartoon: the head is about as big as the whole body, short stubby body.
+- Large simple dark oval eyes with a white highlight, rosy pink cheeks, friendly expressive faces.
+- Thick even dark brown outline, soft two-tone cel shading with a light diagonal sheen, clean flat warm muted colors, vector look.
+- Historically accurate clothing for 1945.
+- NO text, letters, numbers, logos, insignia with symbols, or watermarks anywhere.
+- Generic people of the era, NOT portraits of real people. All peoples shown respectfully, never as caricatures. No weapons.
+
+CHARACTERS
+Each image: ONE character, FULL BODY head to feet, TRANSPARENT background, 1024x1024 PNG, centered, not touching the edges, no ground shadow.
+Every pose of the same character: same size, same framing, exactly the same outfit and colors.
+
+1. officer_a (American army officer, young, clean-shaven, round glasses, brown hair, olive drab jacket with brass buttons, khaki shirt and tie, olive garrison cap)
+   officer_a_map.png      holding a small open paper map close to his face, squinting at it
+   officer_a_pencil.png   holding a big yellow pencil up proudly, grinning
+   officer_a_think.png    hand on chin, thinking hard, one eyebrow up
+   officer_a_happy.png    both arms up, celebrating "done!"
+2. officer_b (American army officer, young, small dark moustache, black hair, same uniform as officer_a)
+   officer_b_watch.png    nervously looking at a pocket watch in his hand, sweat drop
+   officer_b_point.png    pointing forward with one arm, excited "found it!" face
+   officer_b_shrug.png    shrugging, surprised smile
+3. soviet_officer (Soviet army officer, big bushy moustache, round face, khaki-brown tunic with belt, khaki peaked cap with a red band, tall black boots)
+   soviet_march.png       marching proudly, chest out, arms swinging
+   soviet_okay.png        relaxed shrug with a half smile, "okay"
+   soviet_thumbs.png      thumbs up, big grin
+   soviet_stern.png       arms crossed, stern face
+4. korean_man (middle-aged, short beard, white hanbok jacket and loose white trousers, black traditional gat hat)
+   korean_man_what.png    looking up surprised, hands raised a little, "what?" face
+   korean_man_point.png   pointing down at the ground in front of him, worried
+5. korean_woman (young, pale blue jeogori top, long dark blue skirt, black hair in a low bun)
+   korean_woman_worried.png  looking to the side, worried, hands clasped
+   korean_woman_wave.png     waving goodbye sadly with one hand
+
+ICONS
+Each image: ONE object, TRANSPARENT background, 1024x1024 PNG, centered, same cartoon style.
+   icon_map.png        small open folded paper map of a peninsula with a yellow border
+   icon_clock.png      round red alarm clock with two bells, slightly jumping
+   icon_pencil.png     big yellow pencil, diagonal
+   icon_fence.png      short section of barbed-wire fence between two wooden posts
+   icon_gate.png       traditional Korean city gate with a two-tier tiled roof on a stone base
+   icon_document.png   rolled paper document with a red wax seal
+   icon_lamp.png       desk lamp with green shade and warm glow
+   icon_white_flag.png small white surrender flag on a stick
