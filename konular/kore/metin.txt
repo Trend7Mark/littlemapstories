@@ -1,0 +1,56 @@
+KORE - "Two Officers Split Korea in 30 Minutes"  (Short, ~100 sn, esprili, harita v3 stili)
+====================================================
+Baslik: Two Officers Split Korea in 30 Minutes 🗺️✏️
+Kapak yazisi: 30 MINUTES. 1 MAP. 2 KOREAS.
+
+SESLENDIRME (ElevenReader, Alex Wright, Expressiveness ~%70)
+Iki cizgi arasindaki metni oldugu gibi kopyala. Paragraflar arasinda kisa durak olur.
+----------------------------------------------------------------
+How long does it take to split a country in two? About thirty minutes. And one small map.
+
+August 1945. World War Two is ending. Japan is about to surrender, and Japan has ruled Korea for thirty-five years.
+
+Now someone has to accept that surrender. The Soviet army is already coming down from the north. The Americans are... very far away.
+
+So, late one night in Washington, two American officers get a job. "Draw a line across Korea. The Soviets take the north. We take the south. You have thirty minutes."
+
+No experts. No Koreans in the room. Just a small map from a magazine.
+
+They need something simple. Something fast.
+
+Then they see it. A line that's already printed on the map. The thirty-eighth parallel.
+
+It cuts Korea roughly in half. And it puts the capital, Seoul, on the American side. Neat. Done.
+
+They expect the Soviets to say no. The Soviets say... okay.
+
+It was supposed to be temporary. Just for the surrender.
+
+But then the north and the south get two different governments. Then, in 1950, a war. Three years later, a ceasefire.
+
+And here's the twist. Today's border isn't even the thirty-eighth parallel anymore. It's wherever the armies stopped. A wiggly line, with a strip of no man's land on both sides.
+
+A line picked in thirty minutes. On a magazine map. And it's still there, eighty years later.
+----------------------------------------------------------------
+
+OZET (Turkce, bilgin olsun)
+Japonya 1910'dan beri Kore'yi yonetiyordu. Agustos 1945'te Japonya teslim olmak uzereyken Sovyet ordusu kuzeyden Kore'ye girmisti,
+ABD ise cok uzaktaydi. 10-11 Agustos gecesi Washington'da iki Amerikali subaya, Japon teslimiyetini kabul etmek icin Kore'yi Sovyet ve
+Amerikan bolgelerine ayiracak bir cizgi bulma gorevi verildi; yaklasik yarim saatleri vardi. Uzman yoktu, odada hic Koreli yoktu;
+ellerinde bir dergiden cikma kucuk bir harita vardi. Haritada zaten basili olan 38. paraleli sectiler: Kore'yi kabaca ortadan boluyor ve
+baskent Seul'u Amerikan tarafinda birakiyordu. Sovyetlerin itiraz etmesini beklerken Sovyetler kabul etti. Cizgi gecici olacakti, ama
+1948'de iki ayri hukumet kuruldu, 1950'de savas cikti, 1953'te ateskes imzalandi. Bugunku sinir 38. paralel degil, ateskeste ordularin
+durdugu egri cizgi; iki yaninda yaklasik 4 km genisliginde silahsiz bir kusak (DMZ) var.
+
+KAYNAK NOTLARI
+- Japonya Kore'yi 1910'da ilhak etti -> 1945'te 35 yil.
+- Sovyetler Birligi 8-9 Agustos 1945'te Japonya'ya savas acti; Sovyet birlikleri birkac gun icinde kuzey Kore'ye girdi.
+- 10-11 Agustos 1945 gecesi Washington (SWNCC): iki subay (biri sonradan ABD Disisleri Bakani olan Dean Rusk) yaklasik 30 dakikada
+  38. paraleli onerdi; Rusk'in anlatimina gore ellerinde bir National Geographic haritasi vardi -> metinde "a small map from a magazine".
+  Gercek kisiler: metinde isim yok, gorselde portre DEGIL ("iki Amerikali subay" genel karakterler).
+- Rusk, Sovyetlerin kabul etmesine sasirdigini anlatmistir.
+- 1948: Guneyde Kore Cumhuriyeti, kuzeyde Kore Demokratik Halk Cumhuriyeti. 25 Haziran 1950 savas; 27 Temmuz 1953 ateskes (baris
+  antlasmasi yok -> "ceasefire").
+- Bugunku sinir ateskes hatti (Military Demarcation Line); 38. paraleli caprazlar; iki yaninda 2'ser km, toplam ~4 km DMZ.
+- 1945 -> 2026: 81 yil -> "eighty years later".
+- Savas kayiplari esprinin konusu DEGIL; espri burokrasi ve "30 dakika + dergi haritasi" uzerine.
