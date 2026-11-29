@@ -9,7 +9,7 @@ The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık
 - Talk to the user in **Turkish**. Scripts, on-screen text and prompts are in **English**.
 - Reference story: `konular/bir_tawil/` (script, voice, word times, sprites, `story.py`, covers, subtitles, upload texts). Rendering it from a clean checkout reproduces the published video exactly.
 - Read `STIL_HARITA_V3.md` (the style) and `README.md` (the commands) before starting.
-- The engine also lives in the user's repo under `littlemapstories/`. If that folder exists, work there. Otherwise copy this skill folder into the working directory.
+- The engine also lives in the user's GitHub repo `Trend7Mark/littlemapstories` (the repo root is this folder). If that repo is in the session, work there. Otherwise copy this skill folder into the working directory.
 
 ## Rules
 - **Characters are our own.** They may be similar to the user's reference videos, but never the same. No real people.

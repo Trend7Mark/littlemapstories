@@ -1,3 +1,6 @@
+data/
+konular/*/out/
 __pycache__/
+
 *.pyc
 .streamlit/secrets.toml
