@@ -3,7 +3,7 @@ ISTANBUL 1453 SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 
 Dosyalar
 - Video: out/istanbul_kapakli.mp4 (dikey; ilk kare secilen kapak)
-- Kapak: out/kapak/<secilen>_1080x1920.png (YouTube ve Reels), <secilen>_grid_3x4.png (Instagram izgarasi)
+- Kapak: out/kapak/K2_ship_on_hill_1080x1920.png (YouTube ve Reels), K2_ship_on_hill_grid_3x4.png (Instagram izgarasi)
 - Altyazilar: out/altyazi/istanbul_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt (sese gore zamanli)
 
 YOUTUBE'DA DILLER (yukledikten sonra, YouTube Studio > Altyazilar > videoyu sec):
