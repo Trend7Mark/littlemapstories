@@ -53,8 +53,9 @@ You also need ffmpeg.
 lms/core.py      map, camera, sprites, bubbles/stickers/stamps, captions, sound, render
 lms/vecmap.py    map ground from Natural Earth polygons (house colours)
 lms/kapak.py     cover helpers (spotlight, red ring, arrow, pill, burst)
-araclar/         ses_hazirla.py (recording -> voice + word times), altyazi.py (SRT)
+araclar/         ses_hazirla.py (recording -> voice + word times), altyazi.py (SRT), sprite_kirp.py (crop sprites)
 fonts/           Nunito, Caveat (OFL)
 konular/_sablon  new-topic skeleton
+ornek/           preview: stills sheet, chosen cover, first 20 s
 konular/bir_tawil  reference story (script, voice, words, sprites, covers, subtitles, upload texts)
 ```

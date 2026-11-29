@@ -1,0 +1,118 @@
+---
+name: harita-stili
+description: Make a vertical (1080x1920) history-on-a-map Short/Reel for the "Little Map Stories" channel (@littlemapstories) in its house style - one continuous flat soft map drawn from real Natural Earth borders (no scene cards), countries coloured by owner, big-head cartoon characters standing on real places, burst/speech bubbles, stickers, red stamps, big numbers and drawn border lines, funny English narration, every visual event pinned to a spoken word - plus covers, multi-language SRT subtitles and upload texts. Python + PIL + ffmpeg engine included. Use when the user asks for a new Little Map Stories video, "harita stiliyle", "Bir Tawil tarzında", or a map/border/history Short in this channel's style.
+---
+
+# Little Map Stories: house map style
+
+The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık bu tarzda ilerleyelim"). **Every new video uses it.**
+- Talk to the user in **Turkish**. Scripts, on-screen text and prompts are in **English**.
+- Reference story: `konular/bir_tawil/` (script, voice, word times, sprites, `story.py`, covers, subtitles, upload texts). Rendering it from a clean checkout reproduces the published video exactly.
+- Read `STIL_HARITA_V3.md` (the style) and `README.md` (the commands) before starting.
+- The engine also lives in the user's repo under `littlemapstories/`. If that folder exists, work there. Otherwise copy this skill folder into the working directory.
+
+## Rules
+- **Characters are our own.** They may be similar to the user's reference videos, but never the same. No real people.
+  - Never name the competitor channels or the reference channels, in the voice, the descriptions or the covers.
+- **No scene cards and no cut-away illustrations.** The whole story happens on one map; the camera only pans and zooms.
+- **Facts:** check every fact, and keep a source note under the script in `metin.txt`. When sources disagree, give no exact number.
+- **Voice:** the user records it in ElevenReader (Alex Wright, Expressiveness about 70 %) with the SekmeKayit extension. Never spend ElevenLabs credits.
+- **Uploads:** texts in EN plus ES, PT-BR, FR and DE, and SRTs in the same 5 languages. **No Turkish translation.**
+- **Check before rendering:** always build a stills sheet and look at it before the full render. Report problems with assets or characters to the user; don't hide them.
+- **Length:** YouTube Shorts takes up to about 1:50. If Instagram Reels needs 90 s or less, offer a shorter Reels cut.
+
+## Workflow
+1. **Topic and script.**
+   - Choose the topic together with the user. Pick one surprising map story with a clear mechanism.
+   - Structure:
+     1. a paradox hook ("Free land... nobody wants it");
+     2. setup;
+     3. the cause (lines, treaties);
+     4. a twist or trap;
+     5. a punchline;
+     6. a 3-beat summary;
+     7. a closing question.
+   - Use short sentences and running jokes ("Simple. Neat. Done.", "Hmm.").
+   - Characters' lines appear as bubbles, not in the narration. About 260 words gives about 1:50.
+   - Give the user a Turkish summary of the story, plus the English voice text.
+2. **Characters.** Give the user a ChatGPT prompt (template below). When the zip arrives:
+   ```bash
+   python araclar/sprite_kirp.py konular/<konu> assets.zip
+   ```
+   Look at all the sprites on one sheet, and flag any broken one.
+3. **Story file.**
+   ```bash
+   cp -r konular/_sablon konular/<konu>
+   ```
+   Write `story.py` following the Bir Tawil example:
+   - `C.setup_map(...)`, real shapes from `C.V.countries([...])`, and an `owners(t)` that gives the colour per story state;
+   - camera keys `C.K(WT("word")..., (lon, lat, span), "ease")`;
+   - `put()` characters at capitals or the disputed place: a `(lon, lat)` **tuple** for map anchors, an `[x, y]` **list** for screen anchors;
+   - `bubble`, `sticker` (slots 1-3), `bigtext`, `stamp`, `red_x`, `path_line` (drawn as spoken, with a glow on the line being discussed), `flag`, `tag`.
+4. **Stills while there is no voice yet.**
+   ```bash
+   python story.py kare <seconds...>
+   ```
+   Look at `out/kareler.jpg`. Typical fixes:
+   - text over faces;
+   - stickers colliding with big numbers;
+   - tags clipped at the screen edge;
+   - characters outside the frame.
+5. **Voice.**
+   ```bash
+   python araclar/ses_hazirla.py konular/<konu> <recording> --tempo 1.06 --prompt "<proper nouns>"
+   ```
+   - Read the `MISSING`, `FARK` and `EXTRA` lines.
+   - An `EXTRA` at the very end is usually a Whisper hallucination.
+   - Watch the words-per-10 s counts for sudden speed-ups (recording faults).
+6. **Render.** Run `python story.py kare` (20 stills), check them, then run `python story.py`. Check the duration, and the loudness with `ffmpeg ebur128` (target -14 LUFS). Send the video with a short Turkish note.
+7. **Covers.** Write `kapak.py` as in Bir Tawil, and send the options sheet. Lessons from the user's choices:
+   - Plain frames taken from the video, and wide maps with a title, were **rejected**.
+   - What won was a **close fixed camera on the subject**:
+     - big characters;
+     - two short texts;
+     - **contrast with red rings and an arrow**: "EVERYONE WANTS THIS" vs "NOBODY WANTS THIS";
+     - map colours from the video.
+   - Text stays inside y 240-1680 (the 3:4 grid crop) and never covers a face. Redraw labels after the rings.
+   - Put the chosen cover on the first frames:
+     ```bash
+     python kapak.py ilk-kare
+     ```
+8. **Subtitles and upload texts.**
+   - Write `altyazi.json`: cues in EN, ES, PT-BR, FR and DE. Joined, the `en` texts must equal the voice text exactly. Then run `python araclar/altyazi.py konular/<konu>`.
+   - Write `YUKLEME.txt` from the Bir Tawil template: title and description in 5 languages, tags, settings, the Reels text, a pinned comment, and the YouTube steps for languages and subtitles.
+   - Instagram cannot take an SRT: tell the user to turn on auto captions there.
+
+## ChatGPT character prompt template
+```
+You are the art department for an animated YouTube Short about <TOPIC>. Generate every image below, then give me ONE zip named assets.zip.
+WORKFLOW: batches of 5 in the order listed; after each batch list the finished files and wait for "next". Exact file names (lowercase, underscores, .png).
+STYLE (identical for every image): cute big-head cartoon characters (head about as big as the body), small bodies, thick dark brown outlines,
+soft cel shading, warm muted colors, friendly expressive faces. Historically accurate clothing for <ERA>. NO text, letters, numbers, logos or
+watermarks anywhere. All peoples shown respectfully, never as caricatures. Generic people of the era, NOT portraits of real people.
+CHARACTERS: ONE character per image, FULL BODY head to feet, TRANSPARENT background, 1024x1024, centered, not touching the edges, no ground
+shadow. Every pose of a character: same size, framing, outfit and colors.
+<name>_no (arms crossed, eyes closed, refusing) / <name>_angry (fists up) / <name>_map (holding an open map) / <name>_point / <action pose>
+ICONS: one object, TRANSPARENT background, 1024x1024, centered: icon_<landmark>, icon_map_pin, icon_flagpole (flag on a pole in a sand pile), icon_camel ...
+```
+Recurring cast per story:
+- one official per country, with poses `no`, `map` and `angry`;
+- a period figure (for example a surveyor) with poses `map`, `draw` and `point`;
+- locals (for example a nomad);
+- a comic outsider (for example an adventurer with `flag` and `crown` poses);
+- landmark icons for the capitals.
+
+## Gotchas already solved (don't reintroduce them)
+- **Map:**
+  - Use real Natural Earth polygons only, never hand-drawn coasts. The user noticed fake sea and blue wedges twice.
+  - `RAWFILL` (on by default) closes the tripoint gaps that chaikin rounding leaves.
+  - Interior holes in a country polygon (Egypt) draw stray dashes: pass that country in `setup_map(fill_holes=...)`.
+- **Overlays:**
+  - Clip big fills to the view (`fill()` already does), or polygons behind the camera smear across the frame.
+  - A polygon built as country ∩ box can grab the wrong area. Build disputed areas from an explicit inland line intersected with the land.
+- **Timing:**
+  - Pin every event to `WT("word", n)`, never to hand-typed seconds.
+  - Duplicate words need the right `n`. Count them in `metin.txt`.
+  - After a new voice, re-run `ses_hazirla.py`; nothing else changes.
+- **Layout:** stickers use slots 1-3 under the top edge. Keep big numbers at y≈340-360, stamps at y 760 or 1420, and captions at y 1800.
+- **Rendering:** a full render of 1:50 takes about 15-20 min on CPU. Run it in the background and check the stills first.
