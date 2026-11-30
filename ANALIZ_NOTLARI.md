@@ -15,4 +15,4 @@
 - Cikarimlar:
   - "Why ...?" soru basliklari ve ulke/insanlarla ilgili kimlik sorulari en iyisi. En iyi video en uzun Short (1:33): sure sorun degil, 1:30-1:50 devam.
   - Yiyecek konulari zayif (zaten listeden cikarildi). Uzun (4+ dk) video islemiyor: sadece Shorts.
-  - Basliklari "Why/How ...?" soru kalibinda yaz; kapak sorunun gorsel cevabi olsun.
+  - Veri az (3 basarili video); "Why" sart degil. Baslik ya merak uyandiran bir soru ya da sasirtici bir iddia olsun; kanalda ikisi karisik kullanilsin, hepsi ayni kalipta olmasin. Bir sonraki analizde soru ve iddia basliklarini karsilastir.
