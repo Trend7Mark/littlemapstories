@@ -424,3 +424,40 @@ def main(story, frame, audio, name):
         p = stills(story, frame, ts); print(sheet(p, os.path.join(story.out, "kareler.jpg")))
     else:
         sp, mp = audio(); render(story, frame, sp, mp, name)
+
+# ------------------------------------------------------------------ faces drawn on the map (a country "reacts")
+FACE = {  # lid (0 open .. 1 shut), brow tilt (+ = worried, - = angry, None = no brows), mouth
+    "calm": (0.0, None, "line"), "happy": (0.0, None, "smile"), "worried": (0.2, 1, "frown"), "shocked": (0.0, 0.6, "o"),
+    "sad": (0.35, 1, "frown"), "smug": (0.45, None, "smile"), "sweat": (0.2, 1, "wobble"), "angry": (0.3, -1, "frown")}
+def face(fr, x, y, s, expr="calm", ds=1.0, look=0.0, lidc=(232, 200, 150)):
+    """cartoon face at (x, y); s = eye spacing in px. Pops in over 0.3 s (ds = seconds since it appeared); look moves pupils -1..1."""
+    k = eback(ds / 0.3)
+    if k < 0.05: return
+    s *= k; lid, brow, mouth = FACE[expr]; ink = INK + (255,); R = s * 0.34 * (1.2 if expr == "shocked" else 1.0); lw = max(3, int(s * 0.07))
+    for sx in (-1, 1):
+        ex = x + sx * s / 2; w, h = int(R * 2 + 8), int(R * 2.3 + 8)
+        eye = Image.new("RGBA", (w, h), (0, 0, 0, 0)); de = ImageDraw.Draw(eye); box_ = (4, 4, w - 4, h - 4)
+        de.ellipse(box_, fill=(255, 255, 255, 255))
+        pr = R * (0.36 if expr == "shocked" else 0.5); cx, cy = w / 2 + look * R * 0.35, h / 2 + R * 0.12
+        de.ellipse((cx - pr, cy - pr * 1.1, cx + pr, cy + pr * 1.1), fill=ink); de.ellipse((cx - pr * 0.1, cy - pr * 0.8, cx + pr * 0.45, cy - pr * 0.25), fill=(255, 255, 255, 255))
+        if lid > 0:
+            m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).ellipse(box_, fill=255)
+            lay = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(lay).rectangle((0, 0, w, 4 + (h - 8) * lid), fill=lidc + (255,))
+            eye.alpha_composite(Image.composite(lay, Image.new("RGBA", (w, h), (0, 0, 0, 0)), m))
+            ImageDraw.Draw(eye).line((4, 4 + (h - 8) * lid, w - 4, 4 + (h - 8) * lid), fill=ink, width=lw)
+        ImageDraw.Draw(eye).ellipse(box_, outline=ink, width=lw)
+        paste(fr, eye, ex - w / 2, y - h / 2)
+        if brow is not None:
+            by = y - h / 2 - R * 0.35; t_ = brow * sx * R * 0.3
+            ImageDraw.Draw(fr).line((ex - R * 0.8, by - t_, ex + R * 0.8, by + t_), fill=ink, width=lw + 2)
+    d = ImageDraw.Draw(fr); my = y + R * 1.75; mw = s * 0.3
+    if mouth == "smile": d.arc((x - mw, my - mw * 0.8, x + mw, my + mw * 0.5), 15, 165, fill=ink, width=lw + 1)
+    elif mouth == "o": d.ellipse((x - mw * 0.42, my - mw * 0.2, x + mw * 0.42, my + mw * 0.75), fill=(120, 40, 40, 255), outline=ink, width=lw)
+    elif mouth == "frown": d.arc((x - mw * 0.8, my, x + mw * 0.8, my + mw * 1.0), 200, 340, fill=ink, width=lw + 1)
+    elif mouth == "wobble": d.line([(x - mw + i * mw / 3, my + (6 if i % 2 else 0)) for i in range(7)], fill=ink, width=lw)
+    else: d.line((x - mw * 0.55, my + 4, x + mw * 0.55, my + 4), fill=ink, width=lw + 1)
+    if expr in ("happy", "calm", "smug"):
+        for sx in (-1, 1): d.ellipse((x + sx * s * 0.68 - R * 0.55, my - R * 0.85, x + sx * s * 0.68 + R * 0.55, my - R * 0.35), fill=(240, 130, 130, 140))
+    if expr == "sweat":
+        sx_, sy_, r_ = x + s * 0.95, y - R * 0.9, R * 0.45
+        d.polygon([(sx_, sy_ - r_ * 2), (sx_ - r_, sy_), (sx_ + r_, sy_)], fill=(140, 200, 240, 255)); d.ellipse((sx_ - r_, sy_ - r_, sx_ + r_, sy_ + r_), fill=(140, 200, 240, 255))

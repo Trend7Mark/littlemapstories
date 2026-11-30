@@ -10,6 +10,15 @@ The user approved this style ("Bu tarzı çok beğendim artık bu tarzda ilerley
 - Upload texts: English plus ES, PT-BR, FR and DE translations. **No Turkish.**
 - Check stills before every render, and always report problems with assets or characters.
 
+## Workflow rule (user, 30.11.2026): screens first, video after approval
+- Before any full render, send the user the **in-video screens**: one still per sentence or half sentence, with the caption visible. Use `python story.py kare <seconds...>`.
+- Render the video only after the user approves the screens.
+- **The first 15 seconds must be dense, like the reference videos:**
+  - a new character or event on every half sentence;
+  - characters on screen from frame 0;
+  - the map itself reacts: countries get cartoon faces via `C.face(fr, x, y, size, "shocked"|"worried"|"sad"|"sweat"|"happy"|"smug"|"angry"|"calm")`.
+  - A bare map with only stickers is not enough.
+
 ## Visual style
 1. **One continuous map, no scene cards.** The whole story happens on a single map; the camera moves only with pans and zooms (`M.KEYS = (t, lon, lat, span, mode)`).
 2. **Flat, soft map.**

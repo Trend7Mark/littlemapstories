@@ -22,6 +22,8 @@ The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık
 - **Length:** YouTube Shorts takes up to about 1:50. If Instagram Reels needs 90 s or less, offer a shorter Reels cut.
 
 ## Workflow
+**Screens first:** never render a full video before the user has approved the in-video screens (stills of every sentence, captions visible). The first 15 s must be dense: characters from frame 0, something new every half sentence, and countries with cartoon faces (`C.face`).
+
 1. **Topic and script.**
    - Choose the topic together with the user. Pick one surprising map story with a clear mechanism.
    - Structure:

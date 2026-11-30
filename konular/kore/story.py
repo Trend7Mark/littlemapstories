@@ -109,6 +109,29 @@ def scene(t):
         g = 0.85 if t < WT("wiggly") + 1.0 else 0.0
         path_line(fr, cam, MDL, (200, 40, 40), prog=ease((t - WT("isn't") + 0.1) / 1.8), w=8, glow=g)
     if t >= WT("strip") - 0.2: stripes(fr, cam, DMZ, (238, 214, 150), (150, 120, 90), 0.85 * ease((t - WT("strip") + 0.2) / 0.5))
+    # ---- opening (first ~16 s): something new on every half sentence, the map itself reacts
+    aug = WT("August")
+    if t < aug + 0.6:
+        kx, ky = scr(cam, 127.7, 38.9); fs = max(60, min(150, cam.s * C.MAP["K"] * 0.9))
+        ex = "shocked" if WT("split") + 0.6 <= t < WT("map.") else "worried" if t >= WT("map.") else "calm"
+        C.face(fr, kx, ky, fs, ex, t - 0.1, look=0.6 if t < WT("split") else 0.0, lidc=(226, 212, 178))
+        put(fr, "officer_b_watch", [W - 230, 1700], 0, 0, 360, 0.2, aug - 0.2)
+        nm = "officer_a_map" if t >= WT("map.") - 0.1 else "officer_a_pencil"
+        p = put(fr, nm, [230, 1700], 0, 0, 360, WT("thirty") - 0.1, aug - 0.2)
+        if p and WT("minutes.") <= t < WT("map.") - 0.1: bubble(fr, p[0] + 40, p[1] - 40, "DONE!", t - WT("minutes."), burst=True)
+        if WT("thirty") - 0.1 <= t: put(fr, "icon_clock", [W - 230, 1250], 0, 0, 150, WT("thirty") - 0.1, aug - 0.2, shadow=False)
+        m = put(fr, "korean_man_what", (127.0, 36.2), 0, 0, 250, WT("two?") - 0.2, aug - 0.2)
+        if m: bubble(fr, m[0] + 40, m[1] - 40, "WHAT?!", t - WT("two?"), burst=True)
+    if WT("World") - 0.2 <= t < WT("Now"):
+        jx, jy = scr(cam, 138.6, 36.9); fs = max(75, min(110, cam.s * C.MAP["K"] * 2.2))
+        C.face(fr, jx, jy, fs, "sweat" if t >= WT("surrender,") - 0.1 else "worried", t - WT("World") + 0.2, lidc=(236, 176, 120))
+        if WT("surrender,") <= t < WT("and", 2): bubble(fr, jx + 40, jy - 130, "WE GIVE UP...", t - WT("surrender,"), size=36)
+    if WT("ruled") - 0.2 <= t < WT("So,"):
+        kx, ky = scr(cam, 127.6, 39.6); fs = max(75, min(110, cam.s * C.MAP["K"] * 2.2))
+        C.face(fr, kx, ky, fs, "sad", t - WT("ruled") + 0.2, lidc=(236, 176, 120))
+        if t < WT("Now"):
+            jx, jy = scr(cam, 136.0, 35.6); kx2, ky2 = scr(cam, 129.3, 36.6); KP.arrow(fr, jx - 20, jy + 10, kx2 + 30, ky2, w=18)
+        put(fr, "korean_woman_worried", (127.6, 35.2), 0, 0, 190, WT("Korea") - 0.1, WT("So,") - 0.2)
     # places
     sx, sy = scr(cam, *SEOUL); px, py = scr(cam, *PYONG)
     if WT("Seoul,") - 0.1 <= t:
@@ -169,8 +192,9 @@ def frame(t):
     fr = scene(t)
     if 0.2 <= t < WT("split"): bigtext(fr, "HOW LONG?", t - 0.2, 99, y=380, size=130)
     if WT("split") <= t < WT("August") - 0.2: bigtext(fr, "30 MIN?!", t - WT("thirty"), 99, y=380, size=150, col=C.YEL)
-    if WT("map.") - 0.1 <= t < WT("August") - 0.2: put(fr, "icon_map", [W / 2, 1520], 0, 0, 240, WT("map.") - 0.1, WT("August") - 0.3, shadow=False)
+    if WT("map.") - 0.1 <= t < WT("August") - 0.2: put(fr, "icon_map", [W / 2, 1560], 0, 0, 200, WT("map.") - 0.1, WT("August") - 0.3, shadow=False)
     bigtext(fr, "AUGUST 1945", t - WT("August") + 0.1, 2.2, size=120)
+    if WT("thirty-five") <= t < WT("Now") - 0.1: bigtext(fr, "1910 - 1945", t - WT("thirty-five"), 99, y=1430, size=90, col=C.YEL)
     if WT("War") <= t < WT("Now") - 0.1: sticker(fr, "WORLD WAR II: ENDING", "b", t - WT("War"), 1)
     if WT("thirty-five") <= t < WT("Now") - 0.1: sticker(fr, "JAPAN RULED KOREA: 35 YEARS", "r", t - WT("thirty-five"), 2)
     if WT("late") <= t < WT("No") - 0.1: sticker(fr, "WASHINGTON, D.C.", "b", t - WT("late"), 1)
