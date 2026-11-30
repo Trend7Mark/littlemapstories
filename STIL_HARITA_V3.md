@@ -52,6 +52,10 @@ The user approved this style ("Bu tarzı çok beğendim artık bu tarzda ilerley
 - **Out-of-video cover:** a frame of the same map scene plus a big title (white with thick ink, or a coloured pill). The title must stay inside the 3:4 grid area (y 240–1680) and must not cover any character.
 - Example: `konular/bir_tawil/kapak.py` (C3 was chosen: contrast + red rings + arrow).
 
+- **Cover lesson (Kore, 30.11.2026):** K2 (arrows, rings, labels and 2 characters) was "çok karmaşık".
+  - The user chose **S2**: one map, one face on the country, one line, two short texts, no place labels.
+  - Keep covers this simple: one idea, at most two texts, one character or one face. See `konular/kore/kapak_sade.py`.
+
 ## Engine
 - How to use it: see `README.md`.
 - Code: `lms/` (engine), `araclar/` (voice and subtitles), `konular/<konu>/` (one folder per video).
