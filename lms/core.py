@@ -105,11 +105,19 @@ def view_box(cam):
 def rings(g, min_area=0.0):
     gs = g.geoms if hasattr(g, "geoms") else [g]
     return [np.array(p.exterior.coords) for p in gs if p.geom_type == "Polygon" and p.area > min_area]
+@functools.lru_cache(maxsize=256)
+def _simpl(gid, tol):
+    return _GEOMS[gid].simplify(tol, preserve_topology=True)
+_GEOMS = {}
 def fill(fr, cam, G, col, a):
-    """flat owner colour over a shapely geometry (lon/lat), clipped to the view"""
+    """flat owner colour over a shapely geometry (lon/lat), clipped to the view.
+    The geometry is simplified at a fixed, zoom-stepped tolerance BEFORE clipping, so the outline never
+    changes from frame to frame (no flicker on big countries like Russia)."""
+    px_deg = cam.s * MAP["K"]; tol = 2 ** math.floor(math.log2(max(1e-4, 0.8 / px_deg)))
+    _GEOMS[id(G)] = G; Gs = _simpl(id(G), tol)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    for P in rings(G.intersection(view_box(cam))):
-        Q = [scr(cam, lo, la) for lo, la in P[::max(1, len(P) // 900)]]
+    for P in rings(Gs.intersection(view_box(cam))):
+        Q = [scr(cam, lo, la) for lo, la in P]
         if len(Q) > 2: d.polygon(Q, fill=col + (int(255 * a),))
     fr.alpha_composite(lay)
 def stripes(fr, cam, G, c1, c2, a):

@@ -56,6 +56,8 @@ The user approved this style ("Bu tarzı çok beğendim artık bu tarzda ilerley
   - The user chose **S2**: one map, one face on the country, one line, two short texts, no place labels.
   - Keep covers this simple: one idea, at most two texts, one character or one face. See `konular/kore/kapak_sade.py`.
 
+- **Owner colours are strong:** fill alpha about 0.7 (not 0.45-0.55). Use saturated reds and blues, e.g. (190,55,45) and (55,95,175); the user asked for darker colours. `fill()` simplifies the geometry at a fixed tolerance before clipping, so big countries no longer flicker.
+
 ## Engine
 - How to use it: see `README.md`.
 - Code: `lms/` (engine), `araclar/` (voice and subtitles), `konular/<konu>/` (one folder per video).

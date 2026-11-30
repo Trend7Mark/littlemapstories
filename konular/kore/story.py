@@ -28,8 +28,8 @@ MDL = list(_mdl.coords); MDL = MDL if MDL[0][0] < MDL[-1][0] else MDL[::-1]     
 DMZ = LineString(MDL).buffer(0.018).intersection(KOREA)                                # ~2 km each side
 P38 = [(124.6, 38.0), (129.2, 38.0)]
 SEOUL, PYONG, TOKYO = (126.98, 37.57), (125.75, 39.03), (139.69, 35.69)
-JPC, SOV, USC = (236, 176, 120), (205, 70, 60), (70, 110, 190)
-NKC, SKC = (205, 70, 60), (70, 110, 190)
+JPC, SOV, USC = (226, 150, 90), (190, 55, 45), (55, 95, 175)
+NKC, SKC = (190, 55, 45), (55, 95, 175)
 
 def flag(fr, x, y, kind, s=1.0):
     w, h = int(70 * s), int(46 * s); im = Image.new("RGBA", (w + 8, h + 8), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -82,13 +82,13 @@ def scene(t):
     split, gov, twist = WT("half."), WT("governments."), WT("Today's")
     # owners
     if WT("ruled") - 0.2 <= t < split:
-        fill(fr, cam, KOREA, JPC, 0.45 * ease((t - WT("ruled") + 0.2) / 0.6)); fill(fr, cam, JP, JPC, 0.45 * ease((t - WT("ruled") + 0.2) / 0.6))
-    elif WT("Japan") - 0.2 <= t < split: fill(fr, cam, JP, JPC, 0.45 * ease((t - WT("Japan") + 0.2) / 0.6))
-    if WT("Soviet") - 0.2 <= t: fill(fr, cam, RU.intersection(box(100, 35, 175, 60)), SOV, 0.30 * ease((t - WT("Soviet") + 0.2) / 0.6))
+        fill(fr, cam, KOREA, JPC, 0.7 * ease((t - WT("ruled") + 0.2) / 0.6)); fill(fr, cam, JP, JPC, 0.7 * ease((t - WT("ruled") + 0.2) / 0.6))
+    elif WT("Japan") - 0.2 <= t < split: fill(fr, cam, JP, JPC, 0.7 * ease((t - WT("Japan") + 0.2) / 0.6))
+    if WT("Soviet") - 0.2 <= t: fill(fr, cam, RU.intersection(box(100, 35, 180, 80)), SOV, 0.5 * ease((t - WT("Soviet") + 0.2) / 0.6))
     if split <= t < twist + 0.4:
-        a = 0.5 * ease((t - split) / 0.5); fill(fr, cam, NORTH38, SOV if t < gov else NKC, a); fill(fr, cam, SOUTH38, USC if t < gov else SKC, a)
+        a = 0.72 * ease((t - split) / 0.5); fill(fr, cam, NORTH38, SOV if t < gov else NKC, a); fill(fr, cam, SOUTH38, USC if t < gov else SKC, a)
     if t >= twist + 0.4:
-        a = 0.5; fill(fr, cam, NK, NKC, a); fill(fr, cam, SK, SKC, a)
+        a = 0.72; fill(fr, cam, NK, NKC, a); fill(fr, cam, SK, SKC, a)
     # graticule and the 38th parallel
     ga = ease((t - WT("printed") + 0.2) / 0.5) * (1 - ease((t - WT("thirty-eighth") - 1.2) / 0.6)) if WT("printed") - 0.2 <= t else 0
     graticule(fr, cam, ga)
@@ -138,8 +138,8 @@ def scene(t):
     if WT("okay.") <= t < WT("temporary.") + 0.2:
         x, y = scr(cam, 128.6, 40.6); C.face(fr, x, y, 110, "smug", t - WT("okay."))
     if WT("wiggly") <= t < WT("picked") - 0.1:
-        x, y = scr(cam, 126.4, 38.75); C.face(fr, x, y, 110, "sad", t - WT("wiggly"))
-        x, y = scr(cam, 128.3, 37.2); C.face(fr, x, y, 120, "sad", t - WT("wiggly") - 0.2)
+        x, y = scr(cam, 126.9, 39.45); C.face(fr, x, y, 110, "sad", t - WT("wiggly"))
+        x, y = scr(cam, 128.4, 37.0); C.face(fr, x, y, 110, "sad", t - WT("wiggly") - 0.2)
     # places
     sx, sy = scr(cam, *SEOUL); px, py = scr(cam, *PYONG)
     if WT("Seoul,") - 0.1 <= t:
@@ -147,7 +147,7 @@ def scene(t):
         tag(fr, sx, sy + 50, "SEOUL", (150, 110, 40), t - WT("Seoul,"), 40)
     if gov - 0.1 <= t < twist:
         tag(fr, px, py + 50, "NORTH", NKC, t - gov, 42); tag(fr, sx, sy + 120, "SOUTH", SKC, t - gov, 42)
-    if t >= twist:
+    if twist <= t < WT("wiggly") or t >= WT("picked") - 0.1:
         tag(fr, px, py + 50, "NORTH KOREA", NKC, t - twist, 40); tag(fr, sx + 40, sy + 120, "SOUTH KOREA", SKC, t - twist, 40)
     # Japan, the surrender
     tx, ty = scr(cam, *TOKYO)
@@ -189,8 +189,7 @@ def scene(t):
     if WT("ceasefire.") - 0.1 <= t < WT("twist."):
         put(fr, "icon_document", (126.0, 38.2), 0, 0, 140, WT("ceasefire.") - 0.1, WT("twist.") - 0.2, shadow=False)
     if WT("strip") <= t < WT("picked") - 0.1:
-        put(fr, "icon_fence", (127.9, 38.3), 0, 30, 140, WT("strip"), WT("picked") - 0.2, shadow=False)
-        x, y = scr(cam, 127.9, 38.4); tag(fr, x, y - 170, "NO MAN'S LAND", (120, 100, 80), t - WT("man's"), 38)
+        put(fr, "icon_fence", (128.35, 38.3), 0, 30, 130, WT("strip"), WT("picked") - 0.2, shadow=False)
     if WT("picked") - 0.1 <= t:
         put(fr, "korean_woman_wave", (129.3, 36.0), 0, 0, 260, WT("still") - 0.1)
         put(fr, "korean_man_point", (126.3, 39.6), 0, 0, 260, WT("picked"))
