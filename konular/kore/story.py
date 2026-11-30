@@ -121,16 +121,16 @@ def scene(t):
         if p and WT("minutes.") <= t < WT("map.") - 0.1: bubble(fr, p[0] + 40, p[1] - 40, "DONE!", t - WT("minutes."), burst=True)
         if WT("thirty") - 0.1 <= t: put(fr, "icon_clock", [W - 230, 1250], 0, 0, 150, WT("thirty") - 0.1, aug - 0.2, shadow=False)
         m = put(fr, "korean_man_what", (127.0, 36.2), 0, 0, 250, WT("two?") - 0.2, aug - 0.2)
-        if m: bubble(fr, m[0] + 40, m[1] - 40, "WHAT?!", t - WT("two?"), burst=True)
+        if m: bubble(fr, m[0] + 170, m[1] + 10, "WHAT?!", t - WT("two?"), burst=True)
     if WT("World") - 0.2 <= t < WT("Now"):
-        jx, jy = scr(cam, 138.6, 36.9); fs = max(75, min(110, cam.s * C.MAP["K"] * 2.2))
+        jx, jy = scr(cam, 137.4, 36.5); fs = max(75, min(110, cam.s * C.MAP["K"] * 2.2))
         C.face(fr, jx, jy, fs, "sweat" if t >= WT("surrender,") - 0.1 else "worried", t - WT("World") + 0.2, lidc=(236, 176, 120))
         if WT("surrender,") <= t < WT("and", 2): bubble(fr, jx + 40, jy - 130, "WE GIVE UP...", t - WT("surrender,"), size=36)
     if WT("ruled") - 0.2 <= t < WT("So,"):
         kx, ky = scr(cam, 127.6, 39.6); fs = max(75, min(110, cam.s * C.MAP["K"] * 2.2))
         C.face(fr, kx, ky, fs, "sad", t - WT("ruled") + 0.2, lidc=(236, 176, 120))
         if t < WT("Now"):
-            jx, jy = scr(cam, 136.0, 35.6); kx2, ky2 = scr(cam, 129.3, 36.6); KP.arrow(fr, jx - 20, jy + 10, kx2 + 30, ky2, w=18)
+            jx, jy = scr(cam, 135.2, 35.2); kx2, ky2 = scr(cam, 129.3, 36.6); KP.arrow(fr, jx - 20, jy + 10, kx2 + 30, ky2, w=18)
         put(fr, "korean_woman_worried", (127.6, 35.2), 0, 0, 190, WT("Korea") - 0.1, WT("So,") - 0.2)
     # places
     sx, sy = scr(cam, *SEOUL); px, py = scr(cam, *PYONG)
@@ -144,8 +144,8 @@ def scene(t):
     # Japan, the surrender
     tx, ty = scr(cam, *TOKYO)
     if WT("Japan") - 0.2 <= t < WT("So,"):
-        flag(fr, tx - 30, ty, "japan", 0.9)
-        put(fr, "icon_white_flag", [tx + 60, ty + 10], 0, 0, 130, WT("surrender,") - 0.1, WT("So,") - 0.2, shadow=False)
+        fx_, fy_ = scr(cam, 137.4, 36.5); flag(fr, fx_ + 120, fy_ + 110, "japan", 0.9)
+        put(fr, "icon_white_flag", [fx_ - 150, fy_ + 110], 0, 0, 130, WT("surrender,") - 0.1, WT("So,") - 0.2, shadow=False)
     # the Soviets come down from the north
     if WT("Soviet") - 0.2 <= t < WT("So,"):
         u = ease((t - WT("Soviet") + 0.2) / 2.0); lo, la = 130.5 - 1.6 * u, 44.5 - 2.6 * u

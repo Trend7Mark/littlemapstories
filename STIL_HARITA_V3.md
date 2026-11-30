@@ -16,7 +16,7 @@ The user approved this style ("Bu tarzı çok beğendim artık bu tarzda ilerley
 - **The first 15 seconds must be dense, like the reference videos:**
   - a new character or event on every half sentence;
   - characters on screen from frame 0;
-  - the map itself reacts: countries get cartoon faces via `C.face(fr, x, y, size, "shocked"|"worried"|"sad"|"sweat"|"happy"|"smug"|"angry"|"calm")`.
+  - the map itself reacts: countries get cartoon faces via `C.face(fr, x, y, size, expr)`. The faces are the Figma set in `yuzler/` (happy, shocked, worried, sweat, sad, smug, angry, laugh).
   - A bare map with only stickers is not enough.
 
 ## Visual style

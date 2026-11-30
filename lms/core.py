@@ -429,10 +429,21 @@ def main(story, frame, audio, name):
 FACE = {  # lid (0 open .. 1 shut), brow tilt (+ = worried, - = angry, None = no brows), mouth
     "calm": (0.0, None, "line"), "happy": (0.0, None, "smile"), "worried": (0.2, 1, "frown"), "shocked": (0.0, 0.6, "o"),
     "sad": (0.35, 1, "frown"), "smug": (0.45, None, "smile"), "sweat": (0.2, 1, "wobble"), "angry": (0.3, -1, "frown")}
+FACE_DIR = os.path.join(ROOT, "yuzler")
+FACE_FILE = {"calm": "happy", "happy": "happy", "worried": "worried", "shocked": "shocked", "sad": "sad", "smug": "smug", "sweat": "sweat", "angry": "angry", "laugh": "laugh"}
+@functools.lru_cache(None)
+def _face_img(expr):
+    p = os.path.join(FACE_DIR, "face_" + FACE_FILE.get(expr, expr) + ".png")
+    return Image.open(p).convert("RGBA") if os.path.exists(p) else None
 def face(fr, x, y, s, expr="calm", ds=1.0, look=0.0, lidc=(232, 200, 150)):
-    """cartoon face at (x, y); s = eye spacing in px. Pops in over 0.3 s (ds = seconds since it appeared); look moves pupils -1..1."""
+    """cartoon face on a country at (x, y); s = eye spacing in px. Uses the Figma face set in yuzler/ (face_<expr>.png):
+    happy shocked worried sweat sad smug angry laugh (calm = happy). Pops in over 0.3 s (ds = seconds since it appeared)."""
     k = eback(ds / 0.3)
     if k < 0.05: return
+    im = _face_img(expr)
+    if im is not None:
+        w = s * 2.3 * k; h = w * im.height / im.width
+        paste(fr, im.resize((max(2, int(w)), max(2, int(h))), Image.LANCZOS), x - w / 2, y - h * 0.45); return
     s *= k; lid, brow, mouth = FACE[expr]; ink = INK + (255,); R = s * 0.34 * (1.2 if expr == "shocked" else 1.0); lw = max(3, int(s * 0.07))
     for sx in (-1, 1):
         ex = x + sx * s / 2; w, h = int(R * 2 + 8), int(R * 2.3 + 8)
