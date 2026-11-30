@@ -495,3 +495,24 @@ Kanca: 1859'da dev bir güneş fırtınası kuzey ışıklarını Karayipler'e k
 **110. "Doggerland: When Britain Was Not an Island"**
 Kanca: Britanya bir zamanlar Avrupa'ya karayla bağlıydı; aradaki kara yükselen denizin altında kaldı.
 🗺️ Buz Çağı kıyıları → Kuzey Denizi yavaşça doluyor → Britanya ada oluyor
+
+---
+
+# EK LISTE: "Guney Afrika tarzi" kimlik ve insan sorulari (30.11.2026)
+Neden: En iyi video "Why Are Some South Africans White?" (4.003 izlenme, 11 abone). Formul: bir halk/dil "beklenmedik bir yerde" + haritada goc/rota + tek cumlelik sasirtici cevap.
+Not: Rakamlar senaryo yazilirken kaynaklarla dogrulanacak; insanlar saygiyla, karikaturize edilmeden anlatilacak.
+
+| # | Baslik onerisi | Kanca | Harita |
+|---|---|---|---|
+| K1 | Why Do Filipinos Have Spanish Surnames? | 1849'da bir sömürge valisi herkese bir alfabetik soyadı kataloğu dağıttı. | Manila → köy köy dağıtılan soyadı listesi, harf harf bölgeler |
+| K2 | Why Do Some Haitians Have Polish Ancestors? | Napolyon'un gönderdiği Polonyalı askerlerin bir kısmı Haitililerin tarafına geçti. | Polonya → Fransa → Haiti; Cazale köyü |
+| K3 | Why Are There So Many Japanese in Brazil? | Japonya dışında en büyük Japon topluluğu Brezilya'da. | 1908 Kasato Maru gemisi Kobe → Santos; kahve tarlaları |
+| K4 | Why Do People in Madagascar Speak an Asian Language? | Afrika'nın dibindeki adanın dili Borneo'dan geliyor. | Borneo → Hint Okyanusu → Madagaskar (8.000 km) |
+| K5 | Why Do Some Argentines Speak Welsh? | Patagonya'da Galce konuşan kasabalar var. | Galler → 1865 Mimosa gemisi → Chubut vadisi |
+| K6 | Why Does Suriname Speak Dutch? | Hollanda New York'u verip karşılığında Surinam'ı aldı. | New Amsterdam ↔ Surinam takası (1667) |
+| K7 | Why Are Almost Half of Trinidad's People of Indian Descent? | Köleliğin bitmesinden sonra Hindistan'dan sözleşmeli işçi gemileri geldi. | Kalküta → Karayipler gemi rotaları |
+| K8 | Why Do Argentines Sound Italian? | Arjantin'e İspanya'dan çok İtalya'dan göçmen geldi. | Cenova/Napoli → Buenos Aires |
+| K9 | Why Is There a German Town in Namibia? | Afrika çölünün kıyısında Alman fırınları ve kiliseleri. | Alman Güneybatı Afrikası → Swakopmund |
+| K10 | Why Are Finnish and Hungarian Related? | Aralarında binlerce km olan iki dil aynı aileden. | Ural → batıya iki ayrı göç kolu |
+| K11 | Why Do Mennonites in Bolivia Speak Old German? | Bolivya'da at arabalı, Almanca konuşan köyler var. | Prusya → Rusya → Kanada → Meksika → Bolivya |
+| K12 | Why Is There Chinese Food Everywhere in Peru? | Peru'da binlerce "chifa" restoranı var. | Guangdong → Lima, 1849 sonrası işçi gemileri |
