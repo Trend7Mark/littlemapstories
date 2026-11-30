@@ -2,8 +2,8 @@ BIR TAWIL SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 =====================================================================
 
 Dosyalar
-- Video: bir_tawil_v3_kapakli.mp4 (dikey, 1:52; ilk kare C3 kapagi)
-- Kapak: kapaklar_v5/C3_mine_vs_nobody_1080x1920.png (YouTube ve Reels), C3_mine_vs_nobody_grid_3x4.png (Instagram izgarasi)
+- Video: out/bir_tawil_kapakli.mp4 (dikey, 1:52; ilk kare C3 kapagi)
+- Kapak: out/kapak/C3_mine_vs_nobody_1080x1920.png (YouTube ve Reels), C3_mine_vs_nobody_grid_3x4.png (Instagram izgarasi)
 - Altyazilar: altyazi/bir_tawil_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt (sese gore zamanli)
 
 YOUTUBE'DA DILLER (yukledikten sonra, YouTube Studio > Altyazilar > videoyu sec):
