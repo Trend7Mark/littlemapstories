@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Sessiz Sekme Kaydı 2",
+  "version": "2.1.0",
+  "minimum_chrome_version": "116",
+  "description": "Sekmenin sesini hoparlörden çalmadan, bozulmadan kaydeder (WebM/Opus).",
+  "permissions": ["tabCapture", "offscreen", "downloads"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Kaydı başlat / bitir" }
+}

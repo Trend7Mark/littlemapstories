@@ -1,0 +1,21 @@
+SESSİZ SEKME KAYDI 2 (Chrome 116+)
+
+KURULUM
+1. Klasörü ayıkla. chrome://extensions sayfasında sağ üstten "Geliştirici modu"nu aç.
+2. Eski "Sessiz Sekme Kaydı" uzantısını KALDIR (ikisi aynı anda çalışmasın).
+3. "Paketlenmemiş öğe yükle" ile bu SekmeKayit2 klasörünü seç.
+4. Yapboz (🧩) menüsünden uzantıyı araç çubuğuna sabitle.
+
+KAYIT
+1. ElevenReader sekmesini aç, metni hazırla, hızı 1.0x yap.
+2. Uzantı simgesine BİR KEZ tıkla: simgede kırmızı "REC" yazar. (Sekmenin sesi artık hoparlörden gelmez, bu normal.)
+3. ElevenReader'da ▶ oynat. Okuma bitene kadar SEKMEDE KAL, başka sekmeye/pencereye geçme.
+4. Okuma bitince hiçbir şey yapma: 6 saniye sessizlikten sonra kayıt KENDİLİĞİNDEN biter ve "ElevenReader-....webm"
+   olarak İndirilenler'e iner (simgede yeşil ✓ görünür). İstersen erken bitirmek için simgeye tekrar tıklayabilirsin.
+5. .webm dosyasını olduğu gibi gönder; baştaki/sondaki boşluğu ve dönüştürmeyi ben yaparım.
+
+Simgede "!" görürsen: sekmeyi yenile ve tekrar dene.
+
+"Cannot capture a tab with an active stream" / simgede "!" çıkarsa:
+- Eski "Sessiz Sekme Kaydı" uzantısını chrome://extensions sayfasından KAPAT veya KALDIR.
+- ElevenReader sekmesini yenile (F5), sonra simgeye bir kez tıkla.
