@@ -23,7 +23,7 @@ The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık
 - **Voice:** the user records it in ElevenReader (Alex Wright, Expressiveness about 70 %) with the SekmeKayit extension. Never spend ElevenLabs credits.
 - **Uploads:** texts in EN plus ES, PT-BR, FR and DE, and SRTs in the same 5 languages. **No Turkish translation.**
 - **Check before rendering:** always build a stills sheet and look at it before the full render. Report problems with assets or characters to the user; don't hide them.
-- **Length:** YouTube Shorts takes up to about 1:50. If Instagram Reels needs 90 s or less, offer a shorter Reels cut.
+- **Length:** up to about 1:50. The user uploads Reels from the Instagram app (up to 3 min), so no shortened 90 s versions.
 
 ## Workflow
 **Screens first:** never render a full video before the user has approved the in-video screens (stills of every sentence, captions visible).

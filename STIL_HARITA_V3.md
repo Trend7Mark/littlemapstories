@@ -41,7 +41,7 @@ The user approved this style ("Bu tarzı çok beğendim artık bu tarzda ilerley
 - Funny, with a conversational tone. A paradox hook in the first sentence ("Free land… nobody wants it").
 - Short sentences and punchlines ("Simple. Neat. Done.", "Hmm.").
 - Characters' lines appear in bubbles; the narrator does not speak them.
-- Length: up to about 1:50 for YouTube Shorts. Reels may need a version of 90 s or less.
+- Length: up to about 1:50. The user uploads Reels from the Instagram app, which accepts up to 3 min. Do not make shortened 90 s versions; Meta Business Suite's 90 s limit is not used.
 
 ## Sound
 - Voice, music and SFX: boing for character reactions, thud for stickers and stamps, pop for counters, scratch for drawn lines, ding for punchlines, whoosh for camera moves.
