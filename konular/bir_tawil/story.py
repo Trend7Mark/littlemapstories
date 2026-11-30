@@ -102,8 +102,8 @@ def scene(t):
     if t >= WT("Bir") - 0.1: tag(fr, x - 60, y + 95, "BIR TAWIL", (150, 110, 40), t - WT("Bir"), 42)
     if t >= WT("Halaib") - 0.1:
         hx, hy = scr(cam, *HAL_C); tag(fr, hx + 110, hy + 60, "HALAIB", (110, 90, 80), t - WT("Halaib"), 40)
-    if t < WT("This") or WT("takers", 2) - 0.2 <= t:
-        k = 1 + 0.15 * abs(math.sin(t * 4)); put(fr, "icon_map_pin", BT_C, 0, -10, 110 * k, 0.2 if t < WT("This") else WT("takers", 2) - 0.2, WT("This") - 0.2 if t < WT("This") else 1e9, shadow=False)
+    if t < WT("Free") + 0.6 or WT("takers", 2) - 0.2 <= t:
+        k = 1 + 0.15 * abs(math.sin(t * 4)); put(fr, "icon_map_pin", BT_C, 0, -10, 110 * k, 0.2 if t < WT("This") else WT("takers", 2) - 0.2, WT("Free") + 0.4 if t < WT("This") else 1e9, shadow=False)
     # capitals: officials with flags and landmarks
     cx, cy = scr(cam, *CAIRO); kx, ky = scr(cam, *KHART)
     if ky > 1320: kx, ky = 790, 1340          # Khartoum is below the safe zone: the Sudanese official stands just above the captions
@@ -155,11 +155,23 @@ def scene(t):
         put(fr, name, BT_C, -50, 30, 300, WT("shown"), bob=t >= WT("crowned"))
         for j, (dx, dy) in enumerate(((120, 10), (230, -20), (40, -70))):
             put(fr, "icon_flagpole", BT_C, dx, dy, 150, WT("planted") + 0.22 * j, shadow=False)
+    # ---- the map reacts: faces on the countries (Figma face set)
+    pxd = cam.s * C.MAP["K"]
+    def mface(p, expr, t0, t1, scale=1.0, lo=70, hi=150, dy=0):
+        if t0 <= t < t1:
+            x, y = scr(cam, *p); C.face(fr, x, y + dy, max(lo, min(hi, pxd * 0.9 * scale)), expr, t - t0)
+    mface((28.3, 28.2), "smug", 0.3, WT("Free") - 0.3, 2.2); mface((29.8, 18.2), "smug", 0.5, WT("Free") - 0.3, 2.2)   # hook: both refuse
+    mface(BT_C, "sad", WT("Free") + 0.6, WT("Egypt") - 0.2, 0.6, 90, 170)                                              # free land... nobody wants it
+    mface(BT_C, "shocked", WT("wrong"), WT("lines") - 0.1, 0.6, 80, 130, dy=-130)                                     # what's wrong with it? nothing
+    mface(HAL_C, "happy", WT("coast") - 0.1, WT("says") - 0.3, 0.5, 80, 120, dy=-110)                                 # Halaib: coast, towns
+    mface(BT_C, "sad", WT("rocks", 2) - 0.2, WT("says") - 0.3, 0.5, 80, 120, dy=-120)                                 # Bir Tawil: rocks
+    mface((33.6, 23.7), "worried", WT("problem", 2) + 0.4, WT("point"), 0.4, 80, 120); mface((33.6, 20.7), "worried", WT("problem", 2) + 0.6, WT("point"), 0.4, 80, 120)
+    mface(BT_C, "sad", WT("yours") - 0.4, WT("adventurers") - 0.2, 0.6, 80, 130, dy=-130)                              # "that's yours"
     return fr
 
 def frame(t):
     fr = scene(t)
-    if t < WT("Free") - 0.2: bigtext(fr, "WHO WANTS IT?", t - 0.3, WT("Free") - 0.5, y=760, size=96)
+    if t < WT("Free") - 0.2: bigtext(fr, "WHO WANTS IT?", t - 0.3, WT("Free") - 0.5, y=920, size=96)
     if WT("Free") <= t < WT("This") - 0.1: sticker(fr, "FREE LAND", "y", t - WT("Free"), 1)
     if WT("catch") <= t < WT("This") - 0.1: sticker(fr, "NO CATCH", "g", t - WT("catch"), 2)
     if WT("nobody") <= t < WT("This") - 0.1: sticker(fr, "NOBODY WANTS IT", "r", t - WT("nobody"), 3)
