@@ -7,7 +7,11 @@ description: Make a vertical (1080x1920) history-on-a-map Short/Reel for the "Li
 
 The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık bu tarzda ilerleyelim"). **Every new video uses it.**
 - Talk to the user in **Turkish**. Scripts, on-screen text and prompts are in **English**.
-- Reference story: `konular/bir_tawil/` (script, voice, word times, sprites, `story.py`, covers, subtitles, upload texts). Rendering it from a clean checkout reproduces the published video exactly.
+- Reference stories:
+  - `konular/bir_tawil/`: script, voice, word times, sprites, `story.py`, covers, subtitles, upload texts. Rendering it from a clean checkout reproduces the published video exactly.
+  - `konular/istanbul/`: a city close-up with OSM coastline through `setup_map(patches=...)`, because Natural Earth has no Golden Horn.
+  - `konular/kore/`: the dense opening, countries with faces, a countdown clock, and a real border line taken from the Natural Earth shared boundary.
+- Topic list: `KONULAR_100.md`. Always choose new topics from it together with the user, and update its status section after each video.
 - Read `STIL_HARITA_V3.md` (the style) and `README.md` (the commands) before starting.
 - The engine also lives in the user's GitHub repo `Trend7Mark/littlemapstories` (the repo root is this folder). If that repo is in the session, work there. Otherwise copy this skill folder into the working directory.
 
@@ -22,7 +26,12 @@ The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık
 - **Length:** YouTube Shorts takes up to about 1:50. If Instagram Reels needs 90 s or less, offer a shorter Reels cut.
 
 ## Workflow
-**Screens first:** never render a full video before the user has approved the in-video screens (stills of every sentence, captions visible). The first 15 s must be dense: characters from frame 0, something new every half sentence, and countries with cartoon faces (`C.face`).
+**Screens first:** never render a full video before the user has approved the in-video screens (stills of every sentence, captions visible).
+
+The first 15 s must be dense:
+- characters from frame 0;
+- something new every half sentence;
+- countries with cartoon faces: `C.face(fr, x, y, size, expr)` uses the Figma face set in `yuzler/` (happy, shocked, worried, sweat, sad, smug, angry, laugh). Keep faces at about 75-150 px and never under labels or flags.
 
 1. **Topic and script.**
    - Choose the topic together with the user. Pick one surprising map story with a clear mechanism.
@@ -37,7 +46,11 @@ The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık
    - Use short sentences and running jokes ("Simple. Neat. Done.", "Hmm.").
    - Characters' lines appear as bubbles, not in the narration. About 260 words gives about 1:50.
    - Give the user a Turkish summary of the story, plus the English voice text.
-2. **Characters.** Give the user a ChatGPT prompt (template below). When the zip arrives:
+2. **Characters.** Two ways to get them; both work:
+   - Generate them in Figma (`generate_image`, model gpt-image-2.5-sunburst, a pose sheet on a white background), then cut them with a grid split.
+   - Give the user the ChatGPT prompt (template below) together with a style reference sheet such as `konular/kore/STIL_REFERANS.jpg`.
+
+   When the zip arrives:
    ```bash
    python araclar/sprite_kirp.py konular/<konu> assets.zip
    ```
