@@ -30,7 +30,7 @@ L99, L02 = (60, 44, 40), (52, 110, 200)
 U = unary_union([EG, SD, BTG]).buffer(0)
 NORTH = U.intersection(box(0, 22.0, 60, 40)).difference(HALG.buffer(0.002))
 SOUTH = U.intersection(box(0, 0, 60, 22.0)).difference(BTG.buffer(0.002))
-EGC, SDC, NONE = (232, 140, 60), (96, 170, 90), (238, 214, 150)
+EGC, SDC, NONE = (222, 118, 40), (64, 145, 62), (238, 214, 150)
 CAIRO, KHART = (31.24, 30.04), (32.53, 15.59)
 TOWNS = [(35.59, 23.13), (36.40, 22.37), (36.62, 22.21)]
 NILE = [(30.40, 31.45), (30.62, 31.00), (31.00, 30.50), (31.23, 30.05), (31.25, 29.50), (30.95, 28.80), (30.75, 28.10), (31.18, 27.18), (31.69, 26.56),
@@ -71,9 +71,9 @@ def scene(t):
     fr = C.base(t); cam = C.NOW["cam"]; rivers(fr, cam)
     ow = owners(t)
     if ow:
-        a = 0.55 * ease((t - WT("Egypt") + 0.1) / 0.5); hc, bc = ow
+        a = 0.72 * ease((t - WT("Egypt") + 0.1) / 0.5); hc, bc = ow
         fill(fr, cam, NORTH, EGC, a); fill(fr, cam, SOUTH, SDC, a * ease((t - WT("Sudan") + 0.1) / 0.5))
-        if hc == "both": stripes(fr, cam, HALG, EGC, SDC, 0.65)
+        if hc == "both": stripes(fr, cam, HALG, EGC, SDC, 0.8)
         else: fill(fr, cam, HALG, hc, a)
         if bc == NONE: poly_fill(fr, cam, BIRT, (240, 200, 90), 0.45 + 0.15 * math.sin(t * 5), hatch=True)
         else: fill(fr, cam, BTG, bc, min(1, a + 0.15))
@@ -106,6 +106,7 @@ def scene(t):
         k = 1 + 0.15 * abs(math.sin(t * 4)); put(fr, "icon_map_pin", BT_C, 0, -10, 110 * k, 0.2 if t < WT("This") else WT("takers", 2) - 0.2, WT("This") - 0.2 if t < WT("This") else 1e9, shadow=False)
     # capitals: officials with flags and landmarks
     cx, cy = scr(cam, *CAIRO); kx, ky = scr(cam, *KHART)
+    if ky > 1320: kx, ky = 790, 1340          # Khartoum is below the safe zone: the Sudanese official stands just above the captions
     if t < WT("Free") - 0.3 or WT("Line") - 0.4 <= t < WT("1902") + 0.3 or WT("says") <= t < WT("problem", 2) + 0.3:
         put(fr, "icon_pyramids", [cx - 120, cy + 10], 0, 0, 90, 0.0, shadow=False); put(fr, "icon_palace", [kx - 120, ky + 10], 0, 0, 80, 0.0, shadow=False)
     if t < WT("Free") - 0.3 or WT("says") <= t < WT("problem", 2) + 0.3:
@@ -158,7 +159,7 @@ def scene(t):
 
 def frame(t):
     fr = scene(t)
-    if t < WT("Free") - 0.2: bigtext(fr, "WHO WANTS IT?", t - 0.3, WT("Free") - 0.5, y=1420, size=96)
+    if t < WT("Free") - 0.2: bigtext(fr, "WHO WANTS IT?", t - 0.3, WT("Free") - 0.5, y=760, size=96)
     if WT("Free") <= t < WT("This") - 0.1: sticker(fr, "FREE LAND", "y", t - WT("Free"), 1)
     if WT("catch") <= t < WT("This") - 0.1: sticker(fr, "NO CATCH", "g", t - WT("catch"), 2)
     if WT("nobody") <= t < WT("This") - 0.1: sticker(fr, "NOBODY WANTS IT", "r", t - WT("nobody"), 3)
@@ -166,7 +167,7 @@ def frame(t):
         v = int(2060 * eout((t - WT("thousand") + 0.3) / 0.9)); bigtext(fr, f"{v:,} km²", t - WT("thousand") + 0.3, 99, y=360, size=104, col=C.YEL)
         if t >= WT("rocks"): sticker(fr, "SAND + ROCKS", "y", t - WT("rocks"), 2)
         if t >= WT("takers"): sticker(fr, "0 TAKERS", "r", t - WT("takers"), 3)
-    if WT("Nobody", 2) <= t < WT("wrong") - 0.1: stamp(fr, "NO OWNER", t - WT("Nobody", 2), y=1420)
+    if WT("Nobody", 2) <= t < WT("wrong") - 0.1: stamp(fr, "NO OWNER", t - WT("Nobody", 2), x=330, y=1180)
     if WT("Nothing") <= t < WT("problem") - 0.1: sticker(fr, "NOTHING!", "g", t - WT("Nothing"), 1)
     if WT("lines") <= t < WT("Line") - 0.2: bigtext(fr, "2 LINES", t - WT("lines"), 99, size=150)
     bigtext(fr, "1899", t - WT("1899") + 0.1, 2.4); bigtext(fr, "1902", t - WT("1902") + 0.1, 2.4)
@@ -178,19 +179,19 @@ def frame(t):
         bigtext(fr, "×10", t - WT("ten") + 0.1, 99, y=340, size=130, col=C.YEL)
         for i in range(10):
             ds = t - WT("ten") - 0.07 * i
-            if ds > 0: C.mini_shape(fr, BIRT, BT_C, 170 + (i % 5) * 185, 1270 + (i // 5) * 150, 175 * eback(ds / 0.25))
+            if ds > 0: C.mini_shape(fr, BIRT, BT_C, 160 + (i % 5) * 175, 1160 + (i // 5) * 130, 175 * eback(ds / 0.25))
     if WT("coast") <= t < WT("says") - 0.3: sticker(fr, "+ A COAST", "b", t - WT("coast"), 1)
     if WT("towns") <= t < WT("says") - 0.3: sticker(fr, "+ TOWNS", "g", t - WT("towns"), 2)
     if WT("rocks", 2) - 0.3 <= t < WT("says") - 0.3: sticker(fr, "BIR TAWIL: ROCKS", "y", t - WT("rocks", 2) + 0.3, 3)
     if WT("problem", 2) <= t < WT("either") - 0.1: sticker(fr, "SEE THE PROBLEM?", "y", t - WT("problem", 2), 1)
     if WT("loses") <= t < WT("point") - 0.2: sticker(fr, "CLAIM IT = LOSE HALAIB", "r", t - WT("loses"), 1)
-    if WT("recognised") <= t < WT("two", 7) - 0.2: stamp(fr, "NOT RECOGNISED", t - WT("recognised"), y=760)
-    if WT("even") <= t < WT("two", 7) - 0.2: stamp(fr, "NOT EVEN A LITTLE", t - WT("even"), y=1420, size=60, rot=8)
+    if WT("recognised") <= t < WT("two", 7) - 0.2: stamp(fr, "NOT RECOGNISED", t - WT("recognised"), y=560)
+    if WT("even") <= t < WT("two", 7) - 0.2: stamp(fr, "NOT EVEN A LITTLE", t - WT("even"), y=1230, size=60, rot=8)
     if t >= WT("two", 7): sticker(fr, "2 LINES", "b", t - WT("two", 7), 1)
     if t >= WT("two", 8): sticker(fr, "2 TRIANGLES", "y", t - WT("two", 8), 2)
     if t >= WT("nobody", 3) - 0.4: sticker(fr, "0 OWNERS", "r", t - WT("nobody", 3) + 0.4, 3)
     if t >= WT("takers", 2) - 0.1:
-        x, y = scr(C.NOW["cam"], *BT_C); bubble(fr, x + 40, y - 190, "ANY TAKERS?", t - WT("takers", 2) + 0.1, size=44)
+        x, y = scr(C.NOW["cam"], *BT_C); bubble(fr, x - 290, y - 10, "ANY TAKERS?", t - WT("takers", 2) + 0.1, size=44)
     return C.finish(fr, t)
 
 def audio():
