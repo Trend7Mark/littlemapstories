@@ -58,6 +58,12 @@ The user approved this style ("Bu tarzı çok beğendim artık bu tarzda ilerley
 
 - **Owner colours are strong:** fill alpha about 0.7 (not 0.45-0.55). Use saturated reds and blues, e.g. (190,55,45) and (55,95,175); the user asked for darker colours. `fill()` simplifies the geometry at a fixed tolerance before clipping, so big countries no longer flicker.
 
+- **Safe zones (user, 30.11.2026):** the Instagram and YouTube UI covers the bottom and the right edge.
+  - Captions sit at y=1420 (`C.CAP_Y`), with a maximum width of 820 px.
+  - Nothing important goes below y=1480 (`C.SAFE_BOTTOM`), or right of x=930 between y 950 and 1750 (the like / comment column).
+  - Characters standing at the bottom have their feet at about y 1350.
+- **Bubbles never cover faces:** `bubble(x, y)` takes the speaker's head top (what `put()` returns) and draws the whole bubble above it.
+
 ## Engine
 - How to use it: see `README.md`.
 - Code: `lms/` (engine), `araclar/` (voice and subtitles), `konular/<konu>/` (one folder per video).

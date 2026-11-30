@@ -208,11 +208,16 @@ def put(fr, name, anc, dx, dy, h, t0, t1=1e9, flip=False, bob=False, shadow=True
     sprite_at(fr, img, x, y, h * k, shadow=shadow); return x, y - h * k
 
 # ------------------------------------------------------------------ jokes: bubbles, tags, stickers, numbers, stamps
+BUBBLE_ABOVE = True   # y is the speaker's head top: the whole bubble sits ABOVE it, never on the face
 def bubble(fr, x, y, text, ds, burst=False, size=44):
-    """speech bubble (or yellow burst for shouts) appearing ds seconds ago"""
+    """speech bubble (or yellow burst for shouts) appearing ds seconds ago.
+    (x, y) = the speaker's head top (what put() returns); the bubble is drawn entirely above that point."""
     k = eback(ds / 0.3)
     if k < 0.05: return
     f = nunito(int(size * k)); d = ImageDraw.Draw(fr); tw = d.textlength(text, font=f); x = min(max(x, tw / 2 + 60), W - tw / 2 - 60)
+    if BUBBLE_ABOVE:
+        lift = ((tw / 2 + 44) * 0.6 if burst else size * 0.85 + 34) * k + 18
+        y = max(170 + lift * 0.5, y - lift)
     if burst:
         r1, r2, n = (tw / 2 + 44) * k, (tw / 2 + 14) * k, 14
         P = [(x + (r1 if i % 2 == 0 else r2) * math.cos(math.pi * i / n), y + (r1 if i % 2 == 0 else r2) * 0.6 * math.sin(math.pi * i / n)) for i in range(2 * n)]
@@ -296,7 +301,10 @@ def flag(fr, x, y, kind, s=1.0):
 # ------------------------------------------------------------------ words, captions
 def norm(w): return re.sub(r"[^a-z0-9]", "", w.lower())
 WORDS = []
-CAP_Y = 1800
+# Safe zones (Instagram Reels / YouTube Shorts UI): nothing important below SAFE_BOTTOM (name, description, buttons)
+# or right of SAFE_RIGHT between y 950 and 1750 (like / comment / share column). Captions sit just above SAFE_BOTTOM.
+SAFE_BOTTOM, SAFE_RIGHT = 1480, 930
+CAP_Y = 1420
 def caption(fr, t):
     """bottom caption: 3-word chunks, current word yellow"""
     chunks, cur = [], []
@@ -308,11 +316,12 @@ def caption(fr, t):
         end = chunks[i + 1][0][0] if i + 1 < len(chunks) else c[-1][1] + 0.6
         end = min(end, c[-1][1] + 0.7)
         if c[0][0] - 0.05 <= t < end:
-            d = ImageDraw.Draw(fr); f = nunito(66); txt = [w[2] for w in c]
+            d = ImageDraw.Draw(fr); fs = 74; f = nunito(fs); txt = [w[2] for w in c]
+            while d.textlength(" ".join(txt), font=f) > 820 and fs > 48: fs -= 4; f = nunito(fs)
             tot = d.textlength(" ".join(txt), font=f); x = W / 2 - tot / 2
             for a, b, w in c:
                 col = YEL if (a - 0.03 <= t < b + 0.05) else (255, 252, 244)
-                d.text((x, CAP_Y), w, font=f, fill=col + (255,), anchor="lm", stroke_width=9, stroke_fill=INK + (255,))
+                d.text((x, CAP_Y), w, font=f, fill=col + (255,), anchor="lm", stroke_width=10, stroke_fill=INK + (255,))
                 x += d.textlength(w + " ", font=f)
             return
 def finish(fr, t):

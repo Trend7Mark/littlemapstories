@@ -62,9 +62,9 @@ def countdown(fr, t):
     if not (t0 - 0.2 <= t < t1 + 1.2): return
     u = min(1, max(0, (t - t0) / (t1 - t0))); sec = int(round(30 * 60 * (1 - u) ** 1.6)); sec = max(sec, 40) if t < t1 else 37
     k = eback((t - t0 + 0.2) / 0.4)
-    C.sprite_at(fr, C.spr("icon_clock"), W - 140, 900, 150 * k, shadow=False)
+    C.sprite_at(fr, C.spr("icon_clock"), W - 190, 900, 140 * k, shadow=False)
     col = C.RED if sec < 300 else C.CREAM
-    ImageDraw.Draw(fr).text((W - 140, 950), f"{sec // 60:02d}:{sec % 60:02d}", font=C.nunito(int(64 * k)), fill=col, anchor="mm", stroke_width=9, stroke_fill=C.INK)
+    ImageDraw.Draw(fr).text((W - 190, 950), f"{sec // 60:02d}:{sec % 60:02d}", font=C.nunito(int(64 * k)), fill=col, anchor="mm", stroke_width=9, stroke_fill=C.INK)
 
 # ------------------------------------------------------------------ camera (lon, lat, span in degrees)
 K = C.K
@@ -115,13 +115,13 @@ def scene(t):
         kx, ky = scr(cam, 127.7, 38.9); fs = max(60, min(150, cam.s * C.MAP["K"] * 0.9))
         ex = "shocked" if WT("split") + 0.6 <= t < WT("map.") else "worried" if t >= WT("map.") else "calm"
         C.face(fr, kx, ky, fs, ex, t - 0.1, look=0.6 if t < WT("split") else 0.0, lidc=(226, 212, 178))
-        put(fr, "officer_b_watch", [W - 230, 1700], 0, 0, 360, 0.2, aug - 0.2)
+        put(fr, "officer_b_watch", [W - 290, 1350], 0, 0, 320, 0.2, aug - 0.2)
         nm = "officer_a_map" if t >= WT("map.") - 0.1 else "officer_a_pencil"
-        p = put(fr, nm, [230, 1700], 0, 0, 360, WT("thirty") - 0.1, aug - 0.2)
+        p = put(fr, nm, [210, 1350], 0, 0, 320, WT("thirty") - 0.1, aug - 0.2)
         if p and WT("minutes.") <= t < WT("map.") - 0.1: bubble(fr, p[0] + 40, p[1] - 40, "DONE!", t - WT("minutes."), burst=True)
-        if WT("thirty") - 0.1 <= t: put(fr, "icon_clock", [W - 230, 1250], 0, 0, 150, WT("thirty") - 0.1, aug - 0.2, shadow=False)
-        m = put(fr, "korean_man_what", (127.0, 36.2), 0, 0, 250, WT("two?") - 0.2, aug - 0.2)
-        if m: bubble(fr, m[0] + 170, m[1] + 10, "WHAT?!", t - WT("two?"), burst=True)
+        if WT("thirty") - 0.1 <= t: put(fr, "icon_clock", [W - 290, 1010], 0, 0, 120, WT("thirty") - 0.1, aug - 0.2, shadow=False)
+        m = put(fr, "korean_man_what", (127.0, 34.9), 0, 0, 230, WT("two?") - 0.2, aug - 0.2)
+        if m: bubble(fr, m[0], m[1], "WHAT?!", t - WT("two?"), burst=True)
     if WT("World") - 0.2 <= t < WT("Now"):
         jx, jy = scr(cam, 137.4, 36.5); fs = max(75, min(110, cam.s * C.MAP["K"] * 2.2))
         C.face(fr, jx, jy, fs, "sweat" if t >= WT("surrender,") - 0.1 else "worried", t - WT("World") + 0.2, lidc=(236, 176, 120))
@@ -165,12 +165,12 @@ def scene(t):
         bigtext(fr, "11,000 KM AWAY", t - WT("far"), 99, y=1150, size=80, col=C.YEL)
     # Washington: the two officers, a lamp and a clock
     if WT("late") <= t < WT("expect"):
-        put(fr, "icon_lamp", [W - 170, 1500], 0, 0, 170, WT("late"), WT("expect") - 0.2, shadow=False)
+        put(fr, "icon_lamp", [W / 2 + 40, 1350], 0, 0, 140, WT("late"), WT("expect") - 0.2, shadow=False)
         nm_a = "officer_a_happy" if t >= WT("Neat.") else "officer_a_map" if t >= WT("Just") else "officer_a_think"
         nm_b = "officer_b_point" if t >= WT("see") else "officer_b_watch"
-        a = put(fr, nm_a, [250, 1660], 0, 0, 330, WT("officers") - 0.1, WT("expect") - 0.2)
-        b = put(fr, nm_b, [W - 300, 1660], 0, 0, 330, WT("officers"), WT("expect") - 0.2)
-        if WT("Just") <= t < WT("need"): put(fr, "icon_map", [W / 2, 1400], 0, 0, 220, WT("magazine.") - 0.1, WT("need") - 0.1, shadow=False)
+        a = put(fr, nm_a, [210, 1350], 0, 0, 310, WT("officers") - 0.1, WT("expect") - 0.2)
+        b = put(fr, nm_b, [W - 290, 1350], 0, 0, 310, WT("officers"), WT("expect") - 0.2)
+        if WT("Just") <= t < WT("need"): put(fr, "icon_map", [W / 2, 1150], 0, 0, 200, WT("magazine.") - 0.1, WT("need") - 0.1, shadow=False)
     if WT("Koreans") - 0.1 <= t < WT("Just"):
         p = put(fr, "korean_man_what", SEOUL, 0, 0, 240, WT("Koreans") - 0.1, WT("Just") - 0.1)
         if p: bubble(fr, p[0] + 40, p[1] - 40, "HELLO?", t - WT("room."), size=40)
@@ -181,8 +181,8 @@ def scene(t):
         if p and WT("say") <= t < WT("okay.") - 0.1: bubble(fr, p[0] + 40, p[1] - 40, "...", t - WT("say", 2) + 0.4, size=44)
         if p and t >= WT("okay.") - 0.1: bubble(fr, p[0] + 40, p[1] - 40, "OKAY.", t - WT("okay.") + 0.1, burst=True)
         if WT("expect") <= t < WT("okay.") - 0.1:
-            put(fr, "officer_a_think", [230, 1660], 0, 0, 300, WT("expect"), WT("okay.") - 0.2)
-        if t >= WT("okay."): put(fr, "officer_b_shrug", [230, 1660], 0, 0, 300, WT("okay."), WT("temporary."))
+            put(fr, "officer_a_think", [210, 1350], 0, 0, 290, WT("expect"), WT("okay.") - 0.2)
+        if t >= WT("okay."): put(fr, "officer_b_shrug", [210, 1350], 0, 0, 290, WT("okay."), WT("temporary."))
     # 1950-53 and the people
     if WT("war.", 2) - 0.1 <= t < WT("twist."):
         put(fr, "korean_woman_worried", (128.6, 36.4), 0, 0, 260, WT("war.", 2) - 0.1, WT("twist.") - 0.2)
@@ -199,9 +199,9 @@ def frame(t):
     fr = scene(t)
     if 0.2 <= t < WT("split"): bigtext(fr, "HOW LONG?", t - 0.2, 99, y=380, size=130)
     if WT("split") <= t < WT("August") - 0.2: bigtext(fr, "30 MIN?!", t - WT("thirty"), 99, y=380, size=150, col=C.YEL)
-    if WT("map.") - 0.1 <= t < WT("August") - 0.2: put(fr, "icon_map", [W / 2, 1560], 0, 0, 200, WT("map.") - 0.1, WT("August") - 0.3, shadow=False)
+    if WT("map.") - 0.1 <= t < WT("August") - 0.2: put(fr, "icon_map", [W / 2, 1340], 0, 0, 170, WT("map.") - 0.1, WT("August") - 0.3, shadow=False)
     bigtext(fr, "AUGUST 1945", t - WT("August") + 0.1, 2.2, size=120)
-    if WT("thirty-five") <= t < WT("Now") - 0.1: bigtext(fr, "1910 - 1945", t - WT("thirty-five"), 99, y=1430, size=90, col=C.YEL)
+    if WT("thirty-five") <= t < WT("Now") - 0.1: bigtext(fr, "1910 - 1945", t - WT("thirty-five"), 99, y=1240, size=90, col=C.YEL)
     if WT("War") <= t < WT("Now") - 0.1: sticker(fr, "WORLD WAR II: ENDING", "b", t - WT("War"), 1)
     if WT("thirty-five") <= t < WT("Now") - 0.1: sticker(fr, "JAPAN RULED KOREA: 35 YEARS", "r", t - WT("thirty-five"), 2)
     if WT("late") <= t < WT("No") - 0.1: sticker(fr, "WASHINGTON, D.C.", "b", t - WT("late"), 1)
