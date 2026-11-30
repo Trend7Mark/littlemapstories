@@ -6,7 +6,7 @@ Rakamlar kaynaklarda tartışmalıysa metinde kesin sayı kullanmayacağız.
 ---
 
 ## Durum (yeni harita tarzı)
-- ✅ Yapıldı: **#11 Bir Tawil** (`konular/bir_tawil`), **#3 Konstantinopolis'in fethi** (`konular/istanbul`)
+- ✅ Yapıldı: **#11 Bir Tawil** (`konular/bir_tawil`), **#3 Konstantinopolis'in fethi** (`konular/istanbul`), **#1 Kore'yi 30 dakikada bölen çizgi** (`konular/kore`)
 - 🟡 Eski tarzda üzerinde çalışılmıştı (gerekirse yeni tarzda baştan yapılır): #2 Sykes–Picot, #10 Diomede, #21 Tordesillas
 - Yeni konu seçerken bu listeden ilerliyoruz.
 
