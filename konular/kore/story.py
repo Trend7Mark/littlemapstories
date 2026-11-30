@@ -103,7 +103,7 @@ def scene(t):
         if dim < 1:
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); path_line(lay, cam, P38, C.INK, prog=1, w=7, dash=True); lay.putalpha(lay.getchannel("A").point(lambda v: int(v * dim))); fr.alpha_composite(lay)
         else: path_line(fr, cam, P38, C.INK, prog=u, w=9, glow=g)
-        if WT("thirty-eighth") <= t < WT("isn't"):
+        if WT("Done.") + 1.3 <= t < WT("isn't") or WT("thirty-eighth") <= t < WT("minutes.", 2):
             x, y = scr(cam, *P38[1]); tag(fr, x + 20, y - 50, "38°N", (60, 80, 110), t - WT("thirty-eighth"), 40)
     if t >= WT("isn't") - 0.1:                                     # today's line and the DMZ
         g = 0.85 if t < WT("wiggly") + 1.0 else 0.0
@@ -128,10 +128,18 @@ def scene(t):
         if WT("surrender,") <= t < WT("and", 2): bubble(fr, jx + 40, jy - 130, "WE GIVE UP...", t - WT("surrender,"), size=36)
     if WT("ruled") - 0.2 <= t < WT("So,"):
         kx, ky = scr(cam, 127.6, 39.6); fs = max(75, min(110, cam.s * C.MAP["K"] * 2.2))
-        C.face(fr, kx, ky, fs, "sad", t - WT("ruled") + 0.2, lidc=(236, 176, 120))
+        C.face(fr, kx, ky, fs, "worried" if t >= WT("Soviet") else "sad", t - WT("ruled") + 0.2, lidc=(236, 176, 120))
         if t < WT("Now"):
             jx, jy = scr(cam, 135.2, 35.2); kx2, ky2 = scr(cam, 129.3, 36.6); KP.arrow(fr, jx - 20, jy + 10, kx2 + 30, ky2, w=18)
         put(fr, "korean_woman_worried", (127.6, 35.2), 0, 0, 190, WT("Korea") - 0.1, WT("So,") - 0.2)
+    # faces later in the story
+    if WT("half.") - 0.1 <= t < WT("Neat."):
+        x, y = scr(cam, 127.0, 39.7); C.face(fr, x, y, 120, "shocked", t - WT("half.") + 0.1)
+    if WT("okay.") <= t < WT("temporary.") + 0.2:
+        x, y = scr(cam, 128.6, 40.6); C.face(fr, x, y, 110, "smug", t - WT("okay."))
+    if WT("wiggly") <= t < WT("picked") - 0.1:
+        x, y = scr(cam, 126.4, 38.75); C.face(fr, x, y, 110, "sad", t - WT("wiggly"))
+        x, y = scr(cam, 128.3, 37.2); C.face(fr, x, y, 120, "sad", t - WT("wiggly") - 0.2)
     # places
     sx, sy = scr(cam, *SEOUL); px, py = scr(cam, *PYONG)
     if WT("Seoul,") - 0.1 <= t:
