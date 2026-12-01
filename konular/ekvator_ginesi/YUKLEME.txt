@@ -2,8 +2,8 @@ EKVATOR GINESI SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 =====================================================================
 
 Dosyalar
-- Video: out/ekvator_ginesi_kapakli.mp4 (dikey; ilk kare secilen kapak)
-- Kapak: out/kapak/<secilen>_1080x1920.png (YouTube ve Reels), <secilen>_grid_3x4.png (Instagram izgarasi)
+- Video: out/ekvator_ginesi_kapakli.mp4 (dikey, 1:31; ilk kare E3 kapagi)
+- Kapak: out/kapak/E3_deal_1080x1920.png (YouTube ve Reels), E3_deal_grid_3x4.png (Instagram izgarasi)
 - Altyazilar: out/altyazi/ekvator_ginesi_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt (sese gore zamanli)
 
 YOUTUBE'DA DILLER (yukledikten sonra, YouTube Studio > Altyazilar > videoyu sec):

@@ -37,7 +37,7 @@ Formül: bir halk ya da dil **beklenmedik bir yerde**. Haritada bir göç, sürg
 |---|---|---|---|
 | 19 ⭐ | Why Do Some Nigerians Have Brazilian Names? | Brezilya'dan Afrika'ya dönen eski köleler Lagos'ta bir mahalle kurdu. | Bahia → Lagos dönüş rotası |
 | 20 | Why Was Liberia Founded by Freed Americans? | Afrika'da ABD bayrağına benzeyen bayraklı bir ülke. | ABD → Monrovia, 1820'ler |
-| 21 | Why Does Equatorial Guinea Speak Spanish? | Afrika'da resmi dili İspanyolca olan tek ülke. | 1778 takası: Portekiz → İspanya |
+| 21 ✅ | Why Does Equatorial Guinea Speak Spanish? | Afrika'da resmi dili İspanyolca olan tek ülke. | 1778 takası: Portekiz → İspanya |
 | 22 | Why Do So Many Indians Live in South Africa? | Durban, Hindistan dışındaki en büyük Hint şehirlerinden biri. | Madras/Kalküta → Natal şeker tarlaları |
 | 23 | Who Are the Cape Malays? | Cape Town'da Endonezya kökenli bir topluluk yaşıyor. | Batavya → Cape Town |
 | 24 | Why Does Mauritius Speak French? | İngiltere'nin olan bir adada halk Fransızca konuşuyordu. | Fransız Île de France → 1810 İngiliz |
