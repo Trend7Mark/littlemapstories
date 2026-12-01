@@ -1,0 +1,55 @@
+You are the art department for an animated YouTube Short: "Why Does Equatorial Guinea Speak Spanish?" (Portugal gives islands to Spain in 1778).
+I attached a STYLE REFERENCE image: match that exact cartoon style (big heads, thick brown outlines, soft shading, colors).
+Do NOT copy those characters; make the new characters below.
+
+WORKFLOW
+- Generate the images in batches of 4, in the order listed. After each batch, list the finished file names and wait for me to type "next".
+- Save every image with EXACTLY the file name given (lowercase, underscores, .png).
+- At the end, put all images into ONE zip file named ekvator_assets.zip (flat, no folders) and give me the download link.
+  If a zip is not possible, give me a download link for each image.
+
+STYLE (identical for every image)
+- Cute "big head" sticker cartoon: the head is about as big as the whole body, short stubby body.
+- Large simple dark oval eyes with a white highlight, rosy cheeks, friendly expressive faces.
+- Thick even dark brown outline, soft two-tone cel shading with a light diagonal sheen, clean flat warm muted colors, vector look.
+- Historically accurate clothing for each era.
+- NO text, letters, numbers, logos, coats of arms or watermarks anywhere.
+- Generic people of the era, NOT portraits of real people (no kings or queens). All peoples shown respectfully, never as caricatures. No weapons.
+
+CHARACTERS
+Each image: ONE character, FULL BODY head to feet, TRANSPARENT background, 1024x1024 PNG, centered, not touching the edges, no ground shadow.
+Every pose of the same character: same size, same framing, exactly the same outfit and colors.
+
+1. portuguese_sailor (Portuguese explorer sailor of the 1470s, short beard, red cap, simple tunic and baggy trousers, rope belt)
+   portuguese_sailor_spyglass.png   looking through a brass spyglass, excited
+   portuguese_sailor_cheer.png      both arms up, celebrating, big smile
+2. portuguese_envoy (Portuguese diplomat of 1778, white powdered wig with a ribbon, dark green coat with gold buttons, white cravat, tricorn hat under his arm)
+   portuguese_envoy_offer.png       holding out a small rolled map with both hands, sly smile
+   portuguese_envoy_smug.png        arms crossed, smug half-closed eyes
+3. spanish_envoy (Spanish diplomat of 1778, white powdered wig, red coat with gold trim, white stockings, buckled shoes)
+   spanish_envoy_deal.png           thumbs up, big happy "deal!" grin
+   spanish_envoy_point.png          pointing forward with one arm, determined
+   spanish_envoy_shocked.png        both hands on cheeks, shocked
+4. spanish_sailor (Spanish sailor of 1778, striped shirt, blue jacket, red neckerchief)
+   spanish_sailor_sick.png          sick with fever: greenish face, sweat drops, holding his stomach, wobbly
+   spanish_sailor_wave.png          waving goodbye sadly, a small bag over his shoulder
+5. british_sailor (British Royal Navy sailor of the 1830s, white sailor shirt with blue collar, flat round hat, white trousers)
+   british_sailor_relax.png         relaxing, leaning back with hands behind his head, cheeky smile
+   british_sailor_point.png         pointing forward, cheerful
+6. guinea_woman (a modern young woman from Equatorial Guinea, colorful patterned dress in green, white, red and blue, hair in a head wrap)
+   guinea_woman_wave.png            waving hello with a big smile
+   guinea_woman_talk.png            talking happily, one hand open
+7. annobon_man (a modern fisherman from Annobón island, straw hat, light shirt with rolled sleeves, shorts, sandals)
+   annobon_man_wave.png             waving hello, cheerful
+   annobon_man_talk.png             talking, pointing at himself with a thumb, proud
+
+ICONS
+Each image: ONE object, TRANSPARENT background, 1024x1024 PNG, centered, same cartoon style.
+   icon_galleon.png      Spanish sailing ship of 1778, side view facing right, three masts, white sails (no symbols)
+   icon_navy_ship.png    British sailing warship of the 1830s, side view facing left, white sails (no symbols)
+   icon_trade_cards.png  two playing-card-like cards side by side, one showing a small green island, one showing a small green piece of a continent (no text)
+   icon_cocoa.png        a cocoa plant with yellow-orange cocoa pods
+   icon_church.png       small white colonial church with a bell tower
+   icon_school.png       small colonial schoolhouse with a little bell
+   icon_party.png        New Year party popper with confetti
+   icon_skull_fever.png  a cartoon thermometer-free "sick" symbol: a green wavy cloud with dizzy spiral eyes (no text)
