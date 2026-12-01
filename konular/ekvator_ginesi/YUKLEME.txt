@@ -1,0 +1,119 @@
+EKVATOR GINESI SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar
+- Video: out/ekvator_ginesi_kapakli.mp4 (dikey; ilk kare secilen kapak)
+- Kapak: out/kapak/<secilen>_1080x1920.png (YouTube ve Reels), <secilen>_grid_3x4.png (Instagram izgarasi)
+- Altyazilar: out/altyazi/ekvator_ginesi_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt (sese gore zamanli)
+
+YOUTUBE'DA DILLER (yukledikten sonra, YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde:
+   - "Altyazilar" sutunu > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi.
+   - "Baslik ve aciklama" sutunu > Ekle > asagidaki baslik ve aciklamayi yapistir > Yayinla.
+4. Ingilizce icin de ekvator_ginesi_en.srt yukle.
+
+INSTAGRAM: Uygulamadan yukle; Gelismis ayarlar > "Otomatik olusturulan altyazilari goster" acik olsun.
+
+SES: ElevenLabs (Starter, ticari kullanim), ses: Alex Wright.
+
+
+=====================================================================
+ENGLISH (ana dil)
+=====================================================================
+Title: Why Does Equatorial Guinea Speak Spanish? 🇬🇶
+
+Description:
+The only country in Africa where Spanish is an official language... thanks to a deal about Brazil. 🗺️
+
+Portuguese sailors reached the islands of today's Equatorial Guinea first, and named one of them Annobón, "good year". But in 1778, in the Treaty of El Pardo, Portugal handed Bioko, Annobón and rights on the nearby African coast to Spain, in exchange for Spain accepting Portuguese lands in South America. Spain's first expedition was a disaster, and for decades the islands were Spanish mostly on paper; the British even used Bioko as a navy base for a while. In the 1800s Spain finally settled in, with plantations, churches and schools in Spanish, and the language stayed after independence in 1968. The twist: on Annobón people still speak a creole that comes from Portuguese, and today Portuguese and French are official languages too.
+
+Follow for more history, explained on a map.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#history #geography #maps #equatorialguinea #africa #spanish #languages #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: ¿Por qué Guinea Ecuatorial habla español? 🇬🇶
+
+Descripcion:
+El único país de África donde el español es idioma oficial... gracias a un trato sobre Brasil. 🗺️
+
+Los marineros portugueses llegaron primero a las islas de la actual Guinea Ecuatorial y a una la llamaron Annobón, "año bueno". Pero en 1778, con el Tratado de El Pardo, Portugal cedió Bioko, Annobón y derechos en la costa africana a España, a cambio de que España aceptara territorios portugueses en Sudamérica. La primera expedición española fue un desastre y durante décadas las islas fueron españolas casi solo sobre el papel; los británicos incluso usaron Bioko como base naval. En el siglo XIX España por fin se instaló, con plantaciones, iglesias y escuelas en español, y el idioma se quedó tras la independencia en 1968. El giro: en Annobón todavía se habla un criollo de origen portugués, y hoy el portugués y el francés también son oficiales.
+
+Síguenos para más historia explicada en un mapa.
+
+#historia #geografia #mapas #guineaecuatorial #africa #español #idiomas #shorts
+
+
+=====================================================================
+PORTUGUÊS (Brasil)
+=====================================================================
+Titulo: Por que a Guiné Equatorial fala espanhol? 🇬🇶
+
+Descricao:
+O único país da África onde o espanhol é língua oficial... graças a um acordo sobre o Brasil. 🗺️
+
+Marinheiros portugueses chegaram primeiro às ilhas da atual Guiné Equatorial e chamaram uma delas de Annobón, "ano bom". Mas em 1778, no Tratado de El Pardo, Portugal cedeu Bioko, Annobón e direitos na costa africana à Espanha, em troca de a Espanha aceitar terras portuguesas na América do Sul. A primeira expedição espanhola foi um desastre e, por décadas, as ilhas foram espanholas quase só no papel; os britânicos chegaram a usar Bioko como base naval. No século XIX a Espanha finalmente se instalou, com plantações, igrejas e escolas em espanhol, e a língua ficou após a independência em 1968. A reviravolta: em Annobón ainda se fala um crioulo de origem portuguesa, e hoje o português e o francês também são línguas oficiais.
+
+Siga para mais história explicada no mapa.
+
+#historia #geografia #mapas #guineequatorial #africa #espanhol #idiomas #shorts
+
+
+=====================================================================
+FRANÇAIS
+=====================================================================
+Titre : Pourquoi la Guinée équatoriale parle-t-elle espagnol ? 🇬🇶
+
+Description :
+Le seul pays d'Afrique où l'espagnol est une langue officielle... grâce à un accord sur le Brésil. 🗺️
+
+Les marins portugais ont atteint les premiers les îles de l'actuelle Guinée équatoriale et en ont baptisé une Annobón, « bonne année ». Mais en 1778, par le traité d'El Pardo, le Portugal a cédé Bioko, Annobón et des droits sur la côte africaine à l'Espagne, en échange de la reconnaissance de terres portugaises en Amérique du Sud. La première expédition espagnole a été un désastre et, pendant des décennies, les îles n'étaient espagnoles que sur le papier ; les Britanniques ont même utilisé Bioko comme base navale. Au XIXe siècle, l'Espagne s'est enfin installée, avec des plantations, des églises et des écoles en espagnol, et la langue est restée après l'indépendance en 1968. Le rebondissement : à Annobón, on parle encore un créole issu du portugais, et aujourd'hui le portugais et le français sont aussi officiels.
+
+Abonnez-vous pour plus d'histoire racontée sur une carte.
+
+#histoire #geographie #cartes #guineeequatoriale #afrique #espagnol #langues #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Warum spricht Äquatorialguinea Spanisch? 🇬🇶
+
+Beschreibung:
+Das einzige Land Afrikas mit Spanisch als Amtssprache... dank eines Deals über Brasilien. 🗺️
+
+Portugiesische Seeleute erreichten die Inseln des heutigen Äquatorialguinea zuerst und nannten eine davon Annobón, „gutes Jahr“. Doch 1778 trat Portugal im Vertrag von El Pardo Bioko, Annobón und Rechte an der afrikanischen Küste an Spanien ab, im Tausch gegen die Anerkennung portugiesischer Gebiete in Südamerika. Spaniens erste Expedition war ein Desaster, und jahrzehntelang waren die Inseln fast nur auf dem Papier spanisch; die Briten nutzten Bioko sogar als Marinestützpunkt. Im 19. Jahrhundert ließ sich Spanien endlich nieder, mit Plantagen, Kirchen und Schulen auf Spanisch, und die Sprache blieb nach der Unabhängigkeit 1968. Die Wendung: Auf Annobón spricht man noch ein Kreol portugiesischen Ursprungs, und heute sind auch Portugiesisch und Französisch Amtssprachen.
+
+Folge uns für mehr Geschichte, erklärt auf einer Karte.
+
+#geschichte #geografie #karten #aequatorialguinea #afrika #spanisch #sprachen #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+equatorial guinea, spanish in africa, why does equatorial guinea speak spanish, treaty of el pardo 1778, annobon, bioko, african languages, map history, history explained, animated history, history shorts, geography facts, little map stories
+
+AYARLAR
+- Kitle: Cocuklar icin yapilmamis
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Spanish... in Africa?! 🇬🇶🗺️
+1778: Portugal hands islands to Spain in a deal about Brazil ➜ Spain's first trip is a disaster ➜ the British move in ➜ Spain comes back, schools and churches in Spanish ➜ and Annobón still speaks a Portuguese creole.
+Follow @littlemapstories for more history on a map!
+#history #geography #maps #equatorialguinea #africa #reels #didyouknow #mapfacts
+
+SABIT YORUM
+Which country speaks a language you'd never expect? 🗺️ Tell us and we'll map it next! 👇
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
