@@ -26,6 +26,8 @@ The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık
 - **Length:** up to about 1:50. The user uploads Reels from the Instagram app (up to 3 min), so no shortened 90 s versions.
 
 ## Workflow
+**Overlap audit:** before sending screens, run `python story.py denetle` (4 fps, every drawn element boxed). Fix until it says `0 cakisma`. Story-local drawings must call `C.reg(kind, box, label)` so the audit sees them.
+
 **Safe zones:**
 - Captions at y=1420.
 - Nothing important below y=1480, or right of x=930 between y 950 and 1750 (platform UI).

@@ -89,9 +89,13 @@ def hold(lon, lat, span):
     KEYS[:] = [K(0, (lon, lat, span), "lin"), K(10000, (lon, lat, span), "lin")]
 
 NOW = {"t": 0.0, "cam": None}
+REG = []   # what was drawn this frame: (kind, label, (x0, y0, x1, y1)); used by the overlap audit (python story.py denetle)
+def reg(kind, box, label=""):
+    x0, y0, x1, y1 = box
+    if x1 - x0 > 4 and y1 - y0 > 4: REG.append((kind, label, (x0, y0, x1, y1)))
 def base(t):
     """map ground for time t (sets NOW; draw everything else on top)"""
-    NOW["t"] = t; cam = camera(t); NOW["cam"] = cam
+    NOW["t"] = t; cam = camera(t); NOW["cam"] = cam; REG.clear()
     return V.ground(cam).convert("RGBA")
 
 # ------------------------------------------------------------------ geometry overlays
@@ -185,10 +189,11 @@ def fade(im, a):
 def _shadow(w, hf, a):
     im = Image.new("RGBA", (w + 24, int(w * hf) + 24), (0, 0, 0, 0))
     ImageDraw.Draw(im).ellipse((12, 12, w + 12, int(w * hf) + 12), fill=(36, 30, 52, a)); return im.filter(ImageFilter.GaussianBlur(5))
-def sprite_at(fr, img, x, foot, h, shadow=True, alpha=1.0):
+def sprite_at(fr, img, x, foot, h, shadow=True, alpha=1.0, label="sprite"):
     """sprite with its feet at (x, foot), h pixels tall"""
     if h < 4: return
     w = h * img.width / img.height
+    reg("sprite", (x - w * 0.45, foot - h, x + w * 0.45, foot), label)
     im = img.resize((max(2, int(w)), max(2, int(h))), Image.BICUBIC)
     if alpha < 1: im = fade(im, alpha)
     if shadow:
@@ -205,7 +210,7 @@ def put(fr, name, anc, dx, dy, h, t0, t1=1e9, flip=False, bob=False, shadow=True
     if bob: y -= abs(math.sin((t - t0) * 7)) * 10
     img = spr(name)
     if flip: img = img.transpose(Image.FLIP_LEFT_RIGHT)
-    sprite_at(fr, img, x, y, h * k, shadow=shadow); return x, y - h * k
+    sprite_at(fr, img, x, y, h * k, shadow=shadow, label=name); return x, y - h * k
 
 # ------------------------------------------------------------------ jokes: bubbles, tags, stickers, numbers, stamps
 BUBBLE_ABOVE = True   # y is the speaker's head top: the whole bubble sits ABOVE it, never on the face
@@ -221,18 +226,21 @@ def bubble(fr, x, y, text, ds, burst=False, size=44):
     if burst:
         r1, r2, n = (tw / 2 + 44) * k, (tw / 2 + 14) * k, 14
         P = [(x + (r1 if i % 2 == 0 else r2) * math.cos(math.pi * i / n), y + (r1 if i % 2 == 0 else r2) * 0.6 * math.sin(math.pi * i / n)) for i in range(2 * n)]
-        d.polygon(P, fill=YEL + (255,), outline=INK + (255,), width=5)
+        d.polygon(P, fill=YEL + (255,), outline=INK + (255,), width=5); reg("bubble", (x - r1, y - r1 * 0.6, x + r1, y + r1 * 0.6), text)
     else:
         bw, bh = tw / 2 + 26, size * 0.85 * k
         d.polygon([(x - 18, y + bh - 2), (x + 10, y + bh - 2), (x - 26, y + bh + 34 * k)], fill=(255, 252, 244, 255), outline=INK + (255,))
         d.rounded_rectangle((x - bw, y - bh, x + bw, y + bh), 22, fill=(255, 252, 244, 255), outline=INK + (255,), width=5)
+        reg("bubble", (x - bw, y - bh, x + bw, y + bh + 30 * k), text)
     d.text((x, y + 2), text, font=f, fill=INK, anchor="mm")
 def tag(fr, x, y, text, col, ds, size=48):
     """place-name label"""
     k = eback(ds / 0.3)
     if k < 0.05: return
     f = nunito(int(size * k)); d = ImageDraw.Draw(fr); tw = d.textlength(text, font=f); x = min(max(x, tw / 2 + 50), W - tw / 2 - 50)
+    y = min(y, CAP_Y - 100)          # never in the caption band
     d.rounded_rectangle((x - tw / 2 - 22, y - size * 0.8 * k, x + tw / 2 + 22, y + size * 0.8 * k), 16, fill=col + (255,), outline=INK + (255,), width=5)
+    reg("tag", (x - tw / 2 - 22, y - size * 0.8 * k, x + tw / 2 + 22, y + size * 0.8 * k), text)
     d.text((x, y + 2), text, font=f, fill=(255, 250, 240), anchor="mm")
 def sticker(fr, text, style, ds, slot):
     """top-of-screen sticker; style y/r/g/b/note; slot 1..4 stacks them"""
@@ -251,12 +259,14 @@ def sticker(fr, text, style, ds, slot):
     rot = (-4 if slot % 2 == 0 else 3)
     sc = max(0.05, a); im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.BICUBIC).rotate(rot, expand=True, resample=Image.BICUBIC)
     paste(fr, im, W / 2 - im.width / 2, 250 + slot * 150 - im.height / 2)
+    reg("sticker", (W / 2 - im.width / 2, 250 + slot * 150 - im.height / 2, W / 2 + im.width / 2, 250 + slot * 150 + im.height / 2), text)
 def bigtext(fr, text, ds, dur, y=330, size=170, col=CREAM):
     """big number/word that pops for dur seconds (years, counters, x10)"""
     if ds < 0 or ds > dur: return
     k = eback(ds / 0.35) * (1 - ease((ds - dur + 0.3) / 0.3))
     if k < 0.03: return
-    ImageDraw.Draw(fr).text((W / 2, y), text, font=nunito(int(size * k)), fill=col, anchor="mm", stroke_width=12, stroke_fill=INK)
+    d = ImageDraw.Draw(fr); d.text((W / 2, y), text, font=nunito(int(size * k)), fill=col, anchor="mm", stroke_width=12, stroke_fill=INK)
+    reg("bigtext", d.textbbox((W / 2, y), text, font=nunito(int(size * k)), anchor="mm", stroke_width=12), text)
 def stamp(fr, text, ds, x=W / 2, y=1150, size=84, rot=-12):
     """red rubber stamp slammed down (NO OWNER, NOT RECOGNISED)"""
     if ds < 0: return
@@ -265,6 +275,7 @@ def stamp(fr, text, ds, x=W / 2, y=1150, size=84, rot=-12):
     d.rounded_rectangle((6, 6, im.width - 6, im.height - 6), 18, outline=(210, 40, 40, 235), width=int(10 * k))
     d.text((im.width / 2, im.height / 2), text, font=f, fill=(210, 40, 40, 235), anchor="mm")
     im = im.rotate(rot, expand=True, resample=Image.BICUBIC); paste(fr, im, x - im.width / 2, y - im.height / 2)
+    reg("stamp", (x - im.width * 0.42, y - im.height * 0.35, x + im.width * 0.42, y + im.height * 0.35), text)
 def red_x(fr, x, y, ds, s=70):
     k = eback(ds / 0.25)
     if k < 0.03: return
@@ -297,6 +308,7 @@ def flag(fr, x, y, kind, s=1.0):
         if "tri" in spec: d.polygon([(4, 4), (4 + w * 0.42, 4 + h / 2), (4, 4 + h)], fill=spec["tri"])
     d.rectangle((3, 3, 5 + w, 5 + h), outline=INK, width=3)
     ImageDraw.Draw(fr).line((x, y, x, y - 110 * s), fill=INK + (255,), width=int(5 * s)); paste(fr, im, x, y - 112 * s)
+    reg("flag", (x - 4, y - 112 * s, x + w + 8, y), kind)
 
 # ------------------------------------------------------------------ words, captions
 def norm(w): return re.sub(r"[^a-z0-9]", "", w.lower())
@@ -319,6 +331,7 @@ def caption(fr, t):
             d = ImageDraw.Draw(fr); fs = 74; f = nunito(fs); txt = [w[2] for w in c]
             while d.textlength(" ".join(txt), font=f) > 820 and fs > 48: fs -= 4; f = nunito(fs)
             tot = d.textlength(" ".join(txt), font=f); x = W / 2 - tot / 2
+            reg("caption", (x, CAP_Y - fs * 0.6, x + tot, CAP_Y + fs * 0.6), " ".join(txt))
             for a, b, w in c:
                 col = YEL if (a - 0.03 <= t < b + 0.05) else (255, 252, 244)
                 d.text((x, CAP_Y), w, font=f, fill=col + (255,), anchor="lm", stroke_width=10, stroke_fill=INK + (255,))
@@ -432,10 +445,52 @@ def cover_first_frame(mp4, png, out):
                     "[1:v]format=yuv420p[c];[0:v][c]overlay=0:0:enable='lt(t,0.07)':shortest=1[v]", "-map", "[v]", "-map", "0:a",
                     "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", out], check=True)
     return out
+IGNORE_PAIRS = {("sticker", "sticker")}
+def audit(story, frame, step=0.25, out_name="denetim", min_ratio=0.15):
+    """Render every `step` seconds (no video), report every pair of drawn things that overlap by more than
+    min_ratio of the smaller one, and save a sheet of the worst frames with the boxes drawn."""
+    hits = []
+    t = 0.0
+    while t < story.total - 0.5:
+        fr = frame(t); boxes = list(REG); found = []
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                (k1, l1, a), (k2, l2, b) = boxes[i], boxes[j]
+                if tuple(sorted((k1, k2))) in IGNORE_PAIRS: continue
+                ix = max(0, min(a[2], b[2]) - max(a[0], b[0])); iy = max(0, min(a[3], b[3]) - max(a[1], b[1]))
+                aa = (a[2] - a[0]) * (a[3] - a[1]); bb = (b[2] - b[0]) * (b[3] - b[1])
+                r = ix * iy / max(1.0, min(aa, bb))
+                if r > min_ratio: found.append((round(r, 2), f"{k1}:{l1}", f"{k2}:{l2}", a, b))
+        if found: hits.append((t, found, fr))
+        t = round(t + step, 3)
+    # group consecutive times with the same pair
+    lines, groups = [], {}
+    for t, found, fr in hits:
+        for r, n1, n2, a, b in found:
+            key = (n1, n2); g = groups.setdefault(key, [])
+            g.append((t, r, fr, a, b))
+    for (n1, n2), g in sorted(groups.items(), key=lambda kv: kv[1][0][0]):
+        lines.append(f"{g[0][0]:6.2f}-{g[-1][0]:6.2f} s  {n1}  <->  {n2}  (en fazla %{int(max(x[1] for x in g) * 100)})")
+    rep = os.path.join(story.out, out_name + ".txt"); open(rep, "w").write("\n".join(lines) + "\n")
+    thumbs = []
+    for (n1, n2), g in sorted(groups.items(), key=lambda kv: kv[1][0][0]):
+        t, r, fr, a, b = max(g, key=lambda x: x[1]); im = fr.copy(); d = ImageDraw.Draw(im)
+        d.rectangle(a, outline=(255, 0, 255), width=6); d.rectangle(b, outline=(0, 255, 255), width=6)
+        d.text((20, 20), f"{t:.2f}s", font=nunito(60), fill=(255, 0, 255), stroke_width=6, stroke_fill=(0, 0, 0))
+        thumbs.append(im.resize((270, 480)))
+    if thumbs:
+        cols = 8; rows = (len(thumbs) + cols - 1) // cols; sh = Image.new("RGB", (cols * 278, rows * 488), (30, 30, 36))
+        for i, im in enumerate(thumbs): sh.paste(im, ((i % cols) * 278, (i // cols) * 488))
+        sh.save(os.path.join(story.out, out_name + ".jpg"), quality=85)
+    print(len(groups), "cakisma ->", rep); print("\n".join(lines))
+    return lines
+
 def main(story, frame, audio, name):
     """CLI: python story.py            -> full render
             python story.py kare 4 12  -> stills at those seconds + a contact sheet"""
     a = sys.argv[1:]
+    if a and a[0] == "denetle":
+        audit(story, frame); return
     if a and a[0] == "kare":
         ts = [float(x) for x in a[1:]] or [round(story.total * i / 20, 1) for i in range(20)]
         p = stills(story, frame, ts); print(sheet(p, os.path.join(story.out, "kareler.jpg")))
@@ -460,7 +515,8 @@ def face(fr, x, y, s, expr="calm", ds=1.0, look=0.0, lidc=(232, 200, 150)):
     im = _face_img(expr)
     if im is not None:
         w = s * 2.3 * k; h = w * im.height / im.width
-        paste(fr, im.resize((max(2, int(w)), max(2, int(h))), Image.LANCZOS), x - w / 2, y - h * 0.45); return
+        paste(fr, im.resize((max(2, int(w)), max(2, int(h))), Image.LANCZOS), x - w / 2, y - h * 0.45)
+        reg("face", (x - w * 0.45, y - h * 0.42, x + w * 0.45, y + h * 0.5), expr); return
     s *= k; lid, brow, mouth = FACE[expr]; ink = INK + (255,); R = s * 0.34 * (1.2 if expr == "shocked" else 1.0); lw = max(3, int(s * 0.07))
     for sx in (-1, 1):
         ex = x + sx * s / 2; w, h = int(R * 2 + 8), int(R * 2.3 + 8)

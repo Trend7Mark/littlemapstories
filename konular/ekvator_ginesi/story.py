@@ -42,6 +42,7 @@ def flag(fr, x, y, kind, s=1.0):
         d.polygon([(4, 4), (4 + w * 0.28, 4 + h / 2), (4, 4 + h)], fill=(0, 115, 206))
     d.rectangle((3, 3, 5 + w, 5 + h), outline=C.INK, width=3)
     ImageDraw.Draw(fr).line((x, y, x, y - 110 * s), fill=C.INK + (255,), width=int(5 * s)); C.paste(fr, im, x, y - 112 * s)
+    C.reg("flag", (x - 4, y - 112 * s, x + w + 8, y), kind)
 
 def along(P, u):
     P = np.array(P, float); seg = np.hypot(*np.diff(P, axis=0).T); L = np.concatenate([[0], np.cumsum(seg)]); s = min(max(u, 0), 1) * L[-1]
@@ -49,14 +50,14 @@ def along(P, u):
 
 # ------------------------------------------------------------------ camera (lon, lat, span in degrees)
 K = C.K
-GQV = (9.4, 1.9, 6.0); ISL = (7.4, 1.2, 6.5); ANNV = (5.8, -1.2, 1.6); ATL = (-20.0, 8.0, 82.0); IBER = (-6.0, 37.5, 16.0); GULF = (4.0, 10.0, 34.0)
+GQV = (9.4, 1.9, 6.0); ISL = (7.4, 1.2, 6.5); ANNV = (5.75, -1.6, 1.6); ATL = (-20.0, 8.0, 82.0); IBER = (-6.0, 37.5, 16.0); GULF = (4.0, 10.0, 34.0)
 C.KEYS[:] = [K(0.0, (9.4, 2.0, 5.6), "lin"), K(WT("This") - 0.2, (9.4, 1.9, 6.2), "lin"), K(WT("This") + 0.5, GQV, "ease"),
     K(WT("But") - 0.1, GQV, "lin"), K(WT("sailors") - 0.2, ISL, "ease"), K(WT("Annobón,") - 0.3, (7.0, 0.8, 6.2), "lin"), K(WT("Annobón,") + 0.4, ANNV, "ease"),
-    K(WT("Then,") + 0.4, (5.8, -1.2, 1.5), "lin"), K(WT("1778,") + 0.6, ATL, "ease"), K(WT("So") - 0.2, (-20.0, 8.0, 78.0), "lin"),
+    K(WT("Then,") + 0.4, (5.75, -1.6, 1.5), "lin"), K(WT("1778,") + 0.6, ATL, "ease"), K(WT("So") - 0.2, (-20.0, 8.0, 78.0), "lin"),
     K(WT("So") + 0.5, GULF, "ease"), K(WT("ship.") + 0.2, (2.0, 14.0, 34.0), "lin"), K(WT("It", 2) + 0.4, GQV, "ease"),
-    K(WT("British") - 0.2, (9.4, 1.9, 5.8), "lin"), K(WT("British") + 0.4, (8.7, 3.4, 2.4), "ease"), K(WT("In", 6) - 0.1, (8.7, 3.4, 2.3), "lin"),
-    K(WT("In", 6) + 0.5, GQV, "ease"), K(WT("twist?") - 0.2, (9.2, 1.9, 5.8), "lin"), K(WT("twist?") + 0.5, ANNV, "ease"),
-    K(WT("today") - 0.1, (5.8, -1.2, 1.5), "lin"), K(WT("today") + 0.6, GQV, "ease"), K(WT("A", 8) + 0.2, (9.2, 1.9, 6.2), "lin"),
+    K(WT("British") - 0.2, (9.4, 1.9, 5.8), "lin"), K(WT("British") + 0.4, (8.7, 4.0, 2.4), "ease"), K(WT("In", 6) - 0.1, (8.7, 4.0, 2.3), "lin"),
+    K(WT("In", 6) + 0.5, (9.6, 2.6, 6.0), "ease"), K(WT("twist?") - 0.2, (9.2, 1.9, 5.8), "lin"), K(WT("twist?") + 0.5, ANNV, "ease"),
+    K(WT("today") - 0.1, (5.75, -1.6, 1.5), "lin"), K(WT("today") + 0.6, GQV, "ease"), K(WT("A", 8) + 0.2, (9.2, 1.9, 6.2), "lin"),
     K(WT("A", 8) + 0.9, ATL, "ease"), K(TOTAL + 5, (-20.0, 8.0, 78.0), "lin")]
 
 def scene(t):
@@ -75,36 +76,36 @@ def scene(t):
     if WT("A", 8) <= t:
         fill(fr, cam, ES, ESC, 0.72); fill(fr, cam, PT, PTC, 0.72); fill(fr, cam, BR, PTC, 0.6)
     # labels
-    if t >= WT("Equatorial") - 0.1 and (t < WT("But") or indep <= t < WT("A", 8)):
-        x, y = scr(cam, *MAIN_C); tag(fr, x, y + 120, "EQUATORIAL GUINEA", GQC, t - WT("Equatorial"), 40)
-    if WT("Annobón,") - 0.1 <= t < WT("Then,") + 0.2 or WT("Annobón,", 2) - 0.1 <= t < WT("today"):
-        x, y = scr(cam, *ANNO_C); tag(fr, x, y + 120, "ANNOBÓN", (150, 110, 40), t - WT("Annobón,", 2 if t > WT("twist?") else 1), 42)
+    if t >= WT("Equatorial") - 0.1 and (t < WT("But") or indep <= t < WT("twist?") - 0.2 or WT("today") + 0.6 <= t < WT("A", 8)):
+        x, y = scr(cam, *MAIN_C); tag(fr, x, y + 230, "EQUATORIAL GUINEA", GQC, t - WT("Equatorial"), 40)
+    if WT("Annobón,") + 0.4 <= t < WT("Then,") + 0.2 or WT("Annobón,", 2) - 0.1 <= t < WT("today"):
+        x, y = scr(cam, *ANNO_C); tag(fr, x, y + (260 if t > WT("twist?") else -110), "ANNOBÓN", (150, 110, 40), t - WT("Annobón,", 2 if t > WT("twist?") else 1), 42)
     if WT("British") - 0.2 <= t < WT("In", 6):
         x, y = scr(cam, *BIOKO_C); tag(fr, x, y + 150, "BIOKO", (150, 110, 40), t - WT("British") + 0.2, 40)
     # ---- hook: two crowns swap cards; the country itself is surprised
     if t < WT("This") - 0.1:
-        a = put(fr, "pt_envoy_offer", [230, 1340], 0, 0, 300, WT("trade.") - 0.1, WT("This") - 0.2)
-        b = put(fr, "es_envoy_deal", [W - 280, 1340], 0, 0, 300, WT("trade.") + 0.2, WT("This") - 0.2)
+        a = put(fr, "pt_envoy_offer", [170, 1340], 0, 0, 290, WT("trade.") - 0.1, WT("This") - 0.2)
+        b = put(fr, "es_envoy_deal", [470, 1340], 0, 0, 290, WT("trade.") + 0.2, WT("This") - 0.2)
         if t >= WT("Two") - 0.1:
-            u = ease((t - WT("Two") + 0.1) / 1.4); x = 300 + (W - 620) * u; y = 820 - math.sin(math.pi * u) * 160
+            u = ease((t - WT("Two") + 0.1) / 1.4); x = 230 + 190 * u; y = 900 - math.sin(math.pi * u) * 140
             C.sprite_at(fr, C.spr("icon_trade_cards"), x, y, 160, shadow=False)
         x, y = scr(cam, 10.4, 1.7); C.face(fr, x, y, max(80, min(140, pxd * 0.8)), "shocked" if t >= WT("Spanish?") else "calm", t - 0.1)
     # ---- "this is Equatorial Guinea" + a local says hola
     if WT("This") <= t < WT("But"):
         p = put(fr, "gq_woman_wave", [230, 1340], 0, 0, 310, WT("Equatorial") - 0.1, WT("But") - 0.2)
         if p: bubble(fr, p[0], p[1], "¡HOLA!", t - WT("Equatorial") - 0.2, burst=True)
-        flag(fr, W - 330, 1330, "gq", 1.1)
+        flag(fr, 390, 1330, "gq", 1.1)
         x, y = scr(cam, 10.4, 1.7); C.face(fr, x, y, max(80, min(140, pxd * 0.8)), "happy", t - WT("This"))
     # ---- the Portuguese got here first
     if WT("Portuguese") - 0.1 <= t < WT("Then,") + 0.3:
         p = put(fr, "pt_sailor_spyglass" if t < WT("Annobón,") else "pt_sailor_cheer", [230, 1340], 0, 0, 310, WT("Portuguese") - 0.1, WT("Then,") + 0.2)
-        flag(fr, 100, 1330, "portugal", 1.0)
+        flag(fr, 400, 1330, "portugal", 1.0)
         if p and WT("good") - 0.1 <= t: bubble(fr, p[0], p[1], "ANO BOM!", t - WT("good") + 0.1, burst=True)
         if WT("New") - 0.1 <= t: put(fr, "icon_party", [W - 260, 1300], 0, 0, 220, WT("New") - 0.1, WT("Then,") + 0.2, shadow=False)
     # ---- 1778: the deal over Brazil
     if WT("Spain") - 0.1 <= t < WT("ship.") + 0.6:
         lx, ly = scr(cam, *LISBON); mx, my = scr(cam, *MADRID)
-        if t < WT("So"):
+        if t < WT("Brazil.") - 0.1:
             flag(fr, int(lx) - 20, int(ly) - 5, "portugal", 0.8); flag(fr, int(mx) + 20, int(my) - 5, "spain", 0.8)
         nm_p = "pt_envoy_offer" if t >= WT("So") else "pt_envoy_smug"
         nm_s = "es_envoy_deal" if t >= WT("Deal!") - 0.1 else "es_envoy_point"
@@ -117,18 +118,18 @@ def scene(t):
         if WT("Brazil.") - 0.1 <= t < WT("So"):
             x, y = scr(cam, -45.0, -4.0); C.face(fr, x, y, 120, "happy", t - WT("Brazil.") + 0.1)
         if WT("Take") <= t < WT("Spain", 3) + 0.4:
-            u = ease((t - WT("Take")) / 1.6); x = 300 + (W - 620) * u; y = 1000 - math.sin(math.pi * u) * 180
+            u = ease((t - WT("Take")) / 1.6); x = 420 + (W - 760) * u; y = 830 - math.sin(math.pi * u) * 60
             C.sprite_at(fr, C.spr("icon_trade_cards"), x, y, 160, shadow=False)
     if WT("sends") - 0.1 <= t < WT("It", 2) + 0.4:
         lo, la = along(ROUTE, ease((t - WT("sends") + 0.1) / 1.6)); x, y = scr(cam, lo, la)
         C.sprite_at(fr, C.spr("icon_galleon"), x, y + 20, 130, shadow=False)
     # ---- it goes terribly
-    if WT("It", 2) - 0.1 <= t < WT("So", 2) + 0.2:
+    if WT("It", 2) - 0.1 <= t < WT("So", 2):
         nm = "es_sailor_wave" if t >= WT("survivors") - 0.1 else "es_sailor_sick"
         p = put(fr, nm, [250, 1340], 0, 0, 310, WT("It", 2) - 0.1, WT("So", 2) + 0.1)
         if WT("Fever") - 0.1 <= t < WT("survivors"): put(fr, "icon_sick", [480, 1050], 0, 0, 170, WT("Fever") - 0.1, WT("survivors") - 0.1, shadow=False)
         if t >= WT("sail") - 0.2:
-            u = ease((t - WT("sail") + 0.2) / 1.4); C.sprite_at(fr, C.spr("icon_galleon").transpose(Image.FLIP_LEFT_RIGHT), 560 - 700 * u, 1180, 140, shadow=False)
+            u = ease((t - WT("sail") + 0.2) / 1.4); C.sprite_at(fr, C.spr("icon_galleon").transpose(Image.FLIP_LEFT_RIGHT), 420 - 600 * u, 800, 140, shadow=False)
         x, y = scr(cam, 10.4, 1.7); C.face(fr, x, y, max(80, min(140, pxd * 0.8)), "worried", t - WT("It", 2))
     # ---- decades of nobody; the British move in
     if WT("So", 2) <= t < WT("In", 6):
@@ -138,23 +139,22 @@ def scene(t):
         u = ease((t - WT("British") + 0.2) / 1.2); bx, by = scr(cam, *BIOKO_C)
         C.sprite_at(fr, C.spr("icon_navy_ship").transpose(Image.FLIP_LEFT_RIGHT), W + 150 - (W + 150 - (bx + 260)) * u, by + 120, 160, shadow=False)
         p = put(fr, "uk_sailor_relax", (8.62, 3.55), 0, 0, 260, WT("move") - 0.1, WT("In", 6))
-        flag(fr, int(bx) - 140, int(by) + 40, "uk", 0.9) if t >= WT("move") else None
+        flag(fr, int(bx) - 240, int(by) + 60, "uk", 0.9) if t >= WT("move") else None
         if p and t >= WT("base."): bubble(fr, p[0], p[1], "NICE BASE!", t - WT("base."), burst=True, size=40)
     # ---- Spain comes back: plantations, churches, schools
     if WT("Plantations,") - 0.1 <= t < WT("twist?"):
-        for j, (nm, p_, w_) in enumerate((("icon_cocoa", (10.9, 1.2), "Plantations,"), ("icon_church", (8.75, 3.55), "churches,"), ("icon_school", (9.8, 1.9), "schools."))):
+        for j, (nm, p_, w_) in enumerate((("icon_cocoa", (10.55, 2.05), "Plantations,"), ("icon_church", (9.85, 1.15), "churches,"), ("icon_school", (11.05, 1.25), "schools."))):
             put(fr, nm, p_, 0, 0, 150, WT(w_) - 0.1, WT("twist?") - 0.2, shadow=False)
     if WT("comes") - 0.1 <= t < WT("1968,"):
         put(fr, "es_envoy_point", [230, 1340], 0, 0, 300, WT("comes") - 0.1, WT("1968,") - 0.2); flag(fr, 380, 1330, "spain", 1.0)
     if WT("1968,") - 0.1 <= t < WT("twist?"):
-        p = put(fr, "gq_woman_talk", [W - 290, 1340], 0, 0, 310, WT("1968,") - 0.1, WT("twist?") - 0.2)
-        flag(fr, 230, 1330, "gq", 1.1)
-        if p and t >= WT("language", 2): bubble(fr, p[0] - 40, p[1], "¡SEGUIMOS EN ESPAÑOL!", t - WT("language", 2), size=34)
+        p = put(fr, "gq_woman_talk", [220, 1340], 0, 0, 310, WT("1968,") - 0.1, WT("twist?") - 0.2)
+        flag(fr, 390, 1330, "gq", 1.1)
+        if p and t >= WT("language", 2): bubble(fr, p[0] + 60, p[1], "¡SEGUIMOS EN ESPAÑOL!", t - WT("language", 2), size=34)
     # ---- the twist: Annobón still speaks a Portuguese creole
     if WT("twist?") <= t < WT("today"):
         x, y = scr(cam, *ANNO_C); C.face(fr, x, y - 10, 150, "smug", t - WT("twist?") - 0.4)
         p = put(fr, "annobon_man_talk" if t >= WT("speak") else "annobon_man_wave", [W - 290, 1340], 0, 0, 310, WT("On", 3) - 0.1, WT("today") - 0.1)
-        flag(fr, 230, 1330, "portugal", 1.0) if t >= WT("Portuguese.", 2) - 0.1 else None
     # ---- three official languages
     if WT("today") <= t < WT("A", 8):
         x, y = scr(cam, 10.4, 1.7); C.face(fr, x, y, max(80, min(140, pxd * 0.8)), "laugh" if t >= WT("Portuguese.", 3) else "happy", t - WT("today"))
@@ -181,10 +181,10 @@ def frame(t):
     if WT("even") <= t < WT("British") - 0.1: sticker(fr, "SPANIARDS THERE: 0", "y", t - WT("even"), 2)
     if WT("navy") <= t < WT("In", 6) - 0.1: sticker(fr, "BRITISH NAVY BASE", "b", t - WT("navy"), 1)
     bigtext(fr, "1800s", t - WT("1800s,") + 0.1, 1.4, y=400, size=140)
-    if WT("Plantations,") <= t < WT("When") - 0.1: sticker(fr, "PLANTATIONS", "g", t - WT("Plantations,"), 1)
-    if WT("churches,") <= t < WT("When") - 0.1: sticker(fr, "CHURCHES", "y", t - WT("churches,"), 2)
-    if WT("schools.") <= t < WT("When") - 0.1: sticker(fr, "SCHOOLS", "b", t - WT("schools."), 3)
-    if WT("Spanish.", 4) <= t < WT("When") - 0.1: stamp(fr, "ALL IN SPANISH", t - WT("Spanish.", 4), x=W / 2 + 120, y=1000, size=64)
+    if WT("Plantations,") <= t < WT("All") - 0.1: sticker(fr, "PLANTATIONS", "g", t - WT("Plantations,"), 1)
+    if WT("churches,") <= t < WT("All") - 0.1: sticker(fr, "CHURCHES", "y", t - WT("churches,"), 2)
+    if WT("schools.") <= t < WT("All") - 0.1: sticker(fr, "SCHOOLS", "b", t - WT("schools."), 3)
+    if WT("Spanish.", 4) <= t < WT("When") - 0.1: stamp(fr, "ALL IN SPANISH", t - WT("Spanish.", 4), x=W / 2, y=520, size=72)
     bigtext(fr, "1968: INDEPENDENCE", t - WT("1968,") + 0.1, WT("twist?") - WT("1968,") - 0.2, y=400, size=78, col=C.YEL)
     if WT("twist?") <= t < WT("creole") - 0.1: sticker(fr, "THE TWIST", "r", t - WT("twist?"), 1)
     if WT("creole") <= t < WT("And", 7) - 0.1: sticker(fr, "CREOLE FROM PORTUGUESE", "g", t - WT("creole"), 1)

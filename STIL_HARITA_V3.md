@@ -64,6 +64,8 @@ The user approved this style ("Bu tarzı çok beğendim artık bu tarzda ilerley
   - Characters standing at the bottom have their feet at about y 1350.
 - **Bubbles never cover faces:** `bubble(x, y)` takes the speaker's head top (what `put()` returns) and draws the whole bubble above it.
 
+- **Overlap audit before showing screens:** run `python story.py denetle`. It renders 4 frames per second, records the box of every sprite, face, bubble, tag, flag, sticker, stamp, big text and caption, and lists every pair that overlaps, with the time. Fix until it reports `0 cakisma`; only then send screens for approval. Sampling one still per sentence missed overlaps in transitions (Ekvator Ginesi v1).
+
 ## Engine
 - How to use it: see `README.md`.
 - Code: `lms/` (engine), `araclar/` (voice and subtitles), `konular/<konu>/` (one folder per video).
