@@ -50,10 +50,10 @@ def along(P, u):
 
 # ------------------------------------------------------------------ camera (lon, lat, span in degrees)
 K = C.K
-GQV = (9.4, 1.9, 6.0); ISL = (7.4, 1.2, 6.5); ANNV = (5.75, -1.6, 1.6); ATL = (-20.0, 8.0, 82.0); IBER = (-6.0, 37.5, 16.0); GULF = (4.0, 10.0, 34.0)
+GQV = (9.4, 1.9, 6.0); ISL = (7.4, 1.2, 6.5); ANNV = (5.75, -1.6, 1.6); ATL = (-20.0, 8.0, 82.0); IBER = (-6.0, 36.0, 15.0); GULF = (4.0, 10.0, 34.0)
 C.KEYS[:] = [K(0.0, (9.4, 2.0, 5.6), "lin"), K(WT("This") - 0.2, (9.4, 1.9, 6.2), "lin"), K(WT("This") + 0.5, GQV, "ease"),
     K(WT("But") - 0.1, GQV, "lin"), K(WT("sailors") - 0.2, ISL, "ease"), K(WT("Annobón,") - 0.3, (7.0, 0.8, 6.2), "lin"), K(WT("Annobón,") + 0.4, ANNV, "ease"),
-    K(WT("Then,") + 0.4, (5.75, -1.6, 1.5), "lin"), K(WT("1778,") + 0.6, ATL, "ease"), K(WT("So") - 0.2, (-20.0, 8.0, 78.0), "lin"),
+    K(WT("Then,") + 0.4, (5.75, -1.6, 1.5), "lin"), K(WT("1778,") + 0.6, IBER, "ease"), K(WT("South") - 0.1, (-6.0, 36.2, 14.0), "lin"), K(WT("South") + 0.7, ATL, "ease"), K(WT("So") - 0.2, (-20.0, 8.0, 78.0), "lin"),
     K(WT("So") + 0.5, GULF, "ease"), K(WT("ship.") + 0.2, (2.0, 14.0, 34.0), "lin"), K(WT("It", 2) + 0.4, GQV, "ease"),
     K(WT("British") - 0.2, (9.4, 1.9, 5.8), "lin"), K(WT("British") + 0.4, (8.7, 4.0, 2.4), "ease"), K(WT("In", 6) - 0.1, (8.7, 4.0, 2.3), "lin"),
     K(WT("In", 6) + 0.5, (9.6, 2.6, 6.0), "ease"), K(WT("twist?") - 0.2, (9.2, 1.9, 5.8), "lin"), K(WT("twist?") + 0.5, ANNV, "ease"),
@@ -105,8 +105,11 @@ def scene(t):
     # ---- 1778: the deal over Brazil
     if WT("Spain") - 0.1 <= t < WT("ship.") + 0.6:
         lx, ly = scr(cam, *LISBON); mx, my = scr(cam, *MADRID)
-        if t < WT("Brazil.") - 0.1:
-            flag(fr, int(lx) - 20, int(ly) - 5, "portugal", 0.8); flag(fr, int(mx) + 20, int(my) - 5, "spain", 0.8)
+        if t < WT("South"):   # close-up on Iberia: one face per country, flags beside (not on) the other country
+            px_, py_ = scr(cam, -8.25, 39.6); sx_, sy_ = scr(cam, -3.0, 40.1); ex = "angry" if t >= WT("arguing") else "smug"
+            C.face(fr, sx_, sy_, 130, ex, t - WT("Spain") + 0.1); C.face(fr, px_, py_, 78, ex, t - WT("Portugal") + 0.1)
+            fx, fy = scr(cam, -11.3, 41.0); flag(fr, int(fx), int(fy), "portugal", 1.0)
+            fx, fy = scr(cam, -4.0, 44.6); flag(fr, int(fx), int(fy), "spain", 1.0)
         nm_p = "pt_envoy_offer" if t >= WT("So") else "pt_envoy_smug"
         nm_s = "es_envoy_deal" if t >= WT("Deal!") - 0.1 else "es_envoy_point"
         a = put(fr, nm_p, [W / 2 - 60, 1340], 0, 0, 300, WT("Spain") - 0.1, WT("sends") - 0.1)
