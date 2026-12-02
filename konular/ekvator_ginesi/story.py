@@ -23,7 +23,7 @@ ISLANDS = BIOKO.union(ANNOBON)
 BIOKO_C, ANNO_C, MAIN_C = (8.70, 3.50), (5.63, -1.44), (10.35, 1.60)
 MADRID, LISBON, MALABO = (-3.70, 40.42), (-9.14, 38.72), (8.78, 3.75)
 ESC, PTC, GQC, UKC = (200, 55, 45), (40, 130, 80), (60, 120, 190), (60, 80, 160)
-ROUTE = [(-6.3, 36.5), (-14.0, 28.0), (-18.0, 18.0), (-12.0, 7.0), (0.0, 2.5), (8.4, 3.4)]   # Cadiz -> Gulf of Guinea
+ROUTE = [(-6.9, 36.2), (-11.5, 34.8), (-14.5, 31.5), (-17.0, 30.8), (-20.5, 29.6), (-21.8, 24.0), (-21.8, 19.0), (-21.5, 13.5), (-19.0, 8.0), (-14.5, 3.6), (-8.0, 1.2), (-2.0, 0.8), (4.0, 1.0), (8.2, 3.0)]   # Cadiz -> Gulf of Guinea
 
 def flag(fr, x, y, kind, s=1.0):
     w, h = int(70 * s), int(46 * s); im = Image.new("RGBA", (w + 8, h + 8), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -127,7 +127,7 @@ def scene(t):
         path_line(fr, cam, ROUTE, (150, 40, 35), min(1.0, 0.1 + (t - WT("sends")) / 0.9), w=8, dash=True)
     if WT("sends") <= t < WT("Fever") - 0.1:
         lo, la = along(ROUTE, ease((t - WT("sends")) / 1.8)); x, y = scr(cam, lo, la)
-        C.sprite_at(fr, C.spr("icon_galleon"), x, y + 20, 130, shadow=False)
+        C.sprite_at(fr, C.spr("icon_galleon"), x, y + 10, 105, shadow=False)
     # ---- it goes terribly
     if WT("It", 2) - 0.1 <= t < WT("So", 2):
         nm = "es_sailor_wave" if t >= WT("survivors") - 0.1 else "es_sailor_sick"
