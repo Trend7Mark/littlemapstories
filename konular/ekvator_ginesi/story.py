@@ -50,11 +50,11 @@ def along(P, u):
 
 # ------------------------------------------------------------------ camera (lon, lat, span in degrees)
 K = C.K
-GQV = (9.4, 1.9, 6.0); ISL = (7.4, 1.2, 6.5); ANNV = (5.75, -1.6, 1.6); ATL = (-20.0, 8.0, 82.0); IBER = (-6.0, 36.0, 15.0); GULF = (4.0, 10.0, 34.0)
+GQV = (9.4, 1.9, 6.0); ISL = (7.4, 1.2, 6.5); ANNV = (5.75, -1.6, 1.6); ATL = (-20.0, 8.0, 82.0); IBER = (-6.0, 36.0, 15.0); ROUTEV = (-4.0, 15.0, 44.0); GULF = (4.0, 10.0, 34.0)
 C.KEYS[:] = [K(0.0, (9.4, 2.0, 5.6), "lin"), K(WT("This") - 0.2, (9.4, 1.9, 6.2), "lin"), K(WT("This") + 0.5, GQV, "ease"),
     K(WT("But") - 0.1, GQV, "lin"), K(WT("sailors") - 0.2, ISL, "ease"), K(WT("Annobón,") - 0.3, (7.0, 0.8, 6.2), "lin"), K(WT("Annobón,") + 0.4, ANNV, "ease"),
     K(WT("Then,") + 0.4, (5.75, -1.6, 1.5), "lin"), K(WT("1778,") + 0.6, IBER, "ease"), K(WT("South") - 0.1, (-6.0, 36.2, 14.0), "lin"), K(WT("South") + 0.7, ATL, "ease"), K(WT("So") - 0.2, (-20.0, 8.0, 78.0), "lin"),
-    K(WT("So") + 0.5, GULF, "ease"), K(WT("ship.") + 0.2, (2.0, 14.0, 34.0), "lin"), K(WT("It", 2) + 0.4, GQV, "ease"),
+    K(WT("So") + 0.5, GULF, "ease"), K(WT("Deal!") + 0.2, GULF, "lin"), K(WT("sends") + 0.3, ROUTEV, "ease"), K(WT("terribly.") + 0.2, ROUTEV, "lin"), K(WT("Fever") - 0.1, GQV, "ease"),
     K(WT("British") - 0.2, (9.4, 1.9, 5.8), "lin"), K(WT("British") + 0.4, (8.7, 4.0, 2.4), "ease"), K(WT("In", 6) - 0.1, (8.7, 4.0, 2.3), "lin"),
     K(WT("In", 6) + 0.5, (9.6, 2.6, 6.0), "ease"), K(WT("twist?") - 0.2, (9.2, 1.9, 5.8), "lin"), K(WT("twist?") + 0.5, ANNV, "ease"),
     K(WT("today") - 0.1, (5.75, -1.6, 1.5), "lin"), K(WT("today") + 0.6, GQV, "ease"), K(WT("A", 8) + 0.2, (9.2, 1.9, 6.2), "lin"),
@@ -108,8 +108,8 @@ def scene(t):
         if t < WT("South"):   # close-up on Iberia: one face per country, flags beside (not on) the other country
             px_, py_ = scr(cam, -8.25, 39.6); sx_, sy_ = scr(cam, -3.0, 40.1); ex = "angry" if t >= WT("arguing") else "smug"
             C.face(fr, sx_, sy_, 130, ex, t - WT("Spain") + 0.1); C.face(fr, px_, py_, 78, ex, t - WT("Portugal") + 0.1)
-            fx, fy = scr(cam, -11.3, 41.0); flag(fr, int(fx), int(fy), "portugal", 1.0)
-            fx, fy = scr(cam, -4.0, 44.6); flag(fr, int(fx), int(fy), "spain", 1.0)
+            fx, fy = scr(cam, -8.3, 41.4); flag(fr, int(fx), int(fy), "portugal", 1.3)
+            fx, fy = scr(cam, -4.6, 42.3); flag(fr, int(fx), int(fy), "spain", 1.3)
         nm_p = "pt_envoy_offer" if t >= WT("So") else "pt_envoy_smug"
         nm_s = "es_envoy_deal" if t >= WT("Deal!") - 0.1 else "es_envoy_point"
         a = put(fr, nm_p, [W / 2 - 60, 1340], 0, 0, 300, WT("Spain") - 0.1, WT("sends") - 0.1)
@@ -123,17 +123,19 @@ def scene(t):
         if WT("Take") <= t < WT("Spain", 3) + 0.4:
             u = ease((t - WT("Take")) / 1.6); x = 420 + (W - 760) * u; y = 830 - math.sin(math.pi * u) * 60
             C.sprite_at(fr, C.spr("icon_trade_cards"), x, y, 160, shadow=False)
-    if WT("sends") - 0.1 <= t < WT("It", 2) + 0.4:
-        lo, la = along(ROUTE, ease((t - WT("sends") + 0.1) / 1.6)); x, y = scr(cam, lo, la)
+    if WT("sends") <= t < WT("Fever") - 0.1:   # dashed route from Cadiz, then the ship sails along it
+        path_line(fr, cam, ROUTE, (150, 40, 35), min(1.0, 0.1 + (t - WT("sends")) / 0.9), w=8, dash=True)
+    if WT("sends") <= t < WT("Fever") - 0.1:
+        lo, la = along(ROUTE, ease((t - WT("sends")) / 1.8)); x, y = scr(cam, lo, la)
         C.sprite_at(fr, C.spr("icon_galleon"), x, y + 20, 130, shadow=False)
     # ---- it goes terribly
     if WT("It", 2) - 0.1 <= t < WT("So", 2):
         nm = "es_sailor_wave" if t >= WT("survivors") - 0.1 else "es_sailor_sick"
-        p = put(fr, nm, [250, 1340], 0, 0, 310, WT("It", 2) - 0.1, WT("So", 2) + 0.1)
+        p = put(fr, nm, [250, 1340], 0, 0, 310, WT("terribly.") + 0.2, WT("So", 2) + 0.1)
         if WT("Fever") - 0.1 <= t < WT("survivors"): put(fr, "icon_sick", [480, 1050], 0, 0, 170, WT("Fever") - 0.1, WT("survivors") - 0.1, shadow=False)
         if t >= WT("sail") - 0.2:
             u = ease((t - WT("sail") + 0.2) / 1.4); C.sprite_at(fr, C.spr("icon_galleon").transpose(Image.FLIP_LEFT_RIGHT), 420 - 600 * u, 800, 140, shadow=False)
-        x, y = scr(cam, 10.4, 1.7); C.face(fr, x, y, max(80, min(140, pxd * 0.8)), "worried", t - WT("It", 2))
+        x, y = scr(cam, 10.4, 1.7); C.face(fr, x, y, max(80, min(140, pxd * 0.8)), "worried", t - WT("Fever") + 0.2) if t >= WT("Fever") - 0.2 else None
     # ---- decades of nobody; the British move in
     if WT("So", 2) <= t < WT("In", 6):
         x, y = scr(cam, 10.4, 1.7)
@@ -175,7 +177,7 @@ def frame(t):
     if WT("only") <= t < WT("But") - 0.1: sticker(fr, "ONLY ONE IN AFRICA", "y", t - WT("only"), 1)
     if WT("Portuguese") <= t < WT("Annobón,") - 0.1: sticker(fr, "PORTUGAL GOT HERE FIRST", "g", t - WT("Portuguese"), 1)
     if WT("year\",") - 0.2 <= t < WT("Then,") + 0.2: sticker(fr, "ANO BOM = GOOD YEAR", "y", t - WT("year\",") + 0.2, 1)
-    bigtext(fr, "1778", t - WT("1778,") + 0.1, 2.2)
+    bigtext(fr, "1778", t - WT("1778,") + 0.1, WT("Spain") - WT("1778,"))
     if WT("Brazil.") <= t < WT("So") - 0.1: sticker(fr, "PORTUGAL KEEPS BRAZIL", "g", t - WT("Brazil."), 1)
     if WT("islands.", 2) <= t < WT("sends"): sticker(fr, "+ 2 ISLANDS", "y", t - WT("islands.", 2), 1)
     if WT("coast.\"") <= t < WT("sends"): sticker(fr, "+ A PIECE OF COAST", "y", t - WT("coast.\""), 2)
