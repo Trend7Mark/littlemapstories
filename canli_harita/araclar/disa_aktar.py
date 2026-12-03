@@ -1,18 +1,20 @@
 """Export a story for the Remotion version (remotion/): flat map plates, country shapes, camera keys, words, audio.
 
-python araclar/remotion_disa.py konular/surinam
--> remotion/public/<name>/  plates/*.jpg, sprites/*.png, faces/*.png, audio.wav, data.json
+python canli_harita/araclar/disa_aktar.py konular/surinam
+-> canli_harita/remotion/public/<name>/  plates/*.jpg, sprites/*.png, faces/*.png, audio.wav, data.json
 
 The map ground is drawn by the same engine (lms/vecmap.py) as the Python videos, but flat (camera looking straight
-down), at a fixed resolution per plate. Remotion puts each plate on the screen through the tilted camera with a CSS
-matrix3d, so the ground looks the same while everything on top (fills, faces, sprites, text) is drawn by React.
+down), at a fixed resolution per plate. Remotion draws each plate through the tilted camera with WebGL (Ground.tsx),
+so the ground looks the same while everything on top (fills, faces, sprites, text) is drawn by React.
 """
 import os, sys, json, math, shutil, subprocess, importlib.util
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # canli_harita/
+ROOT = os.path.dirname(HERE); sys.path.insert(0, ROOT)                       # the repo (lms/, yuzler/, fonts/)
+RM = os.path.join(HERE, "remotion")
 from PIL import Image
 
 story_dir = os.path.abspath(sys.argv[1]); name = os.path.basename(story_dir)
-OUT = os.path.join(ROOT, "remotion", "public", name); os.makedirs(os.path.join(OUT, "plates"), exist_ok=True)
+OUT = os.path.join(RM, "public", name); os.makedirs(os.path.join(OUT, "plates"), exist_ok=True)
 
 # ---- load the story module (sets up map, words, camera keys)
 sys.argv = sys.argv[:1]
@@ -65,10 +67,10 @@ for sub, src in (("sprites", os.path.join(story_dir, "sprites")), ("faces", os.p
 # windmills: a static base and a blade layer that turns around the hub (sprite, hub x, hub y, blade radius)
 MILLS = {"surinam": [("icon_new_amsterdam", 268, 103, 170)]}.get(name, [])
 for sp, hx, hy, R in MILLS:
-    subprocess.run([sys.executable, os.path.join(ROOT, "araclar", "yeldegirmeni.py"), os.path.join(OUT, "sprites", sp + ".png"),
+    subprocess.run([sys.executable, os.path.join(HERE, "araclar", "yeldegirmeni.py"), os.path.join(OUT, "sprites", sp + ".png"),
                     str(hx), str(hy), str(R), os.path.join(OUT, "sprites")], check=True)
 data["mills"] = {sp: [hx, hy] for sp, hx, hy, R in MILLS}
-fd = os.path.join(ROOT, "remotion", "public", "fonts"); os.makedirs(fd, exist_ok=True)
+fd = os.path.join(RM, "public", "fonts"); os.makedirs(fd, exist_ok=True)
 for f in ("Nunito.ttf", "Caveat.ttf"): shutil.copy(os.path.join(ROOT, "fonts", f), fd)
 data["sizes"] = {f[:-4]: list(Image.open(os.path.join(OUT, sub, f)).size) for sub in ("sprites", "faces") for f in os.listdir(os.path.join(OUT, sub))}
 json.dump(data, open(os.path.join(OUT, "data.json"), "w"))

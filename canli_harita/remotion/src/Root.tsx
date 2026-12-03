@@ -18,6 +18,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      <Composition
+        id="SurinamKapak"
+        component={Surinam}
+        defaultProps={{ alive: true, kapak: true }}
+        durationInFrames={SURINAM_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
     </Folder>
   );
 };

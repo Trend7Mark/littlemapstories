@@ -358,7 +358,7 @@ const overlays = (f: Frame) => {
   f.caption();
 };
 
-const MapFrame: React.FC<{ alive: boolean }> = ({ alive }) => {
+const MapFrame: React.FC<{ alive: boolean; kapak: boolean }> = ({ alive, kapak }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -366,7 +366,7 @@ const MapFrame: React.FC<{ alive: boolean }> = ({ alive }) => {
   const cam = cams[0];
   const f = new Frame(D, cam, t, "surinam", alive);
   scene(f);
-  overlays(f);
+  if (!kapak) overlays(f);
   return (
     <AbsoluteFill style={{ backgroundColor: "rgb(92,138,150)", overflow: "hidden" }}>
       <Ground data={D} cams={cams} time={t} sea={alive ? 1 : 0} />
@@ -378,10 +378,11 @@ const MapFrame: React.FC<{ alive: boolean }> = ({ alive }) => {
 };
 
 /** alive: the "living map" version (moving sea, cloud shadows, lifted countries, squash and sway, ...) */
-export const Surinam: React.FC<{ alive?: boolean }> = ({ alive = false }) => {
+/** kapak: the picture alone (no captions, stickers or big texts), as a background for covers */
+export const Surinam: React.FC<{ alive?: boolean; kapak?: boolean }> = ({ alive = false, kapak = false }) => {
   return (
     <AbsoluteFill>
-      <MapFrame alive={alive} />
+      <MapFrame alive={alive} kapak={kapak} />
       <Audio src={staticFile("surinam/audio.wav")} />
     </AbsoluteFill>
   );

@@ -1,5 +1,5 @@
 """Split a windmill sprite into a static base and a blade layer that can turn around the hub.
-python araclar/yeldegirmeni.py sprite.png hub_x hub_y radius out_dir
+python canli_harita/araclar/yeldegirmeni.py sprite.png hub_x hub_y radius out_dir
 -> <name>_base.png (blades removed, the tower behind them filled in) and <name>_blades.png (same size, blades only)"""
 import sys, os
 import numpy as np

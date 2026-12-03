@@ -5,6 +5,10 @@ description: Make a vertical (1080x1920) history-on-a-map Short/Reel for the "Li
 
 # Little Map Stories: house map style
 
+> **Render: canlı harita.** Since Suriname every video is rendered as the living-map version in Remotion
+> (`canli_harita/SKILL.md`). This file still covers the story, characters, voice, subtitles and upload texts, and the
+> plain Python render when the user asks for it.
+
 The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık bu tarzda ilerleyelim"). **Every new video uses it.**
 - Talk to the user in **Turkish**. Scripts, on-screen text and prompts are in **English**.
 - Reference stories:
