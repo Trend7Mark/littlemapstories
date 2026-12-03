@@ -31,6 +31,7 @@ Formül: bir halk ya da dil **beklenmedik bir yerde**. Haritada bir göç, sürg
 | 16 ⭐ | Why Is the Ukulele Portuguese? | Hawaii'nin simgesi olan çalgı Madeira'dan geldi. | Madeira → Hawaii, 1879 |
 | 17 | Why Did Russia Have a Fort in California? | San Francisco'nun kuzeyinde bir Rus kalesi vardı. | Sibirya → Alaska → Fort Ross |
 | 18 | Why Does Quebec Speak French? | Kuzey Amerika'nın ortasında Fransızca bir eyalet. | Yeni Fransa → 1763 → bugünkü Quebec |
+| 51 ⏳ | Why Does Suriname Speak Dutch? | Güney Amerika'da Felemenkçe konuşan tek ülke; Hollanda New York'u kaybetti, Surinam'ı tuttu. | 1664 New Amsterdam → 1667 Surinam → Breda |
 
 ## Afrika (19-26)
 | # | Başlık önerisi | Kanca | Harita |
