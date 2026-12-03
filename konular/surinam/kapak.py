@@ -32,6 +32,33 @@ C.sprite_at(fr, C.spr("icon_skyscrapers"), 260, 820, 280, shadow=False)
 KP.arrow(fr, 360, 860, x - 80, y - 50, w=24)
 KP.big(fr, "NEW YORK...", W, 300, 120); KP.pill(fr, "FOR THIS?!", W, 460, C.RED, 96, rot=-3)
 made.append(KP.save(fr, os.path.join(OUT, "S3_new_york_for_this")))
+
+# S4: New York... or this? (one character between the two prizes)
+fr, cam = clean(-56.0, 2.0, 14.0); langs(fr, cam, 0.45); C.fill(fr, cam, T.SR, T.NLC, 0.8)
+C.sprite_at(fr, C.spr("icon_skyscrapers"), 250, 1000, 380, shadow=False)
+C.sprite_at(fr, C.spr("icon_rainforest"), 830, 1000, 380, shadow=False)
+KP.big(fr, "VS", W, 820, 110, C.YEL)
+KP.spr(fr, "nl_merchant_shocked", W, 1560, 560)
+KP.big(fr, "NEW YORK...", W, 300, 120); KP.pill(fr, "OR THIS?!", W, 460, C.RED, 100, rot=-3)
+made.append(KP.save(fr, os.path.join(OUT, "S4_ny_or_this")))
+
+# S5: bye New York, hello Suriname (one face)
+fr, cam = clean(-60.0, 10.0, 30.0); langs(fr, cam, 0.45); C.fill(fr, cam, T.SR, T.NLC, 0.9)
+sx, sy = C.scr(cam, *T.SR_C)
+C.sprite_at(fr, C.spr("icon_skyscrapers"), 290, 900, 320, shadow=False); C.red_x(fr, 290, 760, 1.0, 150)
+KP.arrow(fr, 420, 940, sx - 90, sy - 90, w=26)
+C.face(fr, sx, sy, 170, "laugh")
+KP.big(fr, "BYE NEW YORK...", W, 300, 104); KP.pill(fr, "HALLO SURINAME!", W, 460, C.RED, 88, rot=-3)
+made.append(KP.save(fr, os.path.join(OUT, "S5_bye_new_york")))
+
+# S6: sugar beats New York (one happy Dutchman)
+fr, cam = clean(-56.0, 2.0, 14.0); langs(fr, cam, 0.45); C.fill(fr, cam, T.SR, T.NLC, 0.8)
+KP.spr(fr, "nl_envoy_thumbs", 380, 1500, 620)
+C.sprite_at(fr, C.spr("icon_sugar"), 800, 1180, 360, shadow=False)
+KP.burst(fr, 760, 760, "SUGAR!", 84, rot=6)
+KP.big(fr, "WHO NEEDS", W, 290, 116); KP.pill(fr, "NEW YORK?!", W, 450, C.RED, 104, rot=-3)
+made.append(KP.save(fr, os.path.join(OUT, "S6_who_needs_ny")))
+made = made[3:]
 print(KP.compare_sheet(made, os.path.join(OUT, "kapak_secenekleri.jpg")))
 
 if _args[:1] == ["ilk-kare"]:
