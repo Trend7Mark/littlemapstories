@@ -84,6 +84,12 @@ export class Frame {
   /** country colour. alive: o.from + o.u spread it like paint from a point (u 0..1); o.lift (0..1) raises it off the map */
   fill(rings: number[][][], col: number[], a: number, o: FillOpts = {}) {
     if (a <= 0.01) return;
+    if (this.alive) {
+      // livelier colour: fuller and more saturated
+      a = Math.min(0.86, a * 1.18);
+      const g = (col[0] + col[1] + col[2]) / 3;
+      col = col.map((c) => Math.round(Math.max(0, Math.min(255, g + (c - g) * 1.3))));
+    }
     const u = o.from ? (o.u ?? 1) : 1;
     if (u <= 0) return;
     const lift = this.alive ? cl(o.lift ?? 0) : 0;

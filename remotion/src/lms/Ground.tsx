@@ -31,8 +31,34 @@ void main() {
     float l = log2(70.0 / pxu); float k = floor(l); float f = l - k;   // waves about 70 px long on screen
     float w = mix(wave(mp, exp2(k)), wave(mp, exp2(k + 1.0)), f);
     float w2 = mix(wave(mp * 1.7 + 3.1, exp2(k)), wave(mp * 1.7 + 3.1, exp2(k + 1.0)), f);
-    c.rgb *= 1.0 + sea * isSea * 0.05 * w;
-    c.rgb += sea * isSea * 0.10 * pow(clamp(0.5 + 0.5 * w * w2, 0.0, 1.0), 14.0);
+    float swell = mix(wave(mp * 0.31 + 7.0, exp2(k)), wave(mp * 0.31 + 7.0, exp2(k + 1.0)), f);
+    // body of the water: rolling light and dark
+    c.rgb *= 1.0 + sea * isSea * (0.09 * w + 0.05 * swell);
+    // wave crests: thin pale ridges that travel
+    float crest = smoothstep(0.62, 0.80, 0.5 + 0.5 * w) * (1.0 - smoothstep(0.80, 0.95, 0.5 + 0.5 * w));
+    c.rgb = mix(c.rgb, vec3(0.86, 0.95, 0.97), sea * isSea * 0.22 * crest * (0.55 + 0.45 * w2));
+    // sun glints
+    c.rgb += sea * isSea * 0.35 * pow(clamp(0.5 + 0.5 * w * w2, 0.0, 1.0), 16.0);
+    // coast foam: white that laps in and out along the shore
+    vec2 px1 = vec2(1.0 / (pxu * rect.z), 1.0 / (pxu * rect.w));   // one screen pixel in texture units
+    float lap = 0.5 + 0.5 * sin(1.9 * time + 0.9 * swell * 3.0);
+    float r = 5.0 + 9.0 * lap;
+    float land = 0.0;
+    for (int i = 0; i < 8; i++) {
+      float a = 0.7854 * float(i);
+      vec4 q = texture(tex, vtc + vec2(cos(a), sin(a)) * r * px1);
+      land = max(land, 1.0 - smoothstep(0.02, 0.10, q.b - q.r));
+    }
+    c.rgb = mix(c.rgb, vec3(0.97, 0.98, 0.96), sea * isSea * land * (0.35 + 0.3 * (1.0 - lap)));
+  }
+  if (sea > 0.0) {
+    // livelier grade: richer colour, a little more contrast; the sea deeper and bluer, the land warmer
+    float isW = smoothstep(0.02, 0.10, c.b - c.r);
+    float g = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+    c.rgb = mix(vec3(g), c.rgb, 1.0 + 0.45 * sea);
+    c.rgb = (c.rgb - 0.5) * (1.0 + 0.10 * sea) + 0.5;
+    c.rgb *= mix(vec3(1.04, 1.01, 0.92), vec3(0.90, 1.00, 1.10), isW * sea);
+    c.rgb = clamp(c.rgb, 0.0, 1.0);
   }
   o = vec4(c.rgb, alpha * m);
 }`;
@@ -60,7 +86,7 @@ void main() {
   vec2 d = vtc - vec2(0.5, 0.47);
   float v = smoothstep(0.32, 0.95, length(d * vec2(1.0, 0.75)));
   vec3 col = vec3(1.0) - dark * vec3(0.80, 0.72, 0.50);   // cool blue-grey shadow
-  col *= 1.0 - vignette * 0.30 * v * vec3(0.75, 0.85, 1.0);   // warm (blue goes first) vignette
+  col *= 1.0 - vignette * 0.20 * v * vec3(0.75, 0.85, 1.0);   // warm (blue goes first) vignette
   col *= 1.0 - grain * 0.035 * hash(px + frame * 17.0);
   o = vec4(col, 1.0);
 }`;
