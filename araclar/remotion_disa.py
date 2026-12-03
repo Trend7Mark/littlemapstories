@@ -1,0 +1,71 @@
+"""Export a story for the Remotion version (remotion/): flat map plates, country shapes, camera keys, words, audio.
+
+python araclar/remotion_disa.py konular/surinam
+-> remotion/public/<name>/  plates/*.jpg, sprites/*.png, faces/*.png, audio.wav, data.json
+
+The map ground is drawn by the same engine (lms/vecmap.py) as the Python videos, but flat (camera looking straight
+down), at a fixed resolution per plate. Remotion puts each plate on the screen through the tilted camera with a CSS
+matrix3d, so the ground looks the same while everything on top (fills, faces, sprites, text) is drawn by React.
+"""
+import os, sys, json, math, shutil, subprocess, importlib.util
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
+from PIL import Image
+
+story_dir = os.path.abspath(sys.argv[1]); name = os.path.basename(story_dir)
+OUT = os.path.join(ROOT, "remotion", "public", name); os.makedirs(os.path.join(OUT, "plates"), exist_ok=True)
+
+# ---- load the story module (sets up map, words, camera keys)
+sys.argv = sys.argv[:1]
+spec = importlib.util.spec_from_file_location("story", os.path.join(story_dir, "story.py")); T = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(T)
+import lms.core as C
+
+PLATES = {   # name: (lon0, lon1, lat_top, lat_bot, px per degree)
+    "surinam": [("world", -92.0, 25.0, 64.0, -36.0, 28), ("guiana", -73.0, -43.0, 17.0, -13.0, 125),
+                ("europe", -12.0, 16.0, 60.0, 42.0, 110), ("nyc", -81.0, -65.0, 47.0, 33.0, 160)],
+}[name]
+
+def plate(pname, lon0, lon1, lat_top, lat_bot, ppd):
+    K = C.MAP["K"]; s = ppd / K                       # screen px per uv unit
+    u0, u1 = (lon0 - C.MAP["LON0"]) * K, (lon1 - C.MAP["LON0"]) * K
+    v0, v1 = (C.MAP["MTOP"] - C.mercs(lat_top)) * K, (C.MAP["MTOP"] - C.mercs(lat_bot)) * K
+    Wp, Hp = int(round((u1 - u0) * s)), int(round((v1 - v0) * s))
+    keep = (C.W, C.H, C.F, C.TILT)
+    C.W, C.H, C.TILT = Wp, Hp, 0.0; C.F = (Hp / 2) / math.tan(C.FOV / 2)
+    cu, cv = (u0 + u1) / 2, (v0 + v1) / 2
+    lon_c = cu / K + C.MAP["LON0"]; my = C.MAP["MTOP"] - cv / K; lat_c = math.degrees(2 * math.atan(math.exp(math.radians(my))) - math.pi / 2)
+    cam = C.Cam(lon_c, lat_c, (u1 - u0) / K)
+    cam.tv = cv; cam.C[1] = cv                          # centre exactly on the plate (Cam adds nothing when TILT = 0)
+    im = C.V.ground(cam)
+    C.W, C.H, C.F, C.TILT = keep
+    p = os.path.join(OUT, "plates", pname + ".jpg"); im.convert("RGB").save(p, quality=90)
+    print(pname, Wp, Hp, flush=True)
+    return dict(name=pname, src=f"{name}/plates/{pname}.jpg", u0=u0, v0=v0, s=s, w=Wp, h=Hp)
+
+plates = [plate(*p) for p in PLATES]
+
+# ---- country shapes for the colour overlays (lon/lat, simplified)
+def rings(g, tol=0.01, min_area=0.002):
+    g = g.simplify(tol, preserve_topology=True); out = []
+    for p in getattr(g, "geoms", [g]):
+        if p.geom_type == "Polygon" and p.area > min_area: out.append([[round(x, 3), round(y, 3)] for x, y in p.exterior.coords])
+    return out
+geoms = {k: rings(getattr(T, k)) for k in ("SR", "GY", "GF", "VE", "BR", "NL", "UK")}
+
+data = dict(
+    W=C.W, H=C.H, fps=C.FPS, total=T.TOTAL, tilt=C.TILT, fov=C.FOV,
+    map=dict(K=C.MAP["K"], LON0=C.MAP["LON0"], MTOP=C.MAP["MTOP"]),
+    keys=[list(k) for k in C.KEYS], words=[list(w) for w in T.S.words], plates=plates, geoms=geoms)
+
+# ---- sprites, faces, fonts, audio (the finished mix of the Python version: voice + music + sfx, -14 LUFS)
+for sub, src in (("sprites", os.path.join(story_dir, "sprites")), ("faces", os.path.join(ROOT, "yuzler"))):
+    os.makedirs(os.path.join(OUT, sub), exist_ok=True)
+    for f in os.listdir(src):
+        if f.endswith(".png"): shutil.copy(os.path.join(src, f), os.path.join(OUT, sub, f))
+fd = os.path.join(ROOT, "remotion", "public", "fonts"); os.makedirs(fd, exist_ok=True)
+for f in ("Nunito.ttf", "Caveat.ttf"): shutil.copy(os.path.join(ROOT, "fonts", f), fd)
+data["sizes"] = {f[:-4]: list(Image.open(os.path.join(OUT, sub, f)).size) for sub in ("sprites", "faces") for f in os.listdir(os.path.join(OUT, sub))}
+json.dump(data, open(os.path.join(OUT, "data.json"), "w"))
+mp4 = os.path.join(story_dir, "out", name + ".mp4")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-vn", "-c:a", "pcm_s16le", os.path.join(OUT, "audio.wav")], check=True)
+print("->", OUT)
