@@ -1,0 +1,120 @@
+SURINAM SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar
+- Video: out/surinam_kapakli.mp4 (dikey, 1:29; ilk kare secilen kapak)
+- Kapak: out/kapak/<secim>_1080x1920.png (YouTube ve Reels), <secim>_grid_3x4.png (Instagram izgarasi)
+- Altyazilar: out/altyazi/surinam_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt (sese gore zamanli)
+
+YOUTUBE'DA DILLER (yukledikten sonra, YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde:
+   - "Altyazilar" sutunu > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi.
+   - "Baslik ve aciklama" sutunu > Ekle > asagidaki baslik ve aciklamayi yapistir > Yayinla.
+4. Ingilizce icin de surinam_en.srt yukle.
+
+INSTAGRAM: Uygulamadan yukle; Gelismis ayarlar > "Otomatik olusturulan altyazilari goster" acik olsun.
+
+SES: ElevenLabs (Starter, ticari kullanim), ses: Alex Wright.
+
+
+=====================================================================
+ENGLISH (ana dil)
+=====================================================================
+Title: Why Does Suriname Speak Dutch? 🇸🇷
+(alternatif iddia basligi: The Dutch Traded New York for This Country 🇸🇷)
+
+Description:
+The only country in South America where Dutch is the official language... and it's all because of New York. 🗺️
+
+In 1664 English warships took the small Dutch town of New Amsterdam without a fight and renamed it New York. In 1667 a Dutch fleet answered by capturing England's sugar colony of Suriname. At the peace of Breda the same year, each side simply kept what it had taken: England kept New York, the Dutch kept Suriname. The Dutch even retook New York in 1673, then handed it back in 1674. Suriname stayed Dutch for about three hundred years. Its plantations were built on the forced labour of enslaved Africans, and later workers came from India and Java. Since independence in 1975, Dutch has remained the official language, next to Sranan Tongo, Sarnami Hindustani, Javanese and more.
+
+Follow for more history, explained on a map.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#history #geography #maps #suriname #newyork #dutch #languages #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: ¿Por qué Surinam habla neerlandés? 🇸🇷
+
+Descripcion:
+El único país de Sudamérica donde el neerlandés es idioma oficial... y todo por culpa de Nueva York. 🗺️
+
+En 1664 barcos ingleses tomaron sin pelear el pueblito neerlandés de Nueva Ámsterdam y lo llamaron Nueva York. En 1667 una flota neerlandesa respondió capturando la colonia azucarera inglesa de Surinam. En la paz de Breda, ese mismo año, cada uno se quedó con lo que había tomado: Inglaterra con Nueva York, los Países Bajos con Surinam. En 1673 los neerlandeses incluso recuperaron Nueva York, y la devolvieron en 1674. Surinam fue neerlandés unos trescientos años. Sus plantaciones se levantaron con el trabajo forzado de africanos esclavizados, y más tarde llegaron trabajadores de la India y de Java. Desde la independencia en 1975, el neerlandés sigue siendo el idioma oficial, junto al sranan tongo, el sarnami, el javanés y otros.
+
+Síguenos para más historia explicada en un mapa.
+
+#historia #geografia #mapas #surinam #nuevayork #idiomas #shorts
+
+
+=====================================================================
+PORTUGUÊS (Brasil)
+=====================================================================
+Titulo: Por que o Suriname fala holandês? 🇸🇷
+
+Descricao:
+O único país da América do Sul onde o holandês é língua oficial... e tudo por causa de Nova York. 🗺️
+
+Em 1664, navios ingleses tomaram sem luta a cidadezinha holandesa de Nova Amsterdã e a chamaram de Nova York. Em 1667, uma frota holandesa respondeu tomando a colônia inglesa de açúcar do Suriname. Na paz de Breda, no mesmo ano, cada lado ficou com o que tinha tomado: a Inglaterra com Nova York, a Holanda com o Suriname. Em 1673 os holandeses até retomaram Nova York, e a devolveram em 1674. O Suriname foi holandês por cerca de trezentos anos. Suas plantações foram erguidas com o trabalho forçado de africanos escravizados, e depois chegaram trabalhadores da Índia e de Java. Desde a independência, em 1975, o holandês continua sendo a língua oficial, ao lado do sranan tongo, do sarnami, do javanês e outras.
+
+Siga para mais história explicada no mapa.
+
+#historia #geografia #mapas #suriname #novayork #idiomas #shorts
+
+
+=====================================================================
+FRANÇAIS
+=====================================================================
+Titre : Pourquoi le Suriname parle-t-il néerlandais ? 🇸🇷
+
+Description :
+Le seul pays d'Amérique du Sud où le néerlandais est langue officielle... et tout ça à cause de New York. 🗺️
+
+En 1664, des navires anglais prennent sans combat la petite ville néerlandaise de La Nouvelle-Amsterdam et la rebaptisent New York. En 1667, une flotte néerlandaise riposte en s'emparant de la colonie sucrière anglaise du Suriname. À la paix de Breda, la même année, chacun garde ce qu'il a pris : l'Angleterre garde New York, les Pays-Bas gardent le Suriname. En 1673, les Néerlandais reprennent même New York, avant de la rendre en 1674. Le Suriname reste néerlandais environ trois cents ans. Ses plantations reposent sur le travail forcé d'Africains réduits en esclavage, puis arrivent des travailleurs d'Inde et de Java. Depuis l'indépendance en 1975, le néerlandais reste la langue officielle, aux côtés du sranan tongo, du sarnami, du javanais et d'autres.
+
+Abonnez-vous pour plus d'histoire racontée sur une carte.
+
+#histoire #geographie #cartes #suriname #newyork #langues #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Warum spricht Suriname Niederländisch? 🇸🇷
+
+Beschreibung:
+Das einzige Land Südamerikas mit Niederländisch als Amtssprache... und schuld daran ist New York. 🗺️
+
+1664 nahmen englische Kriegsschiffe das niederländische Städtchen Neu-Amsterdam kampflos ein und tauften es New York. 1667 antwortete eine niederländische Flotte und eroberte Englands Zuckerkolonie Suriname. Beim Frieden von Breda im selben Jahr behielt jede Seite, was sie erobert hatte: England New York, die Niederlande Suriname. 1673 holten sich die Niederländer New York sogar zurück und gaben es 1674 wieder ab. Suriname blieb rund dreihundert Jahre niederländisch. Seine Plantagen beruhten auf der Zwangsarbeit versklavter Afrikaner, später kamen Arbeiter aus Indien und Java. Seit der Unabhängigkeit 1975 ist Niederländisch weiterhin Amtssprache, neben Sranan Tongo, Sarnami, Javanisch und weiteren Sprachen.
+
+Folge uns für mehr Geschichte, erklärt auf einer Karte.
+
+#geschichte #geografie #karten #suriname #newyork #sprachen #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+suriname, why does suriname speak dutch, dutch in south america, new amsterdam, new york history, treaty of breda 1667, dutch empire, map history, history explained, animated history, history shorts, geography facts, little map stories
+
+AYARLAR
+- Kitle: Cocuklar icin yapilmamis
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Dutch... in South America?! 🇸🇷🗺️
+1664: England takes New Amsterdam and calls it New York - 1667: the Dutch grab Suriname - peace of Breda: everybody keeps what they grabbed - 1975: independence, and Dutch stays.
+Follow @littlemapstories for more history on a map!
+#history #geography #maps #suriname #newyork #reels #didyouknow #mapfacts
+
+SABIT YORUM
+Would you rather have New York or the rainforest? 🗺️ Tell us which "bad trade" we should map next! 👇
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
