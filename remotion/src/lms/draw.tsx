@@ -90,10 +90,6 @@ export class Frame {
     const Qs = rings.map((R) => this.pts(R));
     const d = Qs.map((Q) => "M" + Q.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join("L") + "Z").join("");
     const all = Qs.flat();
-    const xs = all.map((q) => q[0]);
-    const ys = all.map((q) => q[1]);
-    const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-    const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
     const id = `f${this.els.length}`;
     let clip: React.ReactNode = null;
     if (u < 1) {
@@ -112,30 +108,33 @@ export class Frame {
         </clipPath>
       );
     }
+    // lift: the colour stays exactly on the map's borders (moving it breaks the registration with the ground);
+    // the country reads as raised by a soft shadow that falls only OUTSIDE it, a deeper colour and a heavy outline
     const k = lift;
     this.svg(
       <>
         <defs>
           {clip}
           {k > 0.01 && (
-            <filter id={id + "b"} x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation={7 * k} />
-            </filter>
+            <>
+              <filter id={id + "b"} x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation={6 * k} />
+              </filter>
+              <mask id={id + "m"} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
+                <rect x={0} y={0} width={W} height={H} fill="white" />
+                <path d={d} fill="black" />
+              </mask>
+            </>
           )}
         </defs>
         <g clipPath={clip ? `url(#${id}c)` : undefined}>
           {k > 0.01 && (
-            <path d={d} fill="rgb(28,22,44)" fillOpacity={0.4 * k} transform={`translate(${9 * k},${16 * k})`} filter={`url(#${id}b)`} />
+            <g mask={`url(#${id}m)`}>
+              <path d={d} fill="rgb(28,22,44)" fillOpacity={0.45 * k} transform={`translate(${5 * k},${10 * k})`} filter={`url(#${id}b)`} />
+            </g>
           )}
-          <path
-            d={d}
-            fill={rgb(col)}
-            fillOpacity={a + (0.92 - a) * 0.6 * k}
-            stroke={k > 0.01 ? INK : "none"}
-            strokeWidth={4.5 * k}
-            strokeLinejoin="round"
-            transform={k > 0.01 ? `translate(${cx},${cy - 11 * k}) scale(${1 + 0.035 * k}) translate(${-cx},${-cy})` : undefined}
-          />
+          <path d={d} fill={rgb(col)} fillOpacity={a + (0.9 - a) * 0.55 * k} />
+          {k > 0.01 && <path d={d} fill="none" stroke={INK} strokeWidth={4.5 * k} strokeLinejoin="round" strokeOpacity={0.85} />}
         </g>
       </>,
     );
