@@ -21,7 +21,7 @@ spec.loader.exec_module(T)
 import lms.core as C
 
 PLATES = {   # name: (lon0, lon1, lat_top, lat_bot, px per degree)
-    "surinam": [("world", -92.0, 25.0, 64.0, -36.0, 28), ("guiana", -73.0, -43.0, 17.0, -13.0, 125),
+    "surinam": [("world", -112.0, 42.0, 78.0, -58.0, 24), ("guiana", -73.0, -43.0, 17.0, -13.0, 125),
                 ("europe", -12.0, 16.0, 60.0, 42.0, 110), ("nyc", -81.0, -65.0, 47.0, 33.0, 160)],
 }[name]
 
