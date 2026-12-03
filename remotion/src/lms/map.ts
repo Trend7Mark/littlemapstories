@@ -166,9 +166,12 @@ export const blurCams = (data: StoryData, t: number, live: Live = {}): Cam[] => 
   const dt = 0.5 / data.fps;
   const prev = camera(data, t - dt, live);
   const move = Math.hypot(cam.C[0] - prev.C[0], cam.C[1] - prev.C[1]) * cam.s + Math.abs(Math.log(cam.s / prev.s)) * 900;
-  if (move < 3) return [cam];
-  const n = Math.min(8, 1 + Math.ceil(move / 4));
-  return Array.from({ length: n }, (_, i) => (i === 0 ? cam : camera(data, t - (dt * i) / (n - 1), live)));
+  if (move < 2) return [cam];
+  // the streak is at most 18 px long and always made of 10 samples (under 2 px apart), so it reads as one smooth
+  // blur, never as stepped copies, and it grows and shrinks continuously from frame to frame
+  const span = dt * Math.min(1, 18 / move) * Math.min(1, (move - 2) / 4);
+  const n = 10;
+  return Array.from({ length: n }, (_, i) => (i === 0 ? cam : camera(data, t - (span * i) / (n - 1), live)));
 };
 
 /** time of the n-th occurrence of a word (case and punctuation ignored), like S.WT in Python */
