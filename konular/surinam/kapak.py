@@ -6,6 +6,7 @@ sys.argv, _args = sys.argv[:1], sys.argv[1:]
 import story as T
 import lms.core as C, lms.kapak as KP
 W = C.W / 2
+KEYS0 = list(C.KEYS)
 OUT = os.path.join(T.S.out, "kapak"); os.makedirs(OUT, exist_ok=True)
 def clean(lon, lat, span):
     C.hold(lon, lat, span); fr = C.base(0); return fr, C.NOW["cam"]
@@ -95,6 +96,32 @@ KP.burst(fr, 790, 760, "HALLO!", 104, rot=8)
 KP.big(fr, "WHY DUTCH?!", W, 330, 128)
 made.append(KP.save(fr, os.path.join(OUT, "T3_why_dutch")))
 made = made[T0:]
+
+# --- U: real frames from the video as the background, loud text on top ---
+U0 = len(made)
+def vid(t):
+    C.KEYS[:] = KEYS0; return T.scene(t)
+
+# U1: the neighbours all say hola/bonjour, Suriname is the odd one out
+fr = vid(11.5)
+KP.big(fr, "EVERYONE: HOLA", W, 300, 112); KP.pill(fr, "SURINAME: HALLO?!", W, 460, C.RED, 84, rot=-3)
+made.append(KP.save(fr, os.path.join(OUT, "U1_neighbours")))
+
+# U2: the Dutch fleet arrives, Suriname is shocked
+fr = vid(38.0)
+KP.big(fr, "THEY TRADED", W, 300, 124); KP.pill(fr, "NEW YORK FOR THIS?!", W, 460, C.RED, 80, rot=-3)
+made.append(KP.save(fr, os.path.join(OUT, "U2_traded_ny")))
+
+# U3: New York vs sugar on the Atlantic
+fr = vid(52.0)
+KP.big(fr, "NEW YORK...", W, 300, 124); KP.pill(fr, "OR SUGAR?!", W, 460, C.RED, 100, rot=-3)
+made.append(KP.save(fr, os.path.join(OUT, "U3_ny_or_sugar")))
+
+# U4: the ending, skyscrapers vs smug Suriname
+fr = vid(80.0)
+KP.big(fr, "BAD TRADE?", W, 300, 140); KP.pill(fr, "NOT SO FAST...", W, 470, C.RED, 90, rot=-3)
+made.append(KP.save(fr, os.path.join(OUT, "U4_bad_trade")))
+made = made[U0:]
 
 print(KP.compare_sheet(made, os.path.join(OUT, "kapak_secenekleri.jpg")))
 
