@@ -16,6 +16,8 @@ export type StoryData = {
   plates: Plate[];
   geoms: Record<string, number[][][]>;
   sizes: Record<string, [number, number]>;
+  /** windmill sprites split into <name>_base and <name>_blades: hub point in sprite pixels */
+  mills?: Record<string, [number, number]>;
 };
 
 export const W = 1080;
@@ -88,6 +90,22 @@ export class Cam {
   get pxd() {
     return this.s * this.data.map.K;
   }
+  /** inverse homography, column-major mat3 for GLSL: (x, y, 1) -> (u, v, 1) * k */
+  inverse(): number[] {
+    const [a, b, c] = this.rows(); // rows: x*w, y*w, w
+    const m = [a, b, c];
+    const det =
+      m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) -
+      m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) +
+      m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+    const inv = [
+      [(m[1][1] * m[2][2] - m[1][2] * m[2][1]) / det, (m[0][2] * m[2][1] - m[0][1] * m[2][2]) / det, (m[0][1] * m[1][2] - m[0][2] * m[1][1]) / det],
+      [(m[1][2] * m[2][0] - m[1][0] * m[2][2]) / det, (m[0][0] * m[2][2] - m[0][2] * m[2][0]) / det, (m[0][2] * m[1][0] - m[0][0] * m[1][2]) / det],
+      [(m[1][0] * m[2][1] - m[1][1] * m[2][0]) / det, (m[0][1] * m[2][0] - m[0][0] * m[2][1]) / det, (m[0][0] * m[1][1] - m[0][1] * m[1][0]) / det],
+    ];
+    // column-major
+    return [inv[0][0], inv[1][0], inv[2][0], inv[0][1], inv[1][1], inv[2][1], inv[0][2], inv[1][2], inv[2][2]];
+  }
   /** rows of the uv -> screen homography: [x*w, y*w, w] = rows . (u, v, 1) */
   rows(): number[][] {
     const { C, f, r, u, F } = this;
@@ -100,7 +118,9 @@ export class Cam {
 }
 
 /** camera at time t from the story's keys (same interpolation as lms/core.py camera()) */
-export const camera = (data: StoryData, t: number): Cam => {
+export type Live = { breathe?: number; punches?: number[] };
+/** camera at time t; live: a slow "breathing" drift and short zoom punches on chosen words */
+export const camera = (data: StoryData, t: number, live: Live = {}): Cam => {
   const KS = data.keys;
   let a = KS[KS.length - 1];
   let b = a;
@@ -123,7 +143,32 @@ export const camera = (data: StoryData, t: number): Cam => {
     const dist = Math.hypot(B[0] - A[0], B[1] - A[1]);
     ls += Math.sin(Math.PI * uu) * Math.min(1, Math.log(Math.max(1, dist / 18)) * 0.8);
   }
-  return new Cam(data, lon, imercs(my), Math.exp(ls));
+  let span = Math.exp(ls);
+  let lo = lon;
+  let la = imercs(my);
+  const br = live.breathe ?? 0;
+  if (br) {
+    const P = 2 * Math.PI;
+    span *= 1 + 0.012 * br * Math.sin((P * t) / 5.3);
+    lo += span * 0.004 * br * Math.sin((P * t) / 7.1 + 1.3);
+    la += span * 0.003 * br * Math.sin((P * t) / 6.3 + 0.4);
+  }
+  for (const p of live.punches ?? []) {
+    const u = (t - p) / 0.45;
+    if (u > 0 && u < 1) span *= 1 - 0.07 * Math.sin(Math.PI * Math.min(1, u * 2.2)) * (1 - u) ** 0.5;
+  }
+  return new Cam(data, lo, la, span);
+};
+
+/** the cameras a motion-blurred frame averages: [cam] when the picture barely moves, otherwise samples over half a frame */
+export const blurCams = (data: StoryData, t: number, live: Live = {}): Cam[] => {
+  const cam = camera(data, t, live);
+  const dt = 0.5 / data.fps;
+  const prev = camera(data, t - dt, live);
+  const move = Math.hypot(cam.C[0] - prev.C[0], cam.C[1] - prev.C[1]) * cam.s + Math.abs(Math.log(cam.s / prev.s)) * 900;
+  if (move < 3) return [cam];
+  const n = Math.min(8, 1 + Math.ceil(move / 4));
+  return Array.from({ length: n }, (_, i) => (i === 0 ? cam : camera(data, t - (dt * i) / (n - 1), live)));
 };
 
 /** time of the n-th occurrence of a word (case and punctuation ignored), like S.WT in Python */

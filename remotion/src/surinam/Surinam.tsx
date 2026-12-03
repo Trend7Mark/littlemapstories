@@ -3,9 +3,9 @@ import React from "react";
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
 import raw from "../../public/surinam/data.json";
-import { StoryData, along, camera, ease, makeWT } from "../lms/map";
+import { Live, StoryData, along, blurCams, ease, makeWT } from "../lms/map";
 import { Frame, YEL } from "../lms/draw";
-import { Ground } from "../lms/Ground";
+import { Atmos, Ground } from "../lms/Ground";
 
 const D = raw as unknown as StoryData;
 const WT = makeWT(D);
@@ -32,6 +32,24 @@ const EN_ROUTE = [[-14.0, 47.0], [-15.0, 47.0], [-35.0, 44.0], [-55.0, 42.0], [-
 const NL_ROUTE = [[3.3, 51.7], [1.7, 51.1], [0.3, 50.45], [-1.2, 50.15], [-3.0, 49.95], [-6.0, 49.0], [-12.0, 44.0], [-20.0, 30.0], [-28.0, 18.0], [-40.0, 12.0], [-48.5, 11.8]];
 const INDIA = [[14.5, -4.0], [-10.0, -2.0], [-36.0, 9.0], [-46.0, 12.5]];
 const JAVA = [[14.5, -9.0], [-12.0, -6.0], [-36.0, 0.5], [-45.0, 2.0]];
+// ---- the living extras: when a country lifts off the map, where the camera punches in
+const SR_LIFT = [0.1, WT("Dutch?"), WT("Suriname."), WT("Dutch", 2), WT("grabs"), WT("independent."), WT("only")];
+const LIFTS: Record<string, number[]> = {
+  SR: SR_LIFT,
+  VE: [WT("Spanish,")],
+  BR: [WT("Portuguese,")],
+  GY: [WT("English,")],
+  GF: [WT("French.")],
+  UK: [WT("England")],
+  NL: [WT("Netherlands")],
+};
+/** 0..1: up in 0.25 s, held 0.8 s, down in 0.5 s, around each event */
+const lift = (t: number, key: string) =>
+  Math.max(0, ...(LIFTS[key] ?? []).map((e) => ease((t - e + 0.1) / 0.25) * (1 - ease((t - e - 0.95) / 0.5))));
+const LIVE: Live = {
+  breathe: 1,
+  punches: [WT("Seriously."), WT("Dutch?"), WT("furious."), WT("grabs"), WT("Again."), WT("independent."), WT("only")],
+};
 const fsize = (pxd: number, k = 1, lo = 60, hi = 140) => Math.max(lo, Math.min(hi, pxd * k));
 
 /** dashed trail that ends at the ship; the ship turns to face where it sails (faces: 1 = sprite drawn facing right) */
@@ -48,7 +66,44 @@ const voyage = (f: Frame, P: number[][], col: number[], u: number, ship: string,
   }
   if (u > 0.01) f.pathLine(P, col, Math.max(0.02, u), w, true);
   const [x, y] = f.cam.scr(lo, la);
-  f.sprite(ship, x, y + 10, h, { shadow: false, flip: dx * faces < 0 });
+  if (!f.alive) {
+    f.sprite(ship, x, y + 10, h, { shadow: false, flip: dx * faces < 0 });
+    return;
+  }
+  // bob and rock on the waves; a V of foam behind the ship while it sails
+  const t = f.t;
+  const ph = P[0][1];
+  const bob = 5 * Math.sin(2 * Math.PI * (t / 1.3) + ph);
+  const rock = 3.5 * Math.sin(2 * Math.PI * (t / 1.7) + ph);
+  if (u > 0.02 && u < 0.985) {
+    const [lb, ab] = along(P, Math.max(0, u - 0.02));
+    const [bx, by] = f.cam.scr(lb, ab);
+    let ddx = x - bx;
+    let ddy = y - by;
+    const L = Math.hypot(ddx, ddy) || 1;
+    ddx /= L;
+    ddy /= L;
+    const foam = Array.from({ length: 10 }, (_, j) => {
+      const back = h * 0.25 + j * h * 0.11;
+      const spread = j * h * 0.035;
+      const a = 0.85 * (1 - j / 10);
+      const fl = 0.75 + 0.25 * Math.sin(t * 9 + j * 1.7);
+      return [-1, 1].map((sd) => (
+        <ellipse
+          key={`${j}${sd}`}
+          cx={x - ddx * back - ddy * spread * sd}
+          cy={y + 8 - ddy * back + ddx * spread * sd}
+          rx={(h * 0.05 - j * h * 0.003) * fl}
+          ry={(h * 0.03 - j * h * 0.002) * fl}
+          fill="white"
+          fillOpacity={a}
+        />
+      ));
+    });
+    f.svg(<>{foam}</>);
+  }
+  f.svg(<ellipse cx={x} cy={y + 9} rx={h * 0.42} ry={h * 0.06} fill="white" fillOpacity={0.55 + 0.2 * Math.sin(t * 5)} />);
+  f.sprite(ship, x, y + 10, h, { shadow: false, flip: dx * faces < 0, rot: rock, dy: bob });
 };
 
 const scene = (f: Frame) => {
@@ -59,20 +114,31 @@ const scene = (f: Frame) => {
   const grab = WT("grabs");
   // ---- owners / languages
   if (!hist) {
-    f.fill(G.VE, ESC, 0.6);
-    f.fill(G.BR, PTC, 0.6);
-    f.fill(G.GY, ENC, 0.6);
-    f.fill(G.GF, FRC, 0.6);
-    f.fill(G.SR, NLC, 0.75);
+    // the language colours spread out from Suriname (at the start, and again when the story returns to today)
+    const t0 = t < WT("In", 2) ? 0 : WT("In", 7);
+    const sp = { from: SR_C, u: f.alive ? (t - t0) / 1.0 : 1 };
+    f.fill(G.VE, ESC, 0.6, { ...sp, lift: lift(t, "VE") });
+    f.fill(G.BR, PTC, 0.6, { ...sp, lift: lift(t, "BR") });
+    f.fill(G.GY, ENC, 0.6, { ...sp, lift: lift(t, "GY") });
+    f.fill(G.GF, FRC, 0.6, { ...sp, lift: lift(t, "GF") });
+    f.fill(G.SR, NLC, 0.75, { ...sp, lift: lift(t, "SR") });
   } else {
-    f.fill(G.UK, ENC, 0.72);
-    f.fill(G.NL, NLC, 0.72);
-    if (t < grab + 0.3) f.fill(G.SR, ENC, 0.72);
-    else {
+    const u = f.alive ? (t - WT("In", 2)) / 0.8 : 1;
+    f.fill(G.UK, ENC, 0.72, { from: EN_C, u, lift: lift(t, "UK") });
+    f.fill(G.NL, NLC, 0.72, { from: NL_C, u, lift: lift(t, "NL") });
+    const l = lift(t, "SR");
+    if (t < grab + 0.3) f.fill(G.SR, ENC, 0.72, { lift: l });
+    else if (f.alive) {
+      // the new owner's colour washes over the country from the port the fleet sailed into
+      const w = (t - grab - 0.3) / 0.9;
+      if (w < 1) f.fill(G.SR, ENC, 0.72, { lift: l });
+      f.fill(G.SR, NLC, 0.75, { from: PARA, u: w, lift: l });
+    } else {
       f.fill(G.SR, NLC, 0.75 * ease((t - grab - 0.3) / 0.6));
       f.fill(G.SR, ENC, 0.72 * (1 - ease((t - grab - 0.3) / 0.6)));
     }
   }
+  f.setMark();
   // ---- hook: Suriname is surprised; New York is the reason
   if (t < WT("This")) {
     const [x, y] = S(SR_C);
@@ -292,26 +358,30 @@ const overlays = (f: Frame) => {
   f.caption();
 };
 
-const MapFrame: React.FC = () => {
+const MapFrame: React.FC<{ alive: boolean }> = ({ alive }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const cam = camera(D, t);
-  const f = new Frame(D, cam, t, "surinam");
+  const cams = alive ? blurCams(D, t, LIVE) : blurCams(D, t).slice(0, 1);
+  const cam = cams[0];
+  const f = new Frame(D, cam, t, "surinam", alive);
   scene(f);
   overlays(f);
   return (
     <AbsoluteFill style={{ backgroundColor: "rgb(92,138,150)", overflow: "hidden" }}>
-      <Ground data={D} cam={cam} />
-      {f.els}
+      <Ground data={D} cams={cams} time={t} sea={alive ? 1 : 0} />
+      {f.els.slice(0, f.mark)}
+      {alive && <Atmos cam={cam} time={t} frame={frame} clouds={1} vignette={1} grain={1} />}
+      {f.els.slice(f.mark)}
     </AbsoluteFill>
   );
 };
 
-export const Surinam: React.FC = () => {
+/** alive: the "living map" version (moving sea, cloud shadows, lifted countries, squash and sway, ...) */
+export const Surinam: React.FC<{ alive?: boolean }> = ({ alive = false }) => {
   return (
     <AbsoluteFill>
-      <MapFrame />
+      <MapFrame alive={alive} />
       <Audio src={staticFile("surinam/audio.wav")} />
     </AbsoluteFill>
   );

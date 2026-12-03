@@ -62,6 +62,12 @@ for sub, src in (("sprites", os.path.join(story_dir, "sprites")), ("faces", os.p
     os.makedirs(os.path.join(OUT, sub), exist_ok=True)
     for f in os.listdir(src):
         if f.endswith(".png"): shutil.copy(os.path.join(src, f), os.path.join(OUT, sub, f))
+# windmills: a static base and a blade layer that turns around the hub (sprite, hub x, hub y, blade radius)
+MILLS = {"surinam": [("icon_new_amsterdam", 268, 103, 170)]}.get(name, [])
+for sp, hx, hy, R in MILLS:
+    subprocess.run([sys.executable, os.path.join(ROOT, "araclar", "yeldegirmeni.py"), os.path.join(OUT, "sprites", sp + ".png"),
+                    str(hx), str(hy), str(R), os.path.join(OUT, "sprites")], check=True)
+data["mills"] = {sp: [hx, hy] for sp, hx, hy, R in MILLS}
 fd = os.path.join(ROOT, "remotion", "public", "fonts"); os.makedirs(fd, exist_ok=True)
 for f in ("Nunito.ttf", "Caveat.ttf"): shutil.copy(os.path.join(ROOT, "fonts", f), fd)
 data["sizes"] = {f[:-4]: list(Image.open(os.path.join(OUT, sub, f)).size) for sub in ("sprites", "faces") for f in os.listdir(os.path.join(OUT, sub))}
