@@ -2,10 +2,10 @@ SURINAM SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 =====================================================================
 
 Dosyalar (CANLI HARITA versiyonu - yuklenecek olan bu)
-- Video: canli_harita/remotion/out/surinam_canli_kapakli.mp4 (dikey 1080x1920, 1:31; ilk karelerde V1 kapagi)
-- Kapak: out/kapak/canli/V1_neighbours_1080x1920.png (YouTube ve Reels kapagi)
-         out/kapak/canli/V1_neighbours_grid_3x4.png (Instagram profil izgarasi)
-  Diger secenekler: V2_traded_ny, V3_ny_or_sugar, V4_bad_trade (out/kapak/canli/kapak_secenekleri.jpg)
+- Video: canli_harita/remotion/out/surinam_canli_kapakli.mp4 (dikey 1080x1920, 1:31; ilk karelerde W2 kapagi)
+- Kapak: out/kapak/canli/W2_rivals_1080x1920.png (YouTube ve Reels kapagi)
+         out/kapak/canli/W2_rivals_grid_3x4.png (Instagram profil izgarasi)
+  Diger secenekler: W1, W3-W6 (kapak_figur_secenekleri.jpg), V1-V4 (kapak_secenekleri.jpg)
 - Altyazilar: out/altyazi/surinam_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt (ayni ses, zamanlar aynen gecerli)
   Hepsi bir arada: out/altyazilar.zip
 - Eski (Python) versiyon: out/surinam_kapakli.mp4 + out/kapak/U1_neighbours_* (yuklenmeyecek)
@@ -13,13 +13,13 @@ Dosyalar (CANLI HARITA versiyonu - yuklenecek olan bu)
 YUKLEME SIRASI
 1. YouTube Studio > Olustur > Video yukle > surinam_canli_kapakli.mp4.
 2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
-3. Kucuk resim: Shorts'ta "Kucuk resim" yerine videodaki kareden secilir; ilk kare zaten V1 kapagi.
+3. Kucuk resim: Shorts'ta "Kucuk resim" yerine videodaki kareden secilir; ilk kare zaten W2 kapagi.
    (Uygulamada "Kapak" > ilk kareyi sec.)
 4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
 5. Yayindan sonra asagidaki "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
 6. SABIT YORUM'u yaz ve sabitle.
 7. Instagram: uygulamadan Reels olarak ayni videoyu yukle; kapak icin "Kapak duzenle" > "Film rulosundan ekle"
-   > V1_neighbours_1080x1920.png, profil izgarasi kirpmasi icin V1_neighbours_grid_3x4.png'ye gore ortala.
+   > W2_rivals_1080x1920.png, profil izgarasi kirpmasi icin W2_rivals_grid_3x4.png'ye gore ortala.
    Metin: INSTAGRAM REELS bolumu. Gelismis ayarlar > otomatik altyazi acik.
 
 YOUTUBE'DA DILLER (yukledikten sonra, YouTube Studio > Altyazilar > videoyu sec):
