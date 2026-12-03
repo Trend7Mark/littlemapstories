@@ -2,7 +2,7 @@
 // A scene builds a list of elements in paint order (like drawing on a PIL frame): later pushes sit on top.
 import React from "react";
 import { Img, staticFile } from "remotion";
-import { Cam, H, W, cl, ease, eback, eout, Plate, StoryData } from "./map";
+import { Cam, H, W, ease, eback, eout, StoryData } from "./map";
 
 export const INK = "rgb(52,36,30)";
 export const YEL = "rgb(255,214,72)";
@@ -50,41 +50,6 @@ export class Frame {
   ) {}
   add(el: React.ReactElement) {
     this.els.push(React.cloneElement(el, { key: this.els.length }));
-  }
-
-  // ---------------------------------------------------------------- map ground
-  ground() {
-    const pxd = this.cam.pxd;
-    for (const p of this.data.plates) this.plate(p, p.name === "world" ? 1 : cl((pxd - 28) / 14));
-  }
-  plate(p: Plate, a: number) {
-    if (a <= 0.01) return;
-    // skip plates that are nowhere near the view
-    const c = this.cam.projUV(p.u0 + p.w / p.s / 2, p.v0 + p.h / p.s / 2);
-    if (p.name !== "world" && (c[2] <= 0 || Math.abs(c[0] - W / 2) > W * 3 || Math.abs(c[1] - H / 2) > H * 3)) return;
-    const fade = "transparent, black 6%, black 94%, transparent";
-    this.add(
-      <Img
-        src={staticFile(p.src)}
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          width: p.w,
-          height: p.h,
-          transformOrigin: "0 0",
-          transform: this.cam.plateMatrix(p),
-          opacity: a,
-          ...(p.name === "world"
-            ? {}
-            : {
-                WebkitMaskImage: `linear-gradient(to right, ${fade}), linear-gradient(to bottom, ${fade})`,
-                WebkitMaskComposite: "source-in",
-                maskComposite: "intersect",
-              }),
-        }}
-      />,
-    );
   }
 
   // ---------------------------------------------------------------- geometry overlays (screen space SVG)

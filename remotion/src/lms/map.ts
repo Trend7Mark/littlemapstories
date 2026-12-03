@@ -88,21 +88,14 @@ export class Cam {
   get pxd() {
     return this.s * this.data.map.K;
   }
-  /** CSS matrix3d that puts a plate image (its own pixels) on the screen through this camera */
-  plateMatrix(p: Plate): string {
+  /** rows of the uv -> screen homography: [x*w, y*w, w] = rows . (u, v, 1) */
+  rows(): number[][] {
     const { C, f, r, u, F } = this;
     const fC = dot3(f, C);
-    const rC = dot3(r, C);
-    const uC = dot3(u, C);
     const wr = [f[0], f[1], -fC];
-    const xr = [W / 2 * wr[0] + F * r[0], W / 2 * wr[1] + F * r[1], W / 2 * wr[2] - F * rC];
-    const yr = [H / 2 * wr[0] - F * u[0], H / 2 * wr[1] - F * u[1], H / 2 * wr[2] + F * uC];
-    // compose with plate pixel -> uv: u = u0 + px / s, v = v0 + py / s
-    const A = (row: number[]) => [row[0] / p.s, row[1] / p.s, row[0] * p.u0 + row[1] * p.v0 + row[2]];
-    const X = A(xr);
-    const Y = A(yr);
-    const Wr = A(wr);
-    return `matrix3d(${X[0]},${Y[0]},0,${Wr[0]},${X[1]},${Y[1]},0,${Wr[1]},0,0,1,0,${X[2]},${Y[2]},0,${Wr[2]})`;
+    const xr = [(W / 2) * wr[0] + F * r[0], (W / 2) * wr[1] + F * r[1], (W / 2) * wr[2] - F * dot3(r, C)];
+    const yr = [(H / 2) * wr[0] - F * u[0], (H / 2) * wr[1] - F * u[1], (H / 2) * wr[2] + F * dot3(u, C)];
+    return [xr, yr, wr];
   }
 }
 

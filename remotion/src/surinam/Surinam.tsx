@@ -5,6 +5,7 @@ import { Audio } from "@remotion/media";
 import raw from "../../public/surinam/data.json";
 import { StoryData, along, camera, ease, makeWT } from "../lms/map";
 import { Frame, YEL } from "../lms/draw";
+import { Ground } from "../lms/Ground";
 
 const D = raw as unknown as StoryData;
 const WT = makeWT(D);
@@ -54,7 +55,6 @@ const scene = (f: Frame) => {
   const { t, cam } = f;
   const pxd = cam.pxd;
   const S = (ll: LL) => cam.scr(ll[0], ll[1]);
-  f.ground();
   const hist = WT("In", 2) <= t && t < WT("In", 7);
   const grab = WT("grabs");
   // ---- owners / languages
@@ -296,10 +296,16 @@ const MapFrame: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const f = new Frame(D, camera(D, t), t, "surinam");
+  const cam = camera(D, t);
+  const f = new Frame(D, cam, t, "surinam");
   scene(f);
   overlays(f);
-  return <AbsoluteFill style={{ backgroundColor: "rgb(92,138,150)", overflow: "hidden" }}>{f.els}</AbsoluteFill>;
+  return (
+    <AbsoluteFill style={{ backgroundColor: "rgb(92,138,150)", overflow: "hidden" }}>
+      <Ground data={D} cam={cam} />
+      {f.els}
+    </AbsoluteFill>
+  );
 };
 
 export const Surinam: React.FC = () => {
