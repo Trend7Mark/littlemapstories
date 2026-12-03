@@ -55,6 +55,8 @@ export class Frame {
   /** index in els where the atmosphere layer (cloud shadows, vignette) goes: above the map and fills, below everything else */
   mark = 0;
   private nface = 0;
+  /** covers: characters placed on screen points are drawn this much bigger */
+  figScale = 1;
   constructor(
     public data: StoryData,
     public cam: Cam,
@@ -253,6 +255,7 @@ export class Frame {
     const k = eback((t - t0) / 0.4) * (1 - ease((t - t1) / 0.3));
     if (k < 0.03) return null;
     const [x, y] = anc.ll ? this.cam.scr(anc.ll[0], anc.ll[1]) : anc.xy!;
+    if (anc.xy && !name.startsWith("icon_")) h *= this.figScale;
     const o: SpriteOpts = { ...opts };
     if (this.alive) {
       const ph = phase(name);

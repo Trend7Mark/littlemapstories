@@ -365,6 +365,7 @@ const MapFrame: React.FC<{ alive: boolean; kapak: boolean }> = ({ alive, kapak }
   const cams = alive ? blurCams(D, t, LIVE) : blurCams(D, t).slice(0, 1);
   const cam = cams[0];
   const f = new Frame(D, cam, t, "surinam", alive);
+  if (kapak) f.figScale = 1.55;
   scene(f);
   if (!kapak) overlays(f);
   return (
