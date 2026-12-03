@@ -39,17 +39,6 @@ void main() {
     c.rgb = mix(c.rgb, vec3(0.86, 0.95, 0.97), sea * isSea * 0.22 * crest * (0.55 + 0.45 * w2));
     // sun glints
     c.rgb += sea * isSea * 0.35 * pow(clamp(0.5 + 0.5 * w * w2, 0.0, 1.0), 16.0);
-    // coast foam: white that laps in and out along the shore
-    vec2 px1 = vec2(1.0 / (pxu * rect.z), 1.0 / (pxu * rect.w));   // one screen pixel in texture units
-    float lap = 0.5 + 0.5 * sin(1.9 * time + 0.9 * swell * 3.0);
-    float r = 5.0 + 9.0 * lap;
-    float land = 0.0;
-    for (int i = 0; i < 8; i++) {
-      float a = 0.7854 * float(i);
-      vec4 q = texture(tex, vtc + vec2(cos(a), sin(a)) * r * px1);
-      land = max(land, 1.0 - smoothstep(0.02, 0.10, q.b - q.r));
-    }
-    c.rgb = mix(c.rgb, vec3(0.97, 0.98, 0.96), sea * isSea * land * (0.35 + 0.3 * (1.0 - lap)));
   }
   if (sea > 0.0) {
     // livelier grade: richer colour, a little more contrast; the sea deeper and bluer, the land warmer
