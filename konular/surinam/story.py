@@ -45,6 +45,16 @@ def along(P, u):
     P = np.array(P, float); seg = np.hypot(*np.diff(P, axis=0).T); L = np.concatenate([[0], np.cumsum(seg)]); s = min(max(u, 0), 1) * L[-1]
     i = min(len(seg) - 1, int(np.searchsorted(L, s, side="right") - 1)); v = (s - L[i]) / max(seg[i], 1e-9); return tuple(P[i] + (P[i + 1] - P[i]) * v)
 
+def voyage(fr, cam, P, col, u, ship, h=130, faces=1, w=6):
+    """dashed trail that ends at the ship; the ship turns to face where it sails (faces: 1 = sprite drawn facing right)"""
+    u = min(max(u, 0.0), 1.0); lo, la = along(P, u); lo2, la2 = along(P, min(1.0, u + 0.02)) if u < 0.98 else along(P, 1.0)
+    if u >= 0.98: lo1, la1 = along(P, 0.96); dx = scr(cam, lo, la)[0] - scr(cam, lo1, la1)[0]
+    else: dx = scr(cam, lo2, la2)[0] - scr(cam, lo, la)[0]
+    if u > 0.01: path_line(fr, cam, P, col, max(0.02, u), w=w, dash=True)
+    im = C.spr(ship)
+    if dx * faces < 0: im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    x, y = scr(cam, lo, la); C.sprite_at(fr, im, x, y + 10, h, shadow=False)
+
 def fsize(pxd, k=1.0, lo=60, hi=140): return max(lo, min(hi, pxd * k))
 
 # ------------------------------------------------------------------ camera (lon, lat, span in degrees)
@@ -112,10 +122,8 @@ def scene(t):
     # ---- 1664: English warships take New Amsterdam
     if WT("In", 3) <= t < WT("The", 5):
         if t < WT("New", 2) + 0.5:
-            u = ease((t - WT("English", 2) + 0.1) / 2.6); lo, la = along(EN_ROUTE, u)
             if t >= WT("English", 2) - 0.1:
-                path_line(fr, cam, EN_ROUTE, (60, 80, 160), min(1.0, 0.1 + (t - WT("English", 2) + 0.1) / 1.3), w=6, dash=True)
-                x, y = scr(cam, lo, la); C.sprite_at(fr, C.spr("icon_en_ship"), x, y + 10, 130, shadow=False)
+                voyage(fr, cam, EN_ROUTE, (60, 80, 160), ease((t - WT("English", 2) + 0.1) / 2.6), "icon_en_ship", 130, faces=-1)
             x, y = scr(cam, *EN_C); C.face(fr, x, y, 70, "smug", t - WT("In", 3))
         else:
             nx, ny = scr(cam, *NYC_P)
@@ -134,9 +142,7 @@ def scene(t):
             nx, ny = scr(cam, *NYC_P); C.dot(fr, nx, ny, 10); flag(fr, int(nx) + 20, int(ny), "en", 0.7)
             x, y = scr(cam, *SR_C); C.face(fr, x, y, 70, "calm" if t < WT("grabs") else "shocked", t - WT("The", 5))
             if t >= WT("a", 4) - 0.1:
-                path_line(fr, cam, NL_ROUTE, (225, 115, 35), min(1.0, 0.1 + (t - WT("a", 4) + 0.1) / 1.4), w=6, dash=True)
-                lo, la = along(NL_ROUTE, ease((t - WT("a", 4) + 0.1) / 3.0)); x, y = scr(cam, lo, la)
-                C.sprite_at(fr, C.spr("icon_nl_ship"), x, y + 10, 130, shadow=False)
+                voyage(fr, cam, NL_ROUTE, (225, 115, 35), ease((t - WT("a", 4) + 0.1) / 3.0), "icon_nl_ship", 130, faces=1)
             put(fr, "nl_sailor_point", [680, 1340], 0, 0, 290, WT("So") - 0.1, WT("Suriname.", 2) - 0.2)
         else:
             x, y = scr(cam, *SR_C); C.face(fr, x, y + 60, 130, "shocked", t - WT("Suriname.", 2))
@@ -177,8 +183,8 @@ def scene(t):
             if sad: put(fr, "icon_sugar", (-53.0, 5.2), 0, 0, 150, WT("plantations") - 0.1, WT("Later", 2) - 0.1, shadow=False)
         else:
             C.face(fr, x, y, 70, "happy", t - WT("Later", 2))
-            for (w_, P) in (("India", [(14.5, -4.0), (-10.0, -2.0), (-40.0, 3.0), (-54.8, 5.9)]), ("Java", [(14.5, -9.0), (-12.0, -6.0), (-42.0, 1.0), (-54.6, 5.7)])):
-                if t >= WT(w_) - 0.1: path_line(fr, cam, P, (30, 120, 70), min(1.0, 0.1 + (t - WT(w_) + 0.1) / 1.0), w=9, dash=True)
+            for (t0, P) in ((WT("Later", 2), [(14.5, -4.0), (-10.0, -2.0), (-36.0, 9.0), (-46.0, 12.5)]), (WT("Later", 2) + 0.35, [(14.5, -9.0), (-12.0, -6.0), (-36.0, 0.5), (-45.0, 2.0)])):
+                if t >= t0: voyage(fr, cam, P, (30, 120, 70), ease((t - t0) / 2.7), "icon_nl_ship", 105, faces=1, w=9)
     # ---- 1975: independence, Dutch stays
     if WT("In", 7) <= t < WT("So", 2):
         x, y = scr(cam, *SR_C); C.face(fr, x, y + 60, 130, "happy", t - WT("In", 7))
