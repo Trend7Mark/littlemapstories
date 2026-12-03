@@ -3,7 +3,7 @@ import React from "react";
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
 import raw from "../../public/surinam/data.json";
-import { Live, StoryData, along, blurCams, ease, makeWT } from "../lms/map";
+import { Cam, Live, StoryData, along, blurCams, ease, makeWT } from "../lms/map";
 import { Frame, YEL } from "../lms/draw";
 import { Atmos, Ground } from "../lms/Ground";
 
@@ -358,11 +358,11 @@ const overlays = (f: Frame) => {
   f.caption();
 };
 
-const MapFrame: React.FC<{ alive: boolean; kapak: boolean }> = ({ alive, kapak }) => {
+const MapFrame: React.FC<{ alive: boolean; kapak: boolean; kamera?: number[] }> = ({ alive, kapak, kamera }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const cams = alive ? blurCams(D, t, LIVE) : blurCams(D, t).slice(0, 1);
+  const cams = kamera ? [new Cam(D, kamera[0], kamera[1], kamera[2])] : alive ? blurCams(D, t, LIVE) : blurCams(D, t).slice(0, 1);
   const cam = cams[0];
   const f = new Frame(D, cam, t, "surinam", alive);
   if (kapak) f.figScale = 1.55;
@@ -380,10 +380,11 @@ const MapFrame: React.FC<{ alive: boolean; kapak: boolean }> = ({ alive, kapak }
 
 /** alive: the "living map" version (moving sea, cloud shadows, lifted countries, squash and sway, ...) */
 /** kapak: the picture alone (no captions, stickers or big texts), as a background for covers */
-export const Surinam: React.FC<{ alive?: boolean; kapak?: boolean }> = ({ alive = false, kapak = false }) => {
+/** kamera: [lon, lat, span] holds the camera there (covers) */
+export const Surinam: React.FC<{ alive?: boolean; kapak?: boolean; kamera?: number[] }> = ({ alive = false, kapak = false, kamera }) => {
   return (
     <AbsoluteFill>
-      <MapFrame alive={alive} kapak={kapak} />
+      <MapFrame alive={alive} kapak={kapak} kamera={kamera} />
       <Audio src={staticFile("surinam/audio.wav")} />
     </AbsoluteFill>
   );
