@@ -14,3 +14,5 @@ Config.setDefaultPremountInSeconds(2);
 // The map ground is WebGL: software GL works without a GPU (cloud containers)
 Config.setChromiumOpenGlRenderer("swangle");
 if (process.env.REMOTION_CHROME) Config.setBrowserExecutable(process.env.REMOTION_CHROME);
+// One tab: with several tabs on software GL some screenshots caught another frame's overlays (flicker)
+Config.setConcurrency(1);
