@@ -11,6 +11,8 @@ W = C.W / 2
 OUT = os.path.join(HERE, "out", "kapak", "canli")
 bg = lambda t: Image.open(os.path.join(OUT, f"bg_{t:.2f}.png")).convert("RGBA")
 made = []
+fr = bg(59.2); KP.big(fr, "NEW YORK BURNED", W, 290, 90); KP.big(fr, "CITY HALL", W, 410, 120); KP.pill(fr, "FOR A CABLE?!", W, 570, C.RED, 100, rot=-3)
+made.append(KP.save(fr, os.path.join(OUT, "V0_title")))
 fr = bg(59.2); KP.big(fr, "CITY HALL ON FIRE", W, 300, 84); KP.pill(fr, "FOR A CABLE?!", W, 460, C.RED, 100, rot=-3)
 made.append(KP.save(fr, os.path.join(OUT, "V1_city_hall_fire")))
 fr = bg(59.2); KP.big(fr, "THEY PARTIED SO HARD", W, 300, 76); KP.pill(fr, "CITY HALL BURNED!", W, 460, C.RED, 88, rot=-3)
