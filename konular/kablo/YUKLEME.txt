@@ -3,7 +3,7 @@ KABLO SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 
 Dosyalar (CANLI HARITA versiyonu)
 - Video: canli_harita/remotion/out/kablo_canli_kapakli.mp4 (dikey 1080x1920, 1:48; ilk karelerde secilen kapak)
-- Kapak: out/kapak/canli/V0_title_1080x1920.png (YouTube ve Reels kapagi, basligin kendisi: NEW YORK BURNED CITY HALL / FOR A CABLE?!), V0_title_grid_3x4.png (Instagram izgarasi)
+- Kapak: out/kapak/canli/K0_title_exact_1080x1920.png (YouTube ve Reels kapagi; yazisi basligin aynisi: NEW YORK BURNED CITY HALL TO CELEBRATE A CABLE), K0_title_exact_grid_3x4.png (Instagram izgarasi)
 - Altyazilar: out/altyazi/kablo_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt; hepsi bir arada: out/altyazilar.zip
 
 YUKLEME SIRASI

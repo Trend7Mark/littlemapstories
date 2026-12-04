@@ -22,6 +22,14 @@ def scene(fr, hall_h=720, people=True):
     if people:
         KP.spr(fr, "newsboy", 215, 1660, 560); KP.spr(fr, "fireman_hose", 830, 1660, 560, flip=True)
 made = []
+# K0: the title word for word
+fr = bg()
+KP.spr(fr, "icon_fireworks", 200, 980, 280, shadow=False); KP.spr(fr, "icon_fireworks", 880, 940, 300, shadow=False)
+KP.spr(fr, "icon_city_hall_fire", 540, 1420, 700)
+KP.spr(fr, "newsboy", 215, 1720, 540); KP.spr(fr, "fireman_hose", 830, 1720, 540, flip=True)
+KP.big(fr, "NEW YORK BURNED", W, 290, fit("NEW YORK BURNED", 120)); KP.big(fr, "CITY HALL", W, 420, 130)
+KP.pill(fr, "TO CELEBRATE A CABLE", W, 590, C.RED, fit("TO CELEBRATE A CABLE", 90, 880), rot=-3)
+made.append(KP.save(fr, os.path.join(OUT, "K0_title_exact")))
 fr = bg(); scene(fr); two(fr, "THEY BURNED CITY HALL", "FOR A CABLE?!")
 made.append(KP.save(fr, os.path.join(OUT, "K1_burned_for_cable")))
 fr = bg(); scene(fr); two(fr, "NEW YORK BURNED CITY HALL", "TO CELEBRATE A CABLE?!")
