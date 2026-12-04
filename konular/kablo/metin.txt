@@ -1,0 +1,56 @@
+KABLO - "The Cable Across the Ocean"  (Short, ~90 sn, esprili, canli harita)
+====================================================
+Baslik (iddia): New York Burned City Hall to Celebrate a Cable
+Baslik (soru): How Did They Lay a Wire Across the Atlantic? 🌊
+Kapak yazisi: THEY PARTIED... IT DIED
+
+SESLENDIRME (ElevenReader, Alex Wright)
+----------------------------------------------------------------
+In 1858, New York threw a party for a cable. Parades. Fireworks. They even set City Hall on fire. A few weeks later... the cable was dead.
+
+Back then, news from Europe crossed the ocean by ship. More than a week. Every single time.
+
+So someone had an idea: a wire. Under the whole Atlantic. From Ireland to Newfoundland.
+
+No ship could carry that much cable. So two warships each took half. They met in the middle of the ocean and tied the ends together. Simple. Neat. Done.
+
+It snapped. They tried again. It snapped again. Then, in August 1858... it worked!
+
+The first big message: from Britain's queen to America's president. Short. Polite. And painfully slow. The letters crawled through the wire.
+
+America went wild. Bells. Cannons. Fireworks. And yes, City Hall on fire.
+
+Then the engineer had an idea. More power! He cranked up the voltage... and fried the cable. Within weeks: silence. Some people even called the whole thing a hoax.
+
+Eight years later, they tried with the biggest ship on Earth, the Great Eastern. A huge flop of a ship. Too big for everything... except this.
+
+In 1866, the cable reached Newfoundland. And it worked. They even fished last year's lost cable off the ocean floor and finished it too. Two cables!
+
+News that took over a week now took minutes.
+
+So: a party, a fire, a fried wire... and the great-grandfather of the internet.
+
+Today almost all data between continents still runs under the sea. This video probably crossed one. Hmm.
+----------------------------------------------------------------
+
+KAYNAK NOTLARI (kontrol edildi)
+- 1858 kablosu Valentia (Irlanda) - Trinity Bay (Newfoundland); iki gemi (HMS Agamemnon, USS Niagara) kabloyu yarı
+  yariya tasidi, okyanusun ortasinda uclari birlestirdi; 1857 ve Haziran 1858 denemeleri koptu, 29 Temmuz 1858
+  birlestirme basarili; ilk resmi mesaj 16 Agustos 1858, Kralice Victoria -> Baskan Buchanan.
+  Wikipedia "Transatlantic telegraph cable"; IEEE Spectrum "The First Transatlantic Telegraph Cable Was a Bold,
+  Beautiful Failure"; Library of Congress "First Transatlantic Telegraph Cable Sent".
+- Mesajin suresi kaynaklarda farkli (67 dakika / 16 saat; onay kopyasi) -> metinde sayi yok, "painfully slow".
+- Gecen mesaj sayisi kaynaklarda farkli (366 / 732) -> sayi yok.
+- Whitehouse asiri voltaj verdi ("2.000 volta kadar" tahmin) -> sayi yok; kablo Eylul 1858'de tamamen sustu,
+  20 Ekim'de basarisiz ilan edildi -> "within weeks". ETHW "Transatlantic Cable"; History.com.
+- New York kutlamasi: havai fisekler Belediye Binasi'nin kubbesini yakti (17/18 Agustos 1858).
+  Met Museum, Currier & Ives "Burning of the City Hall New York"; atlantic-cable.com/1858NY.
+- "Hoax" iddiasi: kablonun hic calismadigini soyleyenler oldu (atlantic-cable.com ve IEEE Spectrum'da anlatilir;
+  seslendirmeden once tekrar bakilacak).
+- 1865'te Great Eastern'in kablosu okyanus ortasinda koptu; 27 Temmuz 1866'da Heart's Content'e (Newfoundland)
+  calisan kablo ulasti; Agustos/Eylul 1866'da 1865 kablosu dipten cekilip tamamlandi -> iki kablo.
+  ETHW "Milestones: Landing of the Transatlantic Cable, 1866"; IET Archives; atlantic-cable.com 1866 Recovery.
+- Great Eastern: doneminin en buyuk gemisi, yolcu gemisi olarak ticari basarisizlik.
+- Kitalar arasi verinin cok buyuk kismi bugun deniz alti kablolarindan gecer (oran kaynaklarda %95-99 -> sayi yok).
+- Gercek kisiler (Kralice, Baskan, Field, Whitehouse) portre olarak cizilmez: "queen" / "president" ikon ve mesajla,
+  muhendis ve denizciler genel karakterler.
