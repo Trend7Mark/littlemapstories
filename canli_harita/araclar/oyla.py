@@ -30,11 +30,12 @@ for i, (a, p, q) in enumerate(zip(frames(A, w, h), frames(P, w, h), frames(Q, w,
 pbad = [i for i, k in enumerate(pick) if k == "Q"]
 print(len(pick), "frames; P faulty:", pbad, "; Q faulty:", qbad, "; all differ (drawn again):", redo)
 fix = os.path.join("out", "oyla"); os.makedirs(fix, exist_ok=True)
-if redo:
-    open(os.path.join(fix, "frames.txt"), "w").write(" ".join(map(str, redo)))
+todo = [i for i in redo if not os.path.exists(os.path.join(fix, f"f_{i}.png"))]
+if todo:
+    open(os.path.join(fix, "frames.txt"), "w").write(" ".join(map(str, todo)))
     subprocess.run(["node", "onar.mjs", comp, os.path.join(fix, "frames.txt"), fix], check=True, stdout=subprocess.DEVNULL)
 fps = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", P],
-                     capture_output=True, text=True).stdout.strip()
+                     capture_output=True, text=True).stdout.strip().strip(",")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", fps, "-i", "-", "-i", P,
                         "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
                         "-c:a", "copy", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)

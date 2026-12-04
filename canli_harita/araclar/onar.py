@@ -26,7 +26,7 @@ fix = os.path.join("out", "onar"); os.makedirs(fix, exist_ok=True)
 open(os.path.join(fix, "frames.txt"), "w").write(" ".join(map(str, bad)))
 subprocess.run(["node", "onar.mjs", comp, os.path.join(fix, "frames.txt"), fix], check=True, stdout=subprocess.DEVNULL)
 fps = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", A],
-                     capture_output=True, text=True).stdout.strip()
+                     capture_output=True, text=True).stdout.strip().strip(",")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", fps, "-i", "-", "-i", A,
                         "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
                         "-c:a", "copy", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
