@@ -1,0 +1,127 @@
+KABLO SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (CANLI HARITA versiyonu)
+- Video: canli_harita/remotion/out/kablo_canli_kapakli.mp4 (dikey 1080x1920, 1:48; ilk karelerde secilen kapak)
+- Kapak: out/kapak/<secilen>_1080x1920.png (YouTube ve Reels kapagi), <secilen>_grid_3x4.png (Instagram izgarasi)
+- Altyazilar: out/altyazi/kablo_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt; hepsi bir arada: out/altyazilar.zip
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > kablo_canli_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: Shorts'ta videodaki kareden secilir; ilk kare zaten kapak. (Uygulamada "Kapak" > ilk kare.)
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; "Kapak duzenle" > "Film rulosundan ekle" > kapak 1080x1920,
+   izgara kirpmasi icin grid_3x4'e gore ortala. Metin: INSTAGRAM REELS. Gelismis ayarlar > otomatik altyazi acik.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec)
+1. Video dili: Ingilizce.
+2. "Dil ekle": Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki metni yapistir > Yayinla.
+4. Ingilizce icin de kablo_en.srt yukle.
+
+SES: ElevenLabs (Starter, ticari kullanim), ses: Alex Wright.
+
+
+=====================================================================
+ENGLISH (ana dil)
+=====================================================================
+Title: New York Burned City Hall to Celebrate a Cable 🌊
+(alternatif soru basligi: How Did They Lay a Wire Across the Atlantic? 🌊)
+
+Description:
+They partied... it died. The wild story of the first telegraph cable under the Atlantic. 🗺️
+
+Before 1858, news between Europe and America crossed the ocean by ship and took more than a week. The plan: one wire on the ocean floor from Valentia Island in Ireland to Trinity Bay in Newfoundland. No ship could carry it all, so a British and an American warship each took half, met in mid-ocean and spliced the ends. The cable snapped on the first tries, but in August 1858 it worked, and Queen Victoria sent a greeting to President Buchanan. It crawled through the wire very slowly. New York celebrated so hard that fireworks set the City Hall cupola on fire. Weeks later the cable was dead, damaged by far too much voltage, and some people even called the whole thing a hoax. In 1866 the giant Great Eastern laid a cable that worked, then fished up the cable lost in 1865 and finished it too. News that took over a week now took minutes. Today almost all data between continents still travels through cables under the sea.
+
+Follow for more history, explained on a map.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#history #maps #telegraph #internet #newyork #atlantic #engineering #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: Nueva York quemó su ayuntamiento para celebrar un cable 🌊
+
+Descripcion:
+Hicieron fiesta... y el cable murió. La loca historia del primer cable telegráfico bajo el Atlántico. 🗺️
+
+Antes de 1858, las noticias entre Europa y América cruzaban el océano en barco y tardaban más de una semana. El plan: un cable en el fondo del mar desde la isla de Valentia, en Irlanda, hasta la bahía de Trinity, en Terranova. Ningún barco podía llevarlo entero, así que un buque de guerra británico y otro estadounidense llevaron la mitad cada uno, se encontraron en medio del océano y unieron los extremos. El cable se rompió en los primeros intentos, pero en agosto de 1858 funcionó, y la reina Victoria envió un saludo al presidente Buchanan. El mensaje avanzó lentísimo por el cable. Nueva York lo celebró tanto que los fuegos artificiales incendiaron la cúpula del ayuntamiento. Semanas después el cable estaba muerto, dañado por demasiado voltaje, y algunos hasta dijeron que todo era un engaño. En 1866 el gigantesco Great Eastern tendió un cable que funcionó, luego pescó el cable perdido en 1865 y también lo terminó. Las noticias que tardaban más de una semana ahora tardaban minutos. Hoy casi todos los datos entre continentes siguen viajando por cables bajo el mar.
+
+Síguenos para más historia explicada en un mapa.
+
+#historia #mapas #telegrafo #internet #nuevayork #atlantico #shorts
+
+
+=====================================================================
+PORTUGUÊS (Brasil)
+=====================================================================
+Titulo: Nova York queimou a prefeitura para comemorar um cabo 🌊
+
+Descricao:
+Fizeram festa... e o cabo morreu. A história maluca do primeiro cabo telegráfico sob o Atlântico. 🗺️
+
+Antes de 1858, as notícias entre a Europa e a América cruzavam o oceano de navio e levavam mais de uma semana. O plano: um fio no fundo do mar da ilha de Valentia, na Irlanda, até a baía de Trinity, na Terra Nova. Nenhum navio conseguia levar tudo, então um navio de guerra britânico e um americano levaram metade cada um, se encontraram no meio do oceano e emendaram as pontas. O cabo arrebentou nas primeiras tentativas, mas em agosto de 1858 funcionou, e a rainha Vitória enviou uma saudação ao presidente Buchanan. A mensagem passou devagar demais pelo fio. Nova York comemorou tanto que os fogos de artifício incendiaram a cúpula da prefeitura. Semanas depois o cabo estava morto, danificado por voltagem demais, e algumas pessoas até disseram que tudo era uma farsa. Em 1866 o gigante Great Eastern lançou um cabo que funcionou, depois pescou o cabo perdido em 1865 e também o terminou. Notícias que levavam mais de uma semana agora levavam minutos. Hoje quase todos os dados entre continentes ainda viajam por cabos sob o mar.
+
+Siga para mais história explicada no mapa.
+
+#historia #mapas #telegrafo #internet #novayork #atlantico #shorts
+
+
+=====================================================================
+FRANÇAIS
+=====================================================================
+Titre : New York a brûlé son hôtel de ville pour fêter un câble 🌊
+
+Description :
+Ils ont fait la fête... et le câble est mort. L'histoire folle du premier câble télégraphique sous l'Atlantique. 🗺️
+
+Avant 1858, les nouvelles entre l'Europe et l'Amérique traversaient l'océan en bateau et mettaient plus d'une semaine. Le plan : un fil au fond de la mer, de l'île de Valentia en Irlande jusqu'à la baie de la Trinité à Terre-Neuve. Aucun navire ne pouvait tout porter, alors un navire de guerre britannique et un américain en ont pris chacun la moitié, se sont retrouvés au milieu de l'océan et ont raccordé les bouts. Le câble a cassé lors des premiers essais, mais en août 1858 il a marché, et la reine Victoria a envoyé un message de salutation au président Buchanan. Le message a rampé très lentement dans le fil. New York a tellement fêté ça que les feux d'artifice ont mis le feu à la coupole de l'hôtel de ville. Quelques semaines plus tard, le câble était mort, abîmé par une tension beaucoup trop forte, et certains ont même dit que tout était un canular. En 1866, le géant Great Eastern a posé un câble qui a marché, puis a repêché le câble perdu en 1865 et l'a terminé aussi. Des nouvelles qui prenaient plus d'une semaine prenaient désormais quelques minutes. Aujourd'hui, presque toutes les données entre continents passent encore par des câbles sous la mer.
+
+Abonnez-vous pour plus d'histoire racontée sur une carte.
+
+#histoire #cartes #telegraphe #internet #newyork #atlantique #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: New York zündete sein Rathaus an, um ein Kabel zu feiern 🌊
+
+Beschreibung:
+Sie feierten... und das Kabel starb. Die verrückte Geschichte des ersten Telegrafenkabels unter dem Atlantik. 🗺️
+
+Vor 1858 kamen Nachrichten zwischen Europa und Amerika per Schiff über den Ozean und brauchten mehr als eine Woche. Der Plan: ein Draht auf dem Meeresgrund von Valentia Island in Irland bis zur Trinity Bay in Neufundland. Kein Schiff konnte alles tragen, also nahmen ein britisches und ein amerikanisches Kriegsschiff je eine Hälfte, trafen sich mitten auf dem Ozean und verbanden die Enden. Bei den ersten Versuchen riss das Kabel, aber im August 1858 funktionierte es, und Königin Victoria schickte einen Gruß an Präsident Buchanan. Die Nachricht kroch quälend langsam durch den Draht. New York feierte so heftig, dass das Feuerwerk die Kuppel des Rathauses in Brand setzte. Wenige Wochen später war das Kabel tot, beschädigt durch viel zu hohe Spannung, und manche nannten das Ganze sogar einen Schwindel. 1866 verlegte der riesige Great Eastern ein Kabel, das funktionierte, fischte dann das 1865 verlorene Kabel vom Meeresgrund und stellte es ebenfalls fertig. Nachrichten, die über eine Woche brauchten, brauchten jetzt Minuten. Heute laufen fast alle Daten zwischen Kontinenten noch immer durch Kabel unter dem Meer.
+
+Folge uns für mehr Geschichte, erklärt auf einer Karte.
+
+#geschichte #karten #telegraf #internet #newyork #atlantik #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+transatlantic cable, atlantic telegraph cable 1858, first transatlantic cable, great eastern ship, city hall fire 1858, history of the internet, undersea cables, submarine cable, telegraph history, map history, history explained, animated history, history shorts, little map stories
+
+AYARLAR
+- Kitle: Cocuklar icin yapilmamis
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+They partied... it died. 🌊🗺️
+1858: a wire under the whole Atlantic - New York celebrates and sets City Hall on fire - weeks later the cable is fried - 1866: the giant Great Eastern finally makes it work. Today your data still runs under the sea!
+Follow @littlemapstories for more history on a map!
+#history #maps #telegraph #internet #reels #didyouknow #mapfacts
+
+SABIT YORUM
+Would you have burned City Hall for a cable? 🔥 Tell us which crazy invention we should map next! 👇
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
