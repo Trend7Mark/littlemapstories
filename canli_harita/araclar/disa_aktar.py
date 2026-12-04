@@ -25,6 +25,9 @@ import lms.core as C
 PLATES = {   # name: (lon0, lon1, lat_top, lat_bot, px per degree)
     "surinam": [("world", -112.0, 42.0, 78.0, -58.0, 24), ("guiana", -78.0, -38.0, 18.0, -24.0, 110),
                 ("europe", -12.0, 16.0, 60.0, 42.0, 110), ("nyc", -81.0, -65.0, 47.0, 33.0, 160)],
+    "kablo": [("world", -125.0, 45.0, 80.0, -20.0, 24), ("ocean", -66.0, 0.0, 62.0, 36.0, 60),
+              ("ireland", -18.0, 2.0, 59.0, 45.0, 110), ("newf", -64.0, -44.0, 55.0, 41.0, 110),
+              ("nyc", -81.0, -65.0, 47.0, 33.0, 160)],
 }[name]
 
 def plate(pname, lon0, lon1, lat_top, lat_bot, ppd):
@@ -52,7 +55,7 @@ def rings(g, tol=0.01, min_area=0.002):
     for p in getattr(g, "geoms", [g]):
         if p.geom_type == "Polygon" and p.area > min_area: out.append([[round(x, 3), round(y, 3)] for x, y in p.exterior.coords])
     return out
-geoms = {k: rings(getattr(T, k)) for k in ("SR", "GY", "GF", "VE", "BR", "NL", "UK")}
+geoms = {k: rings(getattr(T, k)) for k in getattr(T, "GEOMS", ("SR", "GY", "GF", "VE", "BR", "NL", "UK"))}
 
 data = dict(
     W=C.W, H=C.H, fps=C.FPS, total=T.TOTAL, tilt=C.TILT, fov=C.FOV,
@@ -74,6 +77,7 @@ fd = os.path.join(RM, "public", "fonts"); os.makedirs(fd, exist_ok=True)
 for f in ("Nunito.ttf", "Caveat.ttf"): shutil.copy(os.path.join(ROOT, "fonts", f), fd)
 data["sizes"] = {f[:-4]: list(Image.open(os.path.join(OUT, sub, f)).size) for sub in ("sprites", "faces") for f in os.listdir(os.path.join(OUT, sub))}
 json.dump(data, open(os.path.join(OUT, "data.json"), "w"))
-mp4 = os.path.join(story_dir, "out", name + ".mp4")
+mp4 = os.path.join(story_dir, "out", name + ".mp4")        # the Python video, or just its audio mix (python story.py ses)
+if not os.path.exists(mp4): mp4 = os.path.join(story_dir, "out", name + "_ses.wav")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-vn", "-c:a", "pcm_s16le", os.path.join(OUT, "audio.wav")], check=True)
 print("->", OUT)

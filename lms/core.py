@@ -429,6 +429,12 @@ def render(story, frame, sfx_path, music_path, name):
         proc.stdin.write(frame(fi / FPS).tobytes())
         if fi % 300 == 0: print(f"{fi}/{int(T * FPS)} frames, {round(time.time() - t0)} s", flush=True)
     proc.stdin.close(); proc.wait(); print(mp4, T); return mp4
+def mix_audio(story, sfx_path, music_path, out):
+    """the same mix as render(), without the picture (input 0 stands in for the video, so MIX keeps its indices)"""
+    T = story.total; ins = ["-i", story.voice] if story.voice else ["-f", "lavfi", "-t", str(T), "-i", "anullsrc=r=48000:cl=mono"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-t", "1", "-i", "anullsrc", *ins, "-i", music_path, "-i", sfx_path, "-filter_complex", MIX, "-map", "[a]",
+                    "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", "-t", str(T), out], check=True)
+    return out
 def stills(story, frame, times, scale=0.5):
     out = []
     for x in times:
@@ -487,10 +493,13 @@ def audit(story, frame, step=0.25, out_name="denetim", min_ratio=0.15):
 
 def main(story, frame, audio, name):
     """CLI: python story.py            -> full render
-            python story.py kare 4 12  -> stills at those seconds + a contact sheet"""
+            python story.py kare 4 12  -> stills at those seconds + a contact sheet
+            python story.py ses        -> the audio mix alone (out/<name>_ses.wav)"""
     a = sys.argv[1:]
     if a and a[0] == "denetle":
         audit(story, frame); return
+    if a and a[0] == "ses":      # the audio mix alone (voice + music + sfx, -14 LUFS) -> out/<name>_ses.wav, for the living version
+        sp, mp = audio(); print(mix_audio(story, sp, mp, os.path.join(story.out, name + "_ses.wav"))); return
     if a and a[0] == "kare":
         ts = [float(x) for x in a[1:]] or [round(story.total * i / 20, 1) for i in range(20)]
         p = stills(story, frame, ts); print(sheet(p, os.path.join(story.out, "kareler.jpg")))

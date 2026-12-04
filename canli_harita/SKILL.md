@@ -50,7 +50,10 @@ canli_harita/
      make them big enough that no edge shows in the widest shot).
    - Add every shape the scene fills to `geoms`, and every windmill to `MILLS` (sprite, hub x, hub y, blade radius;
      check the split on a still).
-   - The audio is the finished Python mix (`out/<konu>.mp4`), so render the Python video once (or mix the audio) first.
+   - The audio is the finished Python mix: `python story.py ses` writes `out/<konu>_ses.wav` (voice + music + sfx,
+     -14 LUFS) without rendering the picture; the exporter uses `out/<konu>.mp4` instead when it exists.
+   - A story may draw its scene only in the TSX (Kablo does): then `story.py` keeps the map, `GEOMS` (the shapes
+     to export), the places, the camera keys and `audio()`, and its `frame()` only fills the countries.
 3. **Port the scene** to `src/<konu>/<Konu>.tsx`, copying `Surinam.tsx`.
    - The same word-pinned events: `WT("word", n)`; `f.put`, `f.face`, `f.bubble`, `f.tag`, `f.flag`, `f.sticker`,
      `f.bigtext`, `f.stamp`, `voyage()` for ships.
