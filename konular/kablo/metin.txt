@@ -45,8 +45,9 @@ KAYNAK NOTLARI (kontrol edildi)
   20 Ekim'de basarisiz ilan edildi -> "within weeks". ETHW "Transatlantic Cable"; History.com.
 - New York kutlamasi: havai fisekler Belediye Binasi'nin kubbesini yakti (17/18 Agustos 1858).
   Met Museum, Currier & Ives "Burning of the City Hall New York"; atlantic-cable.com/1858NY.
-- "Hoax" iddiasi: kablonun hic calismadigini soyleyenler oldu (atlantic-cable.com ve IEEE Spectrum'da anlatilir;
-  seslendirmeden once tekrar bakilacak).
+- "Hoax" iddiasi (DOGRULANDI): 1858 sonunda kablonun hic calismadigi, hile ya da borsa dolandiriciligi oldugu
+  soylentileri yayildi; Boston Courier "Was the Atlantic cable a humbug?" diye yazdi. atlantic-cable.com 1859Humbug;
+  PBS American Experience "The Great Transatlantic Cable"; History Today "Eighth Wonder of the World".
 - 1865'te Great Eastern'in kablosu okyanus ortasinda koptu; 27 Temmuz 1866'da Heart's Content'e (Newfoundland)
   calisan kablo ulasti; Agustos/Eylul 1866'da 1865 kablosu dipten cekilip tamamlandi -> iki kablo.
   ETHW "Milestones: Landing of the Transatlantic Cable, 1866"; IET Archives; atlantic-cable.com 1866 Recovery.
