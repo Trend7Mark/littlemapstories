@@ -1,13 +1,13 @@
 """SRT subtitles in several languages, timed from words.json.
 
-    python araclar/altyazi.py konular/<konu>
+    python araclar/altyazi.py konular/<konu> [offset_s]   (offset: seconds of channel intro before the voice)
 
 Needs konular/<konu>/altyazi.json: a list of cues, each {"en": ..., "es": ..., "pt-BR": ..., "fr": ..., "de": ...}.
 The "en" texts, joined, must be exactly the voice text in metin.txt (word for word): that is how each cue
 finds its time. Writes out/altyazi/<konu>_<lang>.srt. No Turkish (channel rule).
 """
 import os, sys, json
-konu = sys.argv[1]; name = os.path.basename(os.path.normpath(konu))
+konu = sys.argv[1]; OFF = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0; name = os.path.basename(os.path.normpath(konu))
 W = json.load(open(os.path.join(konu, "words.json"))); C = json.load(open(os.path.join(konu, "altyazi.json"), encoding="utf-8"))
 langs = [k for k in C[0].keys()]
 n = sum(len(c["en"].split()) for c in C); assert n == len(W), f"altyazi.json has {n} English words, words.json has {len(W)}"
@@ -20,7 +20,7 @@ for j in range(len(spans)):
     nxt = spans[j + 1][0] if j + 1 < len(spans) else spans[j][1] + 1.5
     spans[j][1] = min(nxt - 0.03, spans[j][1] + 0.6)
 def ts(t):
-    ms = int(round(t * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    ms = int(round((t + OFF) * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 out = os.path.join(konu, "out", "altyazi"); os.makedirs(out, exist_ok=True)
 for lg in langs:
     with open(os.path.join(out, f"{name}_{lg}.srt"), "w", encoding="utf-8") as f:

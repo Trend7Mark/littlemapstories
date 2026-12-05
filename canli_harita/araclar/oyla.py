@@ -12,7 +12,9 @@ Render P and Q with parca_render.sh (different chunk sizes), A can be a plain fu
 import os, sys, subprocess, numpy as np
 from PIL import Image
 comp, A, P, Q, OUT = sys.argv[1:6]
-W, H, w, h = 1080, 1920, 270, 480
+W, H = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", P],
+                                capture_output=True, text=True).stdout.strip().strip(",").split(","))
+w, h = (270, 480) if H > W else (480, 270)
 def frames(f, ww, hh, fmt="gray", ch=1):
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", f, "-vf", f"scale={ww}:{hh}", "-f", "rawvideo", "-pix_fmt", fmt, "-"], stdout=subprocess.PIPE)
     n = ww * hh * ch

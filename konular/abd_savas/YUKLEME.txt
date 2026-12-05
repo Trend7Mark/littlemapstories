@@ -1,0 +1,194 @@
+ABD 2. DUNYA SAVASI - UZUN VIDEO - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar
+- Video: canli_harita/remotion/out/abd_savas_final.mp4 (yatay 1920x1080, 5:52 = 3,5 sn kanal acilisi + 5:34 hikaye + 15 sn kapanis)
+- Kapak (kucuk resim): out/kapak/K0_title_1280x720.jpg (yazisi basligin aynisi). Alternatif: K1_left_text_1280x720.jpg
+  (YouTube "Test ve karsilastir" ile ikisini birden deneyebilirsin.)
+- Altyazilar: out/altyazi/abd_savas_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt (acilis payi 3,5 sn eklenmis); hepsi: out/altyazilar.zip
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > abd_savas_final.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu (bolum zamanlari aciklamada; YouTube bunlardan otomatik bolum yapar).
+3. Kucuk resim: "Kucuk resim yukle" > K0_title_1280x720.jpg.
+4. Oynatma listesi: varsa "History on a map" listesine ekle.
+5. Kitle: "Hayir, cocuklara ozel degil". Kategori: Egitim. Degistirilmis/yapay icerik: Hayir (animasyon, gercekci degil).
+6. BITIS EKRANI (onemli): Video ogeleri > Bitis ekrani > Sablon "1 video, 1 abone ol" veya "2 video" sec.
+   Video kutularini ekrandaki kesik cizgili "WATCH NEXT" kutularinin ustune oturt (sag ust ve sag alt).
+   Baslangici 5:37'ye cek (kapanis ekraninin basi), sure 15 sn.
+7. Herkese acik veya PAYLASIM ZAMANI'na planla.
+8. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+9. SABIT YORUM'u yaz ve sabitle.
+10. Short: bu videodan kesilecek Short sonra ayrica hazirlanacak (uzun videoya baglanti verecek).
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec)
+1. Video dili: Ingilizce.
+2. "Dil ekle": Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki metni yapistir > Yayinla.
+4. Ingilizce icin de abd_savas_en.srt yukle.
+
+SES: kullanicinin ElevenReader kaydi (Alex Wright). Muzik ve efektler: kendi uretimimiz (telifsiz).
+
+
+=====================================================================
+ENGLISH (ana dil)
+=====================================================================
+Title: Hitler Declared War on America. Not the Other Way Around. 🗺️
+
+Description:
+Everyone thinks America declared war on Germany. It didn't. On December 11, 1941, Hitler declared war on the United States, and nobody made him do it. 🗺️
+
+In 1939 war broke out in Europe and most Americans wanted to stay out of it. President Roosevelt helped Britain anyway, with Lend-Lease, "the arsenal of democracy", and American destroyers escorted British convoys in the Atlantic. In the Pacific, Japan had been at war with China since 1937 and got most of its oil from the United States. When Japan moved into southern Indochina in July 1941, America froze Japanese assets and the oil stopped. Japan's answer was Pearl Harbor. On December 7, 1941, a new radar on Oahu spotted the incoming planes, but the officer on duty thought they were American bombers. 2,403 Americans were killed, yet the aircraft carriers were out at sea. Congress declared war on Japan, and only Japan. Germany's pact with Japan was defensive, so Hitler had no duty to join. He declared war anyway, and America answered within hours.
+
+0:00 One man declares war
+0:19 Didn't America declare war first?
+0:25 1939: war in Europe
+0:55 Lend-Lease: the arsenal of democracy
+1:21 The undeclared war in the Atlantic
+1:37 Japan's oil problem
+1:55 The oil tap is shut
+2:48 Six carriers cross the Pacific
+2:57 Pearl Harbor: "Don't worry about it"
+3:50 A date which will live in infamy
+4:11 Why Hitler didn't have to
+4:37 December 11, 1941
+4:51 Why did he do it?
+5:05 The factory strikes back
+5:17 Recap
+
+Sources: U.S. Department of State Office of the Historian; National WWII Museum; U.S. House of Representatives History, Art & Archives; Avalon Project (Yale Law School); National Park Service (Pearl Harbor).
+
+Follow for more history, explained on a map.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#history #ww2 #pearlharbor #maps #worldwar2 #hitler #roosevelt
+
+Tags: history, ww2, world war 2, pearl harbor, december 11 1941, germany declares war on the united states, lend-lease, oil embargo japan, roosevelt, jeannette rankin, opana radar, history on a map, map animation, little map stories
+
+PINNED COMMENT:
+Fun fact: the only "no" vote against war with Japan came from Jeannette Rankin, the first woman ever elected to Congress. She had also voted against World War I. 🗺️ Which part surprised you most?
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: Hitler declaró la guerra a Estados Unidos. No al revés. 🗺️
+
+Descripcion:
+Todos creen que Estados Unidos declaró la guerra a Alemania. No fue así. El 11 de diciembre de 1941, Hitler declaró la guerra a Estados Unidos, y nadie lo obligó. 🗺️
+
+En 1939 estalló la guerra en Europa y la mayoría de los estadounidenses quería mantenerse al margen. Aun así, el presidente Roosevelt ayudó a Gran Bretaña con la Ley de Préstamo y Arriendo, "el arsenal de la democracia", y destructores estadounidenses escoltaron convoyes británicos en el Atlántico. En el Pacífico, Japón estaba en guerra con China desde 1937 y recibía la mayor parte de su petróleo de Estados Unidos. Cuando Japón entró en el sur de Indochina en julio de 1941, Estados Unidos congeló los bienes japoneses y el petróleo se cortó. La respuesta de Japón fue Pearl Harbor. El 7 de diciembre de 1941, un radar nuevo en Oahu detectó los aviones, pero el oficial de guardia creyó que eran bombarderos estadounidenses. Murieron 2.403 estadounidenses, pero los portaaviones estaban en alta mar. El Congreso declaró la guerra a Japón, y solo a Japón. El pacto de Alemania con Japón era defensivo, así que Hitler no estaba obligado. Aun así declaró la guerra, y Estados Unidos respondió en cuestión de horas.
+
+0:00 Un hombre declara la guerra
+0:19 ¿No fue Estados Unidos primero?
+0:25 1939: guerra en Europa
+0:55 Préstamo y Arriendo
+1:21 La guerra no declarada del Atlántico
+1:37 El problema del petróleo de Japón
+1:55 Se cierra el grifo
+2:48 Seis portaaviones cruzan el Pacífico
+2:57 Pearl Harbor: "No se preocupen"
+3:50 Una fecha que vivirá en la infamia
+4:11 Por qué Hitler no estaba obligado
+4:37 11 de diciembre de 1941
+4:51 ¿Por qué lo hizo?
+5:05 La fábrica contraataca
+5:17 Resumen
+
+Síguenos para más historia explicada en un mapa.
+
+#historia #segundaguerramundial #pearlharbor #mapas #hitler #roosevelt
+
+
+=====================================================================
+PORTUGUÊS (Brasil)
+=====================================================================
+Titulo: Hitler declarou guerra aos EUA. Não o contrário. 🗺️
+
+Descricao:
+Todo mundo acha que os Estados Unidos declararam guerra à Alemanha. Não foi assim. Em 11 de dezembro de 1941, Hitler declarou guerra aos Estados Unidos, e ninguém o obrigou. 🗺️
+
+Em 1939 a guerra estourou na Europa e a maioria dos americanos queria ficar de fora. Mesmo assim, o presidente Roosevelt ajudou a Grã-Bretanha com o Lend-Lease, "o arsenal da democracia", e contratorpedeiros americanos escoltaram comboios britânicos no Atlântico. No Pacífico, o Japão estava em guerra com a China desde 1937 e recebia a maior parte do seu petróleo dos Estados Unidos. Quando o Japão entrou no sul da Indochina em julho de 1941, os EUA congelaram os bens japoneses e o petróleo parou. A resposta do Japão foi Pearl Harbor. Em 7 de dezembro de 1941, um radar novo em Oahu detectou os aviões, mas o oficial de plantão achou que eram bombardeiros americanos. 2.403 americanos morreram, mas os porta-aviões estavam em alto-mar. O Congresso declarou guerra ao Japão, e só ao Japão. O pacto da Alemanha com o Japão era defensivo, então Hitler não tinha obrigação. Mesmo assim declarou guerra, e os EUA responderam em poucas horas.
+
+0:00 Um homem declara guerra
+0:19 Não foram os EUA primeiro?
+0:25 1939: guerra na Europa
+0:55 Lend-Lease: o arsenal da democracia
+1:21 A guerra não declarada no Atlântico
+1:37 O problema do petróleo do Japão
+1:55 A torneira fecha
+2:48 Seis porta-aviões cruzam o Pacífico
+2:57 Pearl Harbor: "Não se preocupem"
+3:50 Uma data que viverá na infâmia
+4:11 Por que Hitler não precisava
+4:37 11 de dezembro de 1941
+4:51 Por que ele fez isso?
+5:05 A fábrica contra-ataca
+5:17 Resumo
+
+Siga para mais história explicada no mapa.
+
+#historia #segundaguerramundial #pearlharbor #mapas #hitler #roosevelt
+
+
+=====================================================================
+FRANÇAIS
+=====================================================================
+Titre : Hitler a déclaré la guerre aux États-Unis. Pas l'inverse. 🗺️
+
+Description :
+Tout le monde croit que les États-Unis ont déclaré la guerre à l'Allemagne. Faux. Le 11 décembre 1941, Hitler a déclaré la guerre aux États-Unis, et personne ne l'y a obligé. 🗺️
+
+En 1939, la guerre éclate en Europe et la plupart des Américains veulent rester en dehors. Le président Roosevelt aide pourtant la Grande-Bretagne avec le prêt-bail, « l'arsenal de la démocratie », et des destroyers américains escortent des convois britanniques dans l'Atlantique. Dans le Pacifique, le Japon est en guerre contre la Chine depuis 1937 et tire l'essentiel de son pétrole des États-Unis. Quand le Japon entre dans le sud de l'Indochine en juillet 1941, les États-Unis gèlent les avoirs japonais et le pétrole s'arrête. La réponse du Japon : Pearl Harbor. Le 7 décembre 1941, un radar tout neuf à Oahu repère les avions, mais l'officier de garde croit à des bombardiers américains. 2 403 Américains sont tués, mais les porte-avions sont en mer. Le Congrès déclare la guerre au Japon, et seulement au Japon. Le pacte entre l'Allemagne et le Japon était défensif : Hitler n'avait aucune obligation. Il a pourtant déclaré la guerre, et les États-Unis ont répondu en quelques heures.
+
+0:00 Un homme déclare la guerre
+0:19 Les États-Unis n'ont pas commencé ?
+0:25 1939 : la guerre en Europe
+0:55 Le prêt-bail, arsenal de la démocratie
+1:21 La guerre non déclarée de l'Atlantique
+1:37 Le problème du pétrole japonais
+1:55 Le robinet se ferme
+2:48 Six porte-avions traversent le Pacifique
+2:57 Pearl Harbor : « Ne vous en faites pas »
+3:50 Une date marquée d'infamie
+4:11 Pourquoi Hitler n'y était pas obligé
+4:37 11 décembre 1941
+4:51 Pourquoi l'a-t-il fait ?
+5:05 L'usine contre-attaque
+5:17 Récapitulatif
+
+Abonnez-vous pour plus d'histoire racontée sur une carte.
+
+#histoire #secondeguerremondiale #pearlharbor #cartes #hitler #roosevelt
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Hitler erklärte den USA den Krieg. Nicht umgekehrt. 🗺️
+
+Beschreibung:
+Alle glauben, die USA hätten Deutschland den Krieg erklärt. Stimmt nicht. Am 11. Dezember 1941 erklärte Hitler den Vereinigten Staaten den Krieg, und niemand zwang ihn dazu. 🗺️
+
+1939 brach in Europa der Krieg aus, und die meisten Amerikaner wollten sich heraushalten. Präsident Roosevelt half Großbritannien trotzdem, mit dem Leih- und Pachtgesetz, dem „Arsenal der Demokratie", und amerikanische Zerstörer begleiteten britische Konvois im Atlantik. Im Pazifik führte Japan seit 1937 Krieg gegen China und bezog den Großteil seines Öls aus den USA. Als Japan im Juli 1941 in den Süden Indochinas einmarschierte, froren die USA japanisches Vermögen ein, und das Öl blieb aus. Japans Antwort war Pearl Harbor. Am 7. Dezember 1941 entdeckte ein neues Radar auf Oahu die Flugzeuge, doch der diensthabende Offizier hielt sie für amerikanische Bomber. 2.403 Amerikaner starben, aber die Flugzeugträger waren auf See. Der Kongress erklärte Japan den Krieg, und nur Japan. Deutschlands Pakt mit Japan war ein Verteidigungspakt, Hitler war also zu nichts verpflichtet. Er erklärte trotzdem den Krieg, und die USA antworteten binnen Stunden.
+
+0:00 Ein Mann erklärt den Krieg
+0:19 Haben nicht die USA angefangen?
+0:25 1939: Krieg in Europa
+0:55 Leih- und Pachtgesetz
+1:21 Der unerklärte Krieg im Atlantik
+1:37 Japans Ölproblem
+1:55 Der Hahn wird zugedreht
+2:48 Sechs Flugzeugträger über den Pazifik
+2:57 Pearl Harbor: „Macht euch keine Sorgen"
+3:50 Ein Datum der Schande
+4:11 Warum Hitler nicht musste
+4:37 11. Dezember 1941
+4:51 Warum tat er es?
+5:05 Die Fabrik schlägt zurück
+5:17 Zusammenfassung
+
+Folge uns für mehr Geschichte, erklärt auf der Karte.
+
+#geschichte #zweiterweltkrieg #pearlharbor #karten #hitler #roosevelt
