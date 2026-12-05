@@ -108,6 +108,14 @@ canli_harita/
 - Plates must cover the widest shot, or the background colour shows at the top/bottom edges.
 - A lift must never move or scale the fill; only the shadow outside the shape, the deeper colour and the outline show it.
 - Motion blur: a fixed number of samples over a capped streak. A sample count that changes from frame to frame flickers.
+- **Stale overlays (Sulun, the user saw them).** A long `remotion render` on software GL shows, in some frames, a
+  sticker, tag or sprite of another frame (a tag that should be gone, a ghost copy of a character's hat). Many of these
+  come out the SAME in two renders, so comparing two renders (`araclar/onar.py`) misses them; a still of the same frame
+  (`renderStill`) is always clean. Before delivering, draw every frame as a still with `onar.mjs` in 4 parallel
+  processes (split the frame list in 4) and encode those stills with the render's audio. Never send a video that only
+  passed the A-B-A check: look at a few talking-head holds frame by frame at full size.
+- **Speed.** The software-GL render uses one core (the GPU process). Render in 4 chunks at once (`--frames=a-b
+  --muted`, separate processes) and join them (ffmpeg concat + the audio from `public/<konu>/audio.wav`).
 - Flicker check: extract grey frames at 270x480 with ffmpeg and flag pixels where frame i differs from i-1 and i+1 by
   more than 30 while i-1 and i+1 agree within 8; more than 40 such pixels is a flagged frame. On fast flights the
   repeating wave pattern gives false hits (Suriname: 700 flagged, plain Remotion 632, Python 607); look at the frames
