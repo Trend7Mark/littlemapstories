@@ -2,6 +2,7 @@ import { Composition, Folder, staticFile } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import { Surinam, SURINAM_FRAMES } from "./surinam/Surinam";
 import { Kablo, KABLO_FRAMES } from "./kablo/Kablo";
+import { Savas, SAVAS_FRAMES } from "./savas/Savas";
 
 loadFont({ family: "Nunito", url: staticFile("fonts/Nunito.ttf"), weight: "200 1000" });
 loadFont({ family: "Caveat", url: staticFile("fonts/Caveat.ttf"), weight: "400 700" });
@@ -53,6 +54,33 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="Savas"
+        component={Savas}
+        defaultProps={{}}
+        durationInFrames={SAVAS_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="SavasCanli"
+        component={Savas}
+        defaultProps={{ alive: true }}
+        durationInFrames={SAVAS_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="SavasKapak"
+        component={Savas}
+        defaultProps={{ alive: true, kapak: true }}
+        durationInFrames={SAVAS_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
       />
     </Folder>
   );
