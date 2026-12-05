@@ -95,7 +95,8 @@ export class Frame {
     const u = o.from ? (o.u ?? 1) : 1;
     if (u <= 0) return;
     const lift = this.alive ? cl(o.lift ?? 0) : 0;
-    const Qs = rings.map((R) => this.pts(R));
+    const Qs = rings.map((R) => this.cam.clipRing(R)).filter((Q) => Q.length > 2);
+    if (!Qs.length) return;
     const d = Qs.map((Q) => "M" + Q.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join("L") + "Z").join("");
     const all = Qs.flat();
     const id = `f${this.els.length}`;

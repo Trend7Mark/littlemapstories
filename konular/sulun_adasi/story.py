@@ -12,7 +12,8 @@ python story.py kare 4 30    -> quick stills (map, colours and camera only) + ou
 """
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", ".."))
-from shapely.geometry import shape, box
+from shapely.geometry import shape, box, LineString
+from shapely.ops import polygonize, unary_union
 import lms.core as C
 from lms.core import fill
 
@@ -26,13 +27,23 @@ S = C.Story(HERE); WT = S.WT; TOTAL = S.total
 # shapes: the two countries (Natural Earth far away, the OSM land around the river) and the island
 _ne = C.V.countries(["Spain", "France"])
 _bx = box(BOX[0], BOX[2], BOX[1], BOX[3])
-ES = _ne["Spain"].simplify(0.01).difference(_bx).union(geo("es_land").simplify(0.00004)).buffer(0)
-FR = _ne["France"].simplify(0.01).difference(_bx).union(geo("fr_land").simplify(0.00004)).buffer(0)
 ISLE = geo("faisans").simplify(0.000005)
-# close-ups use only the land around the river: far-away corners of a whole country project to millions of pixels
-ESL, FRL = geo("es_land").simplify(0.00002).buffer(0), geo("fr_land").simplify(0.00002).buffer(0)
-GEOMS = ("ES", "FR", "ESL", "FRL", "ISLE")
-GEOM_TOL = {"ES": (0.0, 1e-9), "FR": (0.0, 1e-9), "ESL": (0.0, 1e-10), "FRL": (0.0, 1e-10), "ISLE": (0.0, 0.0)}   # already simplified above (disa_aktar.rings)
+# around the river the two countries come from OSM: the land in the box (veri/bidasoa_land), Natural Earth's land
+# (unsimplified) out to a bigger box, split along OSM's France - España border (veri/border_osm.json, Overpass)
+_big = box(-2.1, 43.05, -1.3, 43.55)
+_bl = [LineString([(q["lon"], q["lat"]) for q in e["geometry"]]) for e in json.load(open(os.path.join(VERI, "border_osm.json")))["elements"]
+       if "mar territorial" not in e["tags"].get("name", "")]
+_faces = list(polygonize(unary_union(_bl + [_big.exterior])))
+_land = (_ne["Spain"].union(_ne["France"]).intersection(_big).difference(_bx).union(LAND)).difference(ISLE.buffer(0.00002))
+_es_face = unary_union([g for g in _faces if g.intersection(_ne["Spain"]).area > g.intersection(_ne["France"]).area])
+ESB, FRB = _land.intersection(_es_face).buffer(0), _land.difference(_es_face).buffer(0)
+ES = _ne["Spain"].simplify(0.01).difference(_big).union(ESB.simplify(0.00004)).buffer(0)
+FR = _ne["France"].simplify(0.01).difference(_big).union(FRB.simplify(0.00004)).buffer(0)
+# three.js up close: only the big box (whole countries triangulate badly at that scale)
+ESM, FRM = ESB.simplify(0.00003).buffer(0), FRB.simplify(0.00003).buffer(0)
+ESL, FRL = ESM, FRM
+GEOMS = ("ES", "FR", "ESM", "FRM", "ESL", "FRL", "ISLE")
+GEOM_TOL = {"ES": (0.0, 1e-9), "FR": (0.0, 1e-9), "ESM": (0.0, 1e-9), "FRM": (0.0, 1e-9), "ESL": (0.0, 1e-10), "FRL": (0.0, 1e-10), "ISLE": (0.0, 0.0)}   # already simplified above (disa_aktar.rings)
 ESC, FRC = (232, 138, 32), (52, 88, 200)
 
 # places (lon, lat)

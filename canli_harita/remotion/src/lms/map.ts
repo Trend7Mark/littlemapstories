@@ -80,6 +80,38 @@ export class Cam {
     const zz = dot3(d, this.f);
     return [W / 2 + (this.F * dot3(d, this.r)) / zz, H / 2 - (this.F * dot3(d, this.u)) / zz, zz];
   }
+  /** screen points of a lon/lat ring, clipped (in homogeneous space, so it stays exact) to the screen grown by m px:
+   *  a whole country seen from up close projects to millions of px and SVG draws such a path wrongly */
+  clipRing(P: number[][], m = 1200): number[][] {
+    let Q = P.map(([lo, la]) => {
+      const [u, v] = this.uv(lo, la);
+      const d: V3 = [u - this.C[0], v - this.C[1], -this.C[2]];
+      return [this.F * dot3(d, this.r), -this.F * dot3(d, this.u), dot3(d, this.f)];
+    });
+    // x = W/2 + X/Z, y = H/2 + Y/Z; keep Z > eps, x in [-m, W+m], y in [-m, H+m]
+    const planes: ((p: number[]) => number)[] = [
+      (p) => p[2] - 1e-6,
+      (p) => p[0] + (W / 2 + m) * p[2],
+      (p) => (W / 2 + m) * p[2] - p[0],
+      (p) => p[1] + (H / 2 + m) * p[2],
+      (p) => (H / 2 + m) * p[2] - p[1],
+    ];
+    for (const g of planes) {
+      if (Q.length < 3) return [];
+      const out: number[][] = [];
+      for (let i = 0; i < Q.length; i++) {
+        const a = Q[i], b = Q[(i + 1) % Q.length];
+        const ga = g(a), gb = g(b);
+        if (ga >= 0) out.push(a);
+        if (ga >= 0 !== gb >= 0) {
+          const k = ga / (ga - gb);
+          out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]);
+        }
+      }
+      Q = out;
+    }
+    return Q.length < 3 ? [] : Q.map((p) => [W / 2 + p[0] / p[2], H / 2 + p[1] / p[2]]);
+  }
   /** screen point of a lon/lat */
   scr(lon: number, lat: number): [number, number] {
     const [u, v] = this.uv(lon, lat);

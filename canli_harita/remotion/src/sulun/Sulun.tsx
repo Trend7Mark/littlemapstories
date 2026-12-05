@@ -79,10 +79,13 @@ const scene = (f: Frame) => {
   const S = (ll: number[]) => cam.scr(ll[0], ll[1]);
   const who = owner(t);
   // ---- the two countries; the island in its owner's colour (or striped while shared)
-  const near = cam.s * D.map.K > 2500; // close to the river: the local land only
+  // three zooms: the whole countries far away, the countries cut to a few degrees around the river in between, the
+  // local land only when its box covers the whole screen (whole countries project to millions of px up close)
+  const ppd = cam.s * D.map.K;
+  const near = false, mid = false; // fills are clipped to the screen (Cam.clipRing), so the whole countries work at every zoom
   if (!U) {
-    f.fill(near ? G.ESL : G.ES, ESC, 0.5, { lift: lift(t, "ES") });
-    f.fill(near ? G.FRL : G.FR, FRC, 0.5, { lift: lift(t, "FR") });
+    f.fill(near ? G.ESL : mid ? G.ESM : G.ES, ESC, 0.5, { lift: lift(t, "ES") });
+    f.fill(near ? G.FRL : mid ? G.FRM : G.FR, FRC, 0.5, { lift: lift(t, "FR") });
     if (shared(t)) {
       const ph = Math.floor(t / 0.5) % 2;
       f.fill(G.ISLE, ph ? ESC : FRC, 0.85);
@@ -91,7 +94,6 @@ const scene = (f: Frame) => {
   f.setMark();
 
   const [ix, iy] = S(ISLE);
-  const ppd = cam.s * D.map.K; // screen px per degree
   const close = ppd > 30000; // the island is big enough to stand things on
   const flagOn = (k = 1.5, need = 30000) => {
     if (ppd <= need) return;
@@ -263,15 +265,19 @@ const overlays = (f: Frame) => {
   f.caption();
 };
 
-const SLAB_KEYS = ["ES", "FR", "ESL", "FRL", "ISLE"];
+const SLAB_KEYS = ["ES", "FR", "ESM", "FRM", "ESL", "FRL", "ISLE"];
 const SPRITES3 = ["icon_no_entry", "icon_swords", "icon_boat", "icon_pavilion", "icon_rings"];
 const slabs3 = (t: number, cam: Cam): Slab[] => {
-  const near = cam.s * D.map.K > 2500;
+  // three.js clips huge polygons itself, so the whole-country slabs work at every zoom; switching to the local
+  // land mid-flight showed its box edge for a frame or two
+  const ppd = cam.s * D.map.K, near = false, mid = ppd > 6000; // three.js: only the river area up close
   const who = owner(t);
   const ic = shared(t) ? (Math.floor(t / 0.5) % 2 ? ESC : FRC) : who === "es" ? ESC : FRC;
   return [
-    { key: "ES", col: ESC, show: !near },
-    { key: "FR", col: FRC, show: !near },
+    { key: "ES", col: ESC, show: !near && !mid },
+    { key: "FR", col: FRC, show: !near && !mid },
+    { key: "ESM", col: ESC, show: mid },
+    { key: "FRM", col: FRC, show: mid },
     { key: "ESL", col: ESC, show: near },
     { key: "FRL", col: FRC, show: near },
     { key: "ISLE", col: ic, show: true },
