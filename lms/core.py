@@ -83,12 +83,30 @@ def camera(t):
     if mode == "fly":
         dist = math.hypot(B[0] - A[0], B[1] - A[1]); ls += math.sin(math.pi * u) * min(1.0, math.log(max(1.0, dist / 18.0)) * 0.8)
     lat = math.degrees(2 * math.atan(math.exp(math.radians(my))) - math.pi / 2)
-    return Cam(lon, lat, math.exp(ls))
+    span = math.exp(ls)
+    if LIVE["on"]:   # living look: slow breathing, short zoom punches on chosen words (as the Remotion version)
+        P = 2 * math.pi
+        span *= 1 + 0.012 * math.sin(P * t / 5.3)
+        lon += span * 0.004 * math.sin(P * t / 7.1 + 1.3); lat += span * 0.003 * math.sin(P * t / 6.3 + 0.4)
+        for p in LIVE["punches"]:
+            u = (t - p) / 0.45
+            if 0 < u < 1: span *= 1 - 0.07 * math.sin(math.pi * min(1, u * 2.2)) * (1 - u) ** 0.5
+    return Cam(lon, lat, span)
 def hold(lon, lat, span):
     """fixed camera (covers, stills)"""
     KEYS[:] = [K(0, (lon, lat, span), "lin"), K(10000, (lon, lat, span), "lin")]
 
 NOW = {"t": 0.0, "cam": None}
+# living look in Python (no moving sea): C.LIVE["on"] = True in a story; LIVE["punches"] = [WT(...), ...]
+LIVE = {"on": False, "punches": []}
+def grade(im):
+    """the living map's colour grade: richer colour, a little more contrast, the sea bluer and the land warmer"""
+    a = np.asarray(im.convert("RGB"), np.float32) / 255.0
+    isW = np.clip((a[..., 2] - a[..., 0] - 0.02) / 0.08, 0, 1)[..., None]; isW = isW * isW * (3 - 2 * isW)
+    g = (a @ np.array([0.299, 0.587, 0.114], np.float32))[..., None]
+    a = g + (a - g) * 1.45; a = (a - 0.5) * 1.10 + 0.5
+    a *= np.array([1.04, 1.01, 0.92], np.float32) * (1 - isW) + np.array([0.90, 1.00, 1.10], np.float32) * isW
+    return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)).convert("RGBA")
 REG = []   # what was drawn this frame: (kind, label, (x0, y0, x1, y1)); used by the overlap audit (python story.py denetle)
 def reg(kind, box, label=""):
     x0, y0, x1, y1 = box
@@ -96,7 +114,8 @@ def reg(kind, box, label=""):
 def base(t):
     """map ground for time t (sets NOW; draw everything else on top)"""
     NOW["t"] = t; cam = camera(t); NOW["cam"] = cam; REG.clear()
-    return V.ground(cam).convert("RGBA")
+    g = V.ground(cam)
+    return grade(g) if LIVE["on"] else g.convert("RGBA")
 
 # ------------------------------------------------------------------ geometry overlays
 def view_box(cam):
@@ -117,13 +136,32 @@ def fill(fr, cam, G, col, a):
     """flat owner colour over a shapely geometry (lon/lat), clipped to the view.
     The geometry is simplified at a fixed, zoom-stepped tolerance BEFORE clipping, so the outline never
     changes from frame to frame (no flicker on big countries like Russia)."""
+    if LIVE["on"]:   # fuller, more saturated owner colours
+        a = min(0.86, a * 1.18); g = sum(col) / 3; col = tuple(int(max(0, min(255, g + (c - g) * 1.3))) for c in col)
     px_deg = cam.s * MAP["K"]; tol = 2 ** math.floor(math.log2(max(1e-4, 0.8 / px_deg)))
     _GEOMS[id(G)] = G; Gs = _simpl(id(G), tol)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for P in rings(Gs.intersection(view_box(cam))):
-        Q = [scr(cam, lo, la) for lo, la in P]
+        Q = clip_ring(cam, P)
         if len(Q) > 2: d.polygon(Q, fill=col + (int(255 * a),))
     fr.alpha_composite(lay)
+def clip_ring(cam, P, m=1200):
+    """screen points of a lon/lat ring, clipped in homogeneous space to the screen grown by m px (points far off
+    screen or behind the camera would otherwise project to huge or flipped coordinates)"""
+    P = np.asarray(P, float); u = (P[:, 0] - MAP["LON0"]) * MAP["K"]
+    my = np.degrees(np.log(np.tan(np.pi / 4 + np.radians(np.clip(P[:, 1], -80, 80)) / 2))); v = (MAP["MTOP"] - my) * MAP["K"]
+    d = np.column_stack([u - cam.C[0], v - cam.C[1], -cam.C[2] * np.ones(len(P))])
+    Q = np.column_stack([F * (d @ cam.r), -F * (d @ cam.u), d @ cam.f])
+    for g in (lambda q: q[:, 2] - 1e-6, lambda q: q[:, 0] + (W / 2 + m) * q[:, 2], lambda q: (W / 2 + m) * q[:, 2] - q[:, 0],
+              lambda q: q[:, 1] + (H / 2 + m) * q[:, 2], lambda q: (H / 2 + m) * q[:, 2] - q[:, 1]):
+        if len(Q) < 3: return []
+        gv = g(Q); B = np.roll(Q, -1, 0); gb = np.roll(gv, -1); out = []
+        for i in range(len(Q)):
+            if gv[i] >= 0: out.append(Q[i])
+            if (gv[i] >= 0) != (gb[i] >= 0): k = gv[i] / (gv[i] - gb[i]); out.append(Q[i] + (B[i] - Q[i]) * k)
+        Q = np.array(out)
+    if len(Q) < 3: return []
+    return list(zip(W / 2 + Q[:, 0] / Q[:, 2], H / 2 + Q[:, 1] / Q[:, 2]))
 def stripes(fr, cam, G, c1, c2, a):
     """disputed area: two-colour stripes"""
     m = Image.new("L", (W, H), 0); d = ImageDraw.Draw(m)
@@ -210,6 +248,19 @@ def put(fr, name, anc, dx, dy, h, t0, t1=1e9, flip=False, bob=False, shadow=True
     if bob: y -= abs(math.sin((t - t0) * 7)) * 10
     img = spr(name)
     if flip: img = img.transpose(Image.FLIP_LEFT_RIGHT)
+    if LIVE["on"]:
+        u = t - t0; sq = 0.17 * math.sin(min(1.0, max(0.0, (u - 0.25) / 0.35)) * math.pi) * (u < 0.6)
+        ang = 2.2 * math.sin(u * 2.4 + len(name))
+        hh = h * k * (1 - sq); ww = hh * img.width / img.height * (1 + sq * 1.4)
+        if hh >= 4:
+            im = img.resize((max(2, int(ww)), max(2, int(hh))), Image.BICUBIC)
+            pad = Image.new("RGBA", (im.width, im.height * 2), (0, 0, 0, 0)); pad.paste(im, (0, 0))
+            im = pad.rotate(ang, resample=Image.BICUBIC, expand=True, center=(im.width / 2, im.height))
+            reg("sprite", (x - ww * 0.45, y - hh, x + ww * 0.45, y), name)
+            if shadow:
+                sh = _shadow(int(ww * 0.75) // 2 * 2, 0.16, 85); paste(fr, sh, x - sh.width / 2, y - sh.height / 2)
+            paste(fr, im, x - im.width / 2, y - im.height / 2)
+        return x, y - hh
     sprite_at(fr, img, x, y, h * k, shadow=shadow, label=name); return x, y - h * k
 
 # ------------------------------------------------------------------ jokes: bubbles, tags, stickers, numbers, stamps
@@ -292,6 +343,8 @@ FLAGS = {
     "egypt": dict(stripes=[(206, 17, 38), (255, 255, 255), (20, 20, 20)], disc=(196, 160, 40)),
     "sudan": dict(stripes=[(206, 17, 38), (255, 255, 255), (20, 20, 20)], tri=(0, 114, 41)),
     "uk": "uk",
+    "es": dict(stripes=[(198, 11, 30), (255, 196, 0), (255, 196, 0), (198, 11, 30)]),
+    "fr": dict(vstripes=[(0, 35, 149), (255, 255, 255), (237, 41, 57)]),
 }
 def flag(fr, x, y, kind, s=1.0):
     """flag on a pole, pole foot at (x, y)"""
@@ -301,13 +354,23 @@ def flag(fr, x, y, kind, s=1.0):
         for a, b in (((4, 4), (4 + w, 4 + h)), ((4, 4 + h), (4 + w, 4))): d.line((a, b), fill=(255, 255, 255), width=int(9 * s)); d.line((a, b), fill=(200, 16, 46), width=int(3 * s))
         d.rectangle((4, 4 + h / 2 - 7 * s, 4 + w, 4 + h / 2 + 7 * s), fill=(255, 255, 255)); d.rectangle((4 + w / 2 - 7 * s, 4, 4 + w / 2 + 7 * s, 4 + h), fill=(255, 255, 255))
         d.rectangle((4, 4 + h / 2 - 4 * s, 4 + w, 4 + h / 2 + 4 * s), fill=(200, 16, 46)); d.rectangle((4 + w / 2 - 4 * s, 4, 4 + w / 2 + 4 * s, 4 + h), fill=(200, 16, 46))
+    elif "vstripes" in spec:
+        n = len(spec["vstripes"])
+        for i, c in enumerate(spec["vstripes"]): d.rectangle((4 + i * w / n, 4, 4 + (i + 1) * w / n, 4 + h), fill=c)
     else:
         n = len(spec["stripes"])
         for i, c in enumerate(spec["stripes"]): d.rectangle((4, 4 + i * h / n, 4 + w, 4 + (i + 1) * h / n), fill=c)
         if "disc" in spec: d.ellipse((4 + w / 2 - 6 * s, 4 + h / 2 - 6 * s, 4 + w / 2 + 6 * s, 4 + h / 2 + 6 * s), fill=spec["disc"])
         if "tri" in spec: d.polygon([(4, 4), (4 + w * 0.42, 4 + h / 2), (4, 4 + h)], fill=spec["tri"])
-    d.rectangle((3, 3, 5 + w, 5 + h), outline=INK, width=3)
-    ImageDraw.Draw(fr).line((x, y, x, y - 110 * s), fill=INK + (255,), width=int(5 * s)); paste(fr, im, x, y - 112 * s)
+    d.rectangle((3, 3, 5 + w, 5 + h), outline=INK, width=3); off = 0
+    if LIVE["on"]:   # the cloth waves: columns shift up and down (still at the pole), with a soft light/dark ripple
+        a = np.asarray(im).copy(); pd = int(6 * s) + 2; out = np.zeros((a.shape[0] + 2 * pd, a.shape[1], 4), np.uint8); t = NOW["t"]
+        for xx in range(a.shape[1]):
+            u = xx / max(1, a.shape[1] - 1); ph = 6.0 * u - 7.0 * t
+            dy = int(round(5.5 * s * u * math.sin(ph))) + pd; col = a[:, xx].astype(np.float32)
+            col[:, :3] *= 1 + 0.10 * u * math.cos(ph); out[dy:dy + a.shape[0], xx] = np.clip(col, 0, 255).astype(np.uint8)
+        im = Image.fromarray(out); off = pd
+    ImageDraw.Draw(fr).line((x, y, x, y - 110 * s), fill=INK + (255,), width=int(5 * s)); paste(fr, im, x, y - 112 * s - off)
     reg("flag", (x - 4, y - 112 * s, x + w + 8, y), kind)
 
 # ------------------------------------------------------------------ words, captions
@@ -337,7 +400,38 @@ def caption(fr, t):
                 d.text((x, CAP_Y), w, font=f, fill=col + (255,), anchor="lm", stroke_width=10, stroke_fill=INK + (255,))
                 x += d.textlength(w + " ", font=f)
             return
+def _vnoise(x, y):
+    i, j = np.floor(x), np.floor(y); fx, fy = x - i, y - j; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy)
+    h = lambda a, b: np.modf(np.sin(a * 127.1 + b * 311.7) * 43758.5453)[0] % 1.0
+    return (h(i, j) * (1 - fx) + h(i + 1, j) * fx) * (1 - fy) + (h(i, j + 1) * (1 - fx) + h(i + 1, j + 1) * fx) * fy
+def _fbm(x, y):
+    s, a = 0.0, 0.5
+    for _ in range(5): s = s + a * _vnoise(x, y); x, y, a = x * 2.03, y * 2.03, a * 0.5
+    return s
+@functools.lru_cache(None)
+def _vignette():
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot((xx / W - 0.5), (yy / H - 0.47) * 0.75)
+    v = np.clip((d - 0.32) / 0.63, 0, 1); v = v * v * (3 - 2 * v)
+    return 1 - 0.20 * v[..., None] * np.array([0.75, 0.85, 1.0], np.float32)
+@functools.lru_cache(None)
+def _grain(i):
+    return 1 - 0.035 * np.random.default_rng(i).random((H, W, 1), dtype=np.float32)
+def atmos(fr, t):
+    """cloud shadows anchored to the map (drifting), a warm vignette, film grain (the Remotion Atmos pass)"""
+    cam = NOW["cam"]; gw, gh = W // 8, H // 8
+    ys, xs = np.mgrid[0:gh, 0:gw].astype(np.float64); xs = (xs + 0.5) * 8; ys = (ys + 0.5) * 8
+    dr = cam.f[None, None, :] + ((xs - W / 2) / F)[..., None] * cam.r - ((ys - H / 2) / F)[..., None] * cam.u
+    tt = -cam.C[2] / dr[..., 2]; mu = cam.C[0] + tt * dr[..., 0]; mv = cam.C[1] + tt * dr[..., 1]
+    l = math.log2(520.0 / cam.s); k = math.floor(l); f = l - k
+    cl_ = lambda L: _fbm(mu / L + t * 0.05, mv / L + t * 0.018)
+    c = cl_(2.0 ** k) * (1 - f) + cl_(2.0 ** (k + 1)) * f
+    sc = np.clip((c - 0.42) / 0.38, 0, 1); dark = 0.11 * sc * sc * (3 - 2 * sc)
+    dk = np.asarray(Image.fromarray((dark * 1000).astype(np.float32), "F").resize((W, H), Image.BILINEAR)) / 1000.0
+    mul = (1 - dk[..., None] * np.array([0.80, 0.72, 0.50], np.float32)) * _vignette() * _grain(int(t * FPS) % 24)
+    a = np.asarray(fr.convert("RGB"), np.float32) * mul
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 def finish(fr, t):
+    if LIVE["on"]: fr = atmos(fr, t)
     caption(fr, t); return fr.convert("RGB")
 
 SEP = "-" * 64
