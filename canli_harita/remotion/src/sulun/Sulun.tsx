@@ -5,9 +5,10 @@ import React from "react";
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
 import raw from "../../public/sulun_adasi/data.json";
-import { Cam, Live, StoryData, blurCams, ease, makeWT } from "../lms/map";
+import { Cam, Live, StoryData, blurCams, eback, ease, makeWT } from "../lms/map";
 import { Frame, YEL } from "../lms/draw";
 import { Atmos, Ground } from "../lms/Ground";
+import { Bill, Flag3, Slab, Uc } from "./Uc";
 
 const D = raw as unknown as StoryData;
 const WT = makeWT(D);
@@ -59,18 +60,34 @@ const LIVE: Live = {
   punches: [WT("months."), WT("flips."), WT("visit."), WT("Pyrenees."), WT("wedding."), WT("both."), WT("residents.")],
 };
 
+// ---- the 3D version (three.js): the camera looks down at 40 degrees; things standing on the map go to the 3D layer
+const D3: StoryData = { ...D, tilt: (40 * Math.PI) / 180 };
+type U3 = { bills: Bill[]; flags: Flag3[] };
+let U: U3 | null = null;
+/** a prop standing on the map: a 2D sprite, or an upright cut-out with a shadow in the 3D version */
+const putLL = (f: Frame, name: string, ll: [number, number], h: number, t0: number, t1 = 1e9, opts: { flip?: boolean } = {}) => {
+  if (!U) return f.put(name, { ll }, h, t0, t1, { shadow: false, ...opts });
+  const t = f.t;
+  if (!(t0 - 0.05 <= t && t < t1 + 0.3)) return null;
+  const k = eback((t - t0) / 0.4) * (1 - ease((t - t1) / 0.3));
+  U.bills.push({ name, ll, h: h * 0.8, k, flip: opts.flip, dy: -4 * Math.sin(t * 2.9 + ll[0] * 997) });
+  return null;
+};
+
 const scene = (f: Frame) => {
   const { t, cam } = f;
   const S = (ll: number[]) => cam.scr(ll[0], ll[1]);
   const who = owner(t);
   // ---- the two countries; the island in its owner's colour (or striped while shared)
   const near = cam.s * D.map.K > 2500; // close to the river: the local land only
-  f.fill(near ? G.ESL : G.ES, ESC, 0.5, { lift: lift(t, "ES") });
-  f.fill(near ? G.FRL : G.FR, FRC, 0.5, { lift: lift(t, "FR") });
-  if (shared(t)) {
-    const ph = Math.floor(t / 0.5) % 2;
-    f.fill(G.ISLE, ph ? ESC : FRC, 0.85);
-  } else f.fill(G.ISLE, who === "es" ? ESC : FRC, 0.85);
+  if (!U) {
+    f.fill(near ? G.ESL : G.ES, ESC, 0.5, { lift: lift(t, "ES") });
+    f.fill(near ? G.FRL : G.FR, FRC, 0.5, { lift: lift(t, "FR") });
+    if (shared(t)) {
+      const ph = Math.floor(t / 0.5) % 2;
+      f.fill(G.ISLE, ph ? ESC : FRC, 0.85);
+    } else f.fill(G.ISLE, who === "es" ? ESC : FRC, 0.85);
+  }
   f.setMark();
 
   const [ix, iy] = S(ISLE);
@@ -78,6 +95,12 @@ const scene = (f: Frame) => {
   const close = ppd > 30000; // the island is big enough to stand things on
   const flagOn = (k = 1.5, need = 30000) => {
     if (ppd <= need) return;
+    if (U) {
+      if (shared(t))
+        U.flags.push({ ll: ISLE, kind: "es", size: k * 0.8, dx: -45 }, { ll: ISLE, kind: "fr", size: k * 0.8, dx: 45 });
+      else U.flags.push({ ll: ISLE, kind: who, size: k * 0.9 });
+      return;
+    }
     if (shared(t)) {
       // shared: both flags side by side
       f.flag(ix - 40, iy - 4, "es", k * 0.9);
@@ -139,7 +162,7 @@ const scene = (f: Frame) => {
     }
     if (t >= WT("houses.") - 0.1 && t < WT("You're")) f.redX(ix - 60, iy - 10, t - WT("houses.") + 0.1, 46);
     if (t >= WT("people.") - 0.1 && t < WT("You're")) f.redX(ix + 70, iy + 10, t - WT("people.") + 0.1, 46);
-    f.put("icon_no_entry", { ll: [ISLE[0] + 0.0004, ISLE[1] + 0.00025] }, 150, WT("allowed") - 0.1, WT("In", 2) - 0.1, { shadow: false });
+    putLL(f, "icon_no_entry", [ISLE[0] + 0.0004, ISLE[1] + 0.00025], 150, WT("allowed") - 0.1, WT("In", 2) - 0.1);
     const p = f.put("tourist_point", { xy: [240, 1340] }, 300, WT("You're") - 0.1, WT("So") - 0.1);
     if (p && t >= WT("visit.") - 0.1) f.bubble(p[0], p[1], "CAN I GO?", t - WT("visit.") + 0.1, false, 36);
     const q = f.put("tourist_shrug", { xy: [240, 1340] }, 300, WT("So"), WT("In", 2) - 0.1);
@@ -152,7 +175,7 @@ const scene = (f: Frame) => {
     const angry = t < WT("They");
     f.face(sx, sy, 70, angry ? "angry" : "worried", t - WT("In", 2) - 0.6);
     f.face(fx, fy, 70, angry ? "angry" : "worried", t - WT("In", 2) - 0.7);
-    f.put("icon_swords", { ll: [-0.6, 42.7] }, 200, WT("war") - 0.1, WT("They") - 0.1, { shadow: false });
+    putLL(f, "icon_swords", [-0.6, 42.7], 200, WT("war") - 0.1, WT("They") - 0.1);
     if (t >= WT("Spain.", 3) - 0.1) f.redX(sx, sy + 10, t - WT("Spain.", 3) + 0.1, 110);
     if (t >= WT("France.", 3) - 0.1) f.redX(fx, fy + 10, t - WT("France.", 3) + 0.1, 110);
     f.put("fr_envoy_bow", { xy: [250, 1340] }, 300, WT("needed") - 0.1, WT("Not", 2) - 0.1);
@@ -163,16 +186,16 @@ const scene = (f: Frame) => {
     if (t < WT("So", 2) + 0.4) {
       const [bx, by] = S(BID);
       if (t >= WT("middle") - 0.1) f.tag(bx, by + 120, "THE MIDDLE!", RIVC, t - WT("middle") + 0.1, 40);
-      f.put("icon_boat", { ll: [-1.769, 43.3415] }, 110, WT("middle") - 0.1, 1e9, { shadow: false });
-      f.put("icon_boat", { ll: [-1.762, 43.3438] }, 110, WT("river.") - 0.1, 1e9, { shadow: false, flip: true });
+      putLL(f, "icon_boat", [-1.769, 43.3415], 110, WT("middle") - 0.1, 1e9);
+      putLL(f, "icon_boat", [-1.762, 43.3438], 110, WT("river.") - 0.1, 1e9, { flip: true });
     }
-    if (close) f.put("icon_pavilion", { ll: ISLE }, 230, WT("tiny") - 0.1, 1e9, { shadow: false });
+    if (close) putLL(f, "icon_pavilion", ISLE, 230, WT("tiny") - 0.1, 1e9);
     f.put("envoys_shake", { xy: [540, 1340] }, 320, WT("made") - 0.1, WT("And", 3) - 0.1);
   }
   // ---- the wedding; 1660 the two kings meet on the island
   if (WT("And", 3) <= t && t < WT("Since")) {
-    if (close) f.put("icon_pavilion", { ll: ISLE }, 230, -1, 1e9, { shadow: false });
-    f.put("icon_rings", { ll: [ISLE[0] - 0.0018, ISLE[1] + 0.0016] }, 140, WT("wedding.") - 0.1, WT("In", 3) - 0.1, { shadow: false });
+    if (close) putLL(f, "icon_pavilion", ISLE, 230, -1, 1e9);
+    putLL(f, "icon_rings", [ISLE[0] - 0.0018, ISLE[1] + 0.0016], 140, WT("wedding.") - 0.1, WT("In", 3) - 0.1);
     const k = f.put("fr_king_proud", { xy: [240, 1340] }, 310, WT("Louis") - 0.1, WT("In", 3) - 0.1);
     if (k && t < WT("would")) f.tag(k[0], k[1] - 40, "LOUIS XIV", FRC, t - WT("Louis") + 0.1, 36);
     const p = f.put("princess_wave", { xy: [800, 1340] }, 300, WT("Maria") - 0.1, WT("In", 3) - 0.1);
@@ -183,7 +206,7 @@ const scene = (f: Frame) => {
   }
   // ---- since then: both; today they take turns
   if (WT("Since") <= t && t < WT("Even", 2)) {
-    if (close) f.put("icon_pavilion", { ll: ISLE }, 230, -1, WT("both.") - 0.1, { shadow: false });
+    if (close) putLL(f, "icon_pavilion", ISLE, 230, -1, WT("both.") - 0.1);
     flagOn(1.2, 12000);
     f.put("icon_calendar", { xy: [220, 1330] }, 230, WT("today,") - 0.1, WT("Even", 2) - 0.1);
     f.put("gardeners_highfive", { xy: [640, 1340] }, 300, WT("turns.") - 0.1, WT("Even", 2) - 0.1);
@@ -240,20 +263,42 @@ const overlays = (f: Frame) => {
   f.caption();
 };
 
-const MapFrame: React.FC<{ alive: boolean; kapak: boolean; kamera?: number[] }> = ({ alive, kapak, kamera }) => {
+const SLAB_KEYS = ["ES", "FR", "ESL", "FRL", "ISLE"];
+const SPRITES3 = ["icon_no_entry", "icon_swords", "icon_boat", "icon_pavilion", "icon_rings"];
+const slabs3 = (t: number, cam: Cam): Slab[] => {
+  const near = cam.s * D.map.K > 2500;
+  const who = owner(t);
+  const ic = shared(t) ? (Math.floor(t / 0.5) % 2 ? ESC : FRC) : who === "es" ? ESC : FRC;
+  return [
+    { key: "ES", col: ESC, show: !near },
+    { key: "FR", col: FRC, show: !near },
+    { key: "ESL", col: ESC, show: near },
+    { key: "FRL", col: FRC, show: near },
+    { key: "ISLE", col: ic, show: true },
+  ];
+};
+
+const MapFrame: React.FC<{ alive: boolean; kapak: boolean; kamera?: number[]; uc?: boolean }> = ({ alive, kapak, kamera, uc = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const cams = kamera ? [new Cam(D, kamera[0], kamera[1], kamera[2])] : alive ? blurCams(D, t, LIVE) : blurCams(D, t).slice(0, 1);
+  const DD = uc ? D3 : D;
+  const cams = kamera ? [new Cam(DD, kamera[0], kamera[1], kamera[2])] : alive ? blurCams(DD, t, LIVE) : blurCams(DD, t).slice(0, 1);
   const cam = cams[0];
-  const f = new Frame(D, cam, t, "sulun_adasi", alive);
+  const f = new Frame(DD, cam, t, "sulun_adasi", alive);
   if (kapak) f.figScale = 1.55;
+  U = uc ? { bills: [], flags: [] } : null;
   scene(f);
+  const u3 = U as U3 | null;
+  U = null;
   if (!kapak) overlays(f);
   return (
     <AbsoluteFill style={{ backgroundColor: "rgb(92,138,150)", overflow: "hidden" }}>
-      <Ground data={D} cams={cams} time={t} sea={alive ? 1 : 0} />
+      <Ground data={DD} cams={cams} time={t} sea={alive ? 1 : 0} />
       {f.els.slice(0, f.mark)}
+      {u3 && (
+        <Uc data={DD} cam={cam} time={t} slabKeys={SLAB_KEYS} sprites={SPRITES3} slabs={slabs3(t, cam)} bills={u3.bills} flags={u3.flags} />
+      )}
       {alive && <Atmos cam={cam} time={t} frame={frame} clouds={1} vignette={1} grain={1} />}
       {f.els.slice(f.mark)}
     </AbsoluteFill>
@@ -261,10 +306,15 @@ const MapFrame: React.FC<{ alive: boolean; kapak: boolean; kamera?: number[] }> 
 };
 
 /** alive: the living map; kapak: the picture alone (cover backgrounds); kamera: [lon, lat, span] holds the camera there */
-export const Sulun: React.FC<{ alive?: boolean; kapak?: boolean; kamera?: number[] }> = ({ alive = false, kapak = false, kamera }) => {
+export const Sulun: React.FC<{ alive?: boolean; kapak?: boolean; kamera?: number[]; uc?: boolean }> = ({
+  alive = false,
+  kapak = false,
+  kamera,
+  uc = false,
+}) => {
   return (
     <AbsoluteFill>
-      <MapFrame alive={alive} kapak={kapak} kamera={kamera} />
+      <MapFrame alive={alive} kapak={kapak} kamera={kamera} uc={uc} />
       <Audio src={staticFile("sulun_adasi/audio.wav")} />
     </AbsoluteFill>
   );

@@ -36,7 +36,7 @@ PLATES = {   # name: (lon0, lon1, lat_top, lat_bot, px per degree)
                   ("dc", -90.0, -68.0, 46.0, 32.0, 90), ("haw", -161.0, -154.0, 23.5, 18.5, 300),
                   ("oahu", -158.4, -157.5, 21.9, 21.15, 1400)],
     # from Spain and France down to a 200 m island: each plate is sharp for one step of the zoom
-    "sulun_adasi": [("world", -14.0, 12.0, 52.0, 34.0, 24), ("iberia", -12.0, 10.0, 50.0, 36.0, 80),
+    "sulun_adasi": [("world", -22.0, 20.0, 64.0, 26.0, 24), ("iberia", -12.0, 10.0, 50.0, 36.0, 80),
                     ("bask", -2.6, -0.9, 43.75, 42.95, 1500), ("bidasoa", -1.95, -1.60, 43.50, 43.20, 5000),
                     ("rio", -1.83, -1.715, 43.40, 43.29, 18000), ("isle", -1.777, -1.754, 43.352, 43.333, 105000)],
 }[name]

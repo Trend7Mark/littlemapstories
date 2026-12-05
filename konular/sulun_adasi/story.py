@@ -20,7 +20,7 @@ VERI = os.path.join(HERE, "veri")
 def geo(n): return shape(json.load(open(os.path.join(VERI, n + ".geojson"))))
 BOX = (-1.86, -1.68, 43.31, 43.41)                       # lon0, lon1, lat0, lat1 of the OSM land
 LAND = geo("bidasoa_land")
-C.setup_map(-14.0, 12.0, 52.0, 34.0, K=60.0, patches=[(BOX[0], BOX[1], BOX[2], BOX[3], LAND, "France")])
+C.setup_map(-22.0, 20.0, 64.0, 26.0, K=60.0, patches=[(BOX[0], BOX[1], BOX[2], BOX[3], LAND, "France")])
 S = C.Story(HERE); WT = S.WT; TOTAL = S.total
 
 # shapes: the two countries (Natural Earth far away, the OSM land around the river) and the island

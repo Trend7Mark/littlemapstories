@@ -76,6 +76,15 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
       />
       <Composition
+        id="SulunUc"
+        component={Sulun}
+        defaultProps={{ alive: true, uc: true }}
+        durationInFrames={SULUN_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
         id="SulunKapak"
         component={Sulun}
         defaultProps={{ alive: true, kapak: true }}
