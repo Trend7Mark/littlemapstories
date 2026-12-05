@@ -19,7 +19,7 @@ type LL = [number, number];
 const ISLE: LL = [-1.76547, 43.34282];
 const IRUN: LL = [-1.789, 43.338];
 const HENDAYE: LL = [-1.762, 43.356];
-const ES_C: LL = [-3.8, 40.0];
+const ES_C: LL = [-4.2, 41.4];
 const FR_C: LL = [2.4, 46.6];
 const BID: LL = [-1.7655, 43.3425];
 const ENDS: LL[] = [
@@ -77,7 +77,12 @@ const scene = (f: Frame) => {
   const ppd = cam.s * D.map.K; // screen px per degree
   const close = ppd > 30000; // the island is big enough to stand things on
   const flagOn = (k = 1.5, need = 30000) => {
-    if (ppd > need) f.flag(ix + 12, iy - 8, who, k);
+    if (ppd <= need) return;
+    if (shared(t)) {
+      // shared: both flags side by side
+      f.flag(ix - 40, iy - 4, "es", k * 0.9);
+      f.flag(ix + 46, iy - 10, "fr", k * 0.9);
+    } else f.flag(ix + 12, iy - 8, who, k);
   };
 
   // ---- hook and the calendar: Spanish February to July, French August to January
@@ -150,8 +155,8 @@ const scene = (f: Frame) => {
     f.put("icon_swords", { ll: [-0.6, 42.7] }, 200, WT("war") - 0.1, WT("They") - 0.1, { shadow: false });
     if (t >= WT("Spain.", 3) - 0.1) f.redX(sx, sy + 10, t - WT("Spain.", 3) + 0.1, 110);
     if (t >= WT("France.", 3) - 0.1) f.redX(fx, fy + 10, t - WT("France.", 3) + 0.1, 110);
-    f.put("fr_envoy_bow", { xy: [250, 1340] }, 300, WT("needed") - 0.1, WT("The", 4) - 0.1);
-    f.put("es_envoy_scroll", { xy: [820, 1340] }, 300, WT("neutral") - 0.1, WT("The", 4) - 0.1);
+    f.put("fr_envoy_bow", { xy: [250, 1340] }, 300, WT("needed") - 0.1, WT("Not", 2) - 0.1);
+    f.put("es_envoy_scroll", { xy: [820, 1340] }, 300, WT("neutral") - 0.1, WT("Not", 2) - 0.1);
   }
   // ---- the middle of the river; the treaty on the island
   if (WT("The", 4) <= t && t < WT("And", 3)) {
@@ -178,6 +183,7 @@ const scene = (f: Frame) => {
   }
   // ---- since then: both; today they take turns
   if (WT("Since") <= t && t < WT("Even", 2)) {
+    if (close) f.put("icon_pavilion", { ll: ISLE }, 230, -1, WT("both.") - 0.1, { shadow: false });
     flagOn(1.2, 12000);
     f.put("icon_calendar", { xy: [220, 1330] }, 230, WT("today,") - 0.1, WT("Even", 2) - 0.1);
     f.put("gardeners_highfive", { xy: [640, 1340] }, 300, WT("turns.") - 0.1, WT("Even", 2) - 0.1);

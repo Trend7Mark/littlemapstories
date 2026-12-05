@@ -50,7 +50,7 @@ def hop(w, n, a, b, d=0.6):
 C.KEYS[:] = [K(0.0, (ISL[0], ISL[1], ISL[2] * 1.06), "lin"),
     *hop("It", 1, ISL, RIV, 0.9), *hop("river", 1, RIV, EUR, 1.3), *hop("About", 1, EUR, ISL, 1.3),
     *hop("In", 2, ISL, EUR, 1.0), *hop("The", 4, EUR, RIV, 1.2), *hop("So", 2, RIV, ISL, 0.8),
-    *hop("Since", 1, ISL, RIV, 0.8), *hop("Even", 2, RIV, ISL, 0.8), *hop("One", 2, ISL, RIV, 1.2),
+    *hop("And", 4, ISL, RIV, 0.8), *hop("Even", 2, RIV, ISL, 0.8), *hop("One", 2, ISL, RIV, 1.2),
     K(TOTAL + 5, (RIV[0], RIV[1], RIV[2] * 1.1), "lin")]
 
 def frame(t):
