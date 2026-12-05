@@ -119,7 +119,7 @@ def characters(fr, t):
     if t < WT("This") - 0.2:
         u = ease((t - WT("drew") + 0.1) / 1.6)
         if t < WT("And") + 0.2:
-            px, py = scr(cam, *along(DRAW, u)); C.sprite_at(fr, C.spr("icon_pencil"), px + 40, py + 8, 170, shadow=False)
+            px, py = scr(cam, *along(DRAW, u)); C.sprite_at(fr, C.spr("icon_pencil").rotate(180), px + 44, py + 2, 170, shadow=False)   # point down on the line, eraser up
         p = put(fr, "herder_shrug", DC, 0, 70, 250, WT("nobody") - 0.3, WT("This") - 0.3)
         if p: bubble(fr, p[0], p[1], "WHOSE IS THIS?", t - WT("nobody") - 0.1, size=40)
     # 'Except, right here, there was no border.'
