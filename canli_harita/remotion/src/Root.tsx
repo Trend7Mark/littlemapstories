@@ -3,6 +3,7 @@ import { loadFont } from "@remotion/fonts";
 import { Surinam, SURINAM_FRAMES } from "./surinam/Surinam";
 import { Kablo, KABLO_FRAMES } from "./kablo/Kablo";
 import { Savas, SAVAS_FRAMES } from "./savas/Savas";
+import { KanalIntro, KanalOutro, INTRO_FRAMES, OUTRO_FRAMES } from "./kanal/Kanal";
 
 loadFont({ family: "Nunito", url: staticFile("fonts/Nunito.ttf"), weight: "200 1000" });
 loadFont({ family: "Caveat", url: staticFile("fonts/Caveat.ttf"), weight: "400 700" });
@@ -82,6 +83,8 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Composition id="KanalIntro" component={KanalIntro} durationInFrames={INTRO_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="KanalOutro" component={KanalOutro} durationInFrames={OUTRO_FRAMES} fps={30} width={1920} height={1080} />
     </Folder>
   );
 };
