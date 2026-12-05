@@ -4,7 +4,7 @@ SULUN ADASI SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 Dosyalar (CANLI HARITA versiyonu)
 - Video: canli_harita/remotion/out/sulun_canli_kapakli.mp4 (dikey 1080x1920, 1:07; ilk karelerde secilen kapak)
   (kapaksiz temiz hali: sulun_canli_temiz.mp4; her kare tek tek cizildi)
-- Kapak: out/kapak/canli/V?_..._1080x1920.png (YouTube ve Reels kapagi), V?_..._grid_3x4.png (Instagram izgarasi)
+- Kapak: out/kapak/canli/V3_both_flags_1080x1920.png (YouTube ve Reels kapagi), V3_both_flags_grid_3x4.png (Instagram izgarasi)
   Secenekler: out/kapak/canli/kapak_secenekleri.jpg (V1-V4)
 - Altyazilar: out/altyazi/sulun_adasi_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt; hepsi bir arada: out/altyazilar.zip
 
