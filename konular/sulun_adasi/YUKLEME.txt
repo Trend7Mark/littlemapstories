@@ -1,0 +1,128 @@
+SULUN ADASI SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (CANLI HARITA versiyonu)
+- Video: canli_harita/remotion/out/sulun_canli_kapakli.mp4 (dikey 1080x1920, 1:07; ilk karelerde secilen kapak)
+  (kapaksiz temiz hali: sulun_canli_temiz.mp4; her kare tek tek cizildi)
+- Kapak: out/kapak/canli/V?_..._1080x1920.png (YouTube ve Reels kapagi), V?_..._grid_3x4.png (Instagram izgarasi)
+  Secenekler: out/kapak/canli/kapak_secenekleri.jpg (V1-V4)
+- Altyazilar: out/altyazi/sulun_adasi_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt; hepsi bir arada: out/altyazilar.zip
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > sulun_canli_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: Shorts'ta videodaki kareden secilir; ilk kare zaten kapak.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; "Kapak duzenle" > "Film rulosundan ekle" > secilen kapak 1080x1920,
+   profil izgarasi icin grid_3x4'e gore ortala. Metin: INSTAGRAM REELS bolumu. Otomatik altyazi acik.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de sulun_adasi_en.srt yukle.
+
+SES: ElevenLabs (ticari kullanim), ses: Alex Wright.
+
+
+=====================================================================
+ENGLISH (ana dil)
+=====================================================================
+Title: The Island That Changes Country Every 6 Months 🗺️
+
+Description:
+Six months Spanish, six months French. Nobody moves, nobody packs... the border just flips. 🗺️
+
+Pheasant Island is a tiny, uninhabited island in the Bidasoa, the river between Hendaye (France) and Irun (Spain). In 1659, after twenty-four years of war, France and Spain negotiated the Treaty of the Pyrenees here, on neutral ground in the middle of the river. The peace came with a royal marriage: Louis XIV would marry Maria Theresa, daughter of Philip IV of Spain, and in June 1660 the two kings met on the island. Ever since, it has been a shared territory (a condominium). Today Spain holds it from 1 February to 31 July and France from 1 August to 31 January, and the towns of Irun and Hendaye take turns looking after it. The public is not allowed on the island, apart from rare guided visits.
+
+Follow for more history, explained on a map.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#history #geography #maps #spain #france #borders #islands #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: La isla que cambia de país cada 6 meses 🗺️
+
+Descripcion:
+Seis meses española, seis meses francesa. Nadie se muda, nadie hace las maletas... la frontera simplemente cambia. 🗺️
+
+La Isla de los Faisanes es una islita deshabitada en el Bidasoa, el río entre Hendaya (Francia) e Irún (España). En 1659, tras veinticuatro años de guerra, Francia y España negociaron aquí el Tratado de los Pirineos, en terreno neutral en medio del río. La paz incluía una boda real: Luis XIV se casaría con María Teresa, hija de Felipe IV de España, y en junio de 1660 los dos reyes se reunieron en la isla. Desde entonces es un territorio compartido (un condominio). Hoy España la administra del 1 de febrero al 31 de julio y Francia del 1 de agosto al 31 de enero, y los municipios de Irún y Hendaya se turnan para cuidarla. El público no puede entrar, salvo en raras visitas guiadas.
+
+Síguenos para más historia explicada en un mapa.
+
+#historia #geografia #mapas #españa #francia #fronteras #shorts
+
+
+=====================================================================
+PORTUGUÊS (Brasil)
+=====================================================================
+Titulo: A ilha que muda de país a cada 6 meses 🗺️
+
+Descricao:
+Seis meses espanhola, seis meses francesa. Ninguém se muda, ninguém faz as malas... a fronteira simplesmente vira. 🗺️
+
+A Ilha dos Faisões é uma ilhota desabitada no Bidasoa, o rio entre Hendaye (França) e Irun (Espanha). Em 1659, depois de vinte e quatro anos de guerra, França e Espanha negociaram aqui o Tratado dos Pireneus, em terreno neutro no meio do rio. A paz veio com um casamento real: Luís XIV se casaria com Maria Teresa, filha de Filipe IV da Espanha, e em junho de 1660 os dois reis se encontraram na ilha. Desde então ela é um território compartilhado (um condomínio). Hoje a Espanha a administra de 1º de fevereiro a 31 de julho e a França de 1º de agosto a 31 de janeiro, e as cidades de Irun e Hendaye se revezam para cuidar dela. O público não pode entrar, a não ser em raras visitas guiadas.
+
+Siga para mais história explicada no mapa.
+
+#historia #geografia #mapas #espanha #franca #fronteiras #shorts
+
+
+=====================================================================
+FRANÇAIS
+=====================================================================
+Titre : L'île qui change de pays tous les 6 mois 🗺️
+
+Description :
+Six mois espagnole, six mois française. Personne ne déménage, personne ne fait ses valises... la frontière bascule, tout simplement. 🗺️
+
+L'île des Faisans est une minuscule île inhabitée de la Bidassoa, le fleuve entre Hendaye (France) et Irun (Espagne). En 1659, après vingt-quatre ans de guerre, la France et l'Espagne y ont négocié le traité des Pyrénées, en terrain neutre au milieu du fleuve. La paix s'accompagnait d'un mariage royal : Louis XIV épouserait Marie-Thérèse, fille de Philippe IV d'Espagne, et en juin 1660 les deux rois se sont rencontrés sur l'île. Depuis, c'est un territoire partagé (un condominium). Aujourd'hui, l'Espagne l'administre du 1er février au 31 juillet et la France du 1er août au 31 janvier, et les communes d'Irun et d'Hendaye s'en occupent à tour de rôle. Le public n'y a pas accès, sauf lors de rares visites guidées.
+
+Abonne-toi pour plus d'histoire expliquée sur une carte.
+
+#histoire #geographie #cartes #espagne #france #frontieres #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Die Insel, die alle 6 Monate das Land wechselt 🗺️
+
+Beschreibung:
+Sechs Monate spanisch, sechs Monate französisch. Niemand zieht um, niemand packt... die Grenze kippt einfach um. 🗺️
+
+Die Fasaneninsel ist eine winzige, unbewohnte Insel in der Bidasoa, dem Fluss zwischen Hendaye (Frankreich) und Irun (Spanien). 1659 handelten Frankreich und Spanien hier nach vierundzwanzig Jahren Krieg den Pyrenäenfrieden aus, auf neutralem Boden mitten im Fluss. Zum Frieden gehörte eine königliche Hochzeit: Ludwig XIV. sollte Maria Theresia heiraten, die Tochter Philipps IV. von Spanien, und im Juni 1660 trafen sich die beiden Könige auf der Insel. Seitdem ist sie ein gemeinsames Gebiet (ein Kondominium). Heute verwaltet Spanien sie vom 1. Februar bis 31. Juli und Frankreich vom 1. August bis 31. Januar, und die Städte Irun und Hendaye kümmern sich abwechselnd um sie. Die Öffentlichkeit darf die Insel nicht betreten, außer bei seltenen Führungen.
+
+Folge uns für mehr Geschichte, erklärt auf einer Karte.
+
+#geschichte #geografie #karten #spanien #frankreich #grenzen #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+pheasant island, island that changes country, ile des faisans, isla de los faisanes, bidasoa, treaty of the pyrenees, condominium, spain france border, weird borders, louis xiv maria theresa, map history, history explained, animated history, history shorts, geography facts, little map stories
+
+AYARLAR
+- Kitle: Cocuklar icin yapilmamis
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+An island that changes country every 6 months?! 🇪🇸🇫🇷🗺️
+Feb-Jul: Spain - Aug-Jan: France - 1659: the Treaty of the Pyrenees, made right here - zero residents.
+Follow @littlemapstories for more history on a map!
+#history #geography #maps #spain #france #borders #reels #didyouknow #mapfacts
+
+SABIT YORUM
+If you were the gardener, which six months would you pick? 🌿 Tell us the weirdest border we should map next! 👇
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
