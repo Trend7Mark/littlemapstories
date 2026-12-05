@@ -3,6 +3,7 @@ import { loadFont } from "@remotion/fonts";
 import { Surinam, SURINAM_FRAMES } from "./surinam/Surinam";
 import { Kablo, KABLO_FRAMES } from "./kablo/Kablo";
 import { Savas, SAVAS_FRAMES } from "./savas/Savas";
+import { Sulun, SULUN_FRAMES } from "./sulun/Sulun";
 import { KanalIntro, KanalOutro, INTRO_FRAMES, OUTRO_FRAMES } from "./kanal/Kanal";
 
 loadFont({ family: "Nunito", url: staticFile("fonts/Nunito.ttf"), weight: "200 1000" });
@@ -52,6 +53,33 @@ export const RemotionRoot: React.FC = () => {
         component={Kablo}
         defaultProps={{ alive: true, kapak: true }}
         durationInFrames={KABLO_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Sulun"
+        component={Sulun}
+        defaultProps={{}}
+        durationInFrames={SULUN_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="SulunCanli"
+        component={Sulun}
+        defaultProps={{ alive: true }}
+        durationInFrames={SULUN_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="SulunKapak"
+        component={Sulun}
+        defaultProps={{ alive: true, kapak: true }}
+        durationInFrames={SULUN_FRAMES}
         fps={30}
         width={1080}
         height={1920}

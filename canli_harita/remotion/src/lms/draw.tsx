@@ -201,7 +201,7 @@ export class Frame {
     );
   }
   sprite(name: string, x: number, foot: number, h: number, opts: SpriteOpts = {}) {
-    if (h < 4) return;
+    if (h < 4 || !this.data.sizes[name]) return; // a sprite that is not drawn yet is left out
     const { shadow = true, flip = false, sx = 1, sy = 1, rot = 0, dy = 0 } = opts;
     const [iw, ih] = this.data.sizes[name];
     const w = (h * iw) / ih;
@@ -434,8 +434,8 @@ export class Frame {
       </>,
     );
   }
-  /** flag on a pole, pole foot at (x, y): nl / en (St George) / sr */
-  flag(x: number, y: number, kind: "nl" | "en" | "sr", s = 1) {
+  /** flag on a pole, pole foot at (x, y): nl / en (St George) / sr / es / fr */
+  flag(x: number, y: number, kind: "nl" | "en" | "sr" | "es" | "fr", s = 1) {
     const w = 70 * s;
     const h = 46 * s;
     const fx = x + 4;
@@ -456,6 +456,17 @@ export class Frame {
     };
     let body: React.ReactNode;
     if (kind === "nl") body = ["rgb(174,28,40)", "white", "rgb(33,70,139)"].map((c, i) => rect(fx, fy + (i * h) / 3, w, h / 3 + 0.5, c, i));
+    else if (kind === "es")
+      // civil flag: red, yellow (double width), red
+      body = (
+        [
+          [0, 0.25, "rgb(198,11,30)"],
+          [0.25, 0.75, "rgb(255,196,0)"],
+          [0.75, 1, "rgb(198,11,30)"],
+        ] as [number, number, string][]
+      ).map(([a, b, c], i) => rect(fx, fy + a * h, w, (b - a) * h + 0.5, c, i));
+    else if (kind === "fr")
+      body = ["rgb(0,85,164)", "white", "rgb(239,65,53)"].map((c, i) => rect(fx + (i * w) / 3, fy, w / 3 + 0.5, h, c, i));
     else if (kind === "en")
       body = (
         <>

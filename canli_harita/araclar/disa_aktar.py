@@ -8,6 +8,7 @@ down), at a fixed resolution per plate. Remotion draws each plate through the ti
 so the ground looks the same while everything on top (fills, faces, sprites, text) is drawn by React.
 """
 import os, sys, json, math, shutil, subprocess, importlib.util
+import shapely
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # canli_harita/
 ROOT = os.path.dirname(HERE); sys.path.insert(0, ROOT)                       # the repo (lms/, yuzler/, fonts/)
 RM = os.path.join(HERE, "remotion")
@@ -34,6 +35,10 @@ PLATES = {   # name: (lon0, lon1, lat_top, lat_bot, px per degree)
                   ("us", -130.0, -60.0, 52.0, 22.0, 40), ("eu", -15.0, 40.0, 66.0, 30.0, 70),
                   ("dc", -90.0, -68.0, 46.0, 32.0, 90), ("haw", -161.0, -154.0, 23.5, 18.5, 300),
                   ("oahu", -158.4, -157.5, 21.9, 21.15, 1400)],
+    # from Spain and France down to a 200 m island: each plate is sharp for one step of the zoom
+    "sulun_adasi": [("world", -14.0, 12.0, 52.0, 34.0, 24), ("iberia", -12.0, 10.0, 50.0, 36.0, 80),
+                    ("bask", -2.6, -0.9, 43.75, 42.95, 1500), ("bidasoa", -1.95, -1.60, 43.50, 43.20, 5000),
+                    ("rio", -1.83, -1.715, 43.40, 43.29, 18000), ("isle", -1.777, -1.754, 43.352, 43.333, 105000)],
 }[name]
 
 def plate(pname, lon0, lon1, lat_top, lat_bot, ppd):
@@ -61,7 +66,19 @@ def rings(g, tol=0.01, min_area=0.002):
     for p in getattr(g, "geoms", [g]):
         if p.geom_type == "Polygon" and p.area > min_area: out.append([[round(x, 3), round(y, 3)] for x, y in p.exterior.coords])
     return out
-geoms = {k: rings(getattr(T, k)) for k in getattr(T, "GEOMS", ("SR", "GY", "GF", "VE", "BR", "NL", "UK"))}
+TOL = getattr(T, "GEOM_TOL", {})      # per shape (tolerance, min area) when the default would erase a small shape
+def rings6(g, tol, min_area):
+    """exteriors counter-clockwise and holes clockwise, so the SVG fill (nonzero) leaves the holes open (a river)"""
+    from shapely.geometry.polygon import orient
+    if tol: g = g.simplify(tol, preserve_topology=True)
+    out = []
+    for p in getattr(g, "geoms", [g]):
+        if p.geom_type != "Polygon" or p.area <= min_area: continue
+        p = orient(p, 1.0)
+        out += [[[round(x, 6), round(y, 6)] for x, y in r.coords] for r in [p.exterior, *[h for h in p.interiors if abs(shapely.Polygon(h).area) > min_area]]]
+    return out
+geoms = {k: rings6(getattr(T, k), *TOL[k]) if k in TOL else rings(getattr(T, k))
+         for k in getattr(T, "GEOMS", ("SR", "GY", "GF", "VE", "BR", "NL", "UK"))}
 
 data = dict(
     W=C.W, H=C.H, fps=C.FPS, total=T.TOTAL, tilt=C.TILT, fov=C.FOV,
