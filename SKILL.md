@@ -97,7 +97,20 @@ The first 15 s must be dense:
    - An `EXTRA` at the very end is usually a Whisper hallucination.
    - Watch the words-per-10 s counts for sudden speed-ups (recording faults).
 6. **Render.** Run `python story.py kare` (20 stills), check them, then run `python story.py`. Check the duration, and the loudness with `ffmpeg ebur128` (target -14 LUFS). Send the video with a short Turkish note.
-7. **Covers.** Write `kapak.py` as in Bir Tawil, and send the options sheet. Lessons from the user's choices:
+7. **Covers.** Since the neutral zone video (Dec 2026) covers follow the Thumbnail Prompt Studio method
+   (Ozan Sihay, CC BY 4.0, github.com/ozansihay/thumbnail-prompt-studio), adapted to this channel. Reference:
+   `konular/tarafsiz_bolge/kapak_studio.py`.
+   - The cover text does NOT have to be the title, and should not repeat it: 1-2 words or one number (the title sets
+     the topic, the cover carries the curiosity). The picture does not have to be a frame of the video: compose it
+     from the video's own map, colours and characters (big, 450-650 px), never AI images of new characters.
+   - Make 3 covers, each testing a different trigger: A curiosity (a question, giant word behind the main character,
+     `KP.behind`), B a sourced number (`KP.extrude` + `KP.ribbon`; only a number the video says), C mechanism
+     (the object that explains it: scissors, pencil, envelope; two-tone text). The main character calm, side
+     characters react.
+   - Max three colours plus one neon; text and faces in the upper-middle third; bottom 20 % and the right strip clear.
+   - Check them with `python araclar/thumbnail_sheet.py <covers> --shorts --safe --out <dir>` (dark-mode sheet,
+     94x168 phone preview, safe zones) and send the options sheet and that overview.
+   Older lessons (in-video frame covers) still useful:
    - Plain frames taken from the video, and wide maps with a title, were **rejected**.
    - What won was a **close fixed camera on the subject**:
      - big characters;

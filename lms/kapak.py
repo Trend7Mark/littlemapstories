@@ -66,3 +66,21 @@ def compare_sheet(paths, out, w=360):
     for i, (im, p) in enumerate(zip(ims, paths)):
         sh.paste(im, (i * (w + 10), 0)); d.text((i * (w + 10) + w / 2, int(w * H / W) + 25), p.split("/")[-1].split("_")[0], font=F(32), fill=(255, 255, 255), anchor="mm")
     sh.save(out, quality=90); return out
+
+# ---- Thumbnail Prompt Studio techniques (Ozan Sihay, CC BY 4.0), drawn with our own characters
+def behind(fr, text, x, y, size, col=C.YEL):
+    """T1: giant word drawn BEFORE the characters, so heads overlap its lower edge (call before spr())"""
+    big(fr, text, x, y, size, col=col, sw=max(14, size // 7))
+def extrude(fr, text, x, y, size, face=(255, 252, 240), edge=(214, 164, 52), depth=22):
+    """T2: extruded 3D numerals: hard shadow, gold sides, white face with a thin gold bevel"""
+    f = F(size); d = ImageDraw.Draw(fr)
+    d.text((x + depth + 14, y + depth + 18), text, font=f, fill=(30, 22, 26, 150), anchor="mm")
+    for k in range(depth, 0, -2): d.text((x + k, y + k), text, font=f, fill=edge, anchor="mm", stroke_width=6, stroke_fill=INK)
+    d.text((x, y), text, font=f, fill=face, anchor="mm", stroke_width=6, stroke_fill=edge)
+def ribbon(fr, text, x, y, size, bg=RED, rot=-4):
+    """small red ribbon label tag (goes with a number)"""
+    f = F(size); tw = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textlength(text, font=f); w, h = int(tw + 110), int(size * 1.6)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); n = 28
+    P = [(0, 0), (w, 0), (w - n, h / 2), (w, h), (0, h), (n, h / 2)]; d.polygon(P, fill=bg + (255,), outline=INK + (255,), width=7)
+    d.text((w / 2, h / 2), text, font=f, fill=(255, 255, 255), anchor="mm")
+    im = im.rotate(rot, expand=True, resample=Image.BICUBIC); fr.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))
