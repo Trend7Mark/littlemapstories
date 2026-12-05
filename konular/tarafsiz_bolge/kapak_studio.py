@@ -58,6 +58,47 @@ sx, sy = C.scr(cam, *ST.along(ST.CUT, 0.42)); KP.spr(fr, "icon_scissors", sx + 4
 KP.spr(fr, "clerk_shh", 260, y + 400, 560)
 made.append(KP.save(C.atmos(fr, 0.0), os.path.join(OUT, "C_secret_cut")))
 
-print(KP.compare_sheet(made, os.path.join(OUT, "kapak_secenekleri.jpg")))
-subprocess.run([sys.executable, os.path.join(ROOT, "araclar", "thumbnail_sheet.py"), *made, "--labels", "A Merak", "B Rakam", "C Mekanizma",
-                "--shorts", "--safe", "--out", os.path.join(OUT, "teslim")], check=True)
+if sys.argv[1:2] != ["ek"]:
+    print(KP.compare_sheet(made, os.path.join(OUT, "kapak_secenekleri.jpg")))
+    subprocess.run([sys.executable, os.path.join(ROOT, "araclar", "thumbnail_sheet.py"), *made, "--labels", "A Merak", "B Rakam", "C Mekanizma",
+                    "--shorts", "--safe", "--out", os.path.join(OUT, "teslim")], check=True)
+    sys.exit()
+
+# ---- more options (python kapak_studio.py ek): the two other triggers + two more ideas
+made = []
+# D: the niche's pattern (topic name, two stacked lines + pill): the British official proud of his diamond
+fr, cam = ground(DC[0], DC[1] + 0.3, 2.3, dark=90)
+KP.pill(fr, "1922", W, 300, C.RED, 80, rot=-3); KP.big(fr, "NO MAN'S", W, 480, 190, col=C.YEL); KP.big(fr, "LAND", W, 690, 230, col=C.YEL)
+x, y = C.scr(cam, *DC)
+KP.spr(fr, "brit_pencil", 330, y + 400, 640)
+made.append(KP.save(C.atmos(fr, 0.0), os.path.join(OUT, "D_no_mans_land")))
+
+# E: text-free story: a red pencil draws a diamond around a herder and his sheep
+fr, cam = ground(DC[0], DC[1] + 0.05, 1.7, dark=120)
+Q = [C.scr(cam, *p) for p in ST.DIA]; d = ImageDraw.Draw(fr)
+d.line(Q, fill=(255, 250, 236, 255), width=30, joint="curve"); d.line(Q, fill=(214, 48, 40, 255), width=18, joint="curve")
+x, y = C.scr(cam, *DC)
+KP.spr(fr, "icon_sheep", x - 170, y + 120, 150, shadow=False); KP.spr(fr, "herder_shrug", x + 30, y + 190, 470)
+px, py = Q[1]; C.sprite_at(fr, C.spr("icon_pencil").rotate(180), px + 70, py + 6, 420, shadow=False)
+made.append(KP.save(C.atmos(fr, 0.0), os.path.join(OUT, "E_no_text")))
+
+# F: before / after (top: nobody's, bottom: split in two)
+top, cam1 = ground(DC[0], DC[1] - 0.62, 2.4, dark=40); bot, cam2 = ground(DC[0], DC[1] + 0.55, 2.4, halves=True, dark=40)
+Q = [C.scr(cam2, *p) for p in ST.DIA]; ImageDraw.Draw(bot).line(Q, fill=C.INK + (255,), width=6, joint="curve")
+KP.spr(bot, "delegates_shake", 540, C.scr(cam2, *DC)[1] + 230, 360)
+KP.spr(top, "herder_shrug", 540, C.scr(cam1, *DC)[1] + 150, 330)
+fr = top.copy(); fr.paste(bot.crop((0, 960, 1080, 1920)), (0, 960))
+ImageDraw.Draw(fr).rectangle((0, 950, 1080, 970), fill=(255, 250, 236, 255))
+KP.pill(fr, "1922: 0 OWNERS", W, 300, (150, 110, 40), 76, rot=-2); KP.pill(fr, "1981: 2 OWNERS", W, 1070, C.RED, 76, rot=2)
+made.append(KP.save(C.atmos(fr, 0.0), os.path.join(OUT, "F_before_after")))
+
+# G: the deleted country code
+fr, cam = ground(DC[0], DC[1] + 0.3, 2.4, dark=120)
+KP.extrude(fr, "NT", W, 560, 380); C.red_x(fr, W, 560, 1.0, 190)
+KP.ribbon(fr, "DELETED", W, 850, 90, rot=-3)
+x, y = C.scr(cam, *DC); KP.spr(fr, "clerk_envelope", 320, y + 400, 520); KP.spr(fr, "iraq_scratch", 790, y + 380, 470, flip=True)
+made.append(KP.save(C.atmos(fr, 0.0), os.path.join(OUT, "G_code_deleted")))
+
+print(KP.compare_sheet(made, os.path.join(OUT, "kapak_secenekleri_2.jpg")))
+subprocess.run([sys.executable, os.path.join(ROOT, "araclar", "thumbnail_sheet.py"), *made, "--labels", "D Nisin kalibi", "E Yazisiz", "F Once-Sonra", "G Silinen kod",
+                "--shorts", "--safe", "--out", os.path.join(OUT, "teslim_2")], check=True)
