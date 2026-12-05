@@ -4,7 +4,7 @@ TARAFSIZ BOLGE SHORT - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 Dosyalar (canli Python gorunumu)
 - Video: out/tarafsiz_bolge_kapakli.mp4 (dikey 1080x1920; ilk karelerde secilen kapak)
   (kapaksiz hali: out/tarafsiz_bolge.mp4)
-- Kapak: out/kapak/V?_..._1080x1920.png (YouTube ve Reels), V?_..._grid_3x4.png (Instagram izgarasi)
+- Kapak: out/kapak/V4_two_owners_1080x1920.png (YouTube ve Reels), V4_two_owners_grid_3x4.png (Instagram izgarasi)
   Secenekler: out/kapak/kapak_secenekleri.jpg (V1-V4)
 - Altyazilar: out/altyazi/tarafsiz_bolge_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt; hepsi bir arada: out/altyazilar.zip
 
