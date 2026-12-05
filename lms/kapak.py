@@ -84,3 +84,59 @@ def ribbon(fr, text, x, y, size, bg=RED, rot=-4):
     P = [(0, 0), (w, 0), (w - n, h / 2), (w, h), (0, h), (n, h / 2)]; d.polygon(P, fill=bg + (255,), outline=INK + (255,), width=7)
     d.text((w / 2, h / 2), text, font=f, fill=(255, 255, 255), anchor="mm")
     im = im.rotate(rot, expand=True, resample=Image.BICUBIC); fr.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))
+
+# ---- cover backgrounds (so covers of one video don't all share the same map shot)
+def bg_gradient(top, bottom, glow=None, glow_xy=(W / 2, 700), glow_r=650):
+    """flat poster background: vertical gradient + optional soft radial glow"""
+    a = np.linspace(0, 1, H)[:, None, None]; g = np.array(top, float) * (1 - a) + np.array(bottom, float) * a
+    g = np.repeat(g, W, axis=1)
+    if glow is not None:
+        yy, xx = np.mgrid[0:H, 0:W]; r = np.sqrt((xx - glow_xy[0]) ** 2 + (yy - glow_xy[1]) ** 2) / glow_r
+        k = np.clip(1 - r, 0, 1)[..., None] ** 2; g = g * (1 - k) + np.array(glow, float) * k
+    return Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)).convert("RGBA")
+def bg_rays(fr, cx, cy, col, n=18, a=60):
+    """sunburst rays behind the subject"""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); R = 2600
+    for i in range(n):
+        t0 = 2 * math.pi * i / n; t1 = t0 + math.pi / n
+        d.polygon([(cx, cy), (cx + R * math.cos(t0), cy + R * math.sin(t0)), (cx + R * math.cos(t1), cy + R * math.sin(t1))], fill=col + (a,))
+    fr.alpha_composite(lay)
+def bg_dunes(sky_top=(250, 168, 92), sky_bot=(255, 226, 160), sun=(255, 244, 200), dunes=((236, 176, 98), (222, 150, 76), (200, 128, 62)), y0=980):
+    """desert at sunset: sky gradient, a sun, three layers of dunes"""
+    fr = bg_gradient(sky_top, sky_bot, glow=sun, glow_xy=(W * 0.68, y0 - 160), glow_r=520); d = ImageDraw.Draw(fr)
+    d.ellipse((W * 0.68 - 120, y0 - 280, W * 0.68 + 120, y0 - 40), fill=sun + (255,))
+    for i, c in enumerate(dunes):
+        base = y0 + i * 170; P = [(0, H)]
+        for x in range(0, W + 41, 40): P.append((x, base + 70 * math.sin(x / (230 + 60 * i) + i * 1.7) + 30 * math.sin(x / 90 + i)))
+        P.append((W, H)); d.polygon(P, fill=c + (255,))
+    return fr
+def bg_paper(col=(238, 222, 184), ink=(150, 120, 80)):
+    """old treaty paper: warm parchment with stains, a faint grid and a worn edge"""
+    rng = np.random.default_rng(3); n = rng.random((12, 7)).astype(np.float32)
+    big_ = np.asarray(Image.fromarray((n * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float32) / 255
+    fine = rng.random((H, W)).astype(np.float32)
+    a = np.array(col, float)[None, None] * (0.86 + 0.16 * big_[..., None]) * (0.97 + 0.04 * fine[..., None])
+    yy, xx = np.mgrid[0:H, 0:W]; e = np.minimum.reduce([xx, yy, W - xx, H - yy]).astype(np.float32)
+    a *= (0.72 + 0.28 * np.clip(e / 140, 0, 1))[..., None]
+    fr = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(fr)
+    for x in range(60, W, 120): d.line((x, 0, x, H), fill=ink + (40,), width=2)
+    for y in range(60, H, 120): d.line((0, y, W, y), fill=ink + (40,), width=2)
+    return fr
+def diamond(fr, cx, cy, w, h, fill=(250, 214, 90), line=(214, 48, 40), lw=16, hatch=True, split=None):
+    """the zone as a drawn diamond (E, N, W, S corners) at screen (cx, cy); split=(top colour, bottom colour)"""
+    P = [(cx + w / 2, cy + h * 0.05), (cx + w * 0.02, cy - h / 2), (cx - w / 2, cy), (cx - w * 0.03, cy + h / 2)]
+    d = ImageDraw.Draw(fr)
+    if split:
+        M = (cx + w * 0.42, cy + h * 0.1)
+        d.polygon([P[0], P[1], P[2], M], fill=split[0] + (255,)); d.polygon([P[0], M, P[2], P[3]], fill=split[1] + (255,))
+        for j in range(0, 20, 2):
+            for a_, b_ in ((P[2], M), (M, P[0])):
+                d.line((a_[0] + (b_[0] - a_[0]) * j / 20, a_[1] + (b_[1] - a_[1]) * j / 20, a_[0] + (b_[0] - a_[0]) * (j + 1) / 20, a_[1] + (b_[1] - a_[1]) * (j + 1) / 20), fill=(255, 250, 236, 255), width=lw)
+    else:
+        d.polygon(P, fill=fill + (255,))
+        if hatch:
+            m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).polygon(P, fill=255); st = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(st)
+            for x in range(-H, W, 40): ds.line((x, H, x + H, 0), fill=(255, 250, 236, 150), width=12)
+            fr.alpha_composite(Image.composite(st, Image.new("RGBA", (W, H), (0, 0, 0, 0)), m))
+    ImageDraw.Draw(fr).line(P + [P[0]], fill=line + (255,), width=lw, joint="curve")
+    return P

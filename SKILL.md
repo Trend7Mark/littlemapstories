@@ -107,6 +107,9 @@ The first 15 s must be dense:
      `KP.behind`), B a sourced number (`KP.extrude` + `KP.ribbon`; only a number the video says), C mechanism
      (the object that explains it: scissors, pencil, envelope; two-tone text). The main character calm, side
      characters react.
+   - Every cover gets its own background that fits its idea (`KP.bg_dunes`, `bg_paper`, `bg_gradient` + `bg_rays`,
+     a wide map, `KP.diamond`-style drawn shapes); never the same map shot on all of them (the user asked why they
+     all looked the same).
    - Max three colours plus one neon; text and faces in the upper-middle third; bottom 20 % and the right strip clear.
    - Check them with `python araclar/thumbnail_sheet.py <covers> --shorts --safe --out <dir>` (dark-mode sheet,
      94x168 phone preview, safe zones) and send the options sheet and that overview.
