@@ -97,8 +97,8 @@ def hold(lon, lat, span):
     KEYS[:] = [K(0, (lon, lat, span), "lin"), K(10000, (lon, lat, span), "lin")]
 
 NOW = {"t": 0.0, "cam": None}
-# living look in Python (no moving sea): C.LIVE["on"] = True in a story; LIVE["punches"] = [WT(...), ...]
-LIVE = {"on": False, "punches": []}
+# living look in Python (no moving sea); a story sets LIVE["punches"] = [WT(...), ...] for its punchline words
+LIVE = {"on": True, "punches": []}   # the channel standard since Pheasant Island; False = the old plain look
 def grade(im):
     """the living map's colour grade: richer colour, a little more contrast, the sea bluer and the land warmer"""
     a = np.asarray(im.convert("RGB"), np.float32) / 255.0
@@ -586,7 +586,7 @@ def audit(story, frame, step=0.25, out_name="denetim", min_ratio=0.15):
     return lines
 
 def main(story, frame, audio, name):
-    """CLI: python story.py            -> full render
+    """CLI: python story.py            -> full render (4 processes at once; python story.py 6 -> 6; "tek" -> one)
             python story.py kare 4 12  -> stills at those seconds + a contact sheet
             python story.py ses        -> the audio mix alone (out/<name>_ses.wav)"""
     a = sys.argv[1:]
@@ -597,8 +597,29 @@ def main(story, frame, audio, name):
     if a and a[0] == "kare":
         ts = [float(x) for x in a[1:]] or [round(story.total * i / 20, 1) for i in range(20)]
         p = stills(story, frame, ts); print(sheet(p, os.path.join(story.out, "kareler.jpg")))
-    else:
+    elif a and a[0] == "parca":   # one part of a parallel render (started by render_parallel)
+        f0, f1, out = int(a[1]), int(a[2]), a[3]
+        p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                              "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+        for i in range(f0, f1): p.stdin.write(frame(i / FPS).tobytes())
+        p.stdin.close(); p.wait()
+    elif a and a[0] == "tek":     # the old single-process render
         sp, mp = audio(); render(story, frame, sp, mp, name)
+    else:
+        sp, mp = audio(); render_parallel(story, sp, mp, name, int(a[0]) if a else 4)
+def render_parallel(story, sfx_path, music_path, name, n=4):
+    """full render in n processes at once (one core each), then joined with the audio mix: about n times faster"""
+    T = story.total; N = int(T * FPS); cut = [round(N * i / n) for i in range(n + 1)]; t0 = time.time()
+    parts = [os.path.join(story.out, f"_parca_{i}.mp4") for i in range(n)]
+    ps = [subprocess.Popen([sys.executable, os.path.abspath(sys.argv[0]), "parca", str(cut[i]), str(cut[i + 1]), parts[i]]) for i in range(n)]
+    if any(p.wait() for p in ps): raise SystemExit("a render part failed")
+    wav = mix_audio(story, sfx_path, music_path, os.path.join(story.out, name + "_ses.wav"))
+    lst = os.path.join(story.out, "_parcalar.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+    mp4 = os.path.join(story.out, name + ".mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(T), mp4], check=True)
+    for p in parts + [lst]: os.remove(p)
+    print(mp4, T, f"{round(time.time() - t0)} s"); return mp4
 
 # ------------------------------------------------------------------ faces drawn on the map (a country "reacts")
 FACE = {  # lid (0 open .. 1 shut), brow tilt (+ = worried, - = angry, None = no brows), mouth

@@ -5,9 +5,14 @@ description: Make a vertical (1080x1920) history-on-a-map Short/Reel for the "Li
 
 # Little Map Stories: house map style
 
-> **Render: canlı harita.** Since Suriname every video is rendered as the living-map version in Remotion
-> (`canli_harita/SKILL.md`). This file still covers the story, characters, voice, subtitles and upload texts, and the
-> plain Python render when the user asks for it.
+> **Render: canlı Python (the standard since Pheasant Island, Dec 2026).** The user chose the Python engine with the
+> living look over Remotion ("python ile devam edelim, standart bu olsun"): Remotion on this cloud machine (software
+> GL, no GPU) was slow and some frames caught other frames' stickers. `lms/core.py` now draws the living look itself
+> (`C.LIVE["on"]`, on by default): the Remotion colour grade, fuller owner colours, cloud shadows anchored to the map,
+> vignette, grain, a breathing camera with zoom punches (`C.LIVE["punches"] = [WT(...)]`), squash-and-sway sprites
+> and waving flags. The sea does not move (accepted by the user). `python story.py` renders in 4 processes at once
+> (about 1 s per frame per core: 67 s of video in about 10 min) and every frame is drawn exactly, so no repair pass.
+> Remotion (`canli_harita/`) is kept only for old videos; don't use it for new ones unless the user asks.
 
 The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık bu tarzda ilerleyelim"). **Every new video uses it.**
 - Talk to the user in **Turkish**. Scripts, on-screen text and prompts are in **English**.

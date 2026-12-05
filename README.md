@@ -35,8 +35,11 @@ You also need ffmpeg.
 4. **Stills, then the full render:**
    ```bash
    python story.py kare               # 20 evenly spaced stills -> out/kareler.jpg (check overlaps)
-   python story.py                    # -> out/<konu>.mp4 (voice + music + sfx, -14 LUFS)
+   python story.py                    # -> out/<konu>.mp4 (voice + music + sfx, -14 LUFS), 4 processes at once
+   python story.py 6                  # the same with 6 processes; "python story.py tek" = one process
    ```
+   The living look (grade, clouds, vignette, grain, breathing camera, punches, squash/sway, waving flags) is on by
+   default (`C.LIVE["on"]`); a story sets its punchline words with `C.LIVE["punches"] = [WT("word"), ...]`.
 5. **Covers:** see `konular/bir_tawil/kapak.py` and `lms/kapak.py`.
    ```bash
    python kapak.py                    # cover options + comparison sheet

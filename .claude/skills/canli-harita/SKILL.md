@@ -1,9 +1,12 @@
 ---
 name: canli-harita
-description: Render a Little Map Stories (@littlemapstories) history-on-a-map Short as the "canlı harita" (living map) version - the default look of the channel since Suriname. The same story, timing, characters and voice as the house map style (harita-stili), rendered in Remotion with a moving sea, cloud shadows, a vivid colour grade, countries that lift and spread like paint, a breathing camera with zoom punches and motion blur, squash-and-stretch characters, bobbing ships with a foam wake, turning windmills, waving flags and sparkles. Covers, subtitles and upload texts included. Use when the user asks for a new Little Map Stories video, "canlı harita", "canlı versiyon", "Surinam gibi", or a Remotion render of a map story.
+description: Render a Little Map Stories (@littlemapstories) history-on-a-map Short as the "canlı harita" (living map) version in Remotion - the default from Suriname until Dec 2026; new videos now use the Python engine in its living look (repo-root SKILL.md, "Render: canlı Python"), so use this only when the user asks for Remotion. The same story, timing, characters and voice as the house map style (harita-stili), rendered in Remotion with a moving sea, cloud shadows, a vivid colour grade, countries that lift and spread like paint, a breathing camera with zoom punches and motion blur, squash-and-stretch characters, bobbing ships with a foam wake, turning windmills, waving flags and sparkles. Covers, subtitles and upload texts included. Use when the user asks for a new Little Map Stories video, "canlı harita", "canlı versiyon", "Surinam gibi", or a Remotion render of a map story.
 ---
 
 # Little Map Stories: canlı harita (living map)
+
+> **Not the standard any more (Dec 2026).** New videos are rendered with the Python engine in its living look
+> (`SKILL.md` at the repo root, "Render: canlı Python"). Use this Remotion version only when the user asks for it.
 
 The user approved this look with Suriname ("evet güzel olmuş kesinlikle ... genel artık bu haliyle devam edeceğiz").
 **Every new video is rendered this way** unless the user asks for the plain Python version (`harita-stili`).
