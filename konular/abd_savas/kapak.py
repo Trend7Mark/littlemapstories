@@ -26,15 +26,23 @@ def save(fr, name):
 made = []
 
 # K0: the leader shouts across the Atlantic, the president points back at him; arrow Europe -> America
-fr = bg()
-KP.arrow(fr, 1330, 640, 700, 640, w=34)
-KP.burst(fr, 1010, 560, "WAR!", 76, rot=-5)
-KP.spr(fr, "pres_point", 330, 1075, 640)
-KP.spr(fr, "leader_shout", 1600, 1075, 660, flip=True)
-KP.big(fr, "HITLER DECLARED WAR", W / 2, 120, fit("HITLER DECLARED WAR", 150, 1760), col=YEL)
-KP.big(fr, "ON AMERICA.", W / 2, 265, 150, col=YEL)
-KP.pill(fr, "NOT THE OTHER WAY AROUND.", W / 2, 415, C.RED, 78, rot=-2)
-made.append(save(fr, "K0_title"))
+# One per upload language; the words are that language's title, word for word.
+K0 = {"": ("HITLER DECLARED WAR", "ON AMERICA.", "NOT THE OTHER WAY AROUND.", "WAR!"),
+      "_es": ("HITLER DECLARÓ LA GUERRA", "A ESTADOS UNIDOS.", "NO AL REVÉS.", "¡GUERRA!"),
+      "_pt": ("HITLER DECLAROU GUERRA", "AOS EUA.", "NÃO O CONTRÁRIO.", "GUERRA!"),
+      "_fr": ("HITLER A DÉCLARÉ LA GUERRE", "AUX ÉTATS-UNIS.", "PAS L'INVERSE.", "GUERRE !"),
+      "_de": ("HITLER ERKLÄRTE", "DEN USA DEN KRIEG.", "NICHT UMGEKEHRT.", "KRIEG!")}
+for lang, (l1, l2, pl, war) in K0.items():
+    fr = bg()
+    KP.arrow(fr, 1330, 640, 700, 640, w=34)
+    KP.burst(fr, 1010, 560, war, 76 if len(war) < 6 else 60, rot=-5)
+    KP.spr(fr, "pres_point", 330, 1075, 640)
+    KP.spr(fr, "leader_shout", 1600, 1075, 660, flip=True)
+    KP.big(fr, l1, W / 2, 125, fit(l1, 150, 1760), col=YEL)
+    KP.big(fr, l2, W / 2, 270, fit(l2, 150, 1760), col=YEL)
+    KP.pill(fr, pl, W / 2, 420, C.RED, 78, rot=-2)
+    p = save(fr, "K0_title" + lang)
+    if not lang: made.append(p)
 
 # K1: the same words, the two of them closer and bigger, text on the left side
 fr = bg(1.25, 0.55, 0.45)
