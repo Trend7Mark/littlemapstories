@@ -21,8 +21,8 @@ KAYNAKLAR VE DOGRULANAN BILGILER
 - Savas öncesi: Ödünç Verme ve Kiralama (Lend-Lease) Mart 1941; Atlantik'te ABD muhripleri Ingiliz
   konvoylarina eslik ediyordu; USS Reuben James 31 Ekim 1941'de bir Alman denizaltisi tarafindan batirildi.
 
---------------------------------------------------------------------------------------------------
-METIN (ses için, Ingilizce)
+SESLENDIRME (ElevenReader, Alex Wright)
+----------------------------------------------------------------
 
 On December 11th, 1941, one man declared war on the most powerful factory on Earth. Nobody forced him. Nobody even asked him. He just... did it. His name was Adolf Hitler. And the country was the United States.
 
@@ -75,3 +75,4 @@ What came next... America built. Ships faster than anyone had ever built ships. 
 So: an oil tap that closed. A radar blip nobody believed. Four words: don't worry about it. And one decision in Berlin that nobody asked for.
 
 America did not choose war with Hitler. Hitler chose war with America. It was probably the biggest mistake he ever made.
+----------------------------------------------------------------

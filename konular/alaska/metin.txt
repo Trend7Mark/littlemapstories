@@ -20,8 +20,8 @@ KAYNAKLAR VE DOGRULANAN BILGILER
 - Yerli halklara (Tlingit, Aleut vb.) sorulmadi.
 - Rusya'nin Kaliforniya'daki Fort Ross'u 1841'de satildi.
 
---------------------------------------------------------------------------------------------------
-METIN (ses için, Ingilizce)
+SESLENDIRME (ElevenReader, Alex Wright)
+----------------------------------------------------------------
 
 In 1867, Russia sold a piece of land twice the size of Texas... for less than two cents an acre. Some newspapers called it a fridge. A walrus farm. A folly. Thirty years later, people were digging gold out of the beach.
 
@@ -80,3 +80,4 @@ So: a fur empire that ran out of otters. A war that scared a tsar. A night shift
 Was it a folly? For Russia, maybe. For America... the best deal of the century.
 
 Now look at your map. That huge state in the top corner? It was almost British. And for one long night in 1867, it was for sale.
+----------------------------------------------------------------
