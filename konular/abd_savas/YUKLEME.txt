@@ -2,7 +2,7 @@ ABD 2. DUNYA SAVASI - UZUN VIDEO - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce 
 =====================================================================
 
 Dosyalar
-- Video: canli_harita/remotion/out/abd_savas_final.mp4 (yatay 1920x1080, 5:52 = 3,5 sn kanal acilisi + 5:34 hikaye + 15 sn kapanis)
+- Video: canli_harita/remotion/out/abd_savas_final.mp4 (yatay 1920x1080, 5:54 = 3,5 sn kanal acilisi + 5:36 hikaye + 15 sn kapanis)
 - Kapak (kucuk resim): out/kapak/K0_title_1280x720.jpg (yazisi basligin aynisi). Alternatif: K1_left_text_1280x720.jpg
   (YouTube "Test ve karsilastir" ile ikisini birden deneyebilirsin.)
 - Altyazilar: out/altyazi/abd_savas_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt (acilis payi 3,5 sn eklenmis); hepsi: out/altyazilar.zip
@@ -15,7 +15,7 @@ YUKLEME SIRASI
 5. Kitle: "Hayir, cocuklara ozel degil". Kategori: Egitim. Degistirilmis/yapay icerik: Hayir (animasyon, gercekci degil).
 6. BITIS EKRANI (onemli): Video ogeleri > Bitis ekrani > Sablon "1 video, 1 abone ol" veya "2 video" sec.
    Video kutularini ekrandaki kesik cizgili "WATCH NEXT" kutularinin ustune oturt (sag ust ve sag alt).
-   Baslangici 5:37'ye cek (kapanis ekraninin basi), sure 15 sn.
+   Baslangici 5:39'a cek (kapanis ekraninin basi), sure 15 sn.
 7. Herkese acik veya PAYLASIM ZAMANI'na planla.
 8. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
 9. SABIT YORUM'u yaz ve sabitle.
