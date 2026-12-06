@@ -1,0 +1,4 @@
+isik_20E45E_35N5N.png : NASA Earth Observatory, Black Marble 2016 (VIIRS Day-Night Band), BlackMarble_2016_3km.jpg,
+  kirpildi lon 20..45 E, lat 35..5 N (esdikdortgen), gri ton. Kamu malı (NASA).
+nil.json : Natural Earth 10m rivers_lake_centerlines + lakes (public domain). Tana -> Kahire zinciri, Rosetta/Damietta kollari,
+  Nasir ve Tana golleri.
