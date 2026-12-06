@@ -185,15 +185,19 @@ def globe_state(t):
 
 # ------------------------------------------------------------------ the scene
 def polar(fr, cam):
-    """above ~79N the Mercator map ends (the engine clamps at 80): cover it with a soft polar ice cap"""
+    """above ~79N the Mercator map ends (the engine clamps at 80): continue it with the map's own sea colour,
+    a little darker towards the top edge (no white band, no streaks)"""
     ys = [scr(cam, lo, 78.5)[1] for lo in (cam_lon(cam) - 40, cam_lon(cam), cam_lon(cam) + 40)]; y0 = int(max(ys))
     if y0 <= 0: return
-    a = np.clip((y0 + 10 - np.arange(H)) / 70.0, 0, 1)[:, None] * np.ones((1, W))
-    m = Image.fromarray((a * 255).astype(np.uint8)); lay = Image.new("RGBA", (W, H), (236, 242, 246, 255)); lay.putalpha(m)
-    fr.alpha_composite(lay)
-    d = ImageDraw.Draw(fr); n = 6
-    for i in range(n + 1):                                  # a few soft ice cracks
-        x = i * W / n + 40 * math.sin(i * 2.3); d.line((x, y0 - 160, x + 30, y0 - 40), fill=(210, 222, 232, 255), width=4)
+    A = np.asarray(fr).astype(np.float32); row = A[min(H - 1, y0 + 60), :, :3]
+    sea = row[(row[:, 2] > row[:, 0] + 25)]
+    col = np.median(sea, axis=0) if len(sea) > 20 else np.array([70, 140, 185], np.float32)
+    yy = np.arange(H, dtype=np.float32)[:, None]
+    a = np.clip((y0 + 20 - yy) / 80.0, 0, 1); a = a * a * (3 - 2 * a)
+    dark = 1 - 0.18 * np.clip((y0 - yy) / max(1, y0), 0, 1)
+    fillc = col[None, None, :] * dark[..., None]
+    A[..., :3] = A[..., :3] * (1 - a[..., None]) + fillc * a[..., None]
+    fr.paste(Image.fromarray(A.astype(np.uint8), "RGBA"))
 def cam_lon(cam):
     u, v = cam.unproj(W / 2, H / 2); return u / C.MAP["K"] + C.MAP["LON0"]
 
