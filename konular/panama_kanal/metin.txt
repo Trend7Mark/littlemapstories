@@ -1,0 +1,36 @@
+N5 - The Canal That Goes the Wrong Way (Panama Canal)
+=====================================================
+
+KAYNAKLAR / SOURCES
+- Britannica, "Which direction does the Panama Canal run across Panama?"
+  https://www.britannica.com/topic/Which-direction-does-the-Panama-Canal-run-across-Panama
+- Wikipedia, "Panama Canal" (82 km; Gatun Lake 26 m; Pacific end about a third of a degree east of the Colon end)
+  https://en.wikipedia.org/wiki/Panama_Canal
+- funfactz, "Check your map: the Pacific entrance is east of the Atlantic" (about 40 km / 25 miles east)
+  https://funfactz.com/places/check-your-map-the-pacific-entrance-of
+- Gran Central Panama, "Does the sun rise over the Pacific in Panama?" (isthmus as an east-west S; local effect)
+  https://grancentralpanama.com/blog/is-it-true-the-sun-rises-over-the-pacific-in-panama
+
+KULLANILAN GERCEKLER
+- Canal runs northwest -> southeast; Atlantic -> Pacific means heading generally southeast.
+- Pacific entrance (Panama City) lies east of the Atlantic entrance (Colon): about 40 km (sources agree: 25-27 mi).
+- Near the canal the isthmus runs west-east: Caribbean/Atlantic to the north, Pacific to the south.
+- Ships climb through locks (Gatun; Pedro Miguel + Miraflores) to Gatun Lake, then step down.
+- Sunrise over the Pacific near Panama City: local effect only, worded with "can".
+
+KULLANILMAYAN SAYILAR (kaynaklar ayrisiyor)
+- Lake height (26 vs 27 m), canal length (80 vs 82 km), transit time (8-10 vs 10-12 h).
+
+VOICE TEXT (EN)
+Sail from the Atlantic to the Pacific, through the Panama Canal. Which way do you go?
+West, right? The Pacific is the ocean in the west.
+Wrong. You go east. Well, southeast.
+Look at the map. Most of the Americas stand up, north to south. But Panama lies on its side, bent into a long S.
+Right here, by the canal, the land runs west to east. So the Atlantic side is up north. And the Pacific is down south.
+The canal cuts straight across, from northwest to southeast.
+Start here, on the Atlantic, near Colon. The ship climbs up through giant locks, like stairs made of water, into a big lake high above the sea.
+It crosses the lake, steps back down the other side, and comes out in the Pacific, near Panama City.
+Now check where you are. About forty kilometres east of where you started.
+You crossed from the Atlantic to the Pacific, and ended up further east.
+That's why, in Panama City, the sun can rise over the Pacific.
+The ocean of the west. Reached by sailing east.
