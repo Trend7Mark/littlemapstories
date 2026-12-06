@@ -1,0 +1,32 @@
+WHY PLANES DON'T FLY STRAIGHT (great circle: New York - Tokyo over Alaska)
+
+KAYNAKLAR VE DOGRULANAN BILGILER
+- Kure uzerinde iki nokta arasindaki en kisa yol buyuk dairedir (great circle). Mercator haritasi yuksek enlemleri
+  gerdigi icin bu yol haritada kutba dogru kavis cizer; kure uzerinde duzdur. Haritadaki "duz" cizgi sabit pusula
+  yonlu rhumb line'dir ve daha uzundur.
+  (geofungames.com/learn/map-skills/great-circle-routes; coordinately.org/learn/why-flight-paths-look-curved;
+   mightytravels.com 2025 "The Great Circle Paradox ... New York to Tokyo ... Over Alaska"; gcmap.io)
+- Mesafeler (kendi hesabimiz, JFK 40.64N 73.78W - Haneda 35.55N 139.78E, R = 6371 km):
+  buyuk daire ~10.875 km, Mercator'da duz cizgi (rhumb) ~12.820 km -> fark ~1.950 km ("almost two thousand").
+  Kaynaklardan biri 10.850 / 12.790 km veriyor (geomapsuite.com) -> tutarli.
+  Buyuk dairenin en kuzey noktasi ~69.8N, kuzey Alaska ustu (bir kaynak da ~70N diyor).
+- ~1.950 km, 850-900 km/sa seyir hiziyla ~2 saat ("about two hours of flying").
+- Gercek rotalar ruzgar (jet akimi), hava durumu, hava sahasi ve trafik nedeniyle biraz sapar; genel kavis buyuk
+  daireden gelir. (skylinkapi.com/blog/why-flight-paths-curved-great-circle-routes; aglanews.com)
+- Gronland haritada Afrika kadar gorunur; gercekte Afrika ~30,4 milyon km2, Gronland ~2,2 milyon km2 (~14 kat).
+  Metinde sayi yok: "Not even close."
+
+SESLENDIRME
+----------------------------------------------------------------
+Look at this flight. New York to Tokyo. The straight line goes this way... but the plane goes way up here. Over Alaska. Almost to the Arctic.
+Is the pilot lost? Nope. The pilot is taking a shortcut.
+Here's the trick. The Earth isn't flat. But maps are.
+To make a round planet flat, maps stretch the top and the bottom. That's why Greenland looks as big as Africa. It isn't. Not even close.
+So a line that looks straight on this map... is a long detour on the real Earth.
+Take a globe. Stretch a string from New York to Tokyo, as tight as it goes. Where does it go? North. Over Canada. Over Alaska.
+That's the shortest path on a ball. Pilots call it a great circle.
+Now put that string back on the flat map... and it bends.
+The difference? Almost two thousand kilometres. About two hours of flying, and tons of fuel.
+Winds and weather bend real routes a little more. But the big curve stays.
+So the plane isn't flying the long way. Your map is.
+----------------------------------------------------------------
