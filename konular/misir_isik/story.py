@@ -155,7 +155,7 @@ def characters(fr, t):
             put(fr, "icon_rain", [540, 1240], 0, 0, 180, WT("rain") - 0.2, WT("Walk") - 0.1, shadow=False); red_x(fr, 540, 1150, t - WT("rain"), 60)
         u = ease((t - WT("Walk")) / 2.8); x0, y0 = scr(cam, 32.62, 25.8)
         put(fr, "farmer_hot" if t > WT("Sahara") - 0.3 else "farmer_point", [x0 - 30 - 330 * u, min(1360, y0 + 300)], 0, 0, 260, WT("Walk") - 0.2, WT("flows") - 0.4, flip=True)
-        if WT("Sahara") - 0.1 <= t: x, y = scr(cam, 31.0, 26.9); tag(fr, x, y, "SAHARA", (200, 140, 60), t - WT("Sahara"), 46)
+        if WT("Sahara") - 0.1 <= t: x, y = scr(cam, 31.0, 26.9); tag(fr, x, y - 130, "SAHARA", (200, 140, 60), t - WT("Sahara"), 46)
         if WT("doesn't", 2) - 0.1 <= t < WT("flows") - 0.3:
             put(fr, "icon_rain", [540, 1240], 0, 0, 180, WT("fall") - 0.2, WT("flows") - 0.4, shadow=False)
             if t >= WT("sky"): red_x(fr, 540, 1150, t - WT("sky"), 60)
@@ -163,19 +163,19 @@ def characters(fr, t):
     if WT("flows") - 0.3 <= t < WT("Where", 2) - 0.4:
         if WT("rain", 2) - 0.2 <= t:
             x, y = scr(cam, 38.0, 12.2); put(fr, "icon_rain", [x, y - 20], 0, 0, 170, WT("rain", 2) - 0.2, WT("Where", 2) - 0.5, shadow=False)
-        if WT("Ethiopia") - 0.1 <= t: x, y = scr(cam, 40.0, 9.0); tag(fr, x - 170, y + 60, "ETHIOPIA", (90, 140, 80), t - WT("Ethiopia"), 42)
+        if WT("Ethiopia") - 0.1 <= t: x, y = scr(cam, 41.5, 8.0); tag(fr, x + 60, y - 60, "ETHIOPIA", (90, 140, 80), t - WT("Ethiopia"), 42)
         if WT("travels") - 0.4 <= t < WT("Where", 2) - 0.8:
-            u = ease((t - WT("travels") + 0.4) / 2.2); x, y = scr(cam, *along(CHAIN_T, u)); C.sprite_at(fr, C.spr("icon_drop"), x, y + 40, 90, shadow=False, label="drop")
-        x, y = scr(cam, *CAIRO); C.dot(fr, x, y, 12); tag(fr, x - 60, y + 80, "EGYPT", (200, 140, 60), t - WT("flows"), 42)
+            u = 0.42 + 0.58 * ease((t - WT("travels") + 0.4) / 2.2); x, y = scr(cam, *along(CHAIN_T, u)); C.sprite_at(fr, C.spr("icon_drop"), x, y + 40, 90, shadow=False, label="drop")
+        x, y = scr(cam, *CAIRO); C.dot(fr, x, y, 12); tag(fr, x - 190, y + 20, "EGYPT", (200, 140, 60), t - WT("flows"), 42)
         put(fr, "girl_point", [210, 1390], 0, 0, 280, WT("Most") - 0.2, WT("Where", 2) - 0.5)
     # water -> farms -> towns -> lights
     if WT("Where", 2) - 0.4 <= t < WT("At", 3) - 0.2:
-        for i, u in enumerate((0.35, 0.5, 0.65)):
+        for i, u in enumerate((0.42, 0.53, 0.64)):
             x, y = scr(cam, *along(ENILE_T, u))
             put(fr, "icon_wheat", [x - 120, y + 50], 0, 0, 120, WT("farms") - 0.2 + 0.15 * i, WT("At", 3) - 0.3, shadow=False)
             put(fr, "icon_house", [x + 130, y + 40], 0, 0, 100, WT("towns") - 0.2 + 0.15 * i, WT("At", 3) - 0.3, shadow=False)
-        put(fr, "farmer_hoe", [170, 1400], 0, 0, 290, WT("farms") - 0.3, WT("At", 3) - 0.3)
-        put(fr, "girl_lantern", [830, 1390], 0, 0, 280, WT("lights") - 0.3, WT("At", 3) - 0.3)
+        put(fr, "farmer_hoe", [860, 1400], 0, 0, 290, WT("farms") - 0.3, WT("lights") - 0.4)
+        put(fr, "girl_lantern", [860, 1390], 0, 0, 280, WT("lights") - 0.3, WT("At", 3) - 0.3)
     # the delta: the flower, Cairo at the stem
     if WT("At", 3) - 0.2 <= t < WT("So", 3) - 0.2:
         if WT("delta") - 0.1 <= t: x, y = scr(cam, 31.0, 31.15); tag(fr, x, y - 40, "THE DELTA", (200, 140, 60), t - WT("delta"), 44)
@@ -208,8 +208,8 @@ def frame(t):
     if WT("rain", 2) - 0.1 <= t < WT("travels") - 0.2: sticker(fr, "RAIN IN THE MOUNTAINS", "b", t - WT("rain", 2) + 0.1, 1)
     if WT("thousands") - 0.1 <= t < WT("Where", 2) - 0.4: sticker(fr, "THOUSANDS OF KM", "y", t - WT("thousands") + 0.1, 1)
     for i, (w, txt, st) in enumerate((("water", "WATER", "b"), ("farms", "> FARMS", "g"), ("towns", "> TOWNS", "y"))):
-        if WT(w, 2 if w == "water" else 1) - 0.1 <= t < WT("At", 3) - 0.2: sticker(fr, txt, st, t - WT(w, 2 if w == "water" else 1) + 0.1, 1 + i)
-    if WT("lights") - 0.1 <= t < WT("At", 3) - 0.2: sticker(fr, "> LIGHTS!", "y", t - WT("lights") + 0.1, 4)
+        if WT(w, 2 if w == "water" else 1) - 0.1 <= t < (WT("lights") - 0.1 if w == "towns" else WT("At", 3) - 0.2): sticker(fr, txt, st, t - WT(w, 2 if w == "water" else 1) + 0.1, 1 + i)
+    if WT("lights") - 0.1 <= t < WT("At", 3) - 0.2: sticker(fr, "> LIGHTS!", "y", t - WT("lights") + 0.1, 3)
     if WT("fan") - 0.1 <= t < WT("delta") - 0.1: sticker(fr, "A FAN OF CHANNELS", "b", t - WT("fan") + 0.1, 1)
     if WT("flower", 2) - 0.1 <= t < WT("So", 3) - 0.2: sticker(fr, "THE FLOWER", "y", t - WT("flower", 2) + 0.1, 1)
     if WT("stem") - 0.1 <= t < WT("So", 3) - 0.2: sticker(fr, "STEM + PETALS", "g", t - WT("stem") + 0.1, 2)
