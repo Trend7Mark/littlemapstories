@@ -22,15 +22,17 @@ KULLANILMAYAN SAYILAR (kaynaklar ayrisiyor)
 - Lake height (26 vs 27 m), canal length (80 vs 82 km), transit time (8-10 vs 10-12 h).
 
 VOICE TEXT (EN)
+----------------------------------------------------------------
 Sail from the Atlantic to the Pacific, through the Panama Canal. Which way do you go?
 West, right? The Pacific is the ocean in the west.
-Wrong. You go east. Well, southeast.
+Wrong. You go east. Well... southeast.
 Look at the map. Most of the Americas stand up, north to south. But Panama lies on its side, bent into a long S.
 Right here, by the canal, the land runs west to east. So the Atlantic side is up north. And the Pacific is down south.
 The canal cuts straight across, from northwest to southeast.
-Start here, on the Atlantic, near Colon. The ship climbs up through giant locks, like stairs made of water, into a big lake high above the sea.
+Start here, on the Atlantic, near Colón. The ship climbs up through giant locks, like stairs made of water, into a big lake high above the sea.
 It crosses the lake, steps back down the other side, and comes out in the Pacific, near Panama City.
 Now check where you are. About forty kilometres east of where you started.
 You crossed from the Atlantic to the Pacific, and ended up further east.
 That's why, in Panama City, the sun can rise over the Pacific.
 The ocean of the west. Reached by sailing east.
+----------------------------------------------------------------
