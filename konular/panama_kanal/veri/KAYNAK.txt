@@ -1,0 +1,2 @@
+kanal.json: Gatun Lake polygon (ne_10m_lakes "Lago Gatun") and Panama Canal centerline (ne_10m_rivers_lake_centerlines),
+Natural Earth 1:10m, public domain (naturalearthdata.com). The Limon Bay and Pacific approach points at both ends were added by hand.
