@@ -9,7 +9,7 @@ Rakamlar senaryo yazılırken kaynaklardan doğrulanır; kaynaklar farklıysa ke
 ## Gökyüzü ve uçuşlar
 | # | Başlık | Kanca | Harita |
 |---|---|---|---|
-| N1 ⭐ | Why Planes Don't Fly Straight | New York'tan Tokyo'ya uçak haritada kavis çizerek Alaska'nın üstünden geçiyor; küre üzerinde en kısa yol bu. | Düz harita çizgisi → küre → kavisli rota |
+| N1 ⭐ ✅ | Why Planes Don't Fly Straight | New York'tan Tokyo'ya uçak haritada kavis çizerek Alaska'nın üstünden geçiyor; küre üzerinde en kısa yol bu. | Düz harita çizgisi → küre → kavisli rota |
 | N2 ⭐ | The Ocean No Plane Wants to Cross | Güney Pasifik ve Antarktika üstünde neredeyse hiç uçuş yok: acil iniş yapılacak havalimanı yok. | Uçuş haritası → boş güney okyanusu → en yakın havalimanları |
 | N3 | Why Flying East Is Faster | Atlantik'i doğuya geçmek batıya geçmekten belirgin kısa sürüyor: jet akımı. | ABD ↔ Avrupa iki rota, rüzgâr okları |
 | N4 ⭐ | The Empty Sky Over North Korea | Uçuş haritalarında Kuzey Kore'nin üstü boş; çevresi kalabalık. | Kalabalık Doğu Asya → boş yama |

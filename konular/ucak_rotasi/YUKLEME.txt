@@ -1,0 +1,128 @@
+UCAK ROTASI SHORT (N1) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (canli Python gorunumu)
+- Video: out/ucak_rotasi_kapakli.mp4 (dikey 1080x1920; ilk karelerde secilen kapak)
+  (kapaksiz hali: out/ucak_rotasi.mp4)
+- Kapak: out/kapak_studio/A_wrong_way_1080x1920.png (YouTube ve Reels), A_wrong_way_grid_3x4.png (Instagram izgarasi)
+  Secenekler: out/kapak_studio/kapak_secenekleri.jpg (A-E, kapak_studio.py)
+- Altyazilar: out/altyazi/ucak_rotasi_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt; hepsi bir arada: out/altyazilar.zip
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > ucak_rotasi_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: Shorts'ta videodaki kareden secilir; ilk kare zaten kapak.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; "Kapak duzenle" > "Film rulosundan ekle" > secilen kapak 1080x1920,
+   profil izgarasi icin grid_3x4'e gore ortala. Metin: INSTAGRAM REELS bolumu. Otomatik altyazi acik.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de ucak_rotasi_en.srt yukle.
+
+SES: ElevenLabs (ticari kullanim), ses: Alex Wright.
+
+
+=====================================================================
+ENGLISH (ana dil)
+=====================================================================
+Title: Why Planes Don't Fly Straight ✈️
+
+Description:
+A flight from New York to Tokyo doesn't follow the straight line on the map. It curves far north, over Canada and Alaska, almost to the Arctic. ✈️
+
+The Earth is round, but most world maps (the Mercator projection) are flat, and to make a round planet flat they stretch the far north and the far south. That's why Greenland looks as big as Africa, when Africa is many times bigger. On a globe, the shortest path between two cities is a "great circle": stretch a string tight between New York and Tokyo and it runs north over Canada and Alaska. Draw that same path on a flat map and it bends. The line that looks straight on the map is almost 2,000 km longer. Real routes also shift with winds and weather, but the big curve stays.
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#maps #geography #aviation #greatcircle #mercator #planes #didyouknow #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: Por qué los aviones no vuelan en línea recta ✈️
+
+Descripcion:
+Un vuelo de Nueva York a Tokio no sigue la línea recta del mapa. Se curva muy al norte, sobre Canadá y Alaska, casi hasta el Ártico. ✈️
+
+La Tierra es redonda, pero la mayoría de los mapas del mundo (la proyección de Mercator) son planos, y para aplanar un planeta redondo estiran el extremo norte y el extremo sur. Por eso Groenlandia parece tan grande como África, aunque África es muchas veces más grande. En un globo, el camino más corto entre dos ciudades es un "círculo máximo": estira un hilo bien tenso entre Nueva York y Tokio y pasa por el norte, sobre Canadá y Alaska. Dibuja ese mismo camino en un mapa plano y se curva. La línea que parece recta en el mapa es casi 2.000 km más larga. Las rutas reales también cambian con el viento y el clima, pero la gran curva se mantiene.
+
+Síguenos para más mapas explicados.
+
+#mapas #geografia #aviacion #mercator #aviones #sabiasque #shorts
+
+
+=====================================================================
+PORTUGUÊS (Brasil)
+=====================================================================
+Titulo: Por que os aviões não voam em linha reta ✈️
+
+Descricao:
+Um voo de Nova York a Tóquio não segue a linha reta do mapa. Ele faz uma curva bem ao norte, sobre o Canadá e o Alasca, quase até o Ártico. ✈️
+
+A Terra é redonda, mas a maioria dos mapas-múndi (a projeção de Mercator) é plana, e para deixar um planeta redondo plano eles esticam o extremo norte e o extremo sul. Por isso a Groenlândia parece tão grande quanto a África, embora a África seja muitas vezes maior. Num globo, o caminho mais curto entre duas cidades é um "círculo máximo": estique um barbante bem firme entre Nova York e Tóquio e ele passa pelo norte, sobre o Canadá e o Alasca. Desenhe esse mesmo caminho num mapa plano e ele se curva. A linha que parece reta no mapa é quase 2.000 km mais longa. As rotas reais também mudam com o vento e o clima, mas a grande curva continua.
+
+Siga para mais mapas explicados.
+
+#mapas #geografia #aviacao #mercator #avioes #vocesabia #shorts
+
+
+=====================================================================
+FRANÇAIS
+=====================================================================
+Titre : Pourquoi les avions ne volent pas en ligne droite ✈️
+
+Description :
+Un vol New York - Tokyo ne suit pas la ligne droite de la carte. Il fait une grande courbe vers le nord, au-dessus du Canada et de l'Alaska, presque jusqu'à l'Arctique. ✈️
+
+La Terre est ronde, mais la plupart des cartes du monde (la projection de Mercator) sont plates, et pour aplatir une planète ronde elles étirent l'extrême nord et l'extrême sud. C'est pour ça que le Groenland paraît aussi grand que l'Afrique, alors que l'Afrique est bien des fois plus grande. Sur un globe, le chemin le plus court entre deux villes est un « grand cercle » : tends une ficelle bien serrée entre New York et Tokyo et elle passe par le nord, au-dessus du Canada et de l'Alaska. Trace ce même chemin sur une carte plate et il se courbe. La ligne qui a l'air droite sur la carte est presque 2 000 km plus longue. Les vraies routes changent aussi avec le vent et la météo, mais la grande courbe reste.
+
+Abonne-toi pour plus de cartes expliquées.
+
+#cartes #geographie #aviation #mercator #avions #lesaviezvous #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Warum Flugzeuge nicht geradeaus fliegen ✈️
+
+Beschreibung:
+Ein Flug von New York nach Tokio folgt nicht der geraden Linie auf der Karte. Er biegt weit nach Norden ab, über Kanada und Alaska, fast bis in die Arktis. ✈️
+
+Die Erde ist rund, aber die meisten Weltkarten (die Mercator-Projektion) sind flach, und um einen runden Planeten flach zu machen, dehnen sie den hohen Norden und den tiefen Süden. Deshalb wirkt Grönland so groß wie Afrika, obwohl Afrika um ein Vielfaches größer ist. Auf einem Globus ist der kürzeste Weg zwischen zwei Städten ein „Großkreis“: Spann eine Schnur straff zwischen New York und Tokio, und sie verläuft nach Norden über Kanada und Alaska. Zeichne denselben Weg auf eine flache Karte, und er biegt sich. Die Linie, die auf der Karte gerade aussieht, ist fast 2.000 km länger. Echte Routen ändern sich auch mit Wind und Wetter, aber die große Kurve bleibt.
+
+Folge uns für mehr Karten, einfach erklärt.
+
+#karten #geografie #luftfahrt #mercator #flugzeuge #wusstestdu #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+why planes don't fly straight, great circle route, great circle, flight path curve, new york to tokyo flight, mercator projection, greenland vs africa, map projection explained, flat map vs globe, flight routes, aviation facts, geography facts, maps explained, map shorts, little map stories
+
+AYARLAR
+- Kitle: Cocuklar icin yapilmamis
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Is the pilot lost?! ✈️ New York to Tokyo goes over ALASKA - and that's the shortcut.
+Round Earth, flat map: the straight line on your map is the long way. Pilots call the real one a great circle.
+Follow @littlemapstories for more maps, explained!
+#maps #geography #aviation #mercator #greatcircle #reels #didyouknow #mapfacts
+
+SABIT YORUM
+Which flight have you taken that went a "weird" way on the map? ✈️👇 Tell us and we might map it next!
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
