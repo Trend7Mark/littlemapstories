@@ -25,7 +25,7 @@ Rakamlar senaryo yazılırken kaynaklardan doğrulanır; kaynaklar farklıysa ke
 ## Gece ışıkları ve insanlar
 | # | Başlık | Kanca | Harita |
 |---|---|---|---|
-| N9 ⭐ | Why Egypt Is a Line of Light | Uzaydan gece Mısır neredeyse tek bir ışık şeridi: insanların çok büyük kısmı Nil boyunca yaşıyor. | Karanlık çöl → Nil boyunca ışık çizgisi → delta |
+| N9 ⭐ ✅ | Why Egypt Is a Line of Light | Uzaydan gece Mısır neredeyse tek bir ışık şeridi: insanların çok büyük kısmı Nil boyunca yaşıyor. | Karanlık çöl → Nil boyunca ışık çizgisi → delta |
 | N10 ⭐ | The Prairie That Glows Like a City | Kuzey Dakota'nın boş kırları gece büyük şehir gibi parlıyordu: petrol kuyularında yakılan gaz. | ABD gece haritası → kırda parlayan leke |
 | N11 ⭐ | Half of Humanity Lives in This Circle | Asya'da çizilen bir dairenin içinde dünya nüfusunun yarısından fazlası yaşıyor. | Dünya → daire büyüyor → içi ve dışı |
 | N12 | Why Australians All Live on the Edge | Avustralya'nın içi neredeyse boş, insanlar kıyıda: içerisi çöl ve kurak. | Kıta → kıyı şeridi ışıkları |
