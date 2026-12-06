@@ -22,7 +22,7 @@ bırakıldı. Rakam ve tarihler senaryo yazılırken kaynaklardan doğrulanır; 
 | # | Başlık | Kanca | Harita |
 |---|---|---|---|
 | O7 ⭐ | Oman Inside the UAE Inside Oman | Umman'ın Madha bölgesi BAE'nin içinde, Madha'nın içinde de BAE'ye ait Nahwa köyü var. | Musandam → iç içe iki yama |
-| O8 ⭐ | The Diamond That Belonged to Nobody | 1922'de Suudi Arabistan ile Irak arasına kimsenin olmayan elmas şeklinde bir "Tarafsız Bölge" çizildi; sonradan bölüşüldü. | Çölde elmas → ikiye bölünüyor |
+| O8 ⭐ ✅ | The Diamond That Belonged to Nobody | 1922'de Suudi Arabistan ile Irak arasına kimsenin olmayan elmas şeklinde bir "Tarafsız Bölge" çizildi; sonradan bölüşüldü. | Çölde elmas → ikiye bölünüyor |
 | O9 | Winston's Hiccup | Ürdün'ün doğu sınırındaki zikzak için "Churchill öğle yemeğinden sonra hıçkırdı" efsanesi anlatılır (efsane olduğu söylenecek). | Ürdün-Suudi sınırındaki zikzak |
 | O10 | Why Iraq Has Almost No Coast | 1922'de çizilen sınırlar Irak'a Körfez'de çok kısa bir kıyı bıraktı. | Basra → Kuveyt → dar Irak kıyısı |
 | O11 | Britain Still Owns Part of Cyprus | Kıbrıs'ın bağımsızlığından (1960) beri adanın bir kısmı İngiliz egemen üs bölgesi. | Ağrotur ve Dikelya → İngiliz renkli iki yama |
