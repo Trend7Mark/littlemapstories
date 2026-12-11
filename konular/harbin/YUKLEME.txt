@@ -3,18 +3,18 @@ HARBIN SHORT (R3) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 
 Dosyalar (canli Python gorunumu)
 - Video: out/harbin.mp4 (dikey 1080x1920; kapak videoya gomulmedi)
-- Kapak: out/kapak_studio/<secilen>_1080x1920.png (YouTube ve Reels), <secilen>_grid_3x4.png (Instagram izgarasi)
+- Kapak: out/kapak_studio/C_the_shortcut_1080x1920.png (YouTube ve Reels), C_the_shortcut_grid_3x4.png (Instagram izgarasi)
   Secenekler: out/kapak_studio/kapak_secenekleri.jpg (kapak_studio.py): A WHERE IS THIS?, B 1898, C THE SHORTCUT, D NOT RUSSIA!, E yazisiz
 - Altyazilar: out/altyazi/harbin_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt; hepsi bir arada: out/altyazilar.zip
 
 YUKLEME SIRASI
 1. YouTube Studio > Olustur > Video yukle > harbin.mp4.
 2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
-3. Kucuk resim: YouTube Studio'da Shorts kapagi icin secilen kapagin 1080x1920 dosyasini yukle (secenek yoksa videodaki bir kareyi sec).
+3. Kucuk resim: YouTube Studio'da Shorts kapagi icin C_the_shortcut_1080x1920.png yukle (secenek yoksa videodaki bir kareyi sec).
 4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
 5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
 6. SABIT YORUM'u yaz ve sabitle.
-7. Instagram: Reels olarak ayni videoyu yukle; "Kapak duzenle" > "Film rulosundan ekle" > secilen kapak,
+7. Instagram: Reels olarak ayni videoyu yukle; "Kapak duzenle" > "Film rulosundan ekle" > C_the_shortcut_1080x1920.png,
    profil izgarasi icin grid_3x4'e gore ortala. Metin: INSTAGRAM REELS bolumu. Otomatik altyazi acik.
 
 YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
