@@ -1,0 +1,128 @@
+HAZAR SHORT (N7) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (canli Python gorunumu)
+- Video: out/hazar.mp4 (dikey 1080x1920; kapak videoya gomulmedi)
+- Kapak: out/kapak_studio/<secilen>_1080x1920.png (YouTube ve Reels), <secilen>_grid_3x4.png (Instagram izgarasi)
+  Secenekler: out/kapak_studio/kapak_secenekleri.jpg (kapak_studio.py)
+- Altyazilar: out/altyazi/hazar_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt; hepsi bir arada: out/altyazilar.zip
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > hazar.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: YouTube Studio'da Shorts kapagi icin secilen _1080x1920.png dosyasini yukle (secenek yoksa videodaki bir kareyi sec).
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; "Kapak duzenle" > "Film rulosundan ekle" > secilen _1080x1920.png,
+   profil izgarasi icin grid_3x4'e gore ortala. Metin: INSTAGRAM REELS bolumu. Otomatik altyazi acik.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de hazar_en.srt yukle.
+
+SES: ElevenLabs Reader kaydi (kullanici hazirladi).
+GORSEL VERI: Hazar kiyisi, Volga, Don, Ural ve Kura nehirleri Natural Earth 1:10m (kamu mali); Volga-Don Kanali Volgograd-Kalach arasi elle cizildi (yaklasik).
+
+
+=====================================================================
+ENGLISH (ana dil)
+=====================================================================
+Title: The Sea That Is Actually a Lake 🌊
+
+Description:
+The largest lake on Earth has "sea" right in its name: the Caspian Sea. 🌊
+
+It lies between Europe and Asia, completely surrounded by land, with no natural outlet to any ocean. Rivers pour in, the Volga bringing most of the water, but none of it flows out: the only natural exit is evaporation. Ships reach other seas only through an artificial link, the Volga-Don Canal. So why "sea"? It is huge, its water is salty, and ancient Greeks and Romans already called it a sea. Its surface even sits well below sea level, and on the eastern shore the Kara-Bogaz-Gol bay sits lower still, pulling in water and leaving salt behind. Five countries share its shores: Azerbaijan, Iran, Kazakhstan, Russia and Turkmenistan. Sea or lake matters for how they share the water and the seabed, so in 2018 all five signed an agreement giving the Caspian its own special status.
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#caspiansea #lake #geography #maps #volga #history #mapfacts #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: El mar que en realidad es un lago 🌊
+
+Descripcion:
+El lago más grande de la Tierra lleva "mar" en su nombre: el mar Caspio. 🌊
+
+Está entre Europa y Asia, rodeado de tierra por completo, sin ninguna salida natural al océano. Los ríos desembocan en él, sobre todo el Volga, pero el agua no sale: la única salida natural es la evaporación. Los barcos solo llegan a otros mares por un enlace artificial, el canal Volga-Don. ¿Por qué "mar", entonces? Es enorme, su agua es salada y los antiguos griegos y romanos ya lo llamaban mar. Su superficie está incluso muy por debajo del nivel del mar, y en la orilla este la bahía de Kara-Bogaz-Gol está aún más baja: atrae agua y deja sal. Cinco países comparten sus orillas: Azerbaiyán, Irán, Kazajistán, Rusia y Turkmenistán. Mar o lago importa para repartir el agua y el lecho marino, así que en 2018 los cinco firmaron un acuerdo que le da al Caspio un estatus especial propio.
+
+Síguenos para más mapas explicados.
+
+#marcaspio #lago #geografia #mapas #volga #historia #curiosidades #shorts
+
+
+=====================================================================
+PORTUGUES (BRASIL)
+=====================================================================
+Titulo: O mar que na verdade é um lago 🌊
+
+Descricao:
+O maior lago da Terra tem "mar" no próprio nome: o mar Cáspio. 🌊
+
+Ele fica entre a Europa e a Ásia, totalmente cercado por terra, sem nenhuma saída natural para o oceano. Rios deságuam nele, principalmente o Volga, mas a água não sai: a única saída natural é a evaporação. Navios só chegam a outros mares por uma ligação artificial, o canal Volga-Don. Então por que "mar"? Ele é enorme, sua água é salgada e os antigos gregos e romanos já o chamavam de mar. Sua superfície fica até bem abaixo do nível do mar, e na margem leste a baía de Kara-Bogaz-Gol fica ainda mais baixa, puxando água e deixando sal para trás. Cinco países dividem suas margens: Azerbaijão, Irã, Cazaquistão, Rússia e Turcomenistão. Mar ou lago faz diferença na divisão da água e do leito, por isso em 2018 os cinco assinaram um acordo que dá ao Cáspio um status especial próprio.
+
+Siga para mais mapas explicados.
+
+#marcaspio #lago #geografia #mapas #volga #historia #curiosidades #shorts
+
+
+=====================================================================
+FRANCAIS
+=====================================================================
+Titre : La mer qui est en fait un lac 🌊
+
+Description :
+Le plus grand lac du monde porte le mot « mer » dans son nom : la mer Caspienne. 🌊
+
+Elle se trouve entre l'Europe et l'Asie, entièrement entourée de terres, sans aucune sortie naturelle vers l'océan. Des fleuves s'y jettent, surtout la Volga, mais rien n'en ressort : la seule sortie naturelle est l'évaporation. Les navires ne rejoignent d'autres mers que par un lien artificiel, le canal Volga-Don. Alors pourquoi « mer » ? Elle est immense, son eau est salée, et les Grecs et les Romains de l'Antiquité l'appelaient déjà une mer. Sa surface se trouve même bien en dessous du niveau de la mer, et sur la rive est, la baie de Kara-Bogaz-Gol est encore plus basse : elle aspire l'eau et laisse du sel. Cinq pays se partagent ses rives : l'Azerbaïdjan, l'Iran, le Kazakhstan, la Russie et le Turkménistan. Mer ou lac, cela change le partage de l'eau et des fonds ; en 2018, les cinq ont donc signé un accord qui donne à la Caspienne un statut spécial bien à elle.
+
+Abonne-toi pour plus de cartes expliquées.
+
+#mercaspienne #lac #geographie #cartes #volga #histoire #lesaviezvous #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Das Meer, das eigentlich ein See ist 🌊
+
+Beschreibung:
+Der größte See der Erde trägt „Meer“ im Namen: das Kaspische Meer. 🌊
+
+Es liegt zwischen Europa und Asien, ganz von Land umgeben, ohne natürlichen Abfluss zum Ozean. Flüsse münden hinein, vor allem die Wolga, aber nichts fließt ab: Der einzige natürliche Ausgang ist die Verdunstung. Schiffe erreichen andere Meere nur über eine künstliche Verbindung, den Wolga-Don-Kanal. Warum also „Meer“? Es ist riesig, sein Wasser ist salzig, und schon die alten Griechen und Römer nannten es ein Meer. Seine Oberfläche liegt sogar deutlich unter dem Meeresspiegel, und am Ostufer liegt die Bucht Kara-Bogaz-Gol noch tiefer: Sie zieht Wasser an und lässt Salz zurück. Fünf Länder teilen sich die Ufer: Aserbaidschan, Iran, Kasachstan, Russland und Turkmenistan. Meer oder See entscheidet mit darüber, wie Wasser und Meeresboden aufgeteilt werden; 2018 unterzeichneten deshalb alle fünf ein Abkommen, das dem Kaspischen Meer einen eigenen Sonderstatus gibt.
+
+Folge uns für mehr Karten, einfach erklärt.
+
+#kaspischesmeer #see #geografie #karten #wolga #geschichte #wusstestdu #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+caspian sea, caspian sea lake, largest lake in the world, is the caspian a sea or a lake, volga river, volga-don canal, kara-bogaz-gol, landlocked sea, endorheic basin, below sea level, caspian legal status, geography facts, maps explained, map shorts, little map stories
+
+AYARLAR
+- Kitle: Cocuklar icin yapilmamis
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+The world's largest lake is called a... SEA?! 🌊
+The Caspian has no way to the ocean: rivers pour in, nothing flows out. In 2018 its five shore countries gave it a special status of its own.
+Follow @littlemapstories for more maps, explained!
+#caspiansea #geography #maps #lake #reels #didyouknow #mapfacts
+
+SABIT YORUM
+Team SEA or team LAKE? 🌊👇 Name another place with a name that lies about it, and we might map it next!
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
