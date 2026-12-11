@@ -10,7 +10,7 @@ Alaska satışı, Fort Ross, Kaliningrad, Diomede, Tunguska, Goa, Makao, Singapu
 |---|---|---|---|
 | R1 ⭐ | The Fleet That Sailed Around the World to Lose | Rus Baltık Filosu 1904-05'te dünyanın yarısını dolaşıp Tsuşima'da yok edildi; yolda İngiliz balıkçı teknelerini Japon sanıp ateş açtı. | Baltık → Afrika'nın etrafı → Tsuşima |
 | R2 ⭐ | Russia and Japan Swapped Islands | 1875'te Rusya Sahalin'in tamamını aldı, Japonya bütün Kuril adalarını; takas daha sonra savaşlarla değişti. | Sahalin ↔ Kuriller, renkler yer değiştiriyor |
-| R3 ⭐ | The Russian City in China | Harbin, Rusların 1898'de demiryolu için kurduğu bir şehir; bugün hâlâ Rus kubbeleri var. | Trans-Sibirya → Mançurya kestirmesi → Harbin |
+| R3 ⭐ ✅ | The Russian City in China | Harbin, Rusların 1898'de demiryolu için kurduğu bir şehir; bugün hâlâ Rus kubbeleri var. | Trans-Sibirya → Mançurya kestirmesi → Harbin |
 | R4 | Russia's Failed Colony in Africa | 1889'da bir grup Kazak bugünkü Cibuti'de bir kale kurdu; Fransız gemileri onları birkaç günde çıkardı. | Odessa → Kızıldeniz → Sagallo |
 | R5 | Trains Across a Frozen Lake | Trans-Sibirya hattı bitmeden, savaş sırasında Baykal Gölü'nün buzunun üstüne ray döşendi. | Moskova → Baykal'ın buzu → Pasifik |
 | R6 ⭐ | The Sea That Disappeared | Aral Gölü, nehirler pamuk tarlalarına çevrilince küçüldü; gemiler çölde kaldı. | Aral'ın kıyısı yıl yıl geri çekiliyor |
