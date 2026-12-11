@@ -1,0 +1,56 @@
+N2 - The Ocean No Plane Wants to Cross (South Pacific & Antarctica)
+===================================================================
+
+KAYNAKLAR / SOURCES
+- FAA (eCFR), "14 CFR § 121.161 — Airplane limitations: Type of route" (60-minute baseline rule and ETOPS approval requirement for twin-engine passenger aircraft)
+  https://www.ecfr.gov/current/title-14/part-121/section-121.161
+- FAA, "AC 120-42B — Extended Operations (ETOPS and Polar Operations)" (ETOPS diversion time rules, en-route alternate airports, and polar cold/fuel/recovery requirements)
+  https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/22502
+- ICAO, "Extended Diversion Time Operations (EDTO) Manual (Doc 10085)" (international EDTO/ETOPS framework and adequate en-route alternate aerodrome standards)
+  https://store.icao.int/en/extended-diversion-time-operations-edto-manual-doc-10085
+- EASA, "EASA certifies Airbus A350 XWB for up to 370 minute ETOPS" (extended beyond-180-minute diversion approvals enabling southern oceanic routes)
+  https://www.easa.europa.eu/en/newsroom-and-events/news/easa-certifies-airbus-a350-xwb-370-minute-etops
+- Encyclopædia Britannica, "Antarctica" (coldest, windiest, southernmost continent; extreme cold and fierce katabatic winds)
+  https://www.britannica.com/place/Antarctica
+- Wikipedia, "ETOPS" (ETOPS/EDTO tiers from 60 to 330/370 minutes and southern transoceanic routes such as Sydney–Santiago)
+  https://en.wikipedia.org/wiki/ETOPS
+- Wikipedia, "Southern Hemisphere" (Southern Hemisphere is mostly water and holds roughly 10–12% of world population)
+  https://en.wikipedia.org/wiki/Southern_Hemisphere
+- Flightradar24, "Qantas's QF28 winds its way south" (real-world Sydney–Santiago flights crossing the South Pacific and curving near the Antarctic coast rather than over the South Pole)
+  https://www.flightradar24.com/blog/qantass-qf28-winds-its-way-south/
+
+KULLANILAN GERCEKLER
+- No legal ban keeps commercial flights out of the South Pacific or Antarctica; sparse traffic comes from low demand, extreme weather, lack of airports, and safety rules.
+- Most of the world's population and major cities lie in the Northern Hemisphere, leaving far fewer big city pairs in the south.
+- Antarctica is the coldest and windiest continent on Earth, with bitter weather and minimal passenger rescue infrastructure.
+- Under ETOPS (called EDTO by ICAO), twin-engine passenger jets must stay within an approved single-engine flying time of an adequate diversion airport.
+- Suitable South Pacific diversion runways are rare isolated islands, and Antarctica only has remote research strips rather than commercial diversion airports.
+- A few scheduled routes, such as Sydney to Santiago, cross the South Pacific while avoiding the South Pole and staying within diversion range of safe runways.
+
+KULLANILMAYAN SAYILAR (kaynaklar ayrisiyor)
+- Exact ETOPS diversion time (varies by aircraft, engine, and airline approval: 60 min baseline, 180 min common, up to 330 min on Boeing 787 and 370 min on Airbus A350; worded vaguely as "a few hours").
+- Southern Hemisphere share of world population (about 10% vs 12%) and land area (about 32% vs 33%).
+- Number of airstrips in Antarctica (counts differ depending on seasonal snow/ice skiways and helipads).
+- Exact cold/fuel-freeze figures (Vostok surface record -89.2 °C vs satellite lows; Jet A -40 °C vs Jet A-1 -47 °C).
+- Exact Sydney–Santiago flight time and distance (varies significantly with seasonal winds and southern detours).
+
+VOICE TEXT (EN)
+----------------------------------------------------------------
+Look at a live flight map, and almost every plane on Earth avoids one giant ocean.
+Up north, the Atlantic swarms with glowing flight paths.
+Now scroll down to the South Pacific and Antarctica.
+The map goes almost blank.
+No secret ban keeps planes away.
+First, far fewer people and big cities live in the south.
+Worse, Antarctica is the coldest, windiest continent, with bitter weather and almost no rescue help.
+Still, the biggest barrier is a safety rule called ETOPS.
+Picture a long road trip across an empty desert.
+You stay close enough to a gas station so you never get stranded.
+Jets with two engines follow that exact idea.
+They must stay within a few hours of a real airport to land safely on one engine.
+Across the South Pacific, usable runways are rare island dots in endless water.
+Antarctica only has remote research strips, not commercial airports.
+Only a few routes, like Sydney to Santiago, cross down here.
+Even they avoid the South Pole, curving within reach of safe runways.
+It is not a forbidden ocean, just one with almost no exits.
+----------------------------------------------------------------
