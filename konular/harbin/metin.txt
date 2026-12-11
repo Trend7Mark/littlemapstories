@@ -1,0 +1,74 @@
+R3 - The Russian City in China (Harbin)
+=======================================
+
+KAYNAKLAR / SOURCES
+- Britannica, "Harbin" (Songhua River location, rapid growth from the Chinese Eastern Railway in the late 1890s, 1917 Russian refugee hub, later shifts in control, major modern Chinese city)
+  https://www.britannica.com/place/Harbin
+- Britannica, "Chinese Eastern Railway" (1896 Sino-Russian agreement, Manchurian shortcut via Harbin to Vladivostok, shifting control in the early-mid 20th century, full transfer to China in December 1952)
+  https://www.britannica.com/topic/Chinese-Eastern-Railway
+- Britannica, "Trans-Siberian Railroad" (Trans-Siberian route to Vladivostok, Manchurian shortcut vs longer all-Russian Amur River loop completed in 1916)
+  https://www.britannica.com/topic/Trans-Siberian-Railroad
+- Library of Congress, "Meeting of Frontiers" (Trans-Siberian and Amur line terrain challenges, Chinese Eastern Railway shortcut, 1898 founding of Harbin as a rail hub and Russian immigrant community)
+  https://www.loc.gov/collections/meeting-of-frontiers/
+- Wikipedia, "Saint Sophia Cathedral, Harbin" (cross-checked with China.org.cn and China Daily: 1907 timber Orthodox church, 1923-1932 brick reconstruction with green onion domes, Harbin Architectural Art Museum since 1997)
+  https://en.wikipedia.org/wiki/Saint_Sophia_Cathedral,_Harbin
+- Wikipedia, "Zhongyang Street" (cross-checked with China.org.cn: laid out in 1898, paved with granite cobblestones in 1924, European-style facades, pedestrianized in 1997)
+  https://en.wikipedia.org/wiki/Zhongyang_Street
+- Wikipedia, "Harbin" (cross-checked with Britannica and Internet Encyclopedia of Ukraine: pre-1898 rural riverside settlements, early 20th-century multi-ethnic population, mid-20th-century departure of most foreign residents)
+  https://en.wikipedia.org/wiki/Harbin
+
+KULLANILAN GERCEKLER
+- Harbin is in northeast China (Heilongjiang province, historic Manchuria) on the Songhua River.
+- In the late 1890s Russia was building the Trans-Siberian Railway to Vladivostok; staying inside Russian borders meant looping far north around the Amur River (later completed in 1916).
+- Following an 1896 agreement with Qing China, Russia built a shortcut straight across Manchuria: the Chinese Eastern Railway.
+- Quiet riverside villages already existed along the Songhua River before Russian engineers established their railway hub there in 1898, founding modern Harbin.
+- Russian workers, local Chinese residents, and later refugees (especially after 1917) brought dozens of nationalities together, building European-style avenues, shops, and Orthodox churches.
+- Wars and political shifts repeatedly changed control of the region; by the 1950s (full railway transfer in December 1952), China held full control and most foreign residents moved away.
+- Today Harbin is a major Chinese city featuring a long cobblestone pedestrian street (Zhongyang / Central Street) and Saint Sophia Cathedral, topped with green onion domes and now serving as an architecture museum.
+
+KULLANILMAYAN SAYILAR (kaynaklar ayrisiyor)
+- Distance saved by the Manchurian shortcut vs the Amur route (sources cite ~350-500 miles / 560-800 km vs over 800 miles / 1,300 km vs 1,300 miles, often confusing distance saved with the total length of the shortcut line).
+- Peak Russian population in the 1920s (estimates vary from ~100,000 and 120,000-130,000 up to 200,000, sometimes combining Harbin with all of Manchuria).
+- Exact number of nationalities (1913 Chinese Eastern Railway census records 53 nationalities and 45 languages, while many secondary summaries cite 33 countries/nationalities; kept vague as "dozens of nationalities").
+- Exact meaning of the Manchu-origin name "Harbin" ("place for drying fishing nets" vs "river ford") and exact size of pre-1898 riverside settlements (avoided claiming empty land; phrased as "quiet villages").
+- Zhongyang / Central Street exact length (1,400 m vs 1,450 m) and historic building count (e.g. 71 European-style buildings vs smaller counts of officially protected structures).
+- Saint Sophia Cathedral exact height (53.25 m vs 53.3 m vs 53.35 m) and unverified superlatives ("largest" in the Far East / Asia).
+
+VOICE TEXT (EN)
+----------------------------------------------------------------
+Deep inside northeast China, you can spot Russian-style streets and green onion domes.
+This is Harbin, and a railway built it.
+Look at the map.
+In the late eighteen nineties, Russia was building the Trans-Siberian railway to Vladivostok.
+Staying inside Russia meant looping far north around the Amur River.
+There was a shortcut.
+After an agreement with China, Russia laid tracks straight across Manchuria.
+It was called the Chinese Eastern Railway.
+Where the line crossed the Songhua River stood quiet villages.
+In eighteen ninety-eight, Russian engineers built their hub there, founding modern Harbin.
+The town boomed fast.
+Russian workers, Chinese locals, and later refugees brought dozens of nationalities together.
+European-style buildings, shops, and tall churches rose along wide avenues.
+Later, wars and shifting politics changed control of the city.
+By the nineteen fifties, China took full control of the railway.
+Most foreign residents left, yet the buildings stayed.
+Today, Harbin is a major Chinese city with a long cobblestone pedestrian street.
+Nearby, Saint Sophia Cathedral, topped with green onion domes, now houses a museum.
+All because one train took a shortcut, leaving a Russian-style skyline right here.
+----------------------------------------------------------------
+
+KARAKTER ONERISI
+Karakterler (3):
+- Big-head 19th-century railway engineer in a fur-trimmed coat and cap holding a rolled blank blueprint and compass (no flags, no text).
+- Big-head early 20th-century winter traveler in a long wool overcoat and scarf carrying a vintage suitcase (no flags, no text).
+- Big-head modern visitor in a bright puffer jacket and knit beanie holding a camera and looking up in surprise (no flags, no text).
+
+Objeler (8):
+- Vintage black steam locomotive puffing white smoke along steel rails.
+- Long curving railway track forming a northern loop next to a straight shortcut track.
+- Iron railway truss bridge crossing a winding blue river.
+- Wooden surveyor tripod and brass sight placed beside a riverside crossing.
+- Ornate European-style brick shopfront with arched windows and snowy eaves.
+- Red-brick cathedral silhouette crowned with bright green onion domes.
+- Granite cobblestone pedestrian street section lined with classic globe streetlamps.
+- Worn leather travel trunk decorated with blank colored geometric stickers (no flags, no text).
