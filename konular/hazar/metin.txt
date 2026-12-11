@@ -1,0 +1,78 @@
+N7 - The Sea That Is Actually a Lake (Caspian Sea)
+==================================================
+
+KAYNAKLAR / SOURCES
+- Britannica, "Caspian Sea" (world's largest inland body of water / salt lake, endorheic basin with no natural outlet to the ocean, bordered by Azerbaijan, Iran, Kazakhstan, Russia, and Turkmenistan, major inflow from the Volga River, salinity, depth, surface below sea level)
+  https://www.britannica.com/place/Caspian-Sea
+- Britannica, "Kara-Bogaz-Gol" (shallow lagoon/bay on the eastern shore of the Caspian Sea in Turkmenistan, intense evaporation, extreme salinity and salt deposits)
+  https://www.britannica.com/place/Kara-Bogaz-Gol
+- Britannica, "Volga-Don Canal" (artificial shipping canal in southwestern Russia opened in 1952 linking the lower Volga River to the Don River and onward to the Sea of Azov and Black Sea)
+  https://www.britannica.com/topic/Volga-Don-Canal
+- NASA Earth Observatory, "Lines of Foam on Garabogazkol" (satellite observations of Kara-Bogaz-Gol / Garabogazkol as a shallow, hypersaline evaporation basin connected to the Caspian Sea by a narrow channel)
+  https://earthobservatory.nasa.gov/images/90206/lines-of-foam-on-garabogazkol
+- European Space Agency (ESA), "South Caspian Sea" (world's largest inland body of water, below global sea level, Volga inflow, satellite monitoring of changing water levels)
+  https://www.esa.int/Earth_Observation/Water_from_Space/South_Caspian_Sea
+- Tehran Convention / UNEP, Framework Convention for the Protection of the Marine Environment of the Caspian Sea (five littoral states cooperation and shared environmental governance of the Caspian basin)
+  https://tehranconvention.org/
+- Wikipedia, "Caspian Sea" (cross-checked with Britannica, ESA, and classical geography references: ancient Greek Kaspia thalassa and Roman Mare Caspium named after the ancient Caspii people, endorheic hydrology)
+  https://en.wikipedia.org/wiki/Caspian_Sea
+- Wikipedia, "Convention on the Legal Status of the Caspian Sea" (cross-checked with Kazakh government and regional reporting: August 12, 2018 Aktau signing by the five littoral states establishing a special legal status rather than strictly sea or lake, with final ratification by all five states still pending)
+  https://en.wikipedia.org/wiki/Convention_on_the_Legal_Status_of_the_Caspian_Sea
+
+KULLANILAN GERCEKLER
+- By surface area, the Caspian Sea is widely recognized as the largest lake / inland body of water on Earth, even though it carries the word "sea" in its name.
+- Situated between Europe and Asia, it is a completely landlocked (endorheic) basin with no natural outlet to the world's oceans.
+- Rivers flow into the Caspian Sea, with the Volga River supplying most of the freshwater inflow, while water leaves naturally only through evaporation.
+- Ships can reach other seas only via an artificial waterway: the man-made Volga-Don Canal connecting the Volga to the Don River and onward to the Sea of Azov and Black Sea.
+- It has long been called a sea because of its huge size, salty water, and ancient names used by Greek and Roman writers (from the ancient Caspii people).
+- The surface of the Caspian Sea sits well below global sea level.
+- On its eastern shore lies Kara-Bogaz-Gol, a shallow bay whose surface sits even lower than the main Caspian due to heavy evaporation, pulling in water through a narrow channel and leaving salt behind.
+- Five countries border the Caspian Sea: Azerbaijan, Iran, Kazakhstan, Russia, and Turkmenistan.
+- Whether the Caspian is legally treated as a sea or a lake affects how water and seabed resources are shared; on August 12, 2018, all five coastal states signed an agreement giving it a special legal status of its own.
+
+KULLANILMAYAN SAYILAR (kaynaklar ayrisiyor)
+- Surface area (figures differ widely across sources and fluctuate with falling water levels and whether Kara-Bogaz-Gol is counted: ~371,000 km2 in ESA/Wikipedia vs ~386,400 km2 in Britannica vs ~390,000 km2 in other tables).
+- Surface elevation below sea level (fluctuates over decades and has continued dropping: ~27 m in Britannica vs ~28-29 m in ESA and recent satellite reports; kept vague as "well below sea level").
+- Maximum depth (commonly ~1,025 m in Britannica, occasionally 1,023 m elsewhere; omitted as unnecessary).
+- Average salinity (cited around 12 ppt vs 12.8 ppt, roughly one-third of ocean water, while varying from ~1 ppt near the Volga delta to extreme salinity in Kara-Bogaz-Gol; described simply as "salty").
+- Volga River share of inflow (typically cited around ~80%, ranging from ~75% to ~85% across studies and years; phrased as "most of the water") and total number of inflowing rivers (often cited as ~130, depending on tributary definitions).
+- Level difference between the Caspian Sea and Kara-Bogaz-Gol (varies with water levels, commonly ~1.5-3 m lower; kept as "sits even lower").
+- Exact legal entry-into-force status and zone widths of the 2018 Aktau Convention (15-nautical-mile territorial waters and 10-nautical-mile fishing zones were agreed in the signed text, but final ratification by all five states—specifically Iran—was still pending, so the narration only states that all five signed an agreement).
+- Volga-Don Canal exact length and opening date (101 km / 63 miles, 13 locks, opened May 31, 1952; verified but omitted for narration brevity).
+
+VOICE TEXT (EN)
+----------------------------------------------------------------
+The largest lake on Earth has the word sea right in its name.
+Meet the Caspian Sea, geography's favorite identity crisis.
+Look at the map.
+Between Europe and Asia lies a giant body of water, completely surrounded by land.
+It has no natural outlet to any ocean.
+Rivers pour in, with the mighty Volga bringing most of the water.
+None of it flows out.
+The only natural exit is up, as water evaporates into the sky.
+Ships reach other seas only through an artificial link, the Volga-Don Canal.
+So why call it a sea?
+It is huge, its water is salty, and ancient Greeks and Romans already called it a sea.
+Even weirder, its surface sits well below sea level.
+On its eastern shore, Kara-Bogaz-Gol bay sits even lower, pulling in water and leaving salt behind.
+Five countries share its shores: Azerbaijan, Iran, Kazakhstan, Russia, and Turkmenistan.
+Calling it a sea or a lake changes how they share water and the seabed.
+In twenty eighteen, all five signed an agreement giving it its own special status.
+So even the law met in the middle, leaving one stubborn fact.
+----------------------------------------------------------------
+
+KARAKTER ONERISI
+Karakterler (3):
+- Big-head cartoon geographer in a khaki vest and round glasses scratching their head while holding a magnifying glass over a blank map (no flags, no text).
+- Big-head sailor captain in a striped shirt and peaked cap looking puzzled beside a small boat on a landlocked shore (no flags, no text).
+- Big-head cartoon legal scholar in a simple dark robe holding a blank rolled scroll and wooden gavel (no flags, no text).
+
+Objeler (8):
+- Giant swirling blue inland basin completely rimmed by sandy and rocky land.
+- Wide winding blue river flowing south from the top of the map into a fan-shaped delta.
+- Rising white steam clouds and shimmering wavy arrows lifting off sunlit water toward a bright sun.
+- Narrow artificial canal channel with twin lock gates connecting two curving rivers.
+- Ancient wooden sailing vessel bobbing on salty waves with white foam crests.
+- Simple vertical elevation gauge showing a water line dipping below an ocean horizon line (no text).
+- Shallow eastern lagoon separated by a narrow sand spit with glistening white salt crystals along its rim.
+- Vintage wooden cargo barge passing smoothly between sunlit shores.
