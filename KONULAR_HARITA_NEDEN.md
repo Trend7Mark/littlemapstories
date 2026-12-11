@@ -19,7 +19,7 @@ Rakamlar senaryo yazılırken kaynaklardan doğrulanır; kaynaklar farklıysa ke
 |---|---|---|---|
 | N5 ⭐ ✅ | The Canal That Goes the Wrong Way | Panama Kanalı'nın Atlantik ucu Pasifik ucundan daha batıda; gemi doğuya giderek Pasifik'e çıkıyor. | Panama kıvrımı → kanalın yönü |
 | N6 | Why the Mediterranean Has (Almost) No Tides | Okyanusta metrelerce gelgit var, Akdeniz'de çok az: tek kapısı dar Cebelitarık. | Atlantik gelgit dalgası → dar boğaz → sakin Akdeniz |
-| N7 | The Sea That Is Actually a Lake | Hazar "deniz" adını taşıyor ama okyanusla bağlantısı yok; dünyanın en büyük gölü. | Hazar → kapalı havza |
+| N7 ✅ | The Sea That Is Actually a Lake | Hazar "deniz" adını taşıyor ama okyanusla bağlantısı yok; dünyanın en büyük gölü. | Hazar → kapalı havza |
 | N8 ⭐ | The Sea Running Out of Water | Lut Gölü (Ölü Deniz) her yıl çekiliyor, kıyısında çukurlar açılıyor. | Ürdün Nehri → göl → kuruyan kıyı |
 
 ## Gece ışıkları ve insanlar
