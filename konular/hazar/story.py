@@ -87,14 +87,14 @@ def level_inset(fr, ds):
     a = ease(ds / 0.4); x0, x1, y0, y1 = 110, 970, 290, 510
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((x0, y0, x1, y1), 28, fill=(250, 244, 226, 235), outline=INKA, width=7)
-    sea = y0 + 80; low = sea + 70 * ease((ds - 0.4) / 0.5)
+    sea = y0 + 80; low = sea + 55 * ease((ds - 0.4) / 0.5)
     d.rectangle((x0 + 40, sea, x0 + 260, y1 - 20), fill=WATER + (255,))                       # the ocean
     d.polygon([(x0 + 260, y0 + 70), (x0 + 360, y0 + 60), (x0 + 380, y1 - 20), (x0 + 260, y1 - 20)], fill=(214, 190, 140, 255))
     d.rectangle((x0 + 380, low, x1 - 40, y1 - 20), fill=WATER + (255,))                       # the Caspian
     for xx in range(x0 + 40, x1 - 40, 36): d.line([(xx, sea), (xx + 18, sea)], fill=(214, 64, 52, 255), width=6)
     f = C.nunito(32)
     d.text((x0 + 150, sea + 50), "OCEAN", font=f, fill=(255, 255, 255, 255), anchor="mm")
-    d.text(((x0 + 380 + x1 - 40) / 2, low + 50), "CASPIAN", font=f, fill=(255, 255, 255, 255), anchor="mm")
+    d.text(((x0 + 380 + x1 - 40) / 2, (low + y1 - 20) / 2), "CASPIAN", font=f, fill=(255, 255, 255, 255), anchor="mm")
     d.text(((x0 + 380 + x1 - 40) / 2, sea - 28), "SEA LEVEL", font=C.nunito(28), fill=(214, 64, 52, 255), anchor="mm")
     if a < 1: im.putalpha(Image.eval(im.getchannel("A"), lambda v: int(v * a)))
     fr.alpha_composite(im); C.reg("profile", (x0, y0, x1, y1), "profile")
@@ -106,8 +106,9 @@ def scene(t):
     if t < WT("Meet"): glow = ease((t - WT("lake") + 0.2) / 0.5)
     if WT("completely") - 0.2 <= t < WT("It") - 0.1: glow = 1.0
     caspian(fr, cam, 0.92, glow)
-    if WT("Five") - 0.2 <= t < WT("So", 2) - 0.2:                          # the five shore countries, one by one; faint during the law part
+    if WT("Five") - 0.2 <= t < WT("So", 2) + 0.2:                          # the five shore countries, one by one; faint during the law part
         dim = 1.0 - 0.45 * ease((t - WT("Calling") + 0.2) / 0.6) if t >= WT("Calling") - 0.2 else 1.0
+        dim *= 1.0 - ease((t - WT("So", 2) + 0.4) / 0.6)
         for i, (n, p, col) in enumerate(NAMES):
             ts = WT(n) - 0.2
             if t >= ts: fill(fr, cam, CO[n], col, 0.55 * dim * ease((t - ts) / 0.5))
@@ -131,7 +132,7 @@ def characters(fr, t):
     if t < WT("Look") - 0.1:
         if WT("Caspian") - 0.1 <= t: tag(fr, cx, cy - 40, "CASPIAN SEA", (40, 110, 190), t - WT("Caspian") + 0.1, 50)
         put(fr, "geo_glass", [230, 1355], 0, 0, 290, 0.0, WT("Meet") - 0.3)
-        put(fr, "geo_shock", [230, 1355], 0, 0, 290, WT("Meet") - 0.2, WT("Look") - 0.2)
+        put(fr, "geo_shock", [230, 1355], 0, 0, 290, WT("Meet"), WT("Look") - 0.2)
         p = put(fr, "capt_map", [830, 1355], 0, 0, 290, WT("sea") - 0.3, WT("Look") - 0.2, flip=True)
         if p and WT("sea") <= t < WT("Meet"): bubble(fr, p[0] + 10, p[1], "A SEA?", t - WT("sea"), size=42)
     # surrounded by land, no way to the ocean
@@ -150,7 +151,7 @@ def characters(fr, t):
                 tag(fr, lx, ly, lab, (60, 120, 200), t - ts, 38)
                 if t >= WT("ocean") - 0.1: red_x(fr, a[0] * 0.65 + b[0] * 0.35, a[1] * 0.65 + b[1] * 0.35, t - WT("ocean") + 0.1 - 0.12 * i, 50)
         put(fr, "geo_point", [230, 1355], 0, 0, 290, WT("Look") - 0.1, WT("It") - 0.3)
-        put(fr, "geo_confused", [230, 1355], 0, 0, 290, WT("It") - 0.2, WT("Rivers") - 0.3)
+        put(fr, "geo_confused", [230, 1355], 0, 0, 290, WT("It"), WT("Rivers") - 0.3)
     # rivers in, nothing out
     if WT("Rivers") - 0.3 <= t < WT("The", 7) - 0.2:
         if WT("Volga") - 0.1 <= t:
@@ -171,21 +172,25 @@ def characters(fr, t):
         if tc <= t:
             x, y = scr(cam, *VOLGOGRAD); put(fr, "icon_locks", [x - 30, y + 20], 0, 0, 110, tc, WT("So") - 0.3, shadow=False)
             x, y = scr(cam, 44.0, 49.3); tag(fr, x, y - 60, "VOLGA-DON CANAL", (214, 140, 40), t - tc, 40)
-        x, y = scr(cam, 45.6, 47.6); tag(fr, x, y, "VOLGA", (40, 110, 190), t - WT("Ships") + 0.2, 36)
-        x, y = scr(cam, 41.4, 47.9); tag(fr, x, y, "DON", (40, 110, 190), t - WT("Ships") + 0.2, 36)
-        x, y = scr(cam, 37.6, 46.2); tag(fr, x + 30, y + 50, "SEA OF AZOV", (60, 120, 200), t - WT("Ships") + 0.2, 36)
-        t0, t1, t2 = WT("Ships") - 0.2, WT("VolgaDon") + 0.3, WT("So") - 0.2
-        u = 0.1 + (UC - 0.1) * ease((t - t0) / (t1 - t0)) if t < t1 else UC + (0.97 - UC) * ease((t - t1) / (t2 - t1))
-        bx, by = scr(cam, *along(u)); C.sprite_at(fr, BARGE, bx, by + 22 + 4 * math.sin(t * 4), 80, shadow=False, label="barge")
+        if WT("reach") - 0.1 <= t:
+            ta = t - WT("reach") + 0.1
+            x, y = scr(cam, 44.8, 47.4); tag(fr, x, y, "VOLGA", (40, 110, 190), ta, 36)
+            x, y = scr(cam, 41.2, 48.2); tag(fr, x, y, "DON", (40, 110, 190), ta, 36)
+            x, y = scr(cam, 37.6, 46.2); tag(fr, x + 30, y + 50, "SEA OF AZOV", (60, 120, 200), ta, 36)
         put(fr, "capt_thumbs", [830, 1355], 0, 0, 290, WT("Ships") - 0.1, WT("So") - 0.3, flip=True)
+    t0, t1, t2 = WT("reach") - 0.1, WT("VolgaDon") - 0.1, WT("So") - 0.1
+    if t0 <= t < t2 + 0.5:                                                   # the barge: Volga, canal, Don, Azov
+        u = 0.40 + (UC - 0.40) * ease((t - t0) / (t1 - t0)) if t < t1 else UC + (0.97 - UC) * ease((t - t1) / (t2 - t1))
+        a = min(1.0, (t - t0) / 0.3, (t2 + 0.5 - t) / 0.4)
+        bx, by = scr(cam, *along(u)); C.sprite_at(fr, BARGE, bx, by + 22 + 4 * math.sin(t * 4), 80, shadow=False, alpha=a, label="barge")
     # why a sea: huge, salty, an old name
     if WT("So") - 0.2 <= t < WT("Even") - 0.2:
-        if WT("salty") - 0.3 <= t: put(fr, "icon_salt", [cx + 130, cy + 250], 0, 0, 150, WT("salty") - 0.3, WT("Even") - 0.3, shadow=False)
+        if WT("salty") - 0.3 <= t: put(fr, "icon_salt", [cx + 130, cy + 250], 0, 0, 150, WT("salty") - 0.3, WT("ancient") - 0.3, shadow=False)
         if WT("ancient") - 0.3 <= t:
             k = ease((t - WT("ancient") + 0.3) / 2.5); x, y = scr(cam, 50.8 + 0.8 * k, 40.0)
             C.sprite_at(fr, C.spr("icon_ship"), x, y + 4 * math.sin(t * 3.5), 170, shadow=False, label="ship")
         put(fr, "geo_confused", [230, 1355], 0, 0, 290, WT("So") - 0.1, WT("ancient") - 0.3)
-        put(fr, "geo_smug", [230, 1355], 0, 0, 290, WT("ancient") - 0.2, WT("Even") - 0.3)
+        put(fr, "geo_smug", [230, 1355], 0, 0, 290, WT("ancient"), WT("Even") - 0.3)
     # below sea level
     if WT("Even") - 0.2 <= t < WT("On", 2) - 0.2:
         put(fr, "capt_shock", [830, 1355], 0, 0, 290, WT("Even") - 0.2, WT("On", 2) - 0.3, flip=True)
@@ -200,16 +205,16 @@ def characters(fr, t):
             x, y = scr(cam, 53.9, 41.1); put(fr, "icon_salt", [x, y + 60], 0, 0, 160, WT("salt") - 0.3, WT("Five") - 0.3, shadow=False)
         put(fr, "geo_point", [230, 1355], 0, 0, 290, WT("On", 2) - 0.1, WT("Five") - 0.3)
     # five countries, a sea or a lake, a deal
-    if WT("Five") - 0.2 <= t < WT("So", 2) - 0.2:
+    if WT("Five") - 0.2 <= t < WT("So", 2) + 0.1:
         if t < WT("Calling") - 0.2:
             for n, p, col in NAMES:
                 if t >= WT(n) - 0.1: x, y = scr(cam, *p); tag(fr, x, y, n.upper(), tuple(int(c * 0.8) for c in col), t - WT(n) + 0.1, 32 if n == "Turkmenistan" else 38)
-            put(fr, "capt_map", [880, 1355], 0, 0, 290, WT("Five") - 0.1, WT("Calling") - 0.3, flip=True)
+            put(fr, "capt_map", [880, 1355], 0, 0, 290, WT("Five") + 0.5, WT("Calling") - 0.3, flip=True)
         else:
-            put(fr, "judge_scroll", [830, 1355], 0, 0, 300, WT("Calling") - 0.2, WT("signed") - 0.15, flip=True)
-            put(fr, "judge_gavel", [830, 1355], 0, 0, 300, WT("signed") - 0.2, WT("So", 2) - 0.3, flip=True)
-            put(fr, "geo_confused", [230, 1355], 0, 0, 290, WT("Calling") - 0.2, WT("signed") - 0.15)
-            put(fr, "geo_thumbs", [230, 1355], 0, 0, 290, WT("signed") - 0.2, WT("So", 2) - 0.3)
+            put(fr, "judge_scroll", [830, 1355], 0, 0, 300, WT("Calling") - 0.2, WT("signed") - 0.3, flip=True)
+            put(fr, "judge_gavel", [830, 1355], 0, 0, 300, WT("signed"), WT("So", 2) - 0.3, flip=True)
+            put(fr, "geo_confused", [230, 1355], 0, 0, 290, WT("Calling") - 0.2, WT("signed") - 0.3)
+            put(fr, "geo_thumbs", [230, 1355], 0, 0, 290, WT("signed"), WT("So", 2) - 0.3)
     # one stubborn fact
     if WT("So", 2) - 0.2 <= t:
         tag(fr, cx, cy - 40, "CASPIAN SEA", (40, 110, 190), t - WT("So", 2) + 0.2, 50)
@@ -234,7 +239,7 @@ def frame(t):
     if WT("surface") - 0.2 <= t < WT("On", 2) - 0.2: level_inset(fr, t - WT("surface") + 0.2)
     if WT("lower") - 0.1 <= t < WT("salt") - 0.15: sticker(fr, "EVEN LOWER", "r", t - WT("lower") + 0.1, 1)
     if WT("salt") - 0.1 <= t < WT("Five") - 0.2: sticker(fr, "SALT LEFT BEHIND", "y", t - WT("salt") + 0.1, 1)
-    if WT("Five") - 0.1 <= t < WT("Calling") - 0.2: sticker(fr, "FIVE SHORES", "y", t - WT("Five") + 0.1, 1)
+    if WT("Five") + 0.5 <= t < WT("Calling") - 0.2: sticker(fr, "FIVE SHORES", "y", t - WT("Five") - 0.5, 1)
     if WT("Calling") - 0.1 <= t < WT("seabed") - 0.1: sticker(fr, "SEA OR LAKE?", "r", t - WT("Calling") + 0.1, 1)
     if WT("seabed") - 0.1 <= t < WT("eighteen") - 0.1: sticker(fr, "WHO GETS WHAT?", "b", t - WT("seabed") + 0.1, 1)
     if WT("eighteen") - 0.1 <= t < WT("special") - 0.1: bigtext(fr, "2018", t - WT("eighteen") + 0.1, 99, y=330, size=160, col=C.YEL)
