@@ -1,0 +1,128 @@
+HARBIN SHORT (R3) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (canli Python gorunumu)
+- Video: out/harbin.mp4 (dikey 1080x1920; kapak videoya gomulmedi)
+- Kapak: out/kapak_studio/<secilen>_1080x1920.png (YouTube ve Reels), <secilen>_grid_3x4.png (Instagram izgarasi)
+  Secenekler: out/kapak_studio/kapak_secenekleri.jpg (kapak_studio.py): A WHERE IS THIS?, B 1898, C THE SHORTCUT, D NOT RUSSIA!, E yazisiz
+- Altyazilar: out/altyazi/harbin_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt; hepsi bir arada: out/altyazilar.zip
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > harbin.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: YouTube Studio'da Shorts kapagi icin secilen kapagin 1080x1920 dosyasini yukle (secenek yoksa videodaki bir kareyi sec).
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; "Kapak duzenle" > "Film rulosundan ekle" > secilen kapak,
+   profil izgarasi icin grid_3x4'e gore ortala. Metin: INSTAGRAM REELS bolumu. Otomatik altyazi acik.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de harbin_en.srt yukle.
+
+SES: ElevenLabs Reader kaydi (kullanici hazirladi).
+GORSEL VERI: Amur, Songhua ve Ussuri nehirleri Natural Earth (kamu mali); demiryolu hatlari ana istasyonlardan elle cizildi (yaklasik).
+
+
+=====================================================================
+ENGLISH (ana dil)
+=====================================================================
+Title: The Russian City in China 🚂
+
+Description:
+Deep in northeast China there is a city with Russian-style streets and green onion domes: Harbin. A railway built it. 🚂
+
+In the late 1890s Russia was building the Trans-Siberian Railway to Vladivostok. Staying inside Russia meant a long loop north around the Amur River, so after an 1896 agreement with China, Russia built a shortcut straight across Manchuria: the Chinese Eastern Railway. Where it crossed the Songhua River, Russian engineers set up their hub in 1898, and modern Harbin grew around it. Workers, local Chinese residents and later refugees made it a city of dozens of nationalities. Control changed many times; by the 1950s China ran the railway, and most foreign residents left. The buildings stayed: today you can walk the cobblestone Central Street and visit Saint Sophia Cathedral, now a museum.
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#harbin #china #russia #transsiberian #history #geography #maps #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: La ciudad rusa en China 🚂
+
+Descripcion:
+En el noreste de China hay una ciudad con calles de estilo ruso y cúpulas verdes de bulbo: Harbin. La construyó un ferrocarril. 🚂
+
+A finales de la década de 1890, Rusia construía el Transiberiano hasta Vladivostok. Quedarse dentro de Rusia obligaba a dar una gran vuelta por el norte, alrededor del río Amur, así que tras un acuerdo con China en 1896, Rusia construyó un atajo en línea recta por Manchuria: el Ferrocarril Oriental de China. Donde cruzaba el río Songhua, ingenieros rusos instalaron su centro ferroviario en 1898, y a su alrededor creció la Harbin moderna. Trabajadores, vecinos chinos y luego refugiados la convirtieron en una ciudad de decenas de nacionalidades. El control cambió muchas veces; en la década de 1950 China dirigía el ferrocarril y la mayoría de los residentes extranjeros se fue. Los edificios se quedaron: hoy puedes pasear por la calle Central empedrada y visitar la catedral de Santa Sofía, ahora un museo.
+
+Síguenos para más mapas explicados.
+
+#harbin #china #rusia #transiberiano #historia #geografia #mapas #shorts
+
+
+=====================================================================
+PORTUGUES (BRASIL)
+=====================================================================
+Titulo: A cidade russa na China 🚂
+
+Descricao:
+No nordeste da China existe uma cidade com ruas em estilo russo e cúpulas verdes em forma de cebola: Harbin. Uma ferrovia a construiu. 🚂
+
+No fim da década de 1890, a Rússia construía a Transiberiana até Vladivostok. Ficar dentro da Rússia significava uma grande volta pelo norte, ao redor do rio Amur, então, depois de um acordo com a China em 1896, a Rússia construiu um atalho em linha reta pela Manchúria: a Ferrovia Oriental Chinesa. Onde ela cruzava o rio Songhua, engenheiros russos montaram seu centro ferroviário em 1898, e a Harbin moderna cresceu ao redor. Trabalhadores, moradores chineses e depois refugiados fizeram dela uma cidade de dezenas de nacionalidades. O controle mudou muitas vezes; na década de 1950 a China administrava a ferrovia e a maioria dos moradores estrangeiros foi embora. Os prédios ficaram: hoje dá para caminhar pela rua Central de paralelepípedos e visitar a Catedral de Santa Sofia, hoje um museu.
+
+Siga para mais mapas explicados.
+
+#harbin #china #russia #transiberiana #historia #geografia #mapas #shorts
+
+
+=====================================================================
+FRANCAIS
+=====================================================================
+Titre : La ville russe en Chine 🚂
+
+Description :
+Dans le nord-est de la Chine, il y a une ville aux rues de style russe et aux bulbes verts : Harbin. C'est un chemin de fer qui l'a construite. 🚂
+
+À la fin des années 1890, la Russie construisait le Transsibérien jusqu'à Vladivostok. Rester en Russie imposait un grand détour par le nord, autour du fleuve Amour. Après un accord avec la Chine en 1896, la Russie a donc construit un raccourci tout droit à travers la Mandchourie : le chemin de fer de l'Est chinois. Là où il traversait la rivière Songhua, des ingénieurs russes ont installé leur nœud ferroviaire en 1898, et la Harbin moderne a grandi autour. Ouvriers, habitants chinois puis réfugiés en ont fait une ville de dizaines de nationalités. Le contrôle a changé plusieurs fois ; dans les années 1950, la Chine gérait le chemin de fer et la plupart des habitants étrangers sont partis. Les bâtiments, eux, sont restés : aujourd'hui, on peut se promener dans la rue Centrale pavée et visiter la cathédrale Sainte-Sophie, devenue un musée.
+
+Abonne-toi pour plus de cartes expliquées.
+
+#harbin #chine #russie #transsiberien #histoire #geographie #cartes #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Die russische Stadt in China 🚂
+
+Beschreibung:
+Im Nordosten Chinas gibt es eine Stadt mit Straßen im russischen Stil und grünen Zwiebeltürmen: Harbin. Eine Eisenbahn hat sie gebaut. 🚂
+
+Ende der 1890er-Jahre baute Russland die Transsibirische Eisenbahn nach Wladiwostok. Wer in Russland bleiben wollte, musste einen weiten Bogen nach Norden um den Amur machen. Nach einem Abkommen mit China 1896 baute Russland deshalb eine Abkürzung quer durch die Mandschurei: die Chinesische Osteisenbahn. Wo sie den Songhua überquerte, richteten russische Ingenieure 1898 ihren Knotenpunkt ein, und um ihn herum wuchs das moderne Harbin. Arbeiter, chinesische Einheimische und später Flüchtlinge machten es zu einer Stadt mit Dutzenden Nationalitäten. Die Kontrolle wechselte oft; in den 1950er-Jahren betrieb China die Bahn, und die meisten ausländischen Bewohner gingen. Die Gebäude blieben: Heute kann man über die gepflasterte Zentralstraße bummeln und die Sophienkathedrale besuchen, die heute ein Museum ist.
+
+Folge uns für mehr Karten, einfach erklärt.
+
+#harbin #china #russland #transsib #geschichte #geografie #karten #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+harbin, harbin history, russian city in china, chinese eastern railway, trans-siberian railway, manchuria, songhua river, saint sophia cathedral harbin, central street harbin, vladivostok, amur river, history map, geography facts, maps explained, map shorts, little map stories
+
+AYARLAR
+- Kitle: Cocuklar icin yapilmamis
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Onion domes... in CHINA?! 🚂
+In 1898 a Russian railway shortcut across Manchuria crossed the Songhua River, and a city grew there: Harbin. Its Russian-style streets are still standing.
+Follow @littlemapstories for more maps, explained!
+#harbin #china #russia #history #geography #maps #reels #didyouknow #mapfacts
+
+SABIT YORUM
+Would you have guessed this was China? 🧭👇 Tell us another city that looks like it belongs to a different country and we might map it next!
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
