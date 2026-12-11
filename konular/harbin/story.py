@@ -28,7 +28,7 @@ AMUR = [CHITA, (116.5, 52.9), (119.8, 53.7), (123.9, 54.0), (125.8, 53.45), (127
         (132.8, 44.6), (131.95, 43.8), VLA]
 CER = [CHITA, (116.5, 50.4), (117.43, 49.6), (119.7, 49.2), (121.9, 48.2), (123.9, 47.35), (125.0, 46.6), HRB,
        (128.0, 45.3), (129.6, 44.58), (131.15, 44.4), (131.95, 43.8), VLA]
-CERL = LineString(CER)
+CERL = LineString(CER); TSRL = LineString(TSR)
 RED = (214, 64, 52); GOLD = (255, 200, 60); RUS = (226, 120, 100); CHN = (240, 196, 92)
 WATER = (70, 150, 220)
 
@@ -79,8 +79,8 @@ def city(fr, cam, t, t0, t1=1e9):
     x, y = scr(cam, *HRB)
     put(fr, "icon_shop", [x + 160, y - 150], 0, 0, 170, max(t0, WT("buildings") - 0.2), t1, shadow=False)
     put(fr, "icon_shop", [x + 360, y - 200], 0, 0, 150, max(t0, WT("shops") - 0.2), t1, shadow=False)
-    put(fr, "icon_cathedral", [x + 300, y + 330], 0, 0, 230, max(t0, WT("churches") - 0.2), t1, shadow=False)
-    for i, (dx, dy) in enumerate(((60, 300), (150, 340))):
+    put(fr, "icon_cathedral", [x + 120, y + 370], 0, 0, 230, max(t0, WT("churches") - 0.2), t1, shadow=False)
+    for i, (dx, dy) in enumerate(((-60, 330), (290, 380))):
         put(fr, "icon_lamp", [x + dx, y + dy], 0, 0, 120, max(t0, WT("avenues") - 0.2 + 0.1 * i), t1, shadow=False)
 
 def cobbles(fr, k):
@@ -98,10 +98,11 @@ def scene(t):
     fr = C.base(t); cam = C.NOW["cam"]
     if t < WT("Look") - 0.1:                                               # northeast China
         fill(fr, cam, CHINA, CHN, 0.55 * ease((t - 0.3) / 0.6) * (1 - ease((t - WT("This") + 0.2) / 0.8) * 0.5))
-    if WT("Russia") - 0.2 <= t < WT("Where") - 0.2:                        # Russia, then the long way round
-        fill(fr, cam, RUSSIA, RUS, 0.5 * ease((t - WT("Russia") + 0.2) / 0.6))
-    if WT("China", 2) - 0.2 <= t < WT("Where") - 0.2:
-        fill(fr, cam, CHINA, CHN, 0.45 * ease((t - WT("China", 2) + 0.2) / 0.6))
+    fo = 1 - ease((t - WT("Where") + 0.4) / 0.7)                            # fills fade during the fly-in
+    if WT("Russia") - 0.2 <= t < WT("Where") + 0.3:                        # Russia, then the long way round
+        fill(fr, cam, RUSSIA, RUS, 0.5 * ease((t - WT("Russia") + 0.2) / 0.6) * fo)
+    if WT("China", 2) - 0.2 <= t < WT("Where") + 0.3:
+        fill(fr, cam, CHINA, CHN, 0.45 * ease((t - WT("China", 2) + 0.2) / 0.6) * fo)
     if WT("Look") - 0.1 <= t < WT("Where") - 0.2 or WT("All") - 0.2 <= t:
         rivers(fr, cam, ["amur", "ussuri"], w=5)
         rivers(fr, cam, ["songhua"], w=4)
@@ -156,13 +157,14 @@ def characters(fr, t):
             x, y = scr(cam, 121.0, 55.6); tag(fr, x, y, "AMUR RIVER", (40, 110, 190), t - WT("looping") + 0.1, 40)
         if WT("TransSiberian") - 0.2 <= t:
             k = ease((t - WT("TransSiberian") + 0.2) / 1.4)
-            x, y = scr(cam, *TSR[min(len(TSR) - 1, int(k * (len(TSR) - 1)))])
-            if t < WT("looping") - 0.2: C.sprite_at(fr, C.spr("icon_train"), x, y + 16, 80, shadow=False, label="train")
+            p = TSRL.interpolate(k, normalized=True); x, y = scr(cam, p.x, p.y)
+            a = 1 - ease((t - WT("Staying") + 0.2) / 0.3)
+            if a > 0.02: C.sprite_at(fr, C.spr("icon_train"), x, y + 16, 80, alpha=a, shadow=False, label="train")
         put(fr, "eng_blueprint", [230, 1355], 0, 0, 290, WT("Look") - 0.1, WT("looping") - 0.3)
         put(fr, "eng_confused", [230, 1355], 0, 0, 290, WT("looping") - 0.2, WT("There") - 0.2)
     # the shortcut across Manchuria
     if WT("There") - 0.1 <= t < WT("Where") - 0.2:
-        x, y = scr(cam, *VLA); C.dot(fr, x, y, 12); tag(fr, x - 60, y + 70, "VLADIVOSTOK", (60, 120, 200), 1.0, 40)
+        x, y = scr(cam, *VLA); C.dot(fr, x, y, 12); tag(fr, x - 90, y - 70, "VLADIVOSTOK", (60, 120, 200), 1.0, 40)
         if t < WT("After") - 0.1:
             put(fr, "icon_arrow", [scr(cam, 121.0, 47.0)[0], scr(cam, 121.0, 47.0)[1]], 0, 0, 170, WT("shortcut") - 0.3, WT("After") - 0.2, shadow=False)
         if WT("agreement") - 0.2 <= t < WT("straight") - 0.2:
@@ -182,20 +184,20 @@ def characters(fr, t):
             a, b = scr(cam, 127.6, 46.0); tag(fr, a, b - 40, "SONGHUA RIVER", (40, 110, 190), t - WT("Songhua") + 0.1, 40)
         hx, hy = scr(cam, *HRB)
         if WT("villages") - 0.3 <= t < WT("built", 2) - 0.2:
-            put(fr, "icon_hut", [hx - 220, hy + 150], 0, 0, 140, WT("villages") - 0.3, WT("built", 2) - 0.3, shadow=False)
-            put(fr, "icon_hut", [hx - 60, hy + 200], 0, 0, 120, WT("villages") - 0.1, WT("built", 2) - 0.3, shadow=False)
+            put(fr, "icon_hut", [hx - 220, hy + 150], 0, 0, 140, WT("villages") - 0.3, WT("engineers") - 0.5, shadow=False)
+            put(fr, "icon_hut", [hx - 60, hy + 200], 0, 0, 120, WT("villages") - 0.1, WT("engineers") - 0.5, shadow=False)
         if WT("hub") - 0.2 <= t:
             C.dot(fr, hx, hy, 16)
-            if WT("Harbin", 2) - 0.1 <= t: tag(fr, hx, hy + 110, "HARBIN", RED, t - WT("Harbin", 2) + 0.1, 52)
+            if WT("Harbin", 2) - 0.1 <= t: tag(fr, hx - 120, hy + 45, "HARBIN", RED, t - WT("Harbin", 2) + 0.1, 44)
         put(fr, "eng_survey", [230, 1355], 0, 0, 290, WT("engineers") - 0.3, WT("town") - 0.3)
-        put(fr, "eng_point", [830, 1355], 0, 0, 290, WT("Where") - 0.1, WT("engineers") - 0.6, flip=True)
+        put(fr, "eng_point", [230, 1355], 0, 0, 290, WT("Where") - 0.1, WT("engineers") - 0.6)
     # the boom
     if WT("town") - 0.2 <= t < WT("Later", 2) - 0.2:
-        x, y = scr(cam, 126.60, 45.80); C.sprite_at(fr, C.spr("icon_bridge"), x, y + 10, 120, shadow=False, label="bridge")
+        x, y = scr(cam, 126.60, 45.80); put(fr, "icon_bridge", [x, y + 10], 0, 0, 120, WT("town") - 0.7, WT("Later", 2) - 0.3, shadow=False)
         hx, hy = scr(cam, *HRB); C.dot(fr, hx, hy, 16); tag(fr, hx - 120, hy + 45, "HARBIN", RED, 1.0, 44)
         city(fr, cam, t, WT("town") - 0.2, WT("Later", 2) - 0.3)
-        if WT("boomed") - 0.3 <= t < WT("Russian", 2) - 0.2:
-            k = ease((t - WT("boomed") + 0.3) / 1.3); train_at(fr, cam, 0.60 + 0.16 * k, 110)
+        if WT("boomed") - 0.3 <= t < WT("Russian", 2) + 0.6:
+            k = ease((t - WT("boomed") + 0.3) / 2.4); train_at(fr, cam, 0.60 + 0.35 * k, 110)
         put(fr, "eng_thumbs", [230, 1355], 0, 0, 290, WT("town") - 0.2, WT("refugees") - 0.3)
         put(fr, "trav_walk", [230, 1355], 0, 0, 290, WT("refugees") - 0.2, WT("Later", 2) - 0.3)
     # control changes, people leave, the buildings stay
@@ -209,11 +211,13 @@ def characters(fr, t):
     # Harbin today
     if WT("Today") - 0.2 <= t < WT("All") - 0.2:
         hx, hy = scr(cam, *HRB)
-        if WT("cobblestone") - 0.3 <= t < WT("Nearby") - 0.2:
-            k = ease((t - WT("cobblestone") + 0.3) / 0.5) * (1 - ease((t - WT("Nearby") + 0.3) / 0.3))
+        if t < WT("cobblestone") - 0.3:
+            C.dot(fr, hx, hy, 14); tag(fr, hx - 120, hy + 45, "HARBIN", RED, t - WT("Today") + 0.2, 44)
+        if WT("cobblestone") - 0.3 <= t < WT("Nearby") + 0.25:
+            k = ease((t - WT("cobblestone") + 0.3) / 0.5) * (1 - ease((t - WT("Nearby") + 0.05) / 0.3))
             if k > 0.02: cobbles(fr, k)
             for i in range(3):
-                put(fr, "icon_lamp", [430 + 170 * i, 1262], 0, 0, 150, WT("cobblestone") - 0.2 + 0.12 * i, WT("Nearby") - 0.3, shadow=False)
+                put(fr, "icon_lamp", [430 + 170 * i, 1262], 0, 0, 150, WT("cobblestone") - 0.2 + 0.12 * i, WT("Nearby") - 0.05, shadow=False)
         if WT("Saint") - 0.3 <= t:
             put(fr, "icon_cathedral", [hx, hy + 120], 0, 0, 420, WT("Saint") - 0.3, WT("All") - 0.3, shadow=False)
         put(fr, "kid_point", [230, 1355], 0, 0, 290, WT("Today") - 0.2, WT("Saint") - 0.3, flip=True)
@@ -221,13 +225,14 @@ def characters(fr, t):
         put(fr, "kid_wow", [230, 1355], 0, 0, 290, WT("museum") - 0.2, WT("All") - 0.3, flip=True)
     # one shortcut, one skyline
     if WT("All") - 0.2 <= t:
-        x, y = scr(cam, *VLA); C.dot(fr, x, y, 12); tag(fr, x, y + 60, "VLADIVOSTOK", (60, 120, 200), t - WT("All") + 0.2, 40)
+        x, y = scr(cam, *VLA); C.dot(fr, x, y, 12)
+        if WT("train") - 0.3 <= t: tag(fr, x, y + 60, "VLADIVOSTOK", (60, 120, 200), t - WT("train") + 0.3, 40)
         u = ease((t - WT("train") + 0.3) / 2.2) if t >= WT("train") - 0.3 else 0.0
-        train_at(fr, cam, 0.02 + 0.53 * u, 80)
+        train_at(fr, cam, 0.02 + 0.36 * u, 80)
         hx, hy = scr(cam, *HRB); C.dot(fr, hx, hy, 16)
         if WT("skyline") - 0.3 <= t:
             put(fr, "icon_cathedral", [hx + 10, hy - 30], 0, 0, 170, WT("skyline") - 0.3, shadow=False)
-        tag(fr, hx - 170, hy - 60, "HARBIN", RED, t - WT("All") + 0.2, 46)
+        tag(fr, hx - 150, hy + 55, "HARBIN", RED, t - WT("All") + 0.2, 46)
         put(fr, "eng_thumbs", [230, 1355], 0, 0, 290, WT("All") - 0.1)
 
 def frame(t):
@@ -265,8 +270,8 @@ def audio():
     for at in (WT("domes"), WT("north"), WT("straight"), WT("ninetyeight"), WT("boomed"), WT("stayed"), WT("skyline")): s.add("thud", at, 1.0)
     for at in (WT("northeast"), WT("Harbin"), WT("Vladivostok"), WT("Amur"), WT("shortcut"), WT("agreement"), WT("Manchuria"), WT("Chinese"),
                WT("Songhua"), WT("villages"), WT("Harbin", 2), WT("buildings"), WT("shops"), WT("churches"), WT("changed"), WT("left"),
-               WT("pedestrian"), WT("Saint"), WT("museum"), WT("shortcut", 2)): s.add("pop", at, 0.9)
-    for at in (WT("looping"), WT("politics")): s.add("boing", at, 0.8)
+               WT("cobblestone"), WT("Saint"), WT("museum"), WT("shortcut", 2)): s.add("pop", at, 0.9)
+    s.add("boing", WT("looping"), 0.8); s.add("thud", WT("wars"), 0.6)
     s.add("ding", WT("Today"), 0.8)
     s.add("scratch", WT("TransSiberian") - 0.2, 0.5, d=1.6); s.add("scratch", WT("straight") - 0.3, 0.6, d=1.6)
     s.add("wind", WT("Later", 2) - 0.3, 0.3, d=5.0)

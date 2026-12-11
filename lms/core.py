@@ -509,7 +509,7 @@ def make_music(total, path):
     fade_ = np.minimum(1, np.minimum(t / 2, (t[-1] - t) / 3)); sf.write(path, (out * fade_).astype(np.float32), SR); return path
 
 # ------------------------------------------------------------------ render
-MIX = ("[1:a]aresample=48000,asplit=2[v][vsc];[2:a]aresample=48000,volume=0.13[m];[3:a]aresample=48000,volume=0.75[x];"
+MIX = ("[1:a]aresample=48000,apad,asplit=2[v][vsc];[2:a]aresample=48000,volume=0.13[m];[3:a]aresample=48000,volume=0.75[x];"
        "[m][vsc]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=300[md];[v][md][x]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[a]")
 def render(story, frame, sfx_path, music_path, name):
     mp4 = os.path.join(story.out, name + ".mp4"); T = story.total
