@@ -33,11 +33,11 @@ CUT = WIPE0 + WIPE_D / 2
 FOLD0, FOLD1 = WT("folded") - 0.05, WT("map", 2) + 0.15   # the accordion fold
 END = WT("Here's") - 0.15
 T_ANT1 = WT("also") - 0.1                     # the polar cards close
-T_SAF = WT("never")                           # the zoom onto southern Africa's beaches
+T_SAF = WT("Some") - 0.15                         # the zoom onto southern Africa's beaches
 
 # ------------------------------------------------------------------ camera
 K = C.K
-WORLD = (-25.0, 2.0, 245.0)                   # pole to pole
+WORLD = (-25.0, -12.0, 275.0)                   # pole to pole
 NORTH = (-30.0, 70.0, 110.0)
 SOUTHP = (10.0, -60.0, 120.0)
 SHEM = (75.0, -28.0, 330.0)                   # South America to New Zealand
@@ -47,7 +47,7 @@ ISA = (-91.15, -0.45, 2.4)                    # Isabela Island
 def mv(t0, d, a, b, mode="ease"): return [K(t0, a, "lin"), K(t0 + d, b, mode)]
 C.KEYS[:] = [K(0.0, (WORLD[0], WORLD[1], WORLD[2] * 1.05), "lin"), K(2.2, WORLD, "ease"),
     *mv(WT("Way") - 0.1, 1.3, WORLD, NORTH), *mv(WT("slide") - 0.05, 1.7, NORTH, SOUTHP),
-    K(T_ANT1 - 0.1, SOUTHP, "lin"), *mv(T_ANT1 - 0.1, 1.1, SOUTHP, SHEM), K(T_SAF, SHEM, "lin"), *mv(T_SAF, 0.8, SHEM, SAF),
+    K(T_ANT1 - 0.1, SOUTHP, "lin"), *mv(T_ANT1 - 0.1, 1.1, SOUTHP, SHEM), K(T_SAF, SHEM, "lin"), *mv(T_SAF, 1.1, SHEM, SAF),
     K(CUT - 0.01, SAF, "lin"), K(CUT, NORTH, "lin"), K(WT("Now", 2) - 0.25, NORTH, "lin"),
     *mv(WT("Now", 2) - 0.25, 1.4, NORTH, WORLD), K(WT("But", 2) - 0.45, WORLD, "lin"),
     *mv(WT("But", 2) - 0.45, 1.1, WORLD, GAL), K(WT("Some", 2) - 0.2, GAL, "lin"),
@@ -113,7 +113,7 @@ def polar(north):
     h = n // 2
     return tuple(x_.resize((h, h), Image.LANCZOS) for x_ in (out, landM, seaM, floes))
 
-def card(fr, t, north, x, y, t0, t1, scale=1.0, glow_land=0.0, glow_sea=0.0, ice=1.0):
+def card(fr, t, north, x, y, t0, t1, scale=1.0, glow_land=0.0, glow_sea=0.0, ice=1.0, dim=0.0):
     """the round polar card, popping in at t0 and out at t1 (north: turning slowly); returns (x, y, r) or None.
     glow_land: the land turns gold; glow_sea: the ocean turns a deep, rich blue; ice: the floating sea ice (north)"""
     if not (t0 <= t < t1 + 0.3): return None
@@ -125,6 +125,7 @@ def card(fr, t, north, x, y, t0, t1, scale=1.0, glow_land=0.0, glow_sea=0.0, ice
             a = m.point(lambda v: int(v * 0.6 * g)); im.paste(Image.new("RGBA", im.size, col + (255,)), (0, 0), a)
     if north and ice > 0.01:
         f2 = fl.copy(); f2.putalpha(fl.getchannel("A").point(lambda v: int(v * ice))); im.alpha_composite(f2)
+    if dim > 0.01: im.alpha_composite(Image.merge("RGBA", (*[Image.new("L", im.size, c_) for c_ in (230, 236, 244)], im.getchannel("A").point(lambda v: int(v * dim)))))
     if north: im = im.rotate((t - t0) * 4.0, resample=Image.BICUBIC)
     s = int(im.width * k); im = im.resize((max(2, s), max(2, s)), Image.BICUBIC); r = R_CARD * k
     d = ImageDraw.Draw(fr)
@@ -172,6 +173,10 @@ def sky_card(fr, t, x, y, t0, t1):
         if s > 1.5: KID.star(d, q[0], q[1], s, CANDY["yellow"], rot=t * 0.5 + i, w=3)
     C.reg("card", (x - r, y - r, x + r, y + r), "sky")
 
+SOUTH4 = [(("South", 2), "SOUTH AMERICA"), ("southern", "SOUTHERN AFRICA"), ("Australia", "AUSTRALIA"), ("Zealand.", "NEW ZEALAND")]
+def named_now(t, w):
+    ws = [a for a, _ in SOUTH4]; i = ws.index(w); t1 = WT(ws[i + 1]) - 0.08 if i < 3 else T_SAF
+    return WT(w) - 0.05 <= t < t1
 BEAR0, PENG0 = (-64.0, 73.0), (30.0, -69.5); PUP = 140   # the penguin stands PUP px above its coast (clear of the captions)
 def coast_pin(fr, x, y, ds):
     """a little dot on the real coast and a dotted line up to the penguin's feet"""
@@ -294,11 +299,9 @@ def scene(t):
 
 def labels(fr, t):
     cam = C.NOW["cam"]
-    for w, lo, la, txt in ((("South", 2), -66.0, -66.0, "SOUTH AMERICA"), ("southern", 24.0, -43.0, "SOUTHERN AFRICA"),
-                           ("Australia", 134.0, -4.0, "AUSTRALIA"), ("Zealand.", 168.0, -66.0, "NEW ZEALAND")):
-        t0 = WT(w) - 0.05
-        if t0 <= t < T_SAF + 0.3:
-            x, y = scr(cam, lo, la); x = min(x, 912 - (len(txt) * 0.36 * 42 + 26)); tag(fr, x, y, txt, "yellow", t - t0, size=42, out=T_SAF - t0)
+    for i, (w, txt) in enumerate(SOUTH4):
+        t0 = WT(w) - 0.05; t1 = WT(SOUTH4[i + 1][0]) - 0.08 if i < 3 else T_SAF
+        if t0 <= t < t1 + 0.3: tag(fr, W / 2, 400, txt, "yellow", t - t0, size=66, out=t1 - t0)
     if WT("Greek") - 0.1 <= t < WT("Which") - 0.1:
         ds = t - WT("Greek") + 0.1; bigtext(fr, "ARKTOS", ds, 99, y=420, size=170, col="sky")
         if t >= WT("bear.") - 0.1: tag(fr, W / 2, 590, "= BEAR", "white", t - WT("bear.") + 0.1, size=60)
@@ -345,7 +348,7 @@ def characters(fr, t):
     if c:
         tag(fr, ax - 15 * v, ay + c[2] + 55, "ANTARCTICA", "mint", t - WT("Antarctica."), size=56 - 16 * v)
         gl, go = glow(t, WT("Land", 2), WT("ocean", 2) - 0.05), glow(t, WT("ocean", 2), WT("That's") + 0.2)
-        n_ = card(fr, t, True, 260, 690, WT("It's") + 0.35, T_ANT1, scale=0.6, ice=1.0, glow_land=gl, glow_sea=go)
+        n_ = card(fr, t, True, 260, 690, WT("It's") + 0.35, T_ANT1, scale=0.6, ice=1.0, dim=0.35 * max(gl, go))
         if n_:
             tag(fr, 260, 690 + n_[2] + 55, "ARCTIC", "sky", t - WT("It's") - 0.45, size=40)
             put(fr, "bear_ice", [260, 690 + 70], 0, 0, 130, WT("penguin") - 0.1, T_ANT1 - 0.05, shadow=False)
@@ -353,11 +356,13 @@ def characters(fr, t):
     # penguins on four southern coasts (small banded penguins; the Galápagos one comes later)
     for w, lo, la, nm, fl in ((("South", 2), -68.0, -50.0, "beach_wave", False), ("Australia", 137.0, -35.5, "beach_wave", True),
                               ("Zealand.", 174.0, -41.0, "beach_wave", False)):
-        x, y = scr(cam, lo, la); put(fr, nm, [x, y], 0, 0, 105, WT(w) - 0.1, T_SAF)
+        x, y = scr(cam, lo, la); named = named_now(t, w)
+        put(fr, nm, [x, y], 0, 0, 105 * (1.25 if named else 1.0), WT(w) - 0.1, T_SAF, hop=14 if named else 0)
     # southern Africa's penguin stays on its beach while the camera zooms in (it grows with the map)
     x, y = scr(cam, 19.0, -34.2); s0 = C.Cam(*SHEM[:2], SHEM[2]).s
-    put(fr, "beach_cool", [x, y], 0, 0, min(330.0, 105.0 * (cam.s / s0) ** 0.7), WT("southern") - 0.1, CUT - 0.2)
-    KID.sun(fr, 820, 380, 90, t, t - T_SAF - 0.75) if T_SAF + 0.75 <= t < CUT else None
+    put(fr, "beach_cool", [x, y], 0, 0, min(330.0, 105.0 * (cam.s / s0) ** 0.7) * (1.25 if named_now(t, "southern") else 1.0), WT("southern") - 0.1, CUT - 0.2,
+        hop=14 if named_now(t, "southern") else 0)
+    KID.sun(fr, 820, 380, 90, t, t - T_SAF - 1.0) if T_SAF + 1.0 <= t < CUT else None
     # the name Arctic
     put(fr, "bear_puzzled", [210, 1360], 0, 0, 290, CUT + 0.15, WT("Greek") - 0.1, leave="swap")
     put(fr, "bear_thumbs", [210, 1360], 0, 0, 290, WT("Greek") - 0.1, WT("Which") - 0.1, enter="swap", leave="swap")
