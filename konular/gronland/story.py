@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import numpy as np
 from PIL import Image, ImageDraw
 from shapely.ops import unary_union
+from shapely.geometry import MultiPolygon
 import lms.core as C, lms.cocuk as KID
 from lms.core import W, H, ease, eout, eback, scr, cl
 from lms.cocuk import put, icon, sparkles, wipe, sticker, bigtext, bubble, tag, shape, arrow, waves, CANDY
@@ -29,43 +30,81 @@ S = C.Story(HERE); WT = S.WT; TOTAL = S.total
 _d = json.load(open(os.path.join(C.ROOT, "data", "countries10.geojson")))
 AF_NAMES = [f["properties"]["ADMIN"] for f in _d["features"] if f["properties"]["CONTINENT"] == "Africa"]
 del _d
-GL = C.V.countries(["Greenland"])["Greenland"].simplify(0.08, preserve_topology=True)
+def _big(G, amin):
+    gs = [g for g in (G.geoms if hasattr(G, "geoms") else [G]) if g.area >= amin]
+    return MultiPolygon(gs) if len(gs) > 1 else gs[0]
+GL = C.V.countries(["Greenland"])["Greenland"].simplify(0.012, preserve_topology=True)
 GL = max(GL.geoms, key=lambda g: g.area) if hasattr(GL, "geoms") else GL          # the main island
-AF = unary_union(list(C.V.countries(AF_NAMES).values())).simplify(0.08, preserve_topology=True)
-AF = max(AF.geoms, key=lambda g: g.area) if hasattr(AF, "geoms") else AF          # the mainland
+AF = _big(unary_union(list(C.V.countries(AF_NAMES).values())).buffer(0.02).buffer(-0.02).simplify(0.012, preserve_topology=True), 4.0)
 GL_C = (GL.centroid.x, GL.centroid.y)
-GL_COL, AF_COL, COPY_COL = CANDY["mint"], CANDY["orange"], (178, 242, 208)
-EQ_TARGET = (-25.0, 0.0)                    # where the copy of Greenland lands: on the equator, beside Africa
+GL_COL, AF_COL, COPY_COL, COPY_LINE = CANDY["mint"], CANDY["orange"], (178, 242, 208), (46, 150, 110)
+EQ_TARGET = (-22.0, 0.0)                    # where the copy of Greenland lands: on the equator, in the Atlantic beside Africa
 SEA = [(-40, 30), (-30, -20), (-60, 15), (-140, 10), (-120, -30), (70, -15), (80, -35), (-10, -38), (4, -22), (-48, 44), (160, 20),
        (-25, 52), (-150, 40), (60, 5)]
+CLOUDS = [(-128.0, 22.0, 90), (68.0, -40.0, 85), (95.0, 12.0, 70)]
+DRYER = (-38.0, 21.0)                       # the dryer stands in open water, above the tiny copy
 
-def gl_copy(u):
-    """the copy of Greenland after u (0..1) of its trip to the equator (true size on the way)"""
+def merc_n(lat): lat = np.clip(lat, -85, 85); return np.degrees(np.log(np.tan(np.pi / 4 + np.radians(lat) / 2)))
+def imerc_n(y): return np.degrees(2 * np.arctan(np.exp(np.radians(y))) - np.pi / 2)
+def scrn(cam, P):
+    """screen points of an (n, 2) lon/lat array (fast)"""
+    U = np.column_stack([(P[:, 0] - C.MAP["LON0"]) * C.MAP["K"], (C.MAP["MTOP"] - merc_n(P[:, 1])) * C.MAP["K"]])
+    return cam.projn(U)
+GLP = np.array(GL.exterior.coords)
+def copy_true(u):
+    """the copy after u (0..1) of its trip, at its TRUE size there (carried on the globe)"""
     dlat = (GL_C[1] - EQ_TARGET[1]) * u; dlon = (EQ_TARGET[0] - GL_C[0]) * u
-    return KID.move_on_globe(GL, dlat, dlon)
+    return np.array(KID.move_on_globe(GL, dlat, dlon).exterior.coords)
+def copy_merc(u):
+    """the copy after u of its trip, slid on the flat map (keeps its big Mercator look)"""
+    dy = (float(merc_n(EQ_TARGET[1])) - float(merc_n(GL_C[1]))) * u; dx = (EQ_TARGET[0] - GL_C[0]) * u
+    return np.column_stack([GLP[:, 0] + dx, imerc_n(merc_n(GLP[:, 1]) + dy)])
 
 # ------------------------------------------------------------------ timing
 T_COPY = WT("drag") - 0.1                   # the copy appears on top of Greenland
-T_GO, T_ARR = WT("copy"), WT("equator") + 0.5   # it travels down
+T_GO, T_ARR = WT("copy"), WT("equator") + 0.3   # it is pulled down
+T_SH0, T_SH1 = WT("It's") - 0.05, WT("shrinking") + 0.45   # ... and shrinks right on "It's shrinking!"
 T_DRY = WT("Who") - 0.1                     # the dryer
-CUT = WT("why") - 0.15                      # the bubble wipe covers the screen here
+T_HOP = T_DRY + 0.35                        # the copy hops into the dryer
+WIPE0, WIPE_D = WT("dryer") + 0.42, 0.7     # the bubble wipe: after "dryer?", clear before "So"
+CUT = WIPE0 + WIPE_D / 2                    # the camera changes under the bubbles
 END = WT("In", 2) - 0.1                        # the test clip ends before "In fifteen sixty-nine"
 def go_u(t): return ease((t - T_GO) / (T_ARR - T_GO))
+M_ARR = 0.45                                # how much of the shrink has happened on arrival (the rest lands on "shrinking!")
+def shrink_m(t):
+    if t < T_SH0: return M_ARR * go_u(t)
+    v = (t - T_SH0) / (T_SH1 - T_SH0); return M_ARR + (1 - M_ARR) * eback(v)
 
-# ------------------------------------------------------------------ camera (slow, finishes before characters arrive)
+# ------------------------------------------------------------------ camera (slow, finishes before characters arrive; locked 15.9 .. CUT)
 K = C.K
-WORLD = (-12.0, 30.0, 150.0)                # Greenland and Africa both in view
-GLV = (-42.0, 70.0, 80.0)                   # Greenland, whole
-AFV = (16.0, 4.0, 84.0)                     # Africa
-SHR = (-6.0, 8.0, 100.0)                    # tiny Greenland next to big Africa
+WORLD = (-6.0, 22.0, 150.0)                 # Greenland and Africa both in view, clear of the captions and the right-side buttons
+GLV = (-40.0, 70.0, 80.0)                   # Greenland, whole
+AFV = (18.0, 2.0, 84.0)                     # Africa
 EUR = (4.0, 52.5, 26.0)                     # the mapmaker's corner of Europe, the North Sea above
 def mv(t0, d, a, b, mode="ease"): return [K(t0, a, "lin"), K(t0 + d, b, mode)]
 C.KEYS[:] = [K(0.0, (WORLD[0], WORLD[1], WORLD[2] * 1.04), "lin"), K(2.0, WORLD, "ease"),
     *mv(WT("Look", 2) + 0.5, 1.6, WORLD, GLV), *mv(WT("Down") - 0.2, 1.5, GLV, AFV),
-    *mv(WT("On") - 0.2, 1.7, AFV, WORLD), *mv(WT("drag") - 0.6, 1.4, WORLD, (-14.0, 26.0, 150.0)),
-    *mv(WT("shrinking") - 0.3, 1.6, (-14.0, 26.0, 150.0), SHR),
-    K(CUT - 0.01, SHR, "lin"), K(CUT, EUR, "lin"), K(END + 3, (EUR[0], EUR[1], EUR[2] * 0.93), "lin"), K(TOTAL + 5, EUR, "lin")]
-C.LIVE["punches"] = [WT("fourteen"), WT("shrinking")]
+    *mv(WT("On") - 0.2, 1.7, AFV, WORLD),
+    K(CUT - 0.01, WORLD, "lin"), K(CUT, EUR, "lin"), K(END + 3, (EUR[0], EUR[1], EUR[2] * 0.93), "lin"), K(TOTAL + 5, EUR, "lin")]
+C.LIVE["punches"] = [WT("fourteen")]        # no punch on "shrinking": a zoom would make the copy look bigger
+
+# ------------------------------------------------------------------ the copy, in screen space
+def copy_pts(t, cam):
+    """screen ring of the copy at t (None when hidden): slides down, shrinks on "It's shrinking!", hops into the dryer"""
+    if t < T_COPY: return None
+    u = go_u(t); m = shrink_m(t)
+    P = scrn(cam, copy_merc(u)) * (1 - m) + scrn(cam, copy_true(u)) * m
+    if t >= T_HOP:                          # jump in an arc into the dryer's window, getting small
+        v = ease((t - T_HOP) / 0.45)
+        if v >= 1: return None
+        c = P.mean(0); wx, wy = dryer_win(cam)[:2]
+        k = 1 - 0.85 * v; tgt = c + (np.array([wx, wy]) - c) * v - np.array([0, 160 * math.sin(math.pi * v)])
+        P = tgt + (P - c) * k
+    return P
+
+def dryer_win(cam):
+    x, y = scr(cam, *DRYER); h = 300; w = h * 374 / 481
+    return x + (0.47 - 0.5) * w, y - h / 2 + 0.585 * h, 0.27 * w
 
 # ------------------------------------------------------------------ the scene
 def jiggle(t, words, amp):
@@ -81,33 +120,43 @@ def scene(t):
     if t >= WT("Africa") - 0.1:
         shape(fr, cam, AF, AF_COL, a=ease((t - WT("Africa") + 0.1) / 0.3), wob=jiggle(t, [WT("Africa"), WT("Africa", 3), WT("match"), WT("fourteen")], 0.05), wt=t,
               glow=0.6 if WT("Africa", 3) <= t < WT("Africa", 3) + 1.2 or WT("fourteen") <= t < WT("Look", 2) else 0.0)
-    if t >= T_COPY:                         # the copy: pops up on Greenland, is pulled down, shrinks, waits beside Africa
-        u = go_u(t); G2 = gl_copy(u)
-        pop = eback((t - T_COPY) / 0.4); sc = 0.6 + 0.4 * pop if t < T_COPY + 0.4 else 1.0
-        wob = 0.09 * max(0.0, 1 - (t - WT("shrinking")) / 1.2) if t >= WT("shrinking") else 0.02 * math.sin(u * math.pi)
-        if 0.02 < u:                        # dotted trail
-            d = ImageDraw.Draw(fr)
-            for v in np.linspace(0, u, 14)[:-1]:
-                x, y = scr(cam, *gl_copy(v).centroid.coords[0]); d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(255, 252, 246, 230))
-        shape(fr, cam, G2, COPY_COL, a=1.0, wob=wob, wt=t, glow=1.0, scale=sc, line=(46, 150, 110))
+    P = copy_pts(t, cam)
+    if T_GO < t < T_ARR + 0.7:              # dotted trail, fading after arrival
+        al = 1 - ease((t - T_ARR) / 0.7); d = ImageDraw.Draw(fr); u = go_u(t)
+        for v in np.linspace(0, u, 14)[:-1]:
+            x, y = scr(cam, GL_C[0] + (EQ_TARGET[0] - GL_C[0]) * v, float(imerc_n(merc_n(GL_C[1]) * (1 - v) + merc_n(EQ_TARGET[1]) * v)))
+            d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(255, 252, 246, int(230 * al)))
+    if P is not None:
+        sc = 0.6 + 0.4 * eback((t - T_COPY) / 0.4) if t < T_COPY + 0.4 else 1.0
+        wob = 0.10 * max(0.0, 1 - (t - T_SH1 + 0.2) / 0.9) if t >= T_SH1 - 0.2 else (0.02 * math.sin(go_u(t) * math.pi) if t < T_SH0 else 0.0)
+        shape(fr, cam, None, COPY_COL, a=0.92, wob=wob, wt=t, glow=1.0, scale=sc, line=COPY_LINE, pts=[P])
     return fr
 
 def rope(fr, t, hand):
-    """the explorer's dotted rope from her mitten to the copy (she pulls it down)"""
-    if not (T_GO - 0.3 <= t < T_ARR + 0.3) or hand is None: return
-    cx, cy = scr(C.NOW["cam"], *gl_copy(go_u(t)).centroid.coords[0]); d = ImageDraw.Draw(fr)
+    """the explorer's dotted rope from her mitten to the nearest edge of the copy (she pulls it down)"""
+    if not (T_GO - 0.3 <= t < T_SH0) or hand is None: return
+    P = copy_pts(t, C.NOW["cam"])
+    if P is None: return
+    i = int(np.argmin(np.hypot(P[:, 0] - hand[0], P[:, 1] - hand[1]))); cx, cy = P[i]; d = ImageDraw.Draw(fr)
     n = max(2, int(math.hypot(cx - hand[0], cy - hand[1]) / 26))
-    for i in range(n + 1):
-        x = hand[0] + (cx - hand[0]) * i / n; y = hand[1] + (cy - hand[1]) * i / n + 18 * math.sin(math.pi * i / n)
+    for k in range(n + 1):
+        x = hand[0] + (cx - hand[0]) * k / n; y = hand[1] + (cy - hand[1]) * k / n + 10 * math.sin(math.pi * k / n)
         d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=CANDY["coral"] + (255,), outline=KID.PLUM + (255,), width=2)
 
-def dryer_window(fr, t, x, y, r):
-    """a tiny mint Greenland tumbling round inside the dryer's window"""
-    if t < WT("Who") + 0.3: return
-    P = np.array(GL.exterior.coords); P = P - P.mean(0); P[:, 1] *= -1; P = P / np.abs(P).max() * r * 0.55
-    a = (t - WT("Who")) * 7.0; cs, sn = math.cos(a), math.sin(a)
-    Q = [(x + px * cs - py * sn + r * 0.18 * math.cos(a * 0.5), y + px * sn + py * cs + r * 0.18 * math.sin(a * 0.5)) for px, py in P]
-    d = ImageDraw.Draw(fr); d.polygon(Q, fill=COPY_COL + (255,), outline=(46, 150, 110, 255), width=3)
+def dryer_window(fr, t, cam):
+    """a plain dark window with one clear mint Greenland tumbling slowly, and a few suds"""
+    k = KID.LAST.get("k", 1.0); wx, wy, r = dryer_win(cam); r *= k
+    d = ImageDraw.Draw(fr); d.ellipse((wx - r, wy - r, wx + r, wy + r), fill=(44, 62, 112, 255), outline=(150, 210, 245, 255), width=5)
+    if t < T_HOP + 0.4: return
+    P = GLP - GLP.mean(0); P[:, 1] *= -1.6; P = P / np.abs(P).max() * r * 0.62
+    a = (t - T_HOP - 0.4) * 2.6; cs, sn = math.cos(a), math.sin(a); ox, oy = r * 0.12 * math.cos(a * 0.7), r * 0.12 * math.sin(a * 0.7)
+    Q = [(wx + ox + px * cs - py * sn, wy + oy + px * sn + py * cs) for px, py in P]
+    d.polygon(Q, fill=COPY_COL + (255,), outline=COPY_LINE + (255,), width=4)
+    for i in range(6):                      # suds
+        b = a * 0.8 + i * 1.05; rr = r * (0.78 + 0.08 * math.sin(i * 2.3)); s = r * (0.09 + 0.04 * (i % 3))
+        bx, by = wx + rr * math.cos(b), wy + rr * math.sin(b)
+        d.ellipse((bx - s, by - s, bx + s, by + s), fill=(240, 250, 255, 235), outline=(170, 210, 240, 255), width=2)
+    d.arc((wx - r * 0.8, wy - r * 0.8, wx + r * 0.2, wy + r * 0.2), 200, 250, fill=(255, 255, 255, 170), width=6)
 
 def labels(fr, t):
     cam = C.NOW["cam"]
@@ -115,61 +164,64 @@ def labels(fr, t):
     gx, gy = scr(cam, -41.0, 74.0); ax, ay = scr(cam, 20.0, 15.0)
     if WT("Greenland") <= t < WT("Look", 2): tag(fr, gx, gy, "GREENLAND", "mint", t - WT("Greenland"))
     if WT("Greenland", 2) <= t < WT("Down") - 0.2: tag(fr, gx, gy, "GREENLAND", "mint", t - WT("Greenland", 2))
-    if WT("On") + 1.5 <= t < T_COPY: tag(fr, gx, gy, "GREENLAND", "mint", t - WT("On") - 1.5)
+    if WT("On") + 0.6 <= t < WT("look", 3) - 0.05: tag(fr, gx, gy, "GREENLAND", "mint", t - WT("On") - 0.6)
     if WT("Africa") <= t < WT("fourteen") - 0.1: tag(fr, ax, ay, "AFRICA", "orange", t - WT("Africa"))
     if WT("Africa", 3) <= t < WT("On") - 0.2: tag(fr, ax, ay, "AFRICA", "orange", t - WT("Africa", 3))
-    if WT("On") + 1.5 <= t < T_COPY: tag(fr, ax, ay, "AFRICA", "orange", t - WT("On") - 1.5)
-    if WT("fourteen") - 0.1 <= t < WT("Look", 2) + 0.3:          # "14x" beside Africa, with an arrow onto it
-        ds = t - WT("fourteen") + 0.1; bx, by = scr(cam, 6.0, 49.0)
+    if WT("On") + 0.6 <= t < WT("look", 3) - 0.05: tag(fr, ax, ay, "AFRICA", "orange", t - WT("On") - 0.6)
+    if WT("fourteen") - 0.1 <= t < WT("Look", 2) + 0.3:          # "14x" beside Africa, "IN REAL LIFE" under it, an arrow onto Africa
+        ds = t - WT("fourteen") + 0.1; bx, by = scr(cam, 4.0, 47.0)
         afx, afy = scr(cam, 20.0, 8.0)
-        arrow(fr, (bx + 20, by + 95), (afx, afy - 40), CANDY["white"], prog=ease((ds - 0.2) / 0.4), w=28, head=60)
-        bigtext(fr, "14x", ds, 99, y=by, size=200, col="orange", x=bx)
+        arrow(fr, (bx + 40, by + 150), (afx, afy - 40), CANDY["white"], prog=ease((ds - 0.3) / 0.4), w=28, head=60)
+        bigtext(fr, "14x", ds, 99, y=by - 20, size=190, col="orange", x=bx)
+        if ds > 0.25: tag(fr, bx, by + 105, "IN REAL LIFE", "sky", ds - 0.25, size=40)
         sparkles(fr, bx, by, ds, n=10, r=200, seed=4)
-    if WT("equator") - 0.1 <= t:                                   # the equator line
-        d = ImageDraw.Draw(fr); p = ease((t - WT("equator") + 0.1) / 0.6)
+    if WT("drag") <= t:                                            # the equator line, drawn before the copy arrives
+        d = ImageDraw.Draw(fr); p = ease((t - WT("drag")) / 0.8)
         x0, y0 = scr(cam, -110, 0); x1, y1 = scr(cam, 90, 0); xe = x0 + (x1 - x0) * p
         for xx in np.arange(x0, xe, 44): d.line([(xx, y0), (min(xe, xx + 24), y0)], fill=CANDY["yellow"] + (255,), width=9)
-        if WT("equator") + 0.3 <= t < T_DRY:
-            ex, ey = scr(cam, EQ_TARGET[0] + 2, -16.0); tag(fr, ex, ey, "EQUATOR", "yellow", t - WT("equator") - 0.3, size=40)
+        if WT("copy") <= t < T_DRY:
+            ex, ey = scr(cam, 25.0, 0.0); r = tag(fr, ex, ey, "EQUATOR", "yellow", t - WT("copy"), size=42)
+            if r: KID.sun(fr, r[0] - 10, ey - 4, 34, t, t - WT("copy") - 0.15)
 
 def characters(fr, t):
     cam = C.NOW["cam"]
     if t < CUT:
-        L = [190, 1355]
+        L = [190, 1355]; L2 = [140, 1355]
         put(fr, "exp_point", L, 0, 0, 300, 0.0, WT("fourteen"), leave="swap")
-        put(fr, "exp_shock", L, 0, 0, 300, WT("fourteen"), WT("Look", 2), enter="swap", leave="swap")
-        put(fr, "exp_snowball", L, 0, 0, 300, WT("Look", 2), WT("Look", 2) + 0.45)
+        put(fr, "exp_shock", L, 0, 0, 300, WT("fourteen"), WT("Look", 2) - 0.2, enter="swap")
         put(fr, "icon_bear", (-33.0, 65.5), 0, 0, 160, WT("Greenland", 2) - 0.1, WT("Down") - 0.3, shadow=False, hop=10)
         put(fr, "sail_point", [250, 1355], 0, 0, 300, WT("Africa", 3) - 0.1, WT("On") - 0.3)
-        p = put(fr, "sail_puzzled", [250, 1355], 0, 0, 300, WT("look", 3) - 0.2, WT("Now") + 0.2)
-        if p and WT("look", 3) <= t < WT("Now") + 0.2: bubble(fr, p[0] + 60, p[1], "SAME SIZE?", t - WT("look", 3))
-        h = put(fr, "exp_point", L, 0, 0, 300, WT("Now") + 0.5, WT("shrinking"), leave="swap")
-        rope(fr, t, (h[0] + 92, h[1] + 175) if h else None)
-        put(fr, "exp_shock", L, 0, 0, 300, WT("shrinking"), WT("Who"), enter="swap", leave="swap")
-        put(fr, "exp_snowball", L, 0, 0, 300, WT("Who"), CUT - 0.4, enter="swap")
-        if T_DRY <= t < CUT - 0.1:                                 # the tumble dryer next to the tiny Greenland
-            cx, cy = scr(cam, *EQ_TARGET); dx, dy = cx + 10, cy - 290
-            q = icon(fr, "icon_dryer", dx, dy, 220, T_DRY, CUT - 0.45, wob=2.0)
-            if q and t < CUT - 0.45: dryer_window(fr, t, dx - 6, dy + 18, 62)
-        if WT("Greenland", 1) <= t < WT("Look", 2) + 0.3:
-            x, y = scr(cam, 42.0, 76.0); icon(fr, "icon_compass", x, y, 150, 0.6, WT("Look", 2) + 0.1, spin=0)
+        p = put(fr, "sail_puzzled", [250, 1355], 0, 0, 300, WT("look", 3) - 0.2, WT("Now") - 0.25)
+        if p and WT("look", 3) <= t < WT("Now") - 0.25: bubble(fr, p[0] + 60, p[1], "A TIE?", t - WT("look", 3), size=54)
+        put(fr, "exp_point", L2, 0, 0, 250, WT("Now"), T_GO - 0.3, leave="swap")
+        if put(fr, "exp_run", [120, 1355], 0, 0, 240, T_GO - 0.3, T_SH0, flip=True, enter="swap", leave="swap", lean=8.0):
+            rope(fr, t, KID.at(1 - 0.143, 0.65))                    # her back mitten (the sprite is flipped)
+        put(fr, "exp_shock", L2, 0, 0, 250, T_SH0, WT("Who"), enter="swap", leave="swap")
+        put(fr, "exp_slide", [200, 1345], 0, 0, 200, WT("Who"), CUT - 0.3, enter="swap")   # rolling about, giggling
+        put(fr, "icon_bear", (-38.0, 66.0), 0, 0, 150, T_GO + 0.1, WT("equator") + 0.2, shadow=False, rock=6.0)   # waves goodbye
+        if T_DRY <= t < CUT:                                       # the dryer, in open water
+            x, y = scr(cam, *DRYER)
+            if icon(fr, "icon_dryer", x, y, 300, T_DRY, WIPE0 + 0.1, wob=0.0, bob=4.0) and t < WIPE0 + 0.1:
+                dryer_window(fr, t, cam)
     else:
         x, y = scr(cam, 3.0, 56.5)
-        icon(fr, "icon_ship", x, y, 220, CUT + 0.6, bob=9)
-        put(fr, "mm_wave", [300, 1355], 0, 0, 330, CUT + 0.35)
+        icon(fr, "icon_ship", x, y, 220, CUT + 0.4, bob=9, rock=5.0)
+        put(fr, "mm_map", [300, 1355], 0, 0, 330, CUT + 0.3)
 
 def frame(t):
-    fr = scene(t); labels(fr, t); characters(fr, t)
+    fr = scene(t); KID.clouds(fr, C.NOW["cam"], t, CLOUDS if t < CUT else []); labels(fr, t); characters(fr, t)
     out = C.finish(fr, t)
-    wipe(out, (t - (CUT - 0.45)) / 0.9)                            # over everything, the captions too
+    wipe(out, (t - WIPE0) / WIPE_D)                                # over everything, the captions too
     return out
 
 def audio():
     s = KID.Sfx(TOTAL)
-    for at in (WT("Greenland"), WT("Africa"), WT("Greenland", 2), WT("Africa", 3), T_COPY, WT("look", 3)): s.add("pop2", at, 0.9)
-    s.add("twinkle", WT("fourteen"), 1.0); s.add("slide", T_GO, 0.9, d=T_ARR - T_GO)
-    s.add("twinkle", WT("shrinking"), 1.0); s.add("wobble", T_DRY + 0.1, 0.9, d=CUT - 0.5 - T_DRY)
-    s.add("bubbles", CUT - 0.45, 1.0, d=0.9); s.add("pop2", CUT + 0.4, 0.8)
+    for at in (WT("Greenland"), WT("Africa"), WT("Greenland", 2), WT("Africa", 3), T_COPY, WT("look", 3), WT("Now")): s.add("pop2", at, 0.9)
+    s.add("twinkle", WT("fourteen"), 1.0); s.add("whoosh", T_GO, 0.7, d=T_ARR - T_GO)
+    s.add("slide", T_SH0, 0.9, d=T_SH1 - T_SH0); s.add("pop2", T_SH1 - 0.1, 0.8); s.add("twinkle", T_SH1, 0.8)
+    s.add("pop2", T_DRY, 0.7); s.add("slideup", T_HOP, 0.5, d=0.4); s.add("wobble", T_HOP + 0.4, 0.8, d=WIPE0 - T_HOP - 0.5)
+    s.add("ding", WT("dryer") + 0.5, 0.3)
+    s.add("bubbles", WIPE0, 1.0, d=WIPE_D); s.add("pop2", CUT + 0.35, 0.8)
     return s.write(os.path.join(S.out, "sfx.wav")), KID.music(TOTAL, os.path.join(S.out, "music.wav"))
 
 if __name__ == "__main__":
