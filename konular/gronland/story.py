@@ -49,7 +49,7 @@ T_COPY = WT("drag") - 0.1                   # the copy appears on top of Greenla
 T_GO, T_ARR = WT("copy"), WT("equator") + 0.5   # it travels down
 T_DRY = WT("Who") - 0.1                     # the dryer
 CUT = WT("why") - 0.15                      # the bubble wipe covers the screen here
-END = WT("In") - 0.1                        # the test clip ends before "In fifteen sixty-nine"
+END = WT("In", 2) - 0.1                        # the test clip ends before "In fifteen sixty-nine"
 def go_u(t): return ease((t - T_GO) / (T_ARR - T_GO))
 
 # ------------------------------------------------------------------ camera (slow, finishes before characters arrive)
