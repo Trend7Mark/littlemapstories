@@ -16,7 +16,7 @@ DATA = os.environ.get("LMS_DATA", os.path.join(ROOT, "data"))
 SRC = os.path.join(DATA, "countries10.geojson")
 CACHE = os.path.join(DATA, "poly10.pkl")
 
-def merc(lat): return np.degrees(np.log(np.tan(np.pi / 4 + np.radians(np.clip(lat, -80, 80)) / 2)))
+def merc(lat): return np.degrees(np.log(np.tan(np.pi / 4 + np.radians(np.clip(lat, -85, 85)) / 2)))
 def imerc(my): return np.degrees(2 * np.arctan(np.exp(np.radians(my))) - np.pi / 2)
 
 # ---- style (house defaults; a story may change them before rendering)
@@ -27,6 +27,9 @@ DEEP = np.array([92, 138, 150], np.float32); SHAL = np.array([108, 156, 166], np
 INKC = np.array([78, 128, 150], np.float32); BORC = np.array([150, 120, 92], np.float32); GREEN = np.array(LANDC, np.float32)
 RAWFILL = True             # unrounded fill underneath the rounded one: closes the gaps rounding leaves at tripoints
 GRAT = 0.0; BORDER = 0.0   # graticule / internal border strength
+GRATC = 255.0              # graticule colour (grey level or RGB array)
+INKW = (4, 2)              # coastline ink: max / min filter sizes (bigger = thicker line)
+TEX_LAND, TEX_SEA = 0.24, 0.12   # paper texture strength on land / sea
 NAME_FIX = {"Russian Federation": "Russia", "United States": "United States of America"}
 
 def _load():
@@ -86,7 +89,7 @@ def setup(core, exclude=(), fill_holes=(), patches=()):
     PARTS = [(n, P) for n, P in parts if keep(P)]
     LODS = [[P if t == 0 else P.simplify(t, preserve_topology=True) for n, P in PARTS] for t in TOL]
     TREE = shapely.STRtree([P for n, P in PARTS])
-    RK = 10.0; L0, L1, Y0, Y1 = -280.0, 280.0, -140.0, 140.0
+    RK = 10.0; L0, L1, Y0, Y1 = -280.0, 280.0, -180.0, 180.0
     w, h = int((L1 - L0) * RK), int((Y1 - Y0) * RK)
     im = Image.new("L", (w, h), 0); d = ImageDraw.Draw(im)
     for P in LODS[3]:
@@ -178,10 +181,10 @@ def ground(cam):
     def up(a): return np.asarray(Image.fromarray(a.astype(np.float32), "F").resize((W, H), Image.BILINEAR))
     N1, N2, noise, green = up(N1), up(N2), up(noise), up(green)
     shallow = np.clip(N1 * 2.2, 0, 1)[..., None]
-    sea = (DEEP * (1 - shallow) + SHAL * shallow) * (0.93 + 0.12 * noise[..., None])
+    sea = (DEEP * (1 - shallow) + SHAL * shallow) * (1 - TEX_SEA * 0.58 + TEX_SEA * noise[..., None])
     rim = (np.clip(N2 * 3.0, 0, 1) * (1 - L))[..., None]
     sea = sea * (1 - 0.5 * rim) + FOAM * 0.5 * rim
-    land = (T * (1 - green[..., None]) + GREEN * green[..., None]) * (0.86 + 0.24 * noise[..., None])
+    land = (T * (1 - green[..., None]) + GREEN * green[..., None]) * (1 - TEX_LAND * 0.58 + TEX_LAND * noise[..., None])
     img = sea * (1 - L[..., None]) + land * L[..., None]
     if GRAT > 0:
         gr = Image.new("L", (W * S, H * S), 0); dg = ImageDraw.Draw(gr)
@@ -193,8 +196,8 @@ def ground(cam):
             if y0 <= y <= y1:
                 P = proj(np.column_stack([np.linspace(lo0, lo1, 60), np.full(60, y)])); dg.line([tuple(p) for p in P], fill=255, width=4)
         G = (np.asarray(gr.reduce(S)).astype(np.float32) / 255 * (1 - L) * GRAT)[..., None]
-        img = img * (1 - G) + 255 * G
+        img = img * (1 - G) + GRATC * G
     Bn = (B * BORDER)[..., None]; img = img * (1 - Bn) + BORC * Bn
-    ink = np.clip(ndimage.maximum_filter(L, 4) - ndimage.minimum_filter(L, 2), 0, 1)[..., None]
+    ink = np.clip(ndimage.maximum_filter(L, INKW[0]) - ndimage.minimum_filter(L, INKW[1]), 0, 1)[..., None]
     img = img * (1 - ink) + INKC * ink
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))

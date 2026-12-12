@@ -1,0 +1,325 @@
+"""Kids' style for Little Map Stories (from N14 Greenland on): a toy-like map in candy colours, thick round coastlines,
+bouncy characters, bubble wipes between scenes, sparkles, big rounded captions with a colourful current word,
+ukulele + xylophone music and cartoon sound effects.
+
+    import lms.core as C, lms.cocuk as KID
+    C.setup_map(...); KID.enable()
+    KID.put(...), KID.sparkles(...), KID.wipe(...), KID.sticker(...), KID.shape(...)
+    audio: s = KID.Sfx(total) (adds slide / spin / twinkle), KID.music(total, path)
+
+Nothing here is scary or harsh: no red X, no stamps; question marks, stars and smiling objects instead.
+"""
+import math, functools
+import numpy as np, soundfile as sf
+from PIL import Image, ImageDraw, ImageFilter
+import lms.core as C
+from lms import vecmap as V
+from lms.core import W, H, ease, eout, eback, cl
+
+PLUM = (70, 46, 84)                     # the kids' ink: soft plum, never black
+CANDY = {"yellow": (255, 206, 72), "mint": (110, 214, 160), "coral": (255, 128, 112), "lilac": (178, 146, 236),
+         "sky": (96, 190, 250), "pink": (255, 140, 190), "orange": (255, 162, 64), "white": (255, 252, 246)}
+LAND = [(255, 226, 150), (190, 232, 170), (255, 200, 178), (214, 196, 246), (255, 214, 160), (196, 226, 250), (252, 196, 220)]
+ON = {"on": False}
+
+def enable():
+    """switch the engine to the kids' look (call after C.setup_map)"""
+    ON["on"] = True
+    V.PAL[:] = LAND; V.GREEN = np.array((196, 234, 168), np.float32)
+    V.DEEP = np.array([52, 156, 226], np.float32); V.SHAL = np.array([104, 200, 240], np.float32); V.FOAM = np.array([214, 244, 255], np.float32)
+    V.INKC = np.array(PLUM, np.float32); V.INKW = (7, 3); V.TEX_LAND, V.TEX_SEA = 0.07, 0.10
+    V.BORDER = 0.75; V.BORC = np.array([255, 255, 255], np.float32)
+    V.GRAT = 0.20; V.GRATC = np.array([235, 250, 255], np.float32)
+    C.grade = grade; C.atmos = atmos; C.caption = caption; C.INK = PLUM
+
+def grade(im):
+    """bright and clean: more colour, a lift in the shadows, no warm/cool push"""
+    a = np.asarray(im.convert("RGB"), np.float32) / 255.0
+    g = (a @ np.array([0.299, 0.587, 0.114], np.float32))[..., None]
+    a = g + (a - g) * 1.22; a = a * 0.94 + 0.06
+    return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)).convert("RGBA")
+
+@functools.lru_cache(None)
+def _vig():
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot((xx / W - 0.5), (yy / H - 0.47) * 0.75)
+    v = np.clip((d - 0.38) / 0.6, 0, 1); v = v * v * (3 - 2 * v)
+    return 1 - 0.10 * v[..., None]
+def atmos(fr, t):
+    """only a very soft vignette: no cloud shadows, no film grain"""
+    a = np.asarray(fr.convert("RGB"), np.float32) * _vig()
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+
+HL = [CANDY["yellow"], CANDY["mint"], CANDY["pink"], CANDY["sky"]]
+def caption(fr, t):
+    """big rounded captions, 3-word chunks; the spoken word pops a little bigger in a candy colour"""
+    chunks, cur = [], []
+    for w in C.WORDS:
+        cur.append(w)
+        if len(cur) >= 3 or w[2][-1] in ".,?!": chunks.append(cur); cur = []
+    if cur: chunks.append(cur)
+    k = 0
+    for i, c in enumerate(chunks):
+        end = chunks[i + 1][0][0] if i + 1 < len(chunks) else c[-1][1] + 0.6
+        end = min(end, c[-1][1] + 0.7)
+        if c[0][0] - 0.05 <= t < end:
+            d = ImageDraw.Draw(fr); fs = 80; f = C.nunito(fs); txt = [w[2] for w in c]
+            while d.textlength(" ".join(txt), font=f) + fs * 0.2 * (len(txt) - 1) > 800 and fs > 50: fs -= 4; f = C.nunito(fs)
+            gap = fs * 0.2; tot = d.textlength(" ".join(txt), font=f) + gap * (len(txt) - 1); x = W / 2 - tot / 2
+            C.reg("caption", (x, C.CAP_Y - fs * 0.6, x + tot, C.CAP_Y + fs * 0.6), " ".join(txt))
+            for j, (a, b, w) in enumerate(c):
+                ww = d.textlength(w, font=f)
+                if a - 0.03 <= t < b + 0.05:
+                    p = eback((t - a + 0.03) / 0.18); fb = C.nunito(max(10, int(fs * (1 + 0.14 * p))))
+                    col = HL[(k + j) % len(HL)]
+                    d.text((x + ww / 2, C.CAP_Y - 4 * p), w, font=fb, fill=col + (255,), anchor="mm", stroke_width=12, stroke_fill=PLUM + (255,))
+                else:
+                    d.text((x + ww / 2, C.CAP_Y), w, font=f, fill=CANDY["white"] + (255,), anchor="mm", stroke_width=11, stroke_fill=PLUM + (255,))
+                x += d.textlength(w + " ", font=f) + gap
+            return
+        k += len(c)
+
+# ------------------------------------------------------------------ characters: drop in, land with a squash, breathe, pop out with sparkles
+def put(fr, name, anc, dx, dy, h, t0, t1=1e9, flip=False, shadow=True, hop=0.0):
+    """like C.put, kids' motion. hop > 0: small hops in place (px). Returns the head-top point or None."""
+    t, cam = C.NOW["t"], C.NOW["cam"]
+    if not (t0 - 0.05 <= t < t1 + 0.35): return None
+    x, y = C.scr(cam, *anc) if isinstance(anc, tuple) else tuple(anc); x += dx; y += dy
+    u = t - t0; out = (t - t1) / 0.3
+    if out > 0:
+        k = 1 - eback(min(1, out)) if out < 1 else 0
+        k = max(0.0, 1 - ease(out) * 1.0) * (1 + 0.25 * math.sin(min(1, out) * math.pi))
+        if out < 1: sparkles(fr, x, y - h * 0.55, t - t1, n=7, r=h * 0.55, seed=len(name))
+        if k < 0.04: return None
+    else: k = 1.0
+    drop = (1 - eout(u / 0.32)) * 140 if u < 0.32 else 0.0                     # falls in from above
+    land = (u - 0.32) / 0.32
+    sq = 0.22 * math.sin(cl(land) * math.pi) * (1 - cl(land)) if 0 <= land < 1 else 0.0   # squash on landing
+    br = 0.022 * math.sin(u * 2 * math.pi / 1.6 + len(name))                     # breathing
+    ang = 3.0 * math.sin(u * 2.1 + len(name))
+    hopy = abs(math.sin(u * 5.0)) * hop if hop else 0.0
+    img = C.spr(name)
+    if flip: img = img.transpose(Image.FLIP_LEFT_RIGHT)
+    a = cl(u / 0.12)
+    hh = h * k * (1 - sq + br); ww = h * k * img.width / img.height * (1 + sq * 1.3 - br * 0.6)
+    if hh < 4: return None
+    im = img.resize((max(2, int(ww)), max(2, int(hh))), Image.BICUBIC)
+    if a < 1: im = C.fade(im, a)
+    pad = Image.new("RGBA", (im.width, im.height * 2), (0, 0, 0, 0)); pad.paste(im, (0, 0))
+    im = pad.rotate(ang, resample=Image.BICUBIC, expand=True, center=(im.width / 2, im.height))
+    yy = y - drop - hopy
+    C.reg("sprite", (x - ww * 0.45, yy - hh, x + ww * 0.45, yy), name)
+    if shadow:
+        sw = int(ww * 0.7 * (1 - 0.4 * (drop + hopy) / 140)) // 2 * 2
+        if sw > 4: sh = C._shadow(sw, 0.18, 70); C.paste(fr, sh, x - sh.width / 2, y - sh.height / 2)
+    C.paste(fr, im, x - im.width / 2, yy - im.height / 2)
+    return x, yy - hh
+
+def icon(fr, name, x, y, h, t0, t1=1e9, wob=0.0, spin=0.0, bob=6.0, flip=False):
+    """an object that pops in (scale bounce), bobs gently, optionally shakes (wob, degrees) or spins (deg/s)"""
+    t = C.NOW["t"]
+    if not (t0 - 0.05 <= t < t1 + 0.35): return None
+    u = t - t0; k = eback(u / 0.4) * (1 - ease((t - t1) / 0.3))
+    if t > t1 and t < t1 + 0.35: sparkles(fr, x, y, t - t1, n=6, r=h * 0.6, seed=len(name) + 3)
+    if k < 0.04: return None
+    img = C.spr(name)
+    if flip: img = img.transpose(Image.FLIP_LEFT_RIGHT)
+    hh = h * k; ww = hh * img.width / img.height
+    im = img.resize((max(2, int(ww)), max(2, int(hh))), Image.BICUBIC)
+    ang = wob * math.sin(u * 38) + spin * u + 2.5 * math.sin(u * 2.3)
+    if ang: im = im.rotate(ang, resample=Image.BICUBIC, expand=True)
+    yy = y + bob * math.sin(u * 3.1)
+    C.paste(fr, im, x - im.width / 2, yy - im.height / 2); C.reg("icon", (x - ww / 2, yy - hh / 2, x + ww / 2, yy + hh / 2), name)
+    return x, yy - hh / 2
+
+# ------------------------------------------------------------------ sparkles, stars, bubble wipe
+def star(d, x, y, r, col, rot=0.0, w=5):
+    P = [(x + (r if i % 2 == 0 else r * 0.45) * math.cos(rot + math.pi * i / 5 - math.pi / 2),
+          y + (r if i % 2 == 0 else r * 0.45) * math.sin(rot + math.pi * i / 5 - math.pi / 2)) for i in range(10)]
+    d.polygon(P, fill=col + (255,), outline=PLUM + (255,), width=w)
+def sparkles(fr, x, y, ds, n=8, r=120, dur=0.7, seed=0):
+    """a burst of little candy stars flying out and fading"""
+    if not (0 <= ds < dur): return
+    d = ImageDraw.Draw(fr); rng = np.random.default_rng(seed); cols = list(CANDY.values())[:6]
+    p = eout(ds / dur)
+    for i in range(n):
+        a = 2 * math.pi * i / n + rng.uniform(-0.3, 0.3); rr = r * (0.5 + 0.6 * p) * rng.uniform(0.8, 1.2)
+        s = (14 + 10 * rng.random()) * (1 - ease((ds / dur - 0.55) / 0.45)) * eback(ds / 0.2)
+        if s > 1.5: star(d, x + rr * math.cos(a), y + rr * math.sin(a) * 0.9, s, cols[i % len(cols)], rot=ds * 4 + i, w=3)
+def twinkles(fr, t, box, n=6, seed=1):
+    """little stars that twinkle in place inside box (x0, y0, x1, y1)"""
+    d = ImageDraw.Draw(fr); rng = np.random.default_rng(seed)
+    for i in range(n):
+        x = rng.uniform(box[0], box[2]); y = rng.uniform(box[1], box[3]); ph = rng.uniform(0, 6.28)
+        s = 12 * max(0.0, math.sin(t * 3.2 + ph)) ** 2
+        if s > 1.5: star(d, x, y, s, CANDY["white"], rot=ph, w=3)
+def wipe(fr, u, col=None):
+    """bubble wipe between scenes: candy circles grow over the picture (u 0..0.5) and shrink away (0.5..1).
+    Change the camera while u is near 0.5 (the screen is covered)."""
+    if not (0 < u < 1): return
+    d = ImageDraw.Draw(fr); cols = [CANDY[c] for c in ("sky", "mint", "yellow", "pink", "lilac")]
+    R = 190; i = 0
+    for gy in range(-1, H // R + 2):
+        for gx in range(-1, W // R + 2):
+            cx = gx * R + (R / 2 if gy % 2 else 0); cy = gy * R * 0.88
+            delay = (cy / H) * 0.22 + ((gx * 7 + gy * 3) % 5) * 0.02
+            v = (u - delay) / (0.5 - 0.22 - 0.08) if u < 0.5 else (1 - u - delay) / (0.5 - 0.22 - 0.08)
+            rr = R * 0.82 * eback(cl(v))
+            if rr > 2: d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=cols[(gx + gy * 2) % len(cols)] + (255,), outline=PLUM + (255,), width=6)
+            i += 1
+
+# ------------------------------------------------------------------ text: stickers, big numbers, bubbles
+def sticker(fr, text, col, ds, slot=1, y=None):
+    """a fat candy pill at the top with a star on its corner; col = CANDY key"""
+    if ds < 0: return
+    a = eback(ds / 0.35); wig = 2.5 * math.sin(ds * 3.0)
+    f = C.nunito(80); dd = ImageDraw.Draw(Image.new("RGBA", (1, 1))); tw = dd.textlength(text, font=f)
+    while tw > W * 0.78: f = C.nunito(f.size - 4); tw = dd.textlength(text, font=f)
+    hh = f.size * 1.3; im = Image.new("RGBA", (int(tw + 120), int(hh + 80)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    c = CANDY[col]
+    d.rounded_rectangle((16, 22, im.width - 16, im.height - 10), int(hh / 2), fill=PLUM + (255,))
+    d.rounded_rectangle((16, 12, im.width - 16, im.height - 20), int(hh / 2), fill=c + (255,), outline=PLUM + (255,), width=8)
+    d.rounded_rectangle((44, 24, im.width - 44, 24 + hh * 0.22), int(hh * 0.11), fill=(255, 255, 255, 90))
+    dark = sum(c) > 560
+    d.text((im.width / 2, im.height / 2 - 4), text, font=f, fill=(PLUM if dark else CANDY["white"]) + (255,), anchor="mm",
+           stroke_width=0 if dark else 6, stroke_fill=PLUM + (255,))
+    star(d, im.width - 40, 34, 22, CANDY["yellow"] if col != "yellow" else CANDY["white"], rot=ds * 2, w=4)
+    sc = max(0.05, a); im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.BICUBIC).rotate(wig, expand=True, resample=Image.BICUBIC)
+    yy = y if y is not None else 250 + slot * 150
+    C.paste(fr, im, W / 2 - im.width / 2, yy - im.height / 2)
+    C.reg("sticker", (W / 2 - im.width / 2, yy - im.height / 2, W / 2 + im.width / 2, yy + im.height / 2), text)
+def bigtext(fr, text, ds, dur, y=330, size=190, col="yellow"):
+    if ds < 0 or ds > dur: return
+    k = eback(ds / 0.35) * (1 - ease((ds - dur + 0.3) / 0.3))
+    if k < 0.03: return
+    d = ImageDraw.Draw(fr); f = C.nunito(int(size * k)); yy = y + 8 * math.sin(ds * 4)
+    d.text((W / 2 + 6, yy + 10), text, font=f, fill=PLUM, anchor="mm", stroke_width=14, stroke_fill=PLUM)
+    d.text((W / 2, yy), text, font=f, fill=CANDY[col], anchor="mm", stroke_width=14, stroke_fill=PLUM)
+    C.reg("bigtext", d.textbbox((W / 2, yy), text, font=f, anchor="mm", stroke_width=14), text)
+def bubble(fr, x, y, text, ds, size=48):
+    """speech bubble above (x, y) = a head top"""
+    k = eback(ds / 0.3)
+    if k < 0.05: return
+    f = C.nunito(int(size * k)); d = ImageDraw.Draw(fr); tw = d.textlength(text, font=f); x = min(max(x, tw / 2 + 70), W - tw / 2 - 70)
+    bw, bh = tw / 2 + 34, size * 0.95 * k; y = max(180, y - bh - 46 * k)
+    d.polygon([(x - 20, y + bh - 4), (x + 14, y + bh - 4), (x - 10, y + bh + 40 * k)], fill=CANDY["white"] + (255,), outline=PLUM + (255,), width=6)
+    d.rounded_rectangle((x - bw, y - bh, x + bw, y + bh), int(bh), fill=CANDY["white"] + (255,), outline=PLUM + (255,), width=6)
+    d.rectangle((x - 18, y + bh - 8, x + 12, y + bh + 2), fill=CANDY["white"] + (255,))
+    C.reg("bubble", (x - bw, y - bh, x + bw, y + bh + 40 * k), text)
+    d.text((x, y + 2), text, font=f, fill=PLUM, anchor="mm")
+def tag(fr, x, y, text, col, ds, size=50):
+    """place name on a candy pill"""
+    k = eback(ds / 0.3)
+    if k < 0.05: return
+    f = C.nunito(int(size * k)); d = ImageDraw.Draw(fr); tw = d.textlength(text, font=f); x = min(max(x, tw / 2 + 50), W - tw / 2 - 50)
+    y = min(y, C.CAP_Y - 110); c = CANDY[col]; hh = size * 0.78 * k
+    d.rounded_rectangle((x - tw / 2 - 26, y - hh + 6, x + tw / 2 + 26, y + hh + 6), int(hh), fill=PLUM + (255,))
+    d.rounded_rectangle((x - tw / 2 - 26, y - hh, x + tw / 2 + 26, y + hh), int(hh), fill=c + (255,), outline=PLUM + (255,), width=6)
+    C.reg("tag", (x - tw / 2 - 26, y - hh, x + tw / 2 + 26, y + hh + 6), text)
+    dark = sum(c) > 560
+    d.text((x, y + 2), text, font=f, fill=(PLUM if dark else CANDY["white"]), anchor="mm", stroke_width=0 if dark else 5, stroke_fill=PLUM)
+
+# ------------------------------------------------------------------ shapes on the map, with jelly wobble
+def rings_of(G):
+    gs = G.geoms if hasattr(G, "geoms") else [G]
+    return [np.array(g.exterior.coords) for g in gs if g.geom_type == "Polygon"]
+def shape(fr, cam, G, col, a=1.0, wob=0.0, wt=0.0, outline=9, pivot=None, scale=1.0, glow=0.0):
+    """fill a lon/lat geometry in a candy colour with a thick plum outline. wob > 0: jelly wobble (screen space) at time wt.
+    scale squeezes the drawing about pivot (screen point) for a squash/bounce."""
+    R = [np.array([C.scr(cam, lo, la) for lo, la in P]) for P in rings_of(G)]
+    if not R: return
+    if pivot is None:
+        allp = np.concatenate(R); pivot = allp.mean(0)
+    sx = scale * (1 + wob * math.sin(wt * 18)); sy = scale * (1 - wob * math.sin(wt * 18))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    Q = [[(pivot[0] + (x - pivot[0]) * sx, pivot[1] + (y - pivot[1]) * sy) for x, y in P] for P in R]
+    if glow > 0:
+        g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dg = ImageDraw.Draw(g)
+        for q in Q:
+            if len(q) > 2: dg.line(q + [q[0]], fill=CANDY["white"] + (int(255 * glow),), width=34, joint="curve")
+        lay.alpha_composite(g.filter(ImageFilter.GaussianBlur(10)))
+    for q in Q:
+        if len(q) > 2: d.polygon(q, fill=col + (int(255 * a),))
+    for q in Q:
+        if len(q) > 2 and outline: d.line(q + [q[0]], fill=PLUM + (int(255 * min(1, a * 1.2)),), width=outline, joint="curve")
+    fr.alpha_composite(lay)
+    allq = np.concatenate([np.array(q) for q in Q]); return allq.min(0), allq.max(0)
+
+def move_on_globe(G, dlat, dlon=0.0):
+    """the true-size trick: carry a shape across the globe (a rotation on the sphere, not a shift on the map), so on a
+    Mercator map it grows or shrinks to how big it really looks at its new latitude. Moves the shape's centre point
+    by dlat degrees along its meridian, then dlon degrees east."""
+    from shapely.geometry import Polygon, MultiPolygon
+    c = G.centroid; lon0 = math.radians(c.x)
+    th = math.radians(dlat)
+    ax = np.array([-math.sin(lon0), math.cos(lon0), 0.0])            # axis: east-pointing at the centre's meridian
+    K_ = np.array([[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]])
+    Rm = np.eye(3) + math.sin(th) * K_ + (1 - math.cos(th)) * K_ @ K_
+    def tr(P):
+        lo = np.radians(P[:, 0]); la = np.radians(P[:, 1])
+        X = np.column_stack([np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)]) @ Rm.T
+        la2 = np.degrees(np.arcsin(np.clip(X[:, 2], -1, 1))); lo2 = np.degrees(np.arctan2(X[:, 1], X[:, 0])) + dlon
+        return np.column_stack([lo2, la2])
+    out = [Polygon(tr(P)) for P in rings_of(G)]
+    return MultiPolygon(out) if len(out) > 1 else out[0]
+
+# ------------------------------------------------------------------ sound: cartoon effects + a ukulele / xylophone tune
+class Sfx(C.Sfx):
+    """C.Sfx plus: slide (slide whistle down), slideup, spin (tumble dryer), twinkle (bell sparkle), pop2 (bubble pop)"""
+    def sig(s, kind, d=None):
+        SR = s.SR
+        if kind in ("slide", "slideup"):
+            m = int((d or 1.0) * SR); tt = np.arange(m) / SR; u = tt / tt[-1]
+            f = (1300 - 900 * u) if kind == "slide" else (450 + 900 * u); f = f * (1 + 0.015 * np.sin(2 * np.pi * 6 * tt))
+            ph = 2 * np.pi * np.cumsum(f) / SR; env = np.minimum(1, tt / 0.05) * np.minimum(1, (tt[-1] - tt) / 0.12)
+            return (0.13 * (np.sin(ph) + 0.15 * np.sin(2 * ph)) * env).astype(np.float32)
+        if kind == "spin":
+            m = int((d or 1.6) * SR); tt = np.arange(m) / SR
+            x = s.lp(s.r.standard_normal(m), 30) * 0.25 * (0.6 + 0.4 * np.sin(2 * np.pi * 5 * tt)) + 0.12 * np.sin(2 * np.pi * 70 * tt)
+            for k in np.arange(0, tt[-1], 0.32):
+                i = int(k * SR); L = min(int(0.08 * SR), m - i); x[i:i + L] += 0.25 * np.sin(2 * np.pi * 110 * np.arange(L) / SR) * np.exp(-np.arange(L) / SR * 40)
+            return (x * np.minimum(1, np.minimum(tt / 0.1, (tt[-1] - tt) / 0.2))).astype(np.float32)
+        if kind == "twinkle":
+            out = np.zeros(int(0.9 * SR), np.float32)
+            for i, f in enumerate((1568, 2093, 2637, 3136)):
+                st = int(i * 0.07 * SR); tt = np.arange(len(out) - st) / SR
+                out[st:] += 0.06 * np.sin(2 * np.pi * f * tt) * np.exp(-tt * 9)
+            return out
+        if kind == "pop2":
+            tt = s.T(0.09); return (0.22 * np.sin(2 * np.pi * (900 - 2500 * tt) * tt) * np.exp(-tt * 45)).astype(np.float32)
+        return super().sig(kind, d)
+
+def _pluck(f, dur, SR, seed=0):
+    """Karplus-Strong plucked string (a ukulele-ish note)"""
+    n = int(dur * SR); N = max(2, int(SR / f)); rng = np.random.default_rng(seed)
+    buf = rng.uniform(-1, 1, N).astype(np.float32); out = np.zeros(n, np.float32)
+    for i in range(n):
+        out[i] = buf[i % N]; buf[i % N] = 0.497 * (buf[i % N] + buf[(i + 1) % N])
+    return out
+@functools.lru_cache(None)
+def _pluck_c(midi, dur, SR):
+    return _pluck(440 * 2 ** ((midi - 69) / 12), dur, SR, midi)
+def music(total, path):
+    """happy, light kids' tune (generated, royalty-free): ukulele strums (I-V-vi-IV in C), xylophone melody, soft shaker"""
+    SR = 44100; n = int(total * SR); out = np.zeros(n, np.float32); bpm = 112; beat = 60 / bpm
+    prog = [[60, 64, 67, 72], [55, 59, 62, 67], [57, 60, 64, 69], [53, 57, 60, 65]]
+    mel = [76, 79, 81, 79, 76, 74, 72, 74, 76, 76, 74, 72, 74, 79, 76, 72]
+    for b in range(int(total / beat) + 1):
+        st = int(b * beat * SR); ch = prog[(b // 4) % 4]
+        if st >= n: break
+        if b % 4 in (0, 2, 3):                     # strum
+            for j, m in enumerate(ch):
+                o = st + int(j * 0.012 * SR); x = _pluck_c(m, 0.9, SR); L = min(len(x), n - o)
+                if L > 0: out[o:o + L] += 0.06 * x[:L] * (0.8 if b % 4 else 1.0)
+        if b % 2 == 0:                             # xylophone
+            m = mel[(b // 2) % len(mel)]; f = 440 * 2 ** ((m - 69) / 12); L = min(int(0.5 * SR), n - st); tt = np.arange(L) / SR
+            out[st:st + L] += 0.045 * (np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(2 * np.pi * 3.98 * f * tt) * np.exp(-tt * 30)) * np.exp(-tt * 7)
+        for h_ in (0, 0.5):                         # shaker
+            o = st + int(h_ * beat * SR); L = min(int(0.04 * SR), n - o)
+            if L > 0:
+                x = np.random.default_rng(b * 2 + int(h_ * 2)).standard_normal(L); x = x - np.convolve(x, np.ones(4) / 4, "same")
+                out[o:o + L] += 0.018 * x * np.exp(-np.arange(L) / SR * 90)
+        if b % 4 == 0:                              # soft bass
+            f = 440 * 2 ** ((ch[0] - 24 - 69) / 12); L = min(int(0.6 * SR), n - st); tt = np.arange(L) / SR
+            out[st:st + L] += 0.08 * np.sin(2 * np.pi * f * tt) * np.exp(-tt * 4)
+    t = np.arange(n) / SR; fade_ = np.minimum(1, np.minimum(t / 1.5, (t[-1] - t) / 3))
+    sf.write(path, (out * fade_).astype(np.float32), SR); return path
