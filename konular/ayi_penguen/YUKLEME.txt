@@ -1,0 +1,128 @@
+AYI VE PENGUEN SHORT (C1) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (cocuk stili, Python motoru)
+- Video: out/ayi_penguen.mp4 (dikey 1080x1920)
+- Kapak: out/kapak_studio/ (secim sonrasi doldurulacak)
+- Altyazilar: out/altyazi/ayi_penguen_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > ayi_penguen.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: secilen kapak (1080x1920).
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin secilen 1080x1920 ve grid_3x4. Metin: INSTAGRAM REELS bolumu.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de ayi_penguen_en.srt yukle.
+
+SES: ElevenReader kaydi (Clara, kullanici hazirladi). Muzik ve efektler motorda uretildi (telifsiz).
+GORSEL VERI: Natural Earth 1:10m (kamu mali). Kutup kartlari azimutal esit uzaklik izdusumu; Buyuk Ayi yildizlari gercek RA/Dec.
+KARAKTERLER: kullanicinin yukledigi sprite sayfasi (genel karakterler).
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: Why Polar Bears Never Meet Penguins 🐻‍❄️🐧
+
+Description:
+Polar bears live in the far north. Penguins live in the south. So how could they ever meet? 🗺️
+
+The Arctic is an ocean with land almost all the way around it, and polar bears hunt seals from its sea ice. Antarctica is the other way around: land in the middle, ocean all around. That's penguin country, but penguins also live along the coasts of South America, southern Africa, Australia and New Zealand, and some never see snow. Fun fact: "Arctic" comes from the Greek word for bear, after the Great Bear star pattern in the northern sky, and "Antarctic" means opposite the Arctic. Between the two lies a warm belt of ocean around Earth's middle, with no sea ice for bears and a very long swim for penguins. The Galápagos penguin lives right at the equator, where cold currents bring food, and some live just north of it on Isabela Island. So how did our two friends meet? We folded the map!
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#polarbear #penguin #arctic #antarctica #maps #geography #animalfacts #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: ¿Por qué los osos polares nunca ven pingüinos? 🐻‍❄️🐧
+
+Descripcion:
+Los osos polares viven en el extremo norte. Los pingüinos viven en el sur. Entonces, ¿cómo podrían encontrarse? 🗺️
+
+El Ártico es un océano casi rodeado de tierra, y los osos polares cazan focas desde su hielo marino. La Antártida es al revés: tierra en el medio y océano alrededor. Es tierra de pingüinos, pero los pingüinos también viven en las costas de Sudamérica, el sur de África, Australia y Nueva Zelanda, y algunos nunca ven la nieve. Dato curioso: "Ártico" viene de la palabra griega para oso, por la Osa Mayor del cielo del norte, y "Antártico" significa opuesto al Ártico. Entre los dos hay un cinturón de océano cálido alrededor del centro de la Tierra, sin hielo marino para los osos y con un nado larguísimo para los pingüinos. El pingüino de Galápagos vive justo en el ecuador, donde las corrientes frías traen comida, y algunos viven un poco al norte, en la isla Isabela. ¿Cómo se conocieron nuestros amigos? ¡Doblamos el mapa!
+
+Síguenos para más mapas explicados.
+
+#osopolar #pinguino #artico #antartida #mapas #geografia #animales #shorts
+
+
+=====================================================================
+PORTUGUES (BRASIL)
+=====================================================================
+Titulo: Por que ursos-polares nunca encontram pinguins? 🐻‍❄️🐧
+
+Descricao:
+Os ursos-polares vivem no extremo norte. Os pinguins vivem no sul. Então, como eles poderiam se encontrar? 🗺️
+
+O Ártico é um oceano quase todo cercado de terra, e os ursos-polares caçam focas sobre o gelo marinho. A Antártida é o contrário: terra no meio e oceano em volta. É terra de pinguins, mas os pinguins também vivem nas costas da América do Sul, do sul da África, da Austrália e da Nova Zelândia, e alguns nunca veem neve. Curiosidade: "Ártico" vem da palavra grega para urso, por causa da Ursa Maior no céu do norte, e "Antártico" quer dizer oposto ao Ártico. Entre os dois existe um cinturão de oceano quente no meio da Terra, sem gelo marinho para os ursos e com um nado longo demais para os pinguins. O pinguim-de-galápagos vive bem no equador, onde correntes frias trazem comida, e alguns vivem um pouquinho ao norte, na Ilha Isabela. Como nossos amigos se encontraram? A gente dobrou o mapa!
+
+Siga para mais mapas explicados.
+
+#ursopolar #pinguim #artico #antartida #mapas #geografia #animais #shorts
+
+
+=====================================================================
+FRANCAIS
+=====================================================================
+Titre : Pourquoi les ours polaires ne croisent jamais de manchots ? 🐻‍❄️🐧
+
+Description :
+Les ours polaires vivent tout au nord. Les manchots vivent au sud. Alors, comment pourraient-ils se rencontrer ? 🗺️
+
+L'Arctique est un océan presque entièrement entouré de terres, et les ours polaires y chassent les phoques depuis la banquise. L'Antarctique, c'est l'inverse : la terre au milieu, l'océan tout autour. C'est le pays des manchots, mais on en trouve aussi sur les côtes d'Amérique du Sud, d'Afrique australe, d'Australie et de Nouvelle-Zélande, et certains ne voient jamais de neige. Le saviez-vous ? « Arctique » vient du mot grec pour ours, à cause de la Grande Ourse dans le ciel du nord, et « Antarctique » veut dire à l'opposé de l'Arctique. Entre les deux, une ceinture d'océan chaud fait le tour du milieu de la Terre : pas de banquise pour les ours, et bien trop loin à la nage pour les manchots. Le manchot des Galápagos vit juste sur l'équateur, où des courants froids apportent la nourriture, et certains vivent un peu au nord, sur l'île Isabela. Comment nos deux amis se sont-ils rencontrés ? On a plié la carte !
+
+Abonne-toi pour plus de cartes expliquées.
+
+#ourspolaire #manchot #arctique #antarctique #cartes #geographie #animaux #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Warum Eisbären nie Pinguine treffen 🐻‍❄️🐧
+
+Beschreibung:
+Eisbären leben ganz im Norden. Pinguine leben im Süden. Wie sollten sie sich also je begegnen? 🗺️
+
+Die Arktis ist ein Ozean, der fast ganz von Land umgeben ist, und Eisbären jagen dort Robben vom Meereis aus. Die Antarktis ist umgekehrt: Land in der Mitte, rundherum Ozean. Das ist Pinguinland, aber Pinguine leben auch an den Küsten von Südamerika, dem südlichen Afrika, Australien und Neuseeland, und manche sehen nie Schnee. Wusstest du? „Arktis“ kommt vom griechischen Wort für Bär, nach dem Großen Bären am Nordhimmel, und „Antarktis“ heißt gegenüber der Arktis. Dazwischen liegt ein warmer Meeresgürtel um die Mitte der Erde: kein Meereis für Bären und viel zu weit zum Schwimmen für Pinguine. Der Galápagos-Pinguin lebt direkt am Äquator, wo kalte Strömungen Futter bringen, und manche leben knapp nördlich davon auf der Insel Isabela. Wie haben sich unsere beiden Freunde getroffen? Wir haben die Karte gefaltet!
+
+Folge uns für mehr Karten, einfach erklärt.
+
+#eisbär #pinguin #arktis #antarktis #karten #geografie #tierfakten #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+polar bears and penguins, why polar bears never meet penguins, polar bear, penguin, arctic, antarctica, arctic vs antarctica, galapagos penguin, isabela island, equator, where do penguins live, arktos bear, great bear constellation, geography for kids, animal facts for kids, maps explained, map shorts, little map stories
+
+AYARLAR
+- Kitle: KARAR SENIN. Video cocuk stilinde ama kanal genel izleyiciye. "Cocuklar icin yapildi" secilirse yorumlar ve
+  kisisellestirilmis reklamlar kapanir; Gronland ile ayni secimi yap.
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Polar bears live up north, penguins live down south... so how did these two ever meet? 🐻‍❄️🐧
+Spoiler: we folded the map! 🗺️
+Follow @littlemapstories for more maps, explained!
+#polarbear #penguin #arctic #antarctica #maps #geography #reels #didyouknow
+
+SABIT YORUM
+If you could fold the map, which two animals would YOU bring together? 🗺️👇
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
