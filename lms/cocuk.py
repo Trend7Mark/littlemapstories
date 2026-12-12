@@ -205,7 +205,7 @@ def clouds(fr, cam, t, pts, h=1.0):
     """picture-book clouds over the sea at (lon, lat) points, drifting slowly east with a soft shadow"""
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for i, (lo, la, s) in enumerate(pts):
-        x, y = C.scr(cam, lo, la); x += 9 * t; y += 3 * math.sin(t * 0.8 + i); s *= h
+        x, y = C.scr(cam, lo, la); x += 30 * math.sin(t * 0.09 + i); y += 3 * math.sin(t * 0.8 + i); s *= h
         if not (-300 < x < W + 300 and -200 < y < H + 200): continue
         P = [(-0.55, 0.05, 0.42), (-0.15, -0.18, 0.55), (0.3, -0.05, 0.45), (0.6, 0.12, 0.32), (0.0, 0.15, 0.4)]
         for dx, dy, r in P: d.ellipse((x + (dx - r) * s + 14, y + (dy - r) * s + 26, x + (dx + r) * s + 14, y + (dy + r) * s + 26), fill=(40, 90, 150, 40))
