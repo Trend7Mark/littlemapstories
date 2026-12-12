@@ -19,7 +19,8 @@ from lms.core import W, H, ease, eout, eback, cl
 PLUM = (70, 46, 84)                     # the kids' ink: soft plum, never black
 CANDY = {"yellow": (255, 206, 72), "mint": (110, 214, 160), "coral": (255, 128, 112), "lilac": (178, 146, 236),
          "sky": (96, 190, 250), "pink": (255, 140, 190), "orange": (255, 162, 64), "white": (255, 252, 246)}
-LAND = [(255, 226, 150), (190, 232, 170), (255, 200, 178), (214, 196, 246), (255, 214, 160), (196, 226, 250), (252, 196, 220)]
+LAND = [(252, 236, 196)]               # picture-book land: one warm cream (greener toward the north); the story's shapes carry the colour
+COAST = (78, 128, 150)                 # coastlines exactly as in the channel's earlier videos
 ON = {"on": False}
 
 def enable():
@@ -27,8 +28,8 @@ def enable():
     ON["on"] = True
     V.PAL[:] = LAND; V.GREEN = np.array((196, 234, 168), np.float32)
     V.DEEP = np.array([52, 156, 226], np.float32); V.SHAL = np.array([104, 200, 240], np.float32); V.FOAM = np.array([214, 244, 255], np.float32)
-    V.INKC = np.array(PLUM, np.float32); V.INKW = (7, 3); V.TEX_LAND, V.TEX_SEA = 0.07, 0.10
-    V.BORDER = 0.75; V.BORC = np.array([255, 255, 255], np.float32)
+    V.INKC = np.array(COAST, np.float32); V.INKW = (4, 2); V.TEX_LAND, V.TEX_SEA = 0.07, 0.10; V.MIN_PX = 60.0
+    V.BORDER = 0.35; V.BORC = np.array([255, 255, 255], np.float32)
     V.GRAT = 0.20; V.GRATC = np.array([235, 250, 255], np.float32)
     C.grade = grade; C.atmos = atmos; C.caption = caption; C.INK = PLUM
 
@@ -63,7 +64,7 @@ def caption(fr, t):
         end = min(end, c[-1][1] + 0.7)
         if c[0][0] - 0.05 <= t < end:
             d = ImageDraw.Draw(fr); fs = 80; f = C.nunito(fs); txt = [w[2] for w in c]
-            while d.textlength(" ".join(txt), font=f) + fs * 0.2 * (len(txt) - 1) > 800 and fs > 50: fs -= 4; f = C.nunito(fs)
+            while d.textlength(" ".join(txt), font=f) + fs * 0.2 * (len(txt) - 1) > 740 and fs > 50: fs -= 4; f = C.nunito(fs)
             gap = fs * 0.2; tot = d.textlength(" ".join(txt), font=f) + gap * (len(txt) - 1); x = W / 2 - tot / 2
             C.reg("caption", (x, C.CAP_Y - fs * 0.6, x + tot, C.CAP_Y + fs * 0.6), " ".join(txt))
             for j, (a, b, w) in enumerate(c):
@@ -79,31 +80,34 @@ def caption(fr, t):
         k += len(c)
 
 # ------------------------------------------------------------------ characters: drop in, land with a squash, breathe, pop out with sparkles
-def put(fr, name, anc, dx, dy, h, t0, t1=1e9, flip=False, shadow=True, hop=0.0):
-    """like C.put, kids' motion. hop > 0: small hops in place (px). Returns the head-top point or None."""
+def put(fr, name, anc, dx, dy, h, t0, t1=1e9, flip=False, shadow=True, hop=0.0, enter="drop", leave="pop"):
+    """like C.put, kids' motion. Returns the head-top point or None.
+    enter: "drop" (falls in from above and lands with a squash) or "swap" (a pose change: appears in place with a little bounce).
+    leave: "pop" (a quick bounce up and away in a burst of stars) or "swap" (gone at t1, for the next pose of the same character).
+    hop > 0: small hops in place (px)."""
     t, cam = C.NOW["t"], C.NOW["cam"]
-    if not (t0 - 0.05 <= t < t1 + 0.35): return None
+    tail = 0.24 if leave == "pop" else 0.0
+    if not (t0 - 0.02 <= t < t1 + tail): return None
     x, y = C.scr(cam, *anc) if isinstance(anc, tuple) else tuple(anc); x += dx; y += dy
-    u = t - t0; out = (t - t1) / 0.3
-    if out > 0:
-        k = 1 - eback(min(1, out)) if out < 1 else 0
-        k = max(0.0, 1 - ease(out) * 1.0) * (1 + 0.25 * math.sin(min(1, out) * math.pi))
-        if out < 1: sparkles(fr, x, y - h * 0.55, t - t1, n=7, r=h * 0.55, seed=len(name))
-        if k < 0.04: return None
-    else: k = 1.0
-    drop = (1 - eout(u / 0.32)) * 140 if u < 0.32 else 0.0                     # falls in from above
-    land = (u - 0.32) / 0.32
-    sq = 0.22 * math.sin(cl(land) * math.pi) * (1 - cl(land)) if 0 <= land < 1 else 0.0   # squash on landing
+    u = max(0.0, t - t0); k = 1.0
+    if t >= t1:                                                                   # pop away
+        o = (t - t1) / tail; k = (1 + 0.15 * math.sin(cl(o / 0.4) * math.pi / 2)) * (1 - ease((o - 0.35) / 0.65))
+        sparkles(fr, x, y - h * 0.5, t - t1, n=8, r=h * 0.6, seed=len(name))
+        if k < 0.05: return None
+    if enter == "drop":
+        drop = (1 - eout(u / 0.32)) * 140 if u < 0.32 else 0.0
+        land = (u - 0.32) / 0.32
+        sq = 0.20 * math.sin(cl(land) * math.pi) * (1 - cl(land)) if 0 <= land < 1 else 0.0
+    else:
+        drop = 0.0; sq = -0.10 * math.sin(cl(u / 0.28) * math.pi) * (1 - cl(u / 0.28))   # a little stretch-and-settle
     br = 0.022 * math.sin(u * 2 * math.pi / 1.6 + len(name))                     # breathing
     ang = 3.0 * math.sin(u * 2.1 + len(name))
     hopy = abs(math.sin(u * 5.0)) * hop if hop else 0.0
     img = C.spr(name)
     if flip: img = img.transpose(Image.FLIP_LEFT_RIGHT)
-    a = cl(u / 0.12)
     hh = h * k * (1 - sq + br); ww = h * k * img.width / img.height * (1 + sq * 1.3 - br * 0.6)
     if hh < 4: return None
     im = img.resize((max(2, int(ww)), max(2, int(hh))), Image.BICUBIC)
-    if a < 1: im = C.fade(im, a)
     pad = Image.new("RGBA", (im.width, im.height * 2), (0, 0, 0, 0)); pad.paste(im, (0, 0))
     im = pad.rotate(ang, resample=Image.BICUBIC, expand=True, center=(im.width / 2, im.height))
     yy = y - drop - hopy
@@ -152,20 +156,21 @@ def twinkles(fr, t, box, n=6, seed=1):
         x = rng.uniform(box[0], box[2]); y = rng.uniform(box[1], box[3]); ph = rng.uniform(0, 6.28)
         s = 12 * max(0.0, math.sin(t * 3.2 + ph)) ** 2
         if s > 1.5: star(d, x, y, s, CANDY["white"], rot=ph, w=3)
-def wipe(fr, u, col=None):
-    """bubble wipe between scenes: candy circles grow over the picture (u 0..0.5) and shrink away (0.5..1).
-    Change the camera while u is near 0.5 (the screen is covered)."""
+def wipe(fr, u):
+    """bubble wipe between scenes: candy bubbles (with a shine) grow over the picture (u 0..0.5) and shrink away (0.5..1).
+    Change the camera while u is near 0.5 (the screen is covered). Draw it last (over the captions too)."""
     if not (0 < u < 1): return
     d = ImageDraw.Draw(fr); cols = [CANDY[c] for c in ("sky", "mint", "yellow", "pink", "lilac")]
-    R = 190; i = 0
-    for gy in range(-1, H // R + 2):
+    R = 190
+    for gy in range(-1, H // R + 3):
         for gx in range(-1, W // R + 2):
             cx = gx * R + (R / 2 if gy % 2 else 0); cy = gy * R * 0.88
             delay = (cy / H) * 0.22 + ((gx * 7 + gy * 3) % 5) * 0.02
-            v = (u - delay) / (0.5 - 0.22 - 0.08) if u < 0.5 else (1 - u - delay) / (0.5 - 0.22 - 0.08)
+            v = (u - delay) / 0.2 if u < 0.5 else (1 - u - delay) / 0.2
             rr = R * 0.82 * eback(cl(v))
-            if rr > 2: d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=cols[(gx + gy * 2) % len(cols)] + (255,), outline=PLUM + (255,), width=6)
-            i += 1
+            if rr > 2:
+                d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=cols[(gx + gy * 2) % len(cols)], outline=PLUM, width=6)
+                d.ellipse((cx - rr * 0.55, cy - rr * 0.62, cx - rr * 0.15, cy - rr * 0.32), fill=(255, 255, 255))
 
 # ------------------------------------------------------------------ text: stickers, big numbers, bubbles
 def sticker(fr, text, col, ds, slot=1, y=None):
@@ -187,14 +192,14 @@ def sticker(fr, text, col, ds, slot=1, y=None):
     yy = y if y is not None else 250 + slot * 150
     C.paste(fr, im, W / 2 - im.width / 2, yy - im.height / 2)
     C.reg("sticker", (W / 2 - im.width / 2, yy - im.height / 2, W / 2 + im.width / 2, yy + im.height / 2), text)
-def bigtext(fr, text, ds, dur, y=330, size=190, col="yellow"):
+def bigtext(fr, text, ds, dur, y=330, size=190, col="yellow", x=W / 2):
     if ds < 0 or ds > dur: return
     k = eback(ds / 0.35) * (1 - ease((ds - dur + 0.3) / 0.3))
     if k < 0.03: return
     d = ImageDraw.Draw(fr); f = C.nunito(int(size * k)); yy = y + 8 * math.sin(ds * 4)
-    d.text((W / 2 + 6, yy + 10), text, font=f, fill=PLUM, anchor="mm", stroke_width=14, stroke_fill=PLUM)
-    d.text((W / 2, yy), text, font=f, fill=CANDY[col], anchor="mm", stroke_width=14, stroke_fill=PLUM)
-    C.reg("bigtext", d.textbbox((W / 2, yy), text, font=f, anchor="mm", stroke_width=14), text)
+    d.text((x + 6, yy + 10), text, font=f, fill=PLUM, anchor="mm", stroke_width=14, stroke_fill=PLUM)
+    d.text((x, yy), text, font=f, fill=CANDY[col], anchor="mm", stroke_width=14, stroke_fill=PLUM)
+    C.reg("bigtext", d.textbbox((x, yy), text, font=f, anchor="mm", stroke_width=14), text)
 def bubble(fr, x, y, text, ds, size=48):
     """speech bubble above (x, y) = a head top"""
     k = eback(ds / 0.3)
@@ -218,11 +223,32 @@ def tag(fr, x, y, text, col, ds, size=50):
     dark = sum(c) > 560
     d.text((x, y + 2), text, font=f, fill=(PLUM if dark else CANDY["white"]), anchor="mm", stroke_width=0 if dark else 5, stroke_fill=PLUM)
 
+def arrow(fr, a, b, col, prog=1.0, w=18, head=44):
+    """chunky candy arrow from screen point a to b"""
+    if prog <= 0: return
+    x0, y0 = a; x1, y1 = x0 + (b[0] - x0) * prog, y0 + (b[1] - y0) * prog
+    ang = math.atan2(y1 - y0, x1 - x0); d = ImageDraw.Draw(fr)
+    bx, by = x1 - head * 0.8 * math.cos(ang), y1 - head * 0.8 * math.sin(ang)
+    hp = [(x1, y1), (bx + head * 0.62 * math.cos(ang + math.pi / 2), by + head * 0.62 * math.sin(ang + math.pi / 2)),
+          (bx - head * 0.62 * math.cos(ang + math.pi / 2), by - head * 0.62 * math.sin(ang + math.pi / 2))]
+    d.line([(x0, y0), (bx, by)], fill=PLUM + (255,), width=w + 12); d.polygon(hp, fill=PLUM + (255,), outline=PLUM + (255,), width=10)
+    d.line([(x0, y0), (bx, by)], fill=col + (255,), width=w); d.polygon(hp, fill=col + (255,))
+    C.reg("arrow", (min(x0, x1) - 10, min(y0, y1) - 10, max(x0, x1) + 10, max(y0, y1) + 10), "arrow")
+def waves(fr, cam, t, pts, s=26):
+    """little white wave scribbles on the sea (lon, lat points), bobbing gently"""
+    d = ImageDraw.Draw(fr)
+    for i, (lo, la) in enumerate(pts):
+        x, y = C.scr(cam, lo, la); y += 4 * math.sin(t * 2.2 + i)
+        if -50 < x < W + 50 and -50 < y < H + 50:
+            for j in range(2):
+                bb = (x - s + j * s, y - s * 0.45, x + j * s, y + s * 0.45)
+                d.arc(bb, 200, 340, fill=(240, 250, 255, 220), width=6)
+
 # ------------------------------------------------------------------ shapes on the map, with jelly wobble
 def rings_of(G):
     gs = G.geoms if hasattr(G, "geoms") else [G]
     return [np.array(g.exterior.coords) for g in gs if g.geom_type == "Polygon"]
-def shape(fr, cam, G, col, a=1.0, wob=0.0, wt=0.0, outline=9, pivot=None, scale=1.0, glow=0.0):
+def shape(fr, cam, G, col, a=1.0, wob=0.0, wt=0.0, outline=6, pivot=None, scale=1.0, glow=0.0, line=None):
     """fill a lon/lat geometry in a candy colour with a thick plum outline. wob > 0: jelly wobble (screen space) at time wt.
     scale squeezes the drawing about pivot (screen point) for a squash/bounce."""
     R = [np.array([C.scr(cam, lo, la) for lo, la in P]) for P in rings_of(G)]
@@ -240,7 +266,7 @@ def shape(fr, cam, G, col, a=1.0, wob=0.0, wt=0.0, outline=9, pivot=None, scale=
     for q in Q:
         if len(q) > 2: d.polygon(q, fill=col + (int(255 * a),))
     for q in Q:
-        if len(q) > 2 and outline: d.line(q + [q[0]], fill=PLUM + (int(255 * min(1, a * 1.2)),), width=outline, joint="curve")
+        if len(q) > 2 and outline: d.line(q + [q[0]], fill=(line or COAST) + (int(255 * min(1, a * 1.2)),), width=outline, joint="curve")
     fr.alpha_composite(lay)
     allq = np.concatenate([np.array(q) for q in Q]); return allq.min(0), allq.max(0)
 
@@ -283,6 +309,17 @@ class Sfx(C.Sfx):
             for i, f in enumerate((1568, 2093, 2637, 3136)):
                 st = int(i * 0.07 * SR); tt = np.arange(len(out) - st) / SR
                 out[st:] += 0.06 * np.sin(2 * np.pi * f * tt) * np.exp(-tt * 9)
+            return out
+        if kind == "wobble":                       # a soft, silly cartoon wiggle (the dryer)
+            m = int((d or 1.4) * SR); tt = np.arange(m) / SR
+            f = 330 + 60 * np.sin(2 * np.pi * 7 * tt); ph = 2 * np.pi * np.cumsum(f) / SR
+            env = np.minimum(1, tt / 0.08) * np.minimum(1, (tt[-1] - tt) / 0.3) * (0.7 + 0.3 * np.sin(2 * np.pi * 2.5 * tt))
+            return (0.07 * (np.sin(ph) + 0.3 * np.sin(2 * ph)) * env).astype(np.float32)
+        if kind == "bubbles":                      # gentle bubble pops rising in pitch (the bubble wipe)
+            m = int((d or 0.9) * SR); out = np.zeros(m, np.float32)
+            for i, k in enumerate(np.linspace(0, (d or 0.9) - 0.12, 7)):
+                st = int(k * SR); tt = np.arange(min(int(0.1 * SR), m - st)) / SR; f0 = 500 + 90 * i
+                out[st:st + len(tt)] += 0.07 * np.sin(2 * np.pi * (f0 + 1800 * tt) * tt) * np.exp(-tt * 50)
             return out
         if kind == "pop2":
             tt = s.T(0.09); return (0.22 * np.sin(2 * np.pi * (900 - 2500 * tt) * tt) * np.exp(-tt * 45)).astype(np.float32)

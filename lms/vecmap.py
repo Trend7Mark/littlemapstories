@@ -30,6 +30,7 @@ GRAT = 0.0; BORDER = 0.0   # graticule / internal border strength
 GRATC = 255.0              # graticule colour (grey level or RGB array)
 INKW = (4, 2)              # coastline ink: max / min filter sizes (bigger = thicker line)
 TEX_LAND, TEX_SEA = 0.24, 0.12   # paper texture strength on land / sea
+MIN_PX = 0.0               # parts smaller than this many square pixels on screen are not drawn (no specks of tiny islands)
 NAME_FIX = {"Russian Federation": "Russia", "United States": "United States of America"}
 
 def _load():
@@ -152,6 +153,9 @@ def ground(cam):
             raw = proj(np.array(g.exterior.coords)[:-1])
             ext = [tuple(p) for p in chaikin(raw)]
             if len(ext) < 3: continue
+            if MIN_PX > 0:
+                xs_, ys_ = raw[:, 0] / S, raw[:, 1] / S
+                if 0.5 * abs(np.dot(xs_, np.roll(ys_, 1)) - np.dot(ys_, np.roll(xs_, 1))) < MIN_PX: continue
             if RAWFILL and len(raw) > 2:
                 rr = [tuple(p) for p in raw]; dm.polygon(rr, fill=255); dt.polygon(rr, fill=col)
             dm.polygon(ext, fill=255); dt.polygon(ext, fill=col)

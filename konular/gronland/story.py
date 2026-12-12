@@ -4,18 +4,23 @@ The map IS a Mercator map (the engine draws Web-Mercator style), so what the vie
 Greenland's copy is carried across the globe with KID.move_on_globe (a rotation on the sphere), so it shrinks exactly as
 much as it really should at each latitude.
 
+Kids' rules used here (from the Neon / Astra reviews of the first test): one text at a time besides the captions (no banner
+that repeats the caption), labels and badges held at least 1.5 s, characters never on the two key shapes or their labels,
+calm camera moves that finish before the next character arrives, pose changes as clean swaps, soft sounds only.
+
 python story.py              -> out/gronland.mp4
 python story.py kare 4 30    -> stills + out/kareler.jpg
 python story.py denetle      -> overlap audit
-python story.py deneme       -> the kids' style test clip (0-26 s) -> out/gronland_deneme.mp4
+python story.py deneme       -> the kids' style test clip (0 .. "In fifteen sixty-nine") -> out/gronland_deneme.mp4
 """
 import os, sys, math, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", ".."))
 import numpy as np
+from PIL import Image, ImageDraw
 from shapely.ops import unary_union
 import lms.core as C, lms.cocuk as KID
-from lms.core import W, H, ease, eout, eback, scr
-from lms.cocuk import put, icon, sparkles, wipe, sticker, bigtext, bubble, tag, shape, CANDY
+from lms.core import W, H, ease, eout, eback, scr, cl
+from lms.cocuk import put, icon, sparkles, wipe, sticker, bigtext, bubble, tag, shape, arrow, waves, CANDY
 
 C.setup_map(-180.0, 180.0, 85.0, -75.0, K=20.0, fill_holes=("Greenland",)); KID.enable()
 S = C.Story(HERE); WT = S.WT; TOTAL = S.total
@@ -29,126 +34,156 @@ GL = max(GL.geoms, key=lambda g: g.area) if hasattr(GL, "geoms") else GL        
 AF = unary_union(list(C.V.countries(AF_NAMES).values())).simplify(0.08, preserve_topology=True)
 AF = max(AF.geoms, key=lambda g: g.area) if hasattr(AF, "geoms") else AF          # the mainland
 GL_C = (GL.centroid.x, GL.centroid.y)
-GL_COL, AF_COL = CANDY["mint"], CANDY["orange"]
-EQ_TARGET = (-20.0, 1.0)                    # where the copy of Greenland lands: on the equator, beside Africa
+GL_COL, AF_COL, COPY_COL = CANDY["mint"], CANDY["orange"], (178, 242, 208)
+EQ_TARGET = (-25.0, 0.0)                    # where the copy of Greenland lands: on the equator, beside Africa
+SEA = [(-40, 30), (-30, -20), (-60, 15), (-140, 10), (-120, -30), (70, -15), (80, -35), (-10, -38), (4, -22), (-48, 44), (160, 20),
+       (-25, 52), (-150, 40), (60, 5)]
 
 def gl_copy(u):
     """the copy of Greenland after u (0..1) of its trip to the equator (true size on the way)"""
     dlat = (GL_C[1] - EQ_TARGET[1]) * u; dlon = (EQ_TARGET[0] - GL_C[0]) * u
     return KID.move_on_globe(GL, dlat, dlon)
 
-# ------------------------------------------------------------------ camera
+# ------------------------------------------------------------------ timing
+T_COPY = WT("drag") - 0.1                   # the copy appears on top of Greenland
+T_GO, T_ARR = WT("copy"), WT("equator") + 0.5   # it travels down
+T_DRY = WT("Who") - 0.1                     # the dryer
+CUT = WT("why") - 0.15                      # the bubble wipe covers the screen here
+END = WT("In") - 0.1                        # the test clip ends before "In fifteen sixty-nine"
+def go_u(t): return ease((t - T_GO) / (T_ARR - T_GO))
+
+# ------------------------------------------------------------------ camera (slow, finishes before characters arrive)
 K = C.K
 WORLD = (-12.0, 30.0, 150.0)                # Greenland and Africa both in view
-GLV = (-42.0, 66.0, 70.0)                   # Greenland
-AFV = (16.0, 4.0, 82.0)                     # Africa
-DRAG = (-14.0, 26.0, 150.0)                 # the drag: Greenland, the equator and Africa
-SHR = (-6.0, 8.0, 100.0)                   # closer: tiny Greenland next to big Africa
-EUR = (5.0, 51.5, 26.0)                     # the mapmaker's corner of Europe (after the bubble wipe)
-def hop(w, n, a, b, d=1.2, lead=0.1, mode="ease"):
-    t = WT(w, n) - lead; return [K(t, a, "lin"), K(t + d, b, mode)]
-CUT = WT("So") - 0.35                       # the bubble wipe covers the screen here
-C.KEYS[:] = [K(0.0, (WORLD[0], WORLD[1], WORLD[2] * 1.05), "lin"), K(2.0, WORLD, "ease"),
-    *hop("Up", 1, WORLD, GLV, 1.0, 0.3), *hop("Down", 1, GLV, AFV, 1.1, 0.2),
-    *hop("On", 1, AFV, WORLD, 1.2, 0.2), *hop("Now", 1, WORLD, DRAG, 1.0, 0.1), *hop("shrinking", 1, DRAG, SHR, 1.1, 0.1),
-    K(CUT - 0.01, SHR, "lin"), K(CUT, EUR, "lin"), K(CUT + 2.5, (EUR[0], EUR[1], EUR[2] * 0.94), "lin"),
-    K(TOTAL + 5, (EUR[0], EUR[1], EUR[2] * 0.9), "lin")]
-C.LIVE["punches"] = [WT("fourteen"), WT("shrinking"), WT("dryer")]
+GLV = (-42.0, 70.0, 80.0)                   # Greenland, whole
+AFV = (16.0, 4.0, 84.0)                     # Africa
+SHR = (-6.0, 8.0, 100.0)                    # tiny Greenland next to big Africa
+EUR = (4.0, 52.5, 26.0)                     # the mapmaker's corner of Europe, the North Sea above
+def mv(t0, d, a, b, mode="ease"): return [K(t0, a, "lin"), K(t0 + d, b, mode)]
+C.KEYS[:] = [K(0.0, (WORLD[0], WORLD[1], WORLD[2] * 1.04), "lin"), K(2.0, WORLD, "ease"),
+    *mv(WT("Look", 2) + 0.5, 1.6, WORLD, GLV), *mv(WT("Down") - 0.2, 1.5, GLV, AFV),
+    *mv(WT("On") - 0.2, 1.7, AFV, WORLD), *mv(WT("drag") - 0.6, 1.4, WORLD, (-14.0, 26.0, 150.0)),
+    *mv(WT("shrinking") - 0.3, 1.6, (-14.0, 26.0, 150.0), SHR),
+    K(CUT - 0.01, SHR, "lin"), K(CUT, EUR, "lin"), K(END + 3, (EUR[0], EUR[1], EUR[2] * 0.93), "lin"), K(TOTAL + 5, EUR, "lin")]
+C.LIVE["punches"] = [WT("fourteen"), WT("shrinking")]
 
 # ------------------------------------------------------------------ the scene
-def drag_u(t):
-    return ease((t - WT("drag")) / (WT("equator") + 0.5 - WT("drag")))
+def jiggle(t, words, amp):
+    return max([0.0] + [amp * (1 - (t - x) / 0.8) for x in words if 0 <= t - x < 0.8])
 
 def scene(t):
     fr = C.base(t); cam = C.NOW["cam"]
-    if t < CUT:
-        # Greenland and Africa, each pops in on its word and jiggles when named again
-        if t >= WT("Greenland") - 0.1:
-            u = t - WT("Greenland") + 0.1; ws = [WT("Greenland"), WT("Greenland", 2), WT("match")]
-            w = max([0.0] + [0.07 * (1 - (t - x) / 0.8) for x in ws if 0 <= t - x < 0.8])
-            shape(fr, cam, GL, GL_COL, a=ease(u / 0.3), wob=w, wt=t, glow=0.5 if 0 <= t - WT("Greenland", 2) < 1.0 else 0.0)
-        if t >= WT("Africa") - 0.1:
-            u = t - WT("Africa") + 0.1; ws = [WT("Africa"), WT("Africa", 3), WT("match")]
-            w = max([0.0] + [0.05 * (1 - (t - x) / 0.8) for x in ws if 0 <= t - x < 0.8])
-            shape(fr, cam, AF, AF_COL, a=ease(u / 0.3), wob=w, wt=t, glow=0.5 if 0 <= t - WT("Africa", 3) < 1.0 else 0.0)
-        # the copy of Greenland, dragged down to the equator: it shrinks to its true size on the way
-        if t >= WT("drag") - 0.3:
-            u = drag_u(t); G2 = gl_copy(u)
-            wob = 0.09 * max(0.0, 1 - (t - WT("shrinking")) / 1.2) if t >= WT("shrinking") else 0.02 * math.sin(u * math.pi)
-            shape(fr, cam, G2, CANDY["mint"], a=1.0, wob=wob, wt=t, glow=0.9)
-            if 0.02 < u < 0.98:                                     # a dotted trail behind it
-                pts = [scr(cam, *gl_copy(v).centroid.coords[0]) for v in np.linspace(0, u, 12)]
-                from PIL import ImageDraw
-                d = ImageDraw.Draw(fr)
-                for i, (x, y) in enumerate(pts[:-1]): d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(255, 252, 246, 230))
+    waves(fr, cam, t, SEA)
+    if t >= CUT: return fr
+    if t >= WT("Greenland") - 0.1:
+        shape(fr, cam, GL, GL_COL, a=ease((t - WT("Greenland") + 0.1) / 0.3), wob=jiggle(t, [WT("Greenland"), WT("Greenland", 2), WT("match")], 0.07), wt=t,
+              glow=0.6 if WT("Greenland", 2) <= t < WT("Greenland", 2) + 1.2 else 0.0)
+    if t >= WT("Africa") - 0.1:
+        shape(fr, cam, AF, AF_COL, a=ease((t - WT("Africa") + 0.1) / 0.3), wob=jiggle(t, [WT("Africa"), WT("Africa", 3), WT("match"), WT("fourteen")], 0.05), wt=t,
+              glow=0.6 if WT("Africa", 3) <= t < WT("Africa", 3) + 1.2 or WT("fourteen") <= t < WT("Look", 2) else 0.0)
+    if t >= T_COPY:                         # the copy: pops up on Greenland, is pulled down, shrinks, waits beside Africa
+        u = go_u(t); G2 = gl_copy(u)
+        pop = eback((t - T_COPY) / 0.4); sc = 0.6 + 0.4 * pop if t < T_COPY + 0.4 else 1.0
+        wob = 0.09 * max(0.0, 1 - (t - WT("shrinking")) / 1.2) if t >= WT("shrinking") else 0.02 * math.sin(u * math.pi)
+        if 0.02 < u:                        # dotted trail
+            d = ImageDraw.Draw(fr)
+            for v in np.linspace(0, u, 14)[:-1]:
+                x, y = scr(cam, *gl_copy(v).centroid.coords[0]); d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(255, 252, 246, 230))
+        shape(fr, cam, G2, COPY_COL, a=1.0, wob=wob, wt=t, glow=1.0, scale=sc, line=(46, 150, 110))
     return fr
+
+def rope(fr, t, hand):
+    """the explorer's dotted rope from her mitten to the copy (she pulls it down)"""
+    if not (T_GO - 0.3 <= t < T_ARR + 0.3) or hand is None: return
+    cx, cy = scr(C.NOW["cam"], *gl_copy(go_u(t)).centroid.coords[0]); d = ImageDraw.Draw(fr)
+    n = max(2, int(math.hypot(cx - hand[0], cy - hand[1]) / 26))
+    for i in range(n + 1):
+        x = hand[0] + (cx - hand[0]) * i / n; y = hand[1] + (cy - hand[1]) * i / n + 18 * math.sin(math.pi * i / n)
+        d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=CANDY["coral"] + (255,), outline=KID.PLUM + (255,), width=2)
+
+def dryer_window(fr, t, x, y, r):
+    """a tiny mint Greenland tumbling round inside the dryer's window"""
+    if t < WT("Who") + 0.3: return
+    P = np.array(GL.exterior.coords); P = P - P.mean(0); P[:, 1] *= -1; P = P / np.abs(P).max() * r * 0.55
+    a = (t - WT("Who")) * 7.0; cs, sn = math.cos(a), math.sin(a)
+    Q = [(x + px * cs - py * sn + r * 0.18 * math.cos(a * 0.5), y + px * sn + py * cs + r * 0.18 * math.sin(a * 0.5)) for px, py in P]
+    d = ImageDraw.Draw(fr); d.polygon(Q, fill=COPY_COL + (255,), outline=(46, 150, 110, 255), width=3)
 
 def labels(fr, t):
     cam = C.NOW["cam"]
     if t >= CUT: return
-    gx, gy = scr(cam, -41.0, 74.0); ax, ay = scr(cam, 18.0, 8.0)
-    if WT("Greenland") <= t < WT("when") or WT("Greenland", 2) <= t < WT("drag"): tag(fr, gx, gy, "GREENLAND", "mint", t - (WT("Greenland", 2) if t >= WT("Greenland", 2) else WT("Greenland")))
-    if WT("Africa") <= t < WT("when") or WT("Africa", 3) <= t < WT("drag"): tag(fr, ax, ay, "AFRICA", "orange", t - (WT("Africa", 3) if t >= WT("Africa", 3) else WT("Africa")))
+    gx, gy = scr(cam, -41.0, 74.0); ax, ay = scr(cam, 20.0, 15.0)
+    if WT("Greenland") <= t < WT("Look", 2): tag(fr, gx, gy, "GREENLAND", "mint", t - WT("Greenland"))
+    if WT("Greenland", 2) <= t < WT("Down") - 0.2: tag(fr, gx, gy, "GREENLAND", "mint", t - WT("Greenland", 2))
+    if WT("On") + 1.5 <= t < T_COPY: tag(fr, gx, gy, "GREENLAND", "mint", t - WT("On") - 1.5)
+    if WT("Africa") <= t < WT("fourteen") - 0.1: tag(fr, ax, ay, "AFRICA", "orange", t - WT("Africa"))
+    if WT("Africa", 3) <= t < WT("On") - 0.2: tag(fr, ax, ay, "AFRICA", "orange", t - WT("Africa", 3))
+    if WT("On") + 1.5 <= t < T_COPY: tag(fr, ax, ay, "AFRICA", "orange", t - WT("On") - 1.5)
+    if WT("fourteen") - 0.1 <= t < WT("Look", 2) + 0.3:          # "14x" beside Africa, with an arrow onto it
+        ds = t - WT("fourteen") + 0.1; bx, by = scr(cam, 6.0, 49.0)
+        afx, afy = scr(cam, 20.0, 8.0)
+        arrow(fr, (bx + 20, by + 95), (afx, afy - 40), CANDY["white"], prog=ease((ds - 0.2) / 0.4), w=28, head=60)
+        bigtext(fr, "14x", ds, 99, y=by, size=200, col="orange", x=bx)
+        sparkles(fr, bx, by, ds, n=10, r=200, seed=4)
     if WT("equator") - 0.1 <= t:                                   # the equator line
-        from PIL import ImageDraw
         d = ImageDraw.Draw(fr); p = ease((t - WT("equator") + 0.1) / 0.6)
         x0, y0 = scr(cam, -110, 0); x1, y1 = scr(cam, 90, 0); xe = x0 + (x1 - x0) * p
         for xx in np.arange(x0, xe, 44): d.line([(xx, y0), (min(xe, xx + 24), y0)], fill=CANDY["yellow"] + (255,), width=9)
-        ex, ey = scr(cam, 62, 0)
-        if WT("shrinking") <= t < WT("Who") - 0.2: tag(fr, ex, ey + 62, "EQUATOR", "yellow", t - WT("shrinking"), size=38)
+        if WT("equator") + 0.3 <= t < T_DRY:
+            ex, ey = scr(cam, EQ_TARGET[0] + 2, -16.0); tag(fr, ex, ey, "EQUATOR", "yellow", t - WT("equator") - 0.3, size=40)
 
 def characters(fr, t):
+    cam = C.NOW["cam"]
     if t < CUT:
-        put(fr, "exp_point", [250, 1355], 0, 0, 300, 0.0, WT("Look", 2) - 0.3)
-        put(fr, "exp_snowball", [250, 1355], 0, 0, 300, WT("Look", 2), WT("Down") - 0.3)
-        put(fr, "icon_bear", (-38.0, 70.0), 0, 0, 150, WT("Greenland", 2), WT("Down") - 0.2, shadow=False, hop=10)
-        put(fr, "sail_point", [830, 1355], 0, 0, 300, WT("Down"), WT("On") - 0.3, flip=True)
-        p = put(fr, "sail_puzzled", [830, 1355], 0, 0, 300, WT("On"), WT("Now") - 0.3, flip=True)
-        if p and WT("match") - 0.1 <= t: bubble(fr, p[0] - 40, p[1], "SAME SIZE?", t - WT("match") + 0.1)
-        put(fr, "mm_quill", [250, 1355], 0, 0, 300, WT("On"), WT("Now") - 0.3)
-        put(fr, "exp_run", [250, 1355], 0, 0, 280, WT("Now"), WT("shrinking") - 0.3, hop=14)
-        put(fr, "exp_shock", [250, 1355], 0, 0, 300, WT("shrinking"), CUT - 0.3)
-        p = put(fr, "sail_thumbs", [830, 1355], 0, 0, 300, WT("Who"), CUT - 0.3, flip=True)
-        if WT("dryer") - 0.1 <= t < CUT - 0.3:                     # the tumble dryer, shaking, next to the tiny Greenland
-            cx, cy = scr(C.NOW["cam"], *EQ_TARGET)
-            icon(fr, "icon_dryer", cx + 10, cy - 230, 200, WT("dryer") - 0.1, CUT - 0.35, wob=4.0)
+        L = [190, 1355]
+        put(fr, "exp_point", L, 0, 0, 300, 0.0, WT("fourteen"), leave="swap")
+        put(fr, "exp_shock", L, 0, 0, 300, WT("fourteen"), WT("Look", 2), enter="swap", leave="swap")
+        put(fr, "exp_snowball", L, 0, 0, 300, WT("Look", 2), WT("Look", 2) + 0.45)
+        put(fr, "icon_bear", (-33.0, 65.5), 0, 0, 160, WT("Greenland", 2) - 0.1, WT("Down") - 0.3, shadow=False, hop=10)
+        put(fr, "sail_point", [250, 1355], 0, 0, 300, WT("Africa", 3) - 0.1, WT("On") - 0.3)
+        p = put(fr, "sail_puzzled", [250, 1355], 0, 0, 300, WT("look", 3) - 0.2, WT("Now") + 0.2)
+        if p and WT("look", 3) <= t < WT("Now") + 0.2: bubble(fr, p[0] + 60, p[1], "SAME SIZE?", t - WT("look", 3))
+        h = put(fr, "exp_point", L, 0, 0, 300, WT("Now") + 0.5, WT("shrinking"), leave="swap")
+        rope(fr, t, (h[0] + 92, h[1] + 175) if h else None)
+        put(fr, "exp_shock", L, 0, 0, 300, WT("shrinking"), WT("Who"), enter="swap", leave="swap")
+        put(fr, "exp_snowball", L, 0, 0, 300, WT("Who"), CUT - 0.4, enter="swap")
+        if T_DRY <= t < CUT - 0.1:                                 # the tumble dryer next to the tiny Greenland
+            cx, cy = scr(cam, *EQ_TARGET); dx, dy = cx + 10, cy - 290
+            q = icon(fr, "icon_dryer", dx, dy, 220, T_DRY, CUT - 0.45, wob=2.0)
+            if q and t < CUT - 0.45: dryer_window(fr, t, dx - 6, dy + 18, 62)
+        if WT("Greenland", 1) <= t < WT("Look", 2) + 0.3:
+            x, y = scr(cam, 42.0, 76.0); icon(fr, "icon_compass", x, y, 150, 0.6, WT("Look", 2) + 0.1, spin=0)
     else:
-        p = put(fr, "mm_wave", [300, 1355], 0, 0, 320, CUT + 0.35)
-        put(fr, "icon_ship", [800, 1240], 0, 0, 230, WT("why") + 0.2, flip=False)
+        x, y = scr(cam, 3.0, 56.5)
+        icon(fr, "icon_ship", x, y, 220, CUT + 0.6, bob=9)
+        put(fr, "mm_wave", [300, 1355], 0, 0, 330, CUT + 0.35)
 
 def frame(t):
     fr = scene(t); labels(fr, t); characters(fr, t)
-    if WT("fourteen") - 0.1 <= t < WT("Look", 2) - 0.1:
-        bigtext(fr, "14x", t - WT("fourteen") + 0.1, 99, y=420, size=220, col="orange")
-        sparkles(fr, W / 2, 420, t - WT("fourteen") + 0.1, n=10, r=200, seed=4)
-    if WT("match") - 0.1 <= t < WT("Now") - 0.2: sticker(fr, "A FAIR MATCH?", "lilac", t - WT("match") + 0.1, 1)
-    if WT("drag") - 0.1 <= t < WT("shrinking") - 0.1: sticker(fr, "TO THE EQUATOR!", "sky", t - WT("drag") + 0.1, 1)
-    if WT("shrinking") - 0.1 <= t < WT("Who") - 0.1:
-        sticker(fr, "IT'S SHRINKING!", "pink", t - WT("shrinking") + 0.1, 1)
-        x, y = scr(C.NOW["cam"], *EQ_TARGET); sparkles(fr, x, y, t - WT("shrinking"), n=10, r=160, seed=9)
-    if WT("Who") - 0.1 <= t < CUT - 0.2: sticker(fr, "IN THE DRYER?!", "yellow", t - WT("Who") + 0.1, 1)
-    if WT("why") - 0.1 <= t < WT("In") - 0.1: sticker(fr, "WHY DRAW IT LIKE THIS?", "lilac", t - WT("why") + 0.1, 1)
-    wipe(fr, (t - (CUT - 0.45)) / 0.9)
-    return C.finish(fr, t)
+    out = C.finish(fr, t)
+    wipe(out, (t - (CUT - 0.45)) / 0.9)                            # over everything, the captions too
+    return out
 
 def audio():
     s = KID.Sfx(TOTAL)
-    for at in (WT("Greenland"), WT("Africa"), WT("Greenland", 2), WT("Africa", 3), WT("match")): s.add("pop2", at, 1.0)
-    for at in (WT("Look", 2) - 0.1, WT("Down") - 0.1, WT("On") - 0.1, WT("Who")): s.add("boing", at, 0.7)
-    s.add("twinkle", WT("fourteen"), 1.0); s.add("slide", WT("drag"), 1.0, d=WT("equator") + 0.5 - WT("drag"))
-    s.add("twinkle", WT("shrinking"), 1.0); s.add("spin", WT("dryer") - 0.1, 0.9, d=1.6)
-    s.add("whoosh", CUT - 0.45, 1.0, d=0.9); s.add("pop2", CUT + 0.35, 1.0)
+    for at in (WT("Greenland"), WT("Africa"), WT("Greenland", 2), WT("Africa", 3), T_COPY, WT("look", 3)): s.add("pop2", at, 0.9)
+    s.add("twinkle", WT("fourteen"), 1.0); s.add("slide", T_GO, 0.9, d=T_ARR - T_GO)
+    s.add("twinkle", WT("shrinking"), 1.0); s.add("wobble", T_DRY + 0.1, 0.9, d=CUT - 0.5 - T_DRY)
+    s.add("bubbles", CUT - 0.45, 1.0, d=0.9); s.add("pop2", CUT + 0.4, 0.8)
     return s.write(os.path.join(S.out, "sfx.wav")), KID.music(TOTAL, os.path.join(S.out, "music.wav"))
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["deneme"]:      # kids' style test clip: 0 .. 2 s after "So why draw a map like this?"
+    if sys.argv[1:2] == ["deneme"]:      # kids' style test clip (4 processes), ends before "In fifteen sixty-nine"
         import subprocess
-        end = WT("this", 2) + 1.2; sp, mp = audio(); out = os.path.join(S.out, "gronland_deneme.mp4")
-        wav = C.mix_audio(S, sp, mp, os.path.join(S.out, "_ses.wav"))
-        p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(C.FPS), "-i", "-",
-                              "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
-                              "-c:a", "aac", "-b:a", "192k", "-t", str(end), "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-        for i in range(int(end * C.FPS)): p.stdin.write(frame(i / C.FPS).tobytes())
-        p.stdin.close(); p.wait(); print(out)
+        N = int(END * C.FPS); cut = [round(N * i / 4) for i in range(5)]; parts = [os.path.join(S.out, f"_d{i}.mp4") for i in range(4)]
+        ps = [subprocess.Popen([sys.executable, os.path.abspath(__file__), "parca", str(cut[i]), str(cut[i + 1]), parts[i]]) for i in range(4)]
+        if any(p.wait() for p in ps): raise SystemExit("a part failed")
+        sp, mp = audio(); wav = C.mix_audio(S, sp, mp, os.path.join(S.out, "_ses.wav"))
+        lst = os.path.join(S.out, "_l.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+        out = os.path.join(S.out, "gronland_deneme.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                        "-af", f"afade=t=out:st={END - 0.4}:d=0.4", "-c:a", "aac", "-b:a", "192k", "-t", str(END), "-movflags", "+faststart", out], check=True)
+        for p in parts + [lst]: os.remove(p)
+        print(out)
     else:
         C.main(S, frame, audio, "gronland")
