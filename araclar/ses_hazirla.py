@@ -3,7 +3,7 @@
     python araclar/ses_hazirla.py konular/<konu> kayit.webm [--tempo 1.06] [--gap 0.5] [--prompt "Bir Tawil, Halaib, ..."]
 
 1. cleans the recording (high/low pass, denoise, de-ess, gentle compression),
-2. shortens every pause to at most --gap seconds,
+2. shortens every pause to at most --gap seconds (--tail keeps that much of each pause start, so soft word endings like a final /s/ are not clipped; each cut fades out over 40 ms; --sil is the silence threshold in dB, lower it to -48 if endings still clip),
 3. speeds it up with atempo (--tempo; 1.0 = off),
 4. faster-whisper (medium.en) word timings, aligned to metin.txt with difflib, so words.json has exactly
    the script's tokens. Prints MISSING / EXTRA words: check them (an EXTRA at the very end is usually a
@@ -13,7 +13,7 @@ import os, sys, re, json, argparse, subprocess, difflib, tempfile
 import numpy as np, soundfile as sf
 
 p = argparse.ArgumentParser(); p.add_argument("konu"); p.add_argument("raw")
-p.add_argument("--tempo", type=float, default=1.06); p.add_argument("--gap", type=float, default=0.5); p.add_argument("--prompt", default="")
+p.add_argument("--tempo", type=float, default=1.06); p.add_argument("--gap", type=float, default=0.5); p.add_argument("--prompt", default=""); p.add_argument("--tail", type=float, default=0.0); p.add_argument("--sil", type=float, default=-38)
 a = p.parse_args()
 SEP = "-" * 64
 txt = open(os.path.join(a.konu, "metin.txt"), encoding="utf-8").read().split(SEP)[1].strip().split()
@@ -23,12 +23,12 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.raw, "-af",
     "highpass=f=70,lowpass=f=14000,afftdn=nf=-30,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=4500:t=q:w=1.5:g=1.5,deesser=i=0.35,"
     "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,alimiter=limit=0.95", "-ar", "48000", "-ac", "1", clean], check=True)
 x, sr = sf.read(clean, dtype="float32"); print("kayit", round(len(x) / sr, 1), "s")
-out = subprocess.run(["ffmpeg", "-i", clean, "-af", "silencedetect=n=-38dB:d=0.3", "-f", "null", "-"], capture_output=True, text=True).stderr
+out = subprocess.run(["ffmpeg", "-i", clean, "-af", f"silencedetect=n={a.sil}dB:d=0.3", "-f", "null", "-"], capture_output=True, text=True).stderr
 st = [float(v) for v in re.findall(r"silence_start: ([\d.]+)", out)]; en = [float(v) for v in re.findall(r"silence_end: ([\d.]+)", out)]
 parts = [np.zeros(int(0.15 * sr), np.float32)]; pos = en[0] if st and st[0] < 0.05 else 0.0
 for s, e in zip(st, en):
     if s < 0.05: continue
-    parts.append(x[int(pos * sr):int(s * sr)]); g = e - s; parts.append(np.zeros(int((a.gap if g > a.gap - 0.12 else g) * sr), np.float32)); pos = e
+    s2 = min(s + a.tail, e); seg = x[int(pos * sr):int(s2 * sr)].copy(); nf = min(len(seg), int(0.04 * sr)); seg[len(seg) - nf:] *= np.linspace(1, 0, nf, dtype=np.float32); parts.append(seg); g = e - s2; parts.append(np.zeros(int((a.gap if g > a.gap - 0.12 else g) * sr), np.float32)); pos = e
 parts.append(x[int(pos * sr):]); v = np.concatenate(parts); nz = np.nonzero(np.abs(v) > 0.01)[0]; v = v[:nz[-1] + int(0.4 * sr)]
 cap = os.path.join(tmp, "cap.wav"); sf.write(cap, v, sr)
 voice = os.path.join(a.konu, "voice.flac")
