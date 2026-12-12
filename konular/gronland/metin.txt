@@ -42,7 +42,7 @@ Who put Greenland in the dryer?
 So why draw a map like this?
 In fifteen sixty-nine, a mapmaker named Gerardus Mercator made a world map for sailors.
 Draw a straight line between two ports.
-You could follow that course by keeping the same compass bearing.
+You could follow that course by keeping the same compass direction.
 Zoom in close and even the angles and shapes stay true.
 Here's the catch.
 The farther you go from the equator toward either pole, the more the map stretches everything.
@@ -50,7 +50,7 @@ That's why northern Canada, northern Russia and Antarctica look so huge.
 And guess where this old sailing trick still turns up?
 The maps on your phone often use a version of Mercator.
 The map comes in square tiles, so your browser can load just the pieces you need.
-An equal-area map shows the real size difference.
+A fair-size map shows the real size difference.
 Back north on Mercator, Greenland's back to extra large!
 ----------------------------------------------------------------
 
