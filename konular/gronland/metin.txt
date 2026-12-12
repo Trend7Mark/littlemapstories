@@ -24,14 +24,14 @@ KULLANILAN GERCEKLER
 - Moving a globe-based copy of Greenland toward the equator and projecting it again reduces the exaggeration. An equal-area map shows the true area ratio.
 
 KULLANILMAYAN SAYILAR (kaynaklar ayrisiyor)
-- Exact area ratio and square-kilometer totals omitted. Harvard and the UN give roughly 14 to 1. EqualMap's heading reads 10 times while its body says one-fourteenth. The narration uses "many times."
+- Square-kilometer totals omitted. The ratio is given as "about fourteen times" (UN and Harvard Gazette both say about 14 times). EqualMap's heading reads 10 times while its body says one-fourteenth.
 - No exact shrink factor or claim that the whole island reaches true scale at the equator. On standard Mercator, true scale applies along the equator itself. Use the equal-area view for the final comparison.
 - No count of countries that fit inside Africa. Summing areas alone does not establish how outlines fit together.
 - No claim that every phone map uses Mercator or that tiling requires it. The example is Google's flat web map.
 
 VOICE TEXT (EN)
 ----------------------------------------------------------------
-How can Greenland look as big as Africa when Africa is many times its size?
+How can Greenland look as big as Africa when Africa is about fourteen times bigger?
 Look at the map.
 Up here is Greenland.
 Down here is Africa.
@@ -48,7 +48,7 @@ Here's the catch.
 The farther you go from the equator toward either pole, the more the map stretches everything.
 That's why northern Canada, northern Russia and Antarctica look so huge.
 And guess where this old sailing trick still turns up?
-Google Maps uses a version of Mercator on the web.
+The maps on your phone often use a version of Mercator.
 The map comes in square tiles, so your browser can load just the pieces you need.
 An equal-area map shows the real size difference.
 Back north on Mercator, Greenland's back to extra large!
