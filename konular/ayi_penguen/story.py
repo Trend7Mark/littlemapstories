@@ -31,33 +31,34 @@ def WT(w, n=1, end=False):
 WIPE0, WIPE_D = WE("snow!") + 0.35, 0.7      # bubble wipe from the warm beaches to the night sky
 CUT = WIPE0 + WIPE_D / 2
 FOLD0, FOLD1 = WT("folded") - 0.05, WT("map", 2) + 0.15   # the accordion fold
-END = WT("Here's") - 0.15                     # the test clip ends before the name story
+END = WT("Here's") - 0.15
+T_SAF = WT("never") - 0.2                    # the zoom onto southern Africa's beaches                     # the test clip ends before the name story
 
 # ------------------------------------------------------------------ camera
 K = C.K
 WORLD = (-25.0, 2.0, 245.0)                   # pole to pole
 NORTH = (-30.0, 70.0, 110.0)
 SOUTHP = (10.0, -60.0, 120.0)
-SHEM = (55.0, -28.0, 315.0)                   # South America to New Zealand
+SHEM = (65.0, -28.0, 330.0)                   # South America to New Zealand
 SAF = (21.0, -31.0, 34.0)                     # southern Africa's beaches
 GAL = (-90.9, -0.5, 5.5)                      # the Galápagos
 ISA = (-91.15, -0.45, 2.4)                    # Isabela Island
 def mv(t0, d, a, b, mode="ease"): return [K(t0, a, "lin"), K(t0 + d, b, mode)]
 C.KEYS[:] = [K(0.0, (WORLD[0], WORLD[1], WORLD[2] * 1.05), "lin"), K(2.2, WORLD, "ease"),
     *mv(WT("Way") - 0.1, 1.3, WORLD, NORTH), *mv(WT("slide") - 0.05, 1.7, NORTH, SOUTHP),
-    *mv(WT("But") - 0.2, 1.3, SOUTHP, SHEM), *mv(WT("Some") - 0.25, 1.0, SHEM, SAF),
+    *mv(WT("But") - 0.2, 1.3, SOUTHP, SHEM), K(T_SAF, SHEM, "lin"), *mv(T_SAF, 1.0, SHEM, SAF),
     K(CUT - 0.01, SAF, "lin"), K(CUT, NORTH, "lin"), K(WT("Now", 2) - 0.25, NORTH, "lin"),
     *mv(WT("Now", 2) - 0.25, 1.4, NORTH, WORLD), K(WT("But", 2) - 0.45, WORLD, "lin"),
     *mv(WT("But", 2) - 0.45, 1.1, WORLD, GAL), K(WT("Some", 2) - 0.2, GAL, "lin"),
     *mv(WT("Some", 2) - 0.2, 1.3, GAL, ISA), K(WT("So") - 0.25, ISA, "lin"),
     *mv(WT("So") - 0.25, 1.1, ISA, WORLD, "fly"), K(TOTAL + 5, WORLD, "lin")]
-C.LIVE["punches"] = [WT("map"), WT("around!", 2), WT("snow!"), WT("stars"), WT("equator!"), WT("map", 2) + 0.2]
+C.LIVE["punches"] = [WT("snow!"), WT("stars"), WT("equator!"), WT("map", 2) + 0.2]
 KID.CAP_HIDE[:] = [(WIPE0 - 0.02, WT("Here's") - 0.03)]
 
 # ------------------------------------------------------------------ polar cards: the globe seen from above one pole
 _D = json.load(open(os.path.join(C.ROOT, "data", "countries10.geojson")))
 LAND_C, ICE_LAND, SEA_C, SEA_D = (252, 236, 196), (244, 250, 255), (104, 200, 240), (52, 156, 226)
-R_CARD = 430; R0 = 50.0                          # card radius (px) and how many degrees from the pole it shows
+R_CARD = 405; R0 = 50.0                          # card radius (px) and how many degrees from the pole it shows
 
 def _pp(P, north, R, c):
     """polar azimuthal equidistant: lon/lat (n, 2) -> card pixels; Greenwich down (north card) / up (south card)"""
@@ -90,36 +91,40 @@ def polar(north):
     d = ImageDraw.Draw(im)
     for la in (60, 75):                                   # two soft latitude rings
         rl = (90 - la) / R0 * R; d.ellipse((c - rl, c - rl, c + rl, c + rl), outline=(235, 250, 255, 120), width=4)
-    if north:                                             # the floating sea ice in the middle
-        rng = np.random.default_rng(4); A = np.linspace(0, 2 * np.pi, 60, endpoint=False)
-        rad = (90 - 79) / R0 * R * (1 + 0.16 * np.sin(3 * A + 1) + 0.08 * np.sin(7 * A) + rng.uniform(-0.04, 0.04, 60))
-        si = Image.new("L", (n, n), 0); ImageDraw.Draw(si).polygon([(c + r_ * math.sin(a) + 30, c + r_ * math.cos(a) + 60) for a, r_ in zip(A, rad)], fill=255)
-        si = ImageChops.subtract(si, allL)
-        im.paste(Image.new("RGBA", (n, n), (236, 248, 255, 255)), (0, 0), si)
-        e = ImageChops.subtract(si.filter(ImageFilter.MaxFilter(7)), si); im.paste(Image.new("RGBA", (n, n), (150, 205, 235, 255)), (0, 0), e)
-    else: si = None
     im.paste(Image.new("RGBA", (n, n), LAND_C + (255,)), (0, 0), land)
     im.paste(Image.new("RGBA", (n, n), ICE_LAND + (255,)), (0, 0), ice)
     edge = ImageChops.subtract(allL.filter(ImageFilter.MaxFilter(9)), allL)
     im.paste(Image.new("RGBA", (n, n), KID.COAST + (255,)), (0, 0), edge)
     out = Image.new("RGBA", (n, n), (0, 0, 0, 0)); out.paste(im, (0, 0), disc)
+    floes = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    if north:                                             # floating sea ice: separate floes with blue gaps between them
+        rng = np.random.default_rng(4); si = Image.new("L", (n, n), 0); ds_ = ImageDraw.Draw(si)
+        for i in range(9):
+            q = 0 if i == 0 else rng.uniform(0.25, 0.95) * (90 - 79) / R0 * R; b = rng.uniform(0, 2 * np.pi)
+            fx, fy = c + q * math.cos(b), c + q * math.sin(b); fr_ = (0.26 if i == 0 else rng.uniform(0.10, 0.17)) * (90 - 79) / R0 * R
+            A = np.linspace(0, 2 * np.pi, 24, endpoint=False); rad = fr_ * (1 + 0.18 * np.sin(3 * A + i) + rng.uniform(-0.06, 0.06, 24))
+            ds_.polygon([(fx + r_ * math.cos(a_), fy + r_ * math.sin(a_)) for a_, r_ in zip(A, rad)], fill=255)
+        si = ImageChops.subtract(si, allL.filter(ImageFilter.MaxFilter(9)))
+        floes.paste(Image.new("RGBA", (n, n), (240, 250, 255, 255)), (0, 0), si)
+        e = ImageChops.subtract(si.filter(ImageFilter.MaxFilter(7)), si); floes.paste(Image.new("RGBA", (n, n), (120, 190, 230, 255)), (0, 0), e)
     seaM = ImageChops.subtract(disc, allL.filter(ImageFilter.MaxFilter(5)))
-    if si is not None: seaM = ImageChops.subtract(seaM, si)
     landM = ImageChops.multiply(allL, disc)
     h = n // 2
-    return out.resize((h, h), Image.LANCZOS), landM.resize((h, h), Image.LANCZOS), seaM.resize((h, h), Image.LANCZOS)
+    return tuple(x_.resize((h, h), Image.LANCZOS) for x_ in (out, landM, seaM, floes))
 
-def card(fr, t, north, x, y, t0, t1, scale=1.0, glow_land=0.0, glow_sea=0.0):
-    """the round polar card, popping in at t0 and out at t1, turning slowly; returns (x, y, r) or None"""
+def card(fr, t, north, x, y, t0, t1, scale=1.0, glow_land=0.0, glow_sea=0.0, ice=1.0):
+    """the round polar card, popping in at t0 and out at t1 (north: turning slowly); returns (x, y, r) or None.
+    glow_land: the land turns gold; glow_sea: the ocean turns a deep, rich blue; ice: the floating sea ice (north)"""
     if not (t0 <= t < t1 + 0.3): return None
-    k = eback((t - t0) / 0.45) * (1 - ease((t - t1) / 0.3)) * scale
+    k = (1 + 0.08 * math.sin(cl((t - t0) / 0.4) * math.pi)) * ease((t - t0) / 0.3) * (1 - ease((t - t1) / 0.3)) * scale
     if k < 0.03: return None
-    im, lm, sm = polar(north); im = im.copy()
-    for m, col, g in ((lm, CANDY["mint"], glow_land), (sm, (225, 248, 255), glow_sea)):
+    im, lm, sm, fl = polar(north); im = im.copy()
+    for m, col, g in ((lm, CANDY["yellow"], glow_land), (sm, (24, 110, 220), glow_sea)):
         if g > 0.01:
-            a = m.point(lambda v: int(v * 0.62 * g)); im.paste(Image.new("RGBA", im.size, col + (255,)), (0, 0), a)
-    ang = (t - t0) * (4.0 if north else -4.0)
-    im = im.rotate(ang, resample=Image.BICUBIC)
+            a = m.point(lambda v: int(v * 0.6 * g)); im.paste(Image.new("RGBA", im.size, col + (255,)), (0, 0), a)
+    if north and ice > 0.01:
+        f2 = fl.copy(); f2.putalpha(fl.getchannel("A").point(lambda v: int(v * ice))); im.alpha_composite(f2)
+    if north: im = im.rotate((t - t0) * 4.0, resample=Image.BICUBIC)
     s = int(im.width * k); im = im.resize((max(2, s), max(2, s)), Image.BICUBIC); r = R_CARD * k
     d = ImageDraw.Draw(fr)
     d.ellipse((x - r - 10, y - r + 4, x + r + 10, y + r + 24), fill=KID.PLUM + (255,))
@@ -166,6 +171,7 @@ def sky_card(fr, t, x, y, t0, t1):
         if s > 1.5: KID.star(d, q[0], q[1], s, CANDY["yellow"], rot=t * 0.5 + i, w=3)
     C.reg("card", (x - r, y - r, x + r, y + r), "sky")
 
+BEAR0, PENG0 = (-64.0, 73.0), (30.0, -69.5)   # the bear on Baffin Bay's sea ice, the penguin on Antarctica's coast
 # ------------------------------------------------------------------ map extras
 GAL_COOL = [(9.0, -22.0), (-20.0, 26.5)]   # cold, food-rich water off south-west Africa (Benguela) and north-west Africa (Canary)
 def _isabela():
@@ -280,11 +286,11 @@ def scene(t):
 
 def labels(fr, t):
     cam = C.NOW["cam"]
-    if WT("Arctic.") <= t < WT("Now") - 0.1: tag(fr, W / 2, 1200, "ARCTIC", "sky", t - WT("Arctic."), size=56)
-    if WT("Antarctica.") <= t < WT("But") - 0.2: tag(fr, W / 2, 1200, "ANTARCTICA", "mint", t - WT("Antarctica."), size=56)
-    for w, lo, la, txt in ((("South", 2), -66.0, -63.0, "SOUTH AMERICA"), ("southern", 22.0, 14.0, "SOUTHERN AFRICA"),
-                           ("Australia", 128.0, 14.0, "AUSTRALIA"), ("Zealand.", 150.0, -62.0, "NEW ZEALAND")):
-        if WT(w) - 0.05 <= t < WT("Some") - 0.3: x, y = scr(cam, lo, la); tag(fr, x, y, txt, "yellow", t - WT(w) + 0.05, size=34)
+    ws = [("South", 2), "southern", "Australia", "Zealand."]
+    for i, (w, lo, la, txt) in enumerate(((("South", 2), -66.0, -60.0, "SOUTH AMERICA"), ("southern", 24.0, -43.0, "SOUTHERN AFRICA"),
+                                          ("Australia", 134.0, -45.0, "AUSTRALIA"), ("Zealand.", 168.0, -52.0, "NEW ZEALAND"))):
+        t0 = WT(w) - 0.05; t1 = WT(ws[i + 1]) - 0.1 if i < 3 else T_SAF
+        if t0 <= t < t1 + 0.3: x, y = scr(cam, lo, la); tag(fr, x, y, txt, "yellow", t - t0, size=46, out=t1 - t0)
     if WT("Greek") - 0.1 <= t < WT("Which") - 0.1:
         ds = t - WT("Greek") + 0.1; bigtext(fr, "ARKTOS", ds, 99, y=420, size=170, col="sky")
         if t >= WT("bear.") - 0.1: tag(fr, W / 2, 590, "= BEAR", "white", t - WT("bear.") + 0.1, size=60)
@@ -307,35 +313,39 @@ def labels(fr, t):
 
 def characters(fr, t):
     cam = C.NOW["cam"]
-    # hook: the bear up north, the penguin down south
-    bx, by = scr(cam, -45.0, 76.0); px, py = scr(cam, -62.0, -66.0)
-    put(fr, "bear_hi5", [bx, by], 0, 0, 230, 0.0, WT("Arctic.") - 0.2, hop=0, rock=6.0)
-    pp = put(fr, "peng_wave", [px, py - 60], 0, 0, 200, 0.25, WT("Way") - 0.1, rock=6.0)
+    # hook: the bear on the sea ice up north, the penguin on Antarctica's coast down south
+    bx, by = scr(cam, *BEAR0); px, py = scr(cam, *PENG0)
+    put(fr, "bear_ice", [bx, by], 0, 0, 230, WT("polar") - 0.15, WT("Arctic.") - 0.2, rock=4.0)
+    pp = put(fr, "peng_wave", [px, py], 0, 0, 200, WT("penguins") - 0.15, WT("Way") - 0.1, rock=6.0)
     if pp and WT("meet") <= t < WT("Look") - 0.05: bubble(fr, pp[0] + 30, pp[1], "?", t - WT("meet"), size=80)
-    # the Arctic card
+    # the Arctic card: an ocean in the middle, land around it, then the floating sea ice
     cx, cy = W / 2, 720
-    c = card(fr, t, True, cx, cy, WT("Arctic.") - 0.1, WT("Now") - 0.15,
+    c = card(fr, t, True, cx, cy, WT("Arctic.") - 0.1, WT("slide") + 0.05, ice=ease((t - WT("sea") + 0.1) / 0.4),
              glow_sea=glow(t, WT("ocean"), WT("land")), glow_land=glow(t, WT("land"), WT("Polar", 3) - 0.1))
     if c:
-        put(fr, "bear_ice", [cx + 10, cy + 150], 0, 0, 260, WT("Polar", 3) - 0.15, WT("Now") - 0.2, shadow=False)
-        icon(fr, "seal", cx + 210, cy + 120, 120, WT("seals.") - 0.1, WT("Now") - 0.2)
-    # slide south
-    if WT("slide") <= t < WT("Antarctica.") + 0.1:
-        u = ease((t - WT("slide")) / (WT("Antarctica.") - WT("slide")))
-        icon(fr, "peng_slide", 300 + 480 * u, 360 + 700 * u, 170, WT("slide"), WT("Antarctica.") - 0.1, bob=0)
-    # the Antarctica card, and a small Arctic card to compare on "It's the other way around!"
-    c = card(fr, t, False, cx, cy, WT("Antarctica.") - 0.1, WT("But") - 0.25,
+        tag(fr, cx, cy + c[2] + 55, "ARCTIC", "sky", t - WT("Arctic."), size=56)
+        put(fr, "bear_ice", [cx + 10, cy + 150], 0, 0, 260, WT("Polar", 3) - 0.1, WT("slide"), shadow=False)
+        icon(fr, "seal", cx + 215, cy + 125, 125, WT("catch") - 0.2, WT("slide"))
+    # slide all the way south: a big arrow down the map
+    if WT("slide") <= t < WT("Antarctica."):
+        arrow(fr, (W / 2, 420), (W / 2, 1180), CANDY["white"], prog=ease((t - WT("slide") - 0.1) / 1.2) * (1 - ease((t - WT("Antarctica.") + 0.25) / 0.2)), w=30, head=70)
+    # Antarctica: land in the middle, ocean around it; on "It's the other way around!" both cards side by side
+    v = ease((t - WT("It's") + 0.1) / 0.5); ax, ay, asc = cx + (790 - cx) * v, cy + (690 - cy) * v, 1 - 0.4 * v
+    c = card(fr, t, False, ax, ay, WT("Antarctica.") - 0.1, WT("But") - 0.25, scale=asc,
              glow_land=glow(t, WT("Land", 2), WT("ocean", 2) - 0.05), glow_sea=glow(t, WT("ocean", 2), WT("That's") + 0.2))
     if c:
-        card(fr, t, True, 150, 1215, WT("It's") - 0.1, WT("Land", 2) - 0.15, scale=0.3)
-        put(fr, "peng_wave", [cx - 20, cy + 70], 0, 0, 220, WT("penguin") - 0.15, WT("But") - 0.3, shadow=False, hop=8)
+        tag(fr, ax - 10 * v, ay + c[2] + 55, "ANTARCTICA", "mint", t - WT("Antarctica."), size=56 - 14 * v)
+        n_ = card(fr, t, True, 270, 690, WT("It's") - 0.1, WT("But") - 0.25, scale=0.6, ice=1.0)
+        if n_: tag(fr, 270, 690 + n_[2] + 55, "ARCTIC", "sky", t - WT("It's") - 0.1, size=42)
+        put(fr, "peng_wave", [ax + 20, ay + c[2] * 0.62], 0, 0, 150, WT("That's") - 0.1, WT("But") - 0.3, shadow=False, hop=6)
     # penguins on four southern coasts (small banded penguins; the Galápagos one comes later)
-    for w, lo, la, nm, fl in ((("South", 2), -68.0, -50.0, "beach_wave", False), ("southern", 19.0, -33.8, "beach_cool", False),
-                              ("Australia", 137.0, -35.5, "beach_wave", True), ("Zealand.", 174.0, -41.0, "beach_wave", False)):
-        x, y = scr(cam, lo, la); put(fr, nm, [x, y], 0, 0, 130, WT(w) - 0.1, WT("Some") - 0.3, flip=fl)
-    # no snow on a warm beach
-    put(fr, "beach_cool", [430, 1080], 0, 0, 330, WT("Some") - 0.1, CUT - 0.2)
-    KID.sun(fr, 820, 380, 90, t, t - WT("Some") + 0.1) if WT("Some") - 0.1 <= t < CUT else None
+    for w, lo, la, nm, fl in ((("South", 2), -68.0, -50.0, "beach_wave", False), ("Australia", 137.0, -35.5, "beach_wave", True),
+                              ("Zealand.", 174.0, -41.0, "beach_wave", False)):
+        x, y = scr(cam, lo, la); put(fr, nm, [x, y], 0, 0, 130, WT(w) - 0.1, T_SAF)
+    # southern Africa's penguin stays on its beach while the camera zooms in (it grows with the map)
+    x, y = scr(cam, 19.0, -34.2); s0 = C.Cam(*SHEM[:2], SHEM[2]).s
+    put(fr, "beach_cool", [x, y], 0, 0, min(330.0, 130.0 * (cam.s / s0) ** 0.62), WT("southern") - 0.1, CUT - 0.2)
+    KID.sun(fr, 820, 380, 90, t, t - WT("never")) if WT("never") <= t < CUT else None
     if WT("never") - 0.1 <= t < WT("snow!") + 0.8: melt_flake(fr, t, 760, 760)
     # the name Arctic
     put(fr, "bear_puzzled", [210, 1360], 0, 0, 290, CUT + 0.15, WT("Greek") - 0.1, leave="swap")
@@ -371,16 +381,16 @@ def characters(fr, t):
     put(fr, "gal_rock", [x, y], 0, 0, 200, WT("north", 2) - 0.1, WT("So") - 0.25, hop=6)
     # how did these two meet? We folded the map!
     if t >= WT("So") + 0.6 and t < FOLD0:
-        bx, by = scr(cam, -45.0, 76.0); px, py = scr(cam, -62.0, -66.0)
+        bx, by = scr(cam, *BEAR0); px, py = scr(cam, *PENG0)
         put(fr, "bear_hi5", [bx, by], 0, 0, 230, WT("So") + 0.6, FOLD0, leave="swap")
-        pp = put(fr, "peng_wave", [px, py - 60], 0, 0, 200, WT("So") + 0.75, FOLD0, leave="swap")
+        pp = put(fr, "peng_wave", [px, py], 0, 0, 200, WT("So") + 0.75, FOLD0, leave="swap")
         if pp and t >= WT("meet", 2): bubble(fr, pp[0] + 30, pp[1], "?", t - WT("meet", 2), size=80)
 
 def finale(fr, t):
     """after the fold: the bear (north) and the penguin (south) meet at the crease and high-five"""
     cam = C.NOW["cam"]; u = fold_k(t); ya, yb = fold_rows(cam)
-    bx, by = scr(cam, -45.0, 76.0); px, py = scr(cam, -62.0, -66.0)
-    by2, py2 = fold_y(by, u, ya, yb), fold_y(py - 60, u, ya, yb)
+    bx, by = scr(cam, *BEAR0); px, py = scr(cam, *PENG0)
+    by2, py2 = fold_y(by, u, ya, yb), fold_y(py, u, ya, yb)
     mx = W / 2; hit = FOLD1 + 0.05
     v = ease((t - FOLD0 - 0.2) / (hit - FOLD0 - 0.2))
     yc = (ya + yb) / 2 + 60
@@ -404,14 +414,14 @@ def frame(t):
 
 def audio():
     s = KID.Sfx(TOTAL)
-    s.add("pop2", 0.0, 0.8); s.add("pop2", 0.25, 0.8); s.add("boing", WT("meet"), 0.4)
+    s.add("pop2", WT("polar") - 0.15, 0.8); s.add("pop2", WT("penguins") - 0.15, 0.8); s.add("boing", WT("meet"), 0.4)
     s.add("whoosh", WT("Way") - 0.1, 0.5, d=1.2); s.add("pop2", WT("Arctic.") - 0.1, 0.9); s.add("twinkle", WT("ocean"), 0.7)
     s.add("pop2", WT("Polar", 3) - 0.15, 0.8); s.add("pop2", WT("seals.") - 0.1, 0.8)
-    s.add("slide", WT("slide"), 0.9, d=WT("Antarctica.") - WT("slide")); s.add("pop2", WT("Antarctica.") - 0.1, 0.9)
+    s.add("whoosh", WT("slide"), 0.35, d=WT("Antarctica.") - WT("slide")); s.add("pop2", WT("Antarctica.") - 0.1, 0.9)
     s.add("boing", WT("around!", 2), 0.5); s.add("pop2", WT("It's") - 0.1, 0.6); s.add("twinkle", WT("Land", 2), 0.7); s.add("pop2", WT("penguin") - 0.15, 0.8)
     s.add("whoosh", WT("But") - 0.2, 0.5, d=1.2)
     for w in (("South", 2), "southern", "Australia", "Zealand."): s.add("pop2", WT(w) - 0.1, 0.8)
-    s.add("whoosh", WT("Some") - 0.25, 0.4, d=0.9); s.add("pop2", WT("Some") - 0.1, 0.8); s.add("boing", WT("snow!") + 0.2, 0.5)
+    s.add("whoosh", T_SAF, 0.4, d=1.0); s.add("pop2", WT("never"), 0.7); s.add("boing", WT("snow!") + 0.2, 0.5)
     s.add("bubbles", WIPE0, 1.0, d=WIPE_D); s.add("pop2", CUT + 0.15, 0.8)
     s.add("twinkle", WT("Greek"), 0.8); s.add("pop2", WT("Which"), 0.7); s.add("twinkle", WT("The", 9) - 0.1, 1.0); s.add("twinkle", WT("stars"), 0.8)
     s.add("pop2", WT("Antarctic") - 0.1, 0.8); s.add("slideup", WT("opposite"), 0.5, d=0.5)

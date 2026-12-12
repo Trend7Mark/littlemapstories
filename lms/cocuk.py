@@ -271,9 +271,9 @@ def bubble(fr, x, y, text, ds, size=48):
     d.rectangle((x - 18, y + bh - 8, x + 12, y + bh + 2), fill=CANDY["white"] + (255,))
     C.reg("bubble", (x - bw, y - bh, x + bw, y + bh + 40 * k), text)
     d.text((x, y + 2), text, font=f, fill=PLUM, anchor="mm")
-def tag(fr, x, y, text, col, ds, size=50):
-    """place name on a candy pill (drawn at full size, then scaled while it pops in)"""
-    k = eback(ds / 0.3)
+def tag(fr, x, y, text, col, ds, size=50, out=1e9):
+    """place name on a candy pill (drawn at full size, then scaled while it pops in; shrinks away after `out` seconds)"""
+    k = eback(ds / 0.3) * (1 - ease((ds - out) / 0.25))
     if k < 0.05: return None
     f = C.nunito(size); dd = ImageDraw.Draw(Image.new("RGBA", (1, 1))); tw = dd.textlength(text, font=f); c = CANDY[col]; hh = size * 0.78
     im = Image.new("RGBA", (int(tw + 52 + 12), int(hh * 2 + 18)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
