@@ -34,7 +34,7 @@ Rakamlar senaryo yazılırken kaynaklardan doğrulanır; kaynaklar farklıysa ke
 ## Çizgiler, şekiller, tuhaflıklar
 | # | Başlık | Kanca | Harita |
 |---|---|---|---|
-| N14 ⭐ | Why Greenland Looks as Big as Africa | Haritada Grönland Afrika kadar görünüyor, gerçekte Afrika katbekat büyük: Mercator. | İki şekil yan yana → gerçek boyuta küçülme |
+| N14 ⭐ ✅ | Why Greenland Looks as Big as Africa | Haritada Grönland Afrika kadar görünüyor, gerçekte Afrika katbekat büyük: Mercator. | İki şekil yan yana → gerçek boyuta küçülme |
 | N15 ⭐ | The Invisible Line Animals Won't Cross | Endonezya'da Bali ile Lombok arasındaki dar boğazın iki yanında hayvanlar bambaşka: Wallace Çizgisi. | Asya hayvanları ↔ Avustralya hayvanları |
 | N16 ⭐ | Why American Roads Suddenly Jog | ABD kırsalındaki dümdüz yollar belirli aralıklarla aniden yana kayıyor: Dünya'nın eğriliği ve arazi ızgarası. | Izgara yollar → kayan köşeler |
 | N17 | One Time Zone for All of China | Çin bu kadar geniş olduğu halde tek saat dilimi kullanıyor; batıda güneş çok geç doğuyor. | Rusya'nın dilimleri ↔ Çin'in tek dilimi |

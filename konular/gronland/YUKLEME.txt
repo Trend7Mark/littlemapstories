@@ -3,18 +3,18 @@ GRONLAND SHORT (N14) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 
 Dosyalar (cocuk stili, Python motoru)
 - Video: out/gronland.mp4 (dikey 1080x1920; kapak videoya gomulmedi)
-- Kapak: out/kapak_studio/<secilen>_1080x1920.png (YouTube ve Reels), <secilen>_grid_3x4.png (Instagram izgarasi)
+- Kapak (secilen: A): out/kapak_studio/A_same_size_1080x1920.png (YouTube ve Reels), A_same_size_grid_3x4.png (Instagram izgarasi)
   Secenekler: out/kapak_studio/kapak_secenekleri.jpg (kapak_studio.py): A SAME SIZE?, B 14x BIGGER, C WHO SHRANK GREENLAND?, D YOUR MAP LIES!, E yazisiz
 - Altyazilar: out/altyazi/gronland_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
 
 YUKLEME SIRASI
 1. YouTube Studio > Olustur > Video yukle > gronland.mp4.
 2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
-3. Kucuk resim: secilen kapagin _1080x1920.png dosyasi.
+3. Kucuk resim: A_same_size_1080x1920.png.
 4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
 5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
 6. SABIT YORUM'u yaz ve sabitle.
-7. Instagram: Reels olarak ayni videoyu yukle; "Kapak duzenle" > "Film rulosundan ekle" > secilen kapak,
+7. Instagram: Reels olarak ayni videoyu yukle; "Kapak duzenle" > "Film rulosundan ekle" > A_same_size_1080x1920.png,
    profil izgarasi icin grid_3x4'e gore ortala. Metin: INSTAGRAM REELS bolumu. Otomatik altyazi acik.
 
 YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
