@@ -60,8 +60,11 @@ def atmos(fr, t):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 
 HL = [CANDY["yellow"], CANDY["mint"], CANDY["pink"], CANDY["sky"]]
+CAP_HIDE = []                           # (t0, t1) windows without captions (e.g. under a bubble wipe)
+CAP_FX = {}                             # word -> "shrink": the spoken word gets smaller instead of bigger
 def caption(fr, t):
     """big rounded captions, 3-word chunks; the spoken word pops a little bigger in a candy colour"""
+    if any(a <= t < b for a, b in CAP_HIDE): return
     chunks, cur = [], []
     for w in C.WORDS:
         cur.append(w)
@@ -73,13 +76,15 @@ def caption(fr, t):
         end = min(end, c[-1][1] + 0.7)
         if c[0][0] - 0.05 <= t < end:
             d = ImageDraw.Draw(fr); fs = 80; f = C.nunito(fs); txt = [w[2] for w in c]
-            while d.textlength(" ".join(txt), font=f) + fs * 0.2 * (len(txt) - 1) > 740 and fs > 50: fs -= 4; f = C.nunito(fs)
-            gap = fs * 0.2; tot = d.textlength(" ".join(txt), font=f) + gap * (len(txt) - 1); x = W / 2 - tot / 2
+            while d.textlength(" ".join(txt), font=f) + fs * 0.4 * (len(txt) - 1) > 740 and fs > 50: fs -= 4; f = C.nunito(fs)
+            gap = fs * 0.4; tot = d.textlength(" ".join(txt), font=f) + gap * (len(txt) - 1); x = W / 2 - tot / 2
             C.reg("caption", (x, C.CAP_Y - fs * 0.6, x + tot, C.CAP_Y + fs * 0.6), " ".join(txt))
             for j, (a, b, w) in enumerate(c):
                 ww = d.textlength(w, font=f)
                 if a - 0.03 <= t < b + 0.05:
-                    p = eback((t - a + 0.03) / 0.18); fb = C.nunito(max(10, int(fs * (1 + 0.14 * p))))
+                    p = eback((t - a + 0.03) / 0.18)
+                    if CAP_FX.get(w) == "shrink": p = -1.6 * ease((t - a) / (b - a)) + 0.4 * p
+                    fb = C.nunito(max(10, int(fs * (1 + 0.14 * p))))
                     col = HL[(k + j) % len(HL)]
                     d.text((x + ww / 2, C.CAP_Y - 4 * p), w, font=fb, fill=col + (255,), anchor="mm", stroke_width=12, stroke_fill=PLUM + (255,))
                 else:
@@ -97,7 +102,7 @@ def put(fr, name, anc, dx, dy, h, t0, t1=1e9, flip=False, shadow=True, hop=0.0, 
     rock: a slow side-to-side rock (degrees), e.g. a wave."""
     t, cam = C.NOW["t"], C.NOW["cam"]
     tail = 0.24 if leave == "pop" else 0.0
-    if not (t0 - 0.02 <= t < t1 + tail): return None
+    if not ((t0 if enter == "swap" else t0 - 0.02) <= t < t1 + tail): return None
     x, y = C.scr(cam, *anc) if isinstance(anc, tuple) else tuple(anc); x += dx; y += dy
     u = max(0.0, t - t0); k = 1.0
     if t >= t1:                                                                   # pop away
@@ -186,10 +191,11 @@ def wipe(fr, u):
                       rng.uniform(220, 300), int(rng.integers(0, 2)), rng.uniform(0, 0.08), cols[int(rng.integers(0, 5))]))
     B.sort(key=lambda b: b[3])
     for cx, cy, R, wave, jit, col in B:
-        v = (u - wave * 0.13 - jit) / 0.30 if u < 0.5 else (1 - u - (1 - wave) * 0.13 - jit) / 0.30
+        low = 1 - cl(cy / H)                                                       # 0 at the bottom, 1 at the top
+        v = (u - wave * 0.10 - low * 0.16 - jit * 0.5) / 0.22 if u < 0.5 else (1 - u - (1 - wave) * 0.10 - (1 - low) * 0.16 - jit * 0.5) / 0.22
         rr = R * eback(cl(v))
         if rr < 3: continue
-        yy = cy + (1 - cl(v)) * 260 * (1 if u < 0.5 else -1) - 120 * (u - 0.5)          # drifting upward the whole time
+        yy = cy + (1 - cl(v)) * (420 if u < 0.5 else -420) - 160 * (u - 0.5)       # floats up from below, drifts on up
         d.ellipse((cx - rr, yy - rr, cx + rr, yy + rr), fill=col + (232,), outline=PLUM + (255,), width=6)
         d.ellipse((cx - rr * 0.58, yy - rr * 0.64, cx - rr * 0.18, yy - rr * 0.34), fill=(255, 255, 255, 220))
         d.ellipse((cx - rr * 0.12, yy - rr * 0.70, cx + rr * 0.02, yy - rr * 0.56), fill=(255, 255, 255, 200))
@@ -219,7 +225,10 @@ def sun(fr, x, y, r, t, ds=1.0):
                fill=CANDY["orange"] + (255,), width=max(2, int(r * 0.2)))
     d.ellipse((x - r, y - r, x + r, y + r), fill=CANDY["yellow"] + (255,), outline=PLUM + (255,), width=max(2, int(r * 0.12)))
     e = r * 0.3
-    for sx in (-1, 1): d.ellipse((x + sx * e - r * 0.09, y - r * 0.28, x + sx * e + r * 0.09, y - r * 0.02), fill=PLUM + (255,))
+    blink = (t % 2.6) < 0.14
+    for sx in (-1, 1):
+        if blink: d.line([(x + sx * e - r * 0.1, y - r * 0.15), (x + sx * e + r * 0.1, y - r * 0.15)], fill=PLUM + (255,), width=max(2, int(r * 0.08)))
+        else: d.ellipse((x + sx * e - r * 0.09, y - r * 0.28, x + sx * e + r * 0.09, y - r * 0.02), fill=PLUM + (255,))
     d.arc((x - r * 0.42, y - r * 0.3, x + r * 0.42, y + r * 0.5), 20, 160, fill=PLUM + (255,), width=max(2, int(r * 0.1)))
     for sx in (-1, 1): d.ellipse((x + sx * r * 0.6 - r * 0.14, y + r * 0.08, x + sx * r * 0.6 + r * 0.14, y + r * 0.26), fill=(255, 150, 140, 255))
 
