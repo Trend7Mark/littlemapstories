@@ -19,7 +19,7 @@ import lms.core as C, lms.cocuk as KID
 from lms.core import W, H, ease, eout, eback, scr, cl
 from lms.cocuk import put, icon, sparkles, wipe, sticker, bigtext, bubble, tag, shape, arrow, waves, CANDY
 
-C.setup_map(-180.0, 180.0, 85.0, -80.0, K=20.0); KID.enable()
+C.setup_map(-180.0, 180.0, 85.0, -80.0, K=20.0, fill_holes=("South Africa",)); KID.enable()
 S = C.Story(HERE); TOTAL = S.total
 def WE(w, n=1): return S.WT(w, n, end=True)
 _WT = S.WT
@@ -38,7 +38,7 @@ K = C.K
 WORLD = (-25.0, 2.0, 245.0)                   # pole to pole
 NORTH = (-30.0, 70.0, 110.0)
 SOUTHP = (10.0, -60.0, 120.0)
-SHEM = (45.0, -28.0, 300.0)                   # South America to New Zealand
+SHEM = (55.0, -28.0, 315.0)                   # South America to New Zealand
 SAF = (21.0, -31.0, 34.0)                     # southern Africa's beaches
 GAL = (-90.9, -0.5, 5.5)                      # the Galápagos
 ISA = (-91.15, -0.45, 2.4)                    # Isabela Island
@@ -152,7 +152,7 @@ def sky_card(fr, t, x, y, t0, t1):
     ras = np.array([v[0] for v in UMA.values()]); des = np.array([v[1] for v in UMA.values()])
     cx_, cy_ = ras.mean(), des.mean(); sc = r * 0.19
     P = {n: (x - (ra - cx_) * 15 * math.cos(math.radians(52)) * sc / 8.0, y - (de - cy_) * sc / 8.0 + 20 * k) for n, (ra, de) in UMA.items()}
-    if t >= t0 + 0.3:                                     # a faint bear shape behind the stars
+    if False:
         bs = C.spr("bear_wave").transpose(Image.FLIP_LEFT_RIGHT); bh = r * 1.05; bw = bh * bs.width / bs.height
         a = bs.getchannel("A").resize((int(bw), int(bh))).point(lambda v: int(v * 0.22 * ease((t - t0 - 0.3) / 0.6)))
         C.paste(fr, Image.merge("RGBA", (*[Image.new("L", a.size, c_) for c_ in (150, 160, 255)], a)), x - bw / 2 + r * 0.05, y - bh / 2)
@@ -167,7 +167,7 @@ def sky_card(fr, t, x, y, t0, t1):
     C.reg("card", (x - r, y - r, x + r, y + r), "sky")
 
 # ------------------------------------------------------------------ map extras
-GAL_COOL = [(-80.0, -14.0), (11.5, -24.0), (-92.5, -0.6)]   # cold, food-rich water: off Peru, off south-west Africa, west of the Galápagos
+GAL_COOL = [(9.0, -22.0), (-20.0, 26.5)]   # cold, food-rich water off south-west Africa (Benguela) and north-west Africa (Canary)
 def _isabela():
     ec = C.V.countries(["Ecuador"])["Ecuador"]
     return max((g for g in ec.geoms if g.bounds[0] < -91.5), key=lambda g: g.area)
@@ -185,8 +185,8 @@ def warm_belt(fr, cam, t, a):
     top = [(x, y1 + 10 * math.sin(x / 70 + t * 2)) for x in range(-20, W + 40, 20)]
     bot = [(x, y2 + 10 * math.sin(x / 70 - t * 2)) for x in range(W + 40, -40, -20)]
     d.polygon(top + bot, fill=CANDY["orange"] + (255,))
-    m = ImageChops.multiply(lay.getchannel("A"), sea_mask(fr)).point(lambda v: int(v * 0.8 * a))
-    fr.paste(Image.new("RGBA", (W, H), (255, 168, 96, 255)), (0, 0), m)
+    m = ImageChops.multiply(lay.getchannel("A"), sea_mask(fr)).point(lambda v: int(v * 0.88 * a))
+    fr.paste(Image.new("RGBA", (W, H), (255, 186, 112, 255)), (0, 0), m)
     for yy in (y1, y2):
         dd = ImageDraw.Draw(fr)
         for x in range(0, W, 46): dd.line([(x, yy + 10 * math.sin(x / 70 + t * 2)), (x + 24, yy + 10 * math.sin((x + 24) / 70 + t * 2))], fill=CANDY["orange"] + (int(255 * a),), width=7)
@@ -230,14 +230,33 @@ def fold(fr, u, ya, yb):
     top = fr.crop((0, 0, W, ya)); bot = fr.crop((0, yb, W, H)); mid = fr.crop((0, ya, W, yb))
     dh = (yb - ya) * u; mh = max(2, int((yb - ya) * (1 - u)))
     out.paste(top, (0, int(dh / 2)))
-    m = mid.resize((W, mh), Image.BICUBIC); d = ImageDraw.Draw(m); ph = mh / n
-    for i in range(n):                                    # zig-zag panels: one lit, one shaded
-        a = int(45 * u) if i % 2 else int(20 * u)
-        d.rectangle((0, i * ph, W, (i + 1) * ph), fill=(40, 30, 70, a) if i % 2 else (255, 255, 255, a))
-        d.line([(0, (i + 1) * ph), (W, (i + 1) * ph)], fill=KID.PLUM + (int(110 * u),), width=3)
+    m = mid.resize((W, mh), Image.BICUBIC); n = 4; ph = mh / n
+    sh = np.zeros((mh, 1), np.float32)
+    for i in range(n):                                    # each panel lit at one edge and shaded at the other, like folded paper
+        y0, y1 = int(i * ph), int((i + 1) * ph); g = np.linspace(0, 1, max(1, y1 - y0))[:, None]
+        sh[y0:y1] = (0.10 + 0.22 * g) if i % 2 else (0.18 - 0.16 * g)
+    lay = np.zeros((mh, W, 4), np.uint8); lay[..., :3] = (60, 40, 90); lay[..., 3] = np.clip(sh * u * 255, 0, 255).astype(np.uint8)
+    m.alpha_composite(Image.fromarray(lay, "RGBA"))
     out.paste(m, (0, ya + int(dh / 2)))
     out.paste(bot, (0, yb - int(dh / 2)))
     return out
+
+SWIM = [(9.0, -22.0), (0.0, -12.0), (-12.0, -2.0), (-22.0, 10.0), (-20.0, 26.5)]   # open ocean, west of Africa
+def swim(cam, u):
+    P = np.array(SWIM); s_ = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; v = u * s_[-1]
+    lo = np.interp(v, s_, P[:, 0]); la = np.interp(v, s_, P[:, 1]); return scr(cam, lo, la)
+
+def melt_flake(fr, t, x, y):
+    """a snowflake pops in, then melts into a drop under the sun and is gone"""
+    t0, t1 = WT("never") - 0.1, WT("snow!")
+    k = eback((t - t0) / 0.35); m = ease((t - t1 + 0.1) / 0.6)
+    if k * (1 - m) > 0.04:
+        im = C.spr("snowflake"); h = 170 * k * (1 - 0.75 * m); im = im.resize((max(2, int(h)), max(2, int(h * im.height / im.width * (1 - 0.4 * m)))), Image.BICUBIC)
+        if m > 0: im.putalpha(im.getchannel("A").point(lambda v: int(v * (1 - m))))
+        C.paste(fr, im, x - im.width / 2, y - im.height / 2 + 60 * m)
+    if 0 < m and t < t1 + 0.8:
+        d = ImageDraw.Draw(fr); r = 20 * ease(m / 0.5); yy = y + 40 + 120 * m; al = int(255 * (1 - ease((t - t1 - 0.5) / 0.3)))
+        d.polygon([(x, yy - r * 1.9), (x - r, yy), (x + r, yy)], fill=(140, 210, 255, al)); d.ellipse((x - r, yy - r, x + r, yy + r), fill=(140, 210, 255, al), outline=KID.PLUM + (al,), width=4)
 
 # ------------------------------------------------------------------ the scene
 def glow(t, a, b, fade=0.25): return ease((t - a) / fade) * (1 - ease((t - b) / fade))
@@ -255,7 +274,7 @@ def scene(t):
         shape(fr, cam, ISAB, CANDY["mint"], a=glow(t, WT("Isabela") - 0.1, WT("So") + 0.1, 0.3), wob=0.04 if WT("Isabela") <= t < WT("Isabela") + 0.8 else 0.0, wt=t)
     if WT("Cold") - 0.1 <= t < WT("Some", 2) - 0.1:      # cold currents bring dinner: from the south (Humboldt) and from the west (undercurrent)
         a1 = ease((t - WT("Cold")) / 0.8); al = int(255 * (1 - ease((t - WT("Some", 2) + 0.5) / 0.3)))
-        for A, B in (((-87.0, -5.0), (-90.0, -1.3)), ((-96.0, -0.2), (-92.4, -0.3))):
+        for A, B in (((-89.5, -1.95), (-90.45, -1.05)), ((-94.2, -0.3), (-92.0, -0.35))):
             arrow(fr, scr(cam, *A), scr(cam, *B), (150, 225, 255), prog=a1, w=22, head=54)
     return fr
 
@@ -263,8 +282,8 @@ def labels(fr, t):
     cam = C.NOW["cam"]
     if WT("Arctic.") <= t < WT("Now") - 0.1: tag(fr, W / 2, 1200, "ARCTIC", "sky", t - WT("Arctic."), size=56)
     if WT("Antarctica.") <= t < WT("But") - 0.2: tag(fr, W / 2, 1200, "ANTARCTICA", "mint", t - WT("Antarctica."), size=56)
-    for w, lo, la, txt in ((("South", 2), -66.0, -63.0, "SOUTH AMERICA"), ("southern", 20.0, 4.0, "SOUTHERN AFRICA"),
-                           ("Australia", 136.0, 4.0, "AUSTRALIA"), ("Zealand.", 172.0, -60.0, "NEW ZEALAND")):
+    for w, lo, la, txt in ((("South", 2), -66.0, -63.0, "SOUTH AMERICA"), ("southern", 22.0, 14.0, "SOUTHERN AFRICA"),
+                           ("Australia", 128.0, 14.0, "AUSTRALIA"), ("Zealand.", 150.0, -62.0, "NEW ZEALAND")):
         if WT(w) - 0.05 <= t < WT("Some") - 0.3: x, y = scr(cam, lo, la); tag(fr, x, y, txt, "yellow", t - WT(w) + 0.05, size=34)
     if WT("Greek") - 0.1 <= t < WT("Which") - 0.1:
         ds = t - WT("Greek") + 0.1; bigtext(fr, "ARKTOS", ds, 99, y=420, size=170, col="sky")
@@ -291,8 +310,8 @@ def characters(fr, t):
     # hook: the bear up north, the penguin down south
     bx, by = scr(cam, -45.0, 76.0); px, py = scr(cam, -62.0, -66.0)
     put(fr, "bear_hi5", [bx, by], 0, 0, 230, 0.0, WT("Arctic.") - 0.2, hop=0, rock=6.0)
-    put(fr, "peng_wave", [px, py], 0, 0, 200, 0.25, WT("Way") - 0.1, rock=6.0)
-    if WT("meet") <= t < WT("Look") - 0.05: bubble(fr, W / 2, 760, "?", t - WT("meet"), size=90)
+    pp = put(fr, "peng_wave", [px, py - 60], 0, 0, 200, 0.25, WT("Way") - 0.1, rock=6.0)
+    if pp and WT("meet") <= t < WT("Look") - 0.05: bubble(fr, pp[0] + 30, pp[1], "?", t - WT("meet"), size=80)
     # the Arctic card
     cx, cy = W / 2, 720
     c = card(fr, t, True, cx, cy, WT("Arctic.") - 0.1, WT("Now") - 0.15,
@@ -312,12 +331,12 @@ def characters(fr, t):
         put(fr, "peng_wave", [cx - 20, cy + 70], 0, 0, 220, WT("penguin") - 0.15, WT("But") - 0.3, shadow=False, hop=8)
     # penguins on four southern coasts (small banded penguins; the Galápagos one comes later)
     for w, lo, la, nm, fl in ((("South", 2), -68.0, -50.0, "beach_wave", False), ("southern", 19.0, -33.8, "beach_cool", False),
-                              ("Australia", 144.5, -38.5, "beach_wave", True), ("Zealand.", 170.0, -45.5, "beach_wave", False)):
-        x, y = scr(cam, lo, la); put(fr, nm, [x, y], 0, 0, 150, WT(w) - 0.1, WT("Some") - 0.3, flip=fl)
+                              ("Australia", 137.0, -35.5, "beach_wave", True), ("Zealand.", 174.0, -41.0, "beach_wave", False)):
+        x, y = scr(cam, lo, la); put(fr, nm, [x, y], 0, 0, 130, WT(w) - 0.1, WT("Some") - 0.3, flip=fl)
     # no snow on a warm beach
     put(fr, "beach_cool", [430, 1080], 0, 0, 330, WT("Some") - 0.1, CUT - 0.2)
     KID.sun(fr, 820, 380, 90, t, t - WT("Some") + 0.1) if WT("Some") - 0.1 <= t < CUT else None
-    icon(fr, "snowflake", 760, 760, 170, WT("snow!") - 0.4, WT("snow!") + 0.25, wob=7.0)
+    if WT("never") - 0.1 <= t < WT("snow!") + 0.8: melt_flake(fr, t, 760, 760)
     # the name Arctic
     put(fr, "bear_puzzled", [210, 1360], 0, 0, 290, CUT + 0.15, WT("Greek") - 0.1, leave="swap")
     put(fr, "bear_thumbs", [210, 1360], 0, 0, 290, WT("Greek") - 0.1, WT("Which") - 0.1, enter="swap", leave="swap")
@@ -329,40 +348,39 @@ def characters(fr, t):
         icon(fr, "globe", W / 2, 740, 620, WT("Antarctic") - 0.1, WT("Now", 2) - 0.2, bob=6)
     # the warm belt: the sun, a melting ice cream, a sweaty bear, a long swim
     if WT("warm") - 0.1 <= t < WT("But", 2) + 0.2:
-        x, y = scr(cam, -38.0, 14.0); KID.sun(fr, x, y - 40, 66, t, t - WT("warm"))
-        icon(fr, "icecream", 870, 560, 210, WT("belt") - 0.1, WT("And", 3) - 0.2, wob=0.0, rock=6.0)
-        p = put(fr, "bear_puzzled", [200, 1360], 0, 0, 270, WT("no") - 0.1, WT("And", 3) - 0.1)
+        x, y = scr(cam, -125.0, 12.0); KID.sun(fr, x, y - 40, 66, t, t - WT("warm"))
+        x, y = scr(cam, 68.0, -4.0); icon(fr, "icecream", x, y - 40, 190, WT("belt") - 0.1, WT("And", 3) - 0.2, wob=0.0, rock=6.0)
+        p = put(fr, "bear_puzzled", list(scr(cam, -100.0, 50.0)), 0, 0, 250, WT("no") - 0.1, WT("And", 3) - 0.1)
         if p and WT("no") <= t < WT("And", 3) - 0.15: sweat(fr, t, p[0], p[1] + 50)
         if WT("ice", 2) - 0.1 <= t < WT("And", 3):              # a lonely slab of ice melts away
-            x, y = scr(cam, -30.0, 5.0); k = 1 - ease((t - WT("ice", 2) - 0.3) / 0.9)
+            x, y = scr(cam, -28.0, -8.0); k = 1 - ease((t - WT("ice", 2) - 0.3) / 0.9)
             if k > 0.05: im = C.spr("ice"); im = im.resize((int(200 * (0.6 + 0.4 * k)), max(2, int(200 * im.height / im.width * k))), Image.BICUBIC); C.paste(fr, im, x - im.width / 2, y - im.height)
         if WT("long") - 0.1 <= t < WT("But", 2) - 0.1:      # the long swim between cool patches
-            A = scr(cam, 11.5, -24.0); B = scr(cam, -80.0, -14.0); u = ease((t - WT("long")) / (WT("food.") - WT("long") + 0.3))
-            d = ImageDraw.Draw(fr)
-            for v in np.linspace(0, u, 20)[:-1]: x, y = A[0] + (B[0] - A[0]) * v, A[1] + (B[1] - A[1]) * v - 70 * math.sin(math.pi * v); d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(255, 252, 246, 230))
-            x, y = A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u - 70 * math.sin(math.pi * u)
-            icon(fr, "gal_swim", x, y - 10, 120, WT("long") - 0.1, WT("But", 2) - 0.2, flip=True, bob=4)
+            u = ease((t - WT("long")) / (WT("food.") - WT("long") + 0.3)); d = ImageDraw.Draw(fr)
+            for v in np.linspace(0, u, 24)[:-1]: x, y = swim(cam, v); d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(255, 252, 246, 230))
+            x, y = swim(cam, u); x2, _ = swim(cam, min(1, u + 0.02))
+            icon(fr, "gal_swim", x, y - 10, 120, WT("long") - 0.1, WT("But", 2) - 0.2, flip=x2 < x, bob=4)
         for i, (lo, la) in enumerate(GAL_COOL[:2]):
             x, y = scr(cam, lo, la); icon(fr, "fish", x, y, 100, WT("packed") - 0.1 + 0.15 * i, WT("But", 2) - 0.2)
     # the Galápagos penguin at the equator
     gx, gy = scr(cam, -91.0, -0.35)
     put(fr, "gal_rock", [gx, gy], 0, 0, 230, WT("waving") - 0.1, WT("Some", 2) - 0.25, rock=6.0)
     if WT("dinner") - 0.1 <= t < WT("Some", 2) - 0.3:
-        x, y = scr(cam, -89.0, -2.3); icon(fr, "fish", x, y, 140, WT("dinner") - 0.1, WT("Some", 2) - 0.3)
+        x, y = scr(cam, -92.6, -1.6); icon(fr, "fish", x, y, 130, WT("dinner") - 0.1, WT("Some", 2) - 0.3)
     x, y = scr(cam, -91.36, 0.08)                          # just north of the equator, on Isabela's northern tip
     put(fr, "gal_rock", [x, y], 0, 0, 200, WT("north", 2) - 0.1, WT("So") - 0.25, hop=6)
     # how did these two meet? We folded the map!
     if t >= WT("So") + 0.6 and t < FOLD0:
         bx, by = scr(cam, -45.0, 76.0); px, py = scr(cam, -62.0, -66.0)
         put(fr, "bear_hi5", [bx, by], 0, 0, 230, WT("So") + 0.6, FOLD0, leave="swap")
-        put(fr, "peng_wave", [px, py], 0, 0, 200, WT("So") + 0.75, FOLD0, leave="swap")
-        if t >= WT("meet", 2): bubble(fr, W / 2, 760, "?", t - WT("meet", 2), size=90)
+        pp = put(fr, "peng_wave", [px, py - 60], 0, 0, 200, WT("So") + 0.75, FOLD0, leave="swap")
+        if pp and t >= WT("meet", 2): bubble(fr, pp[0] + 30, pp[1], "?", t - WT("meet", 2), size=80)
 
 def finale(fr, t):
     """after the fold: the bear (north) and the penguin (south) meet at the crease and high-five"""
     cam = C.NOW["cam"]; u = fold_k(t); ya, yb = fold_rows(cam)
     bx, by = scr(cam, -45.0, 76.0); px, py = scr(cam, -62.0, -66.0)
-    by2, py2 = fold_y(by, u, ya, yb), fold_y(py, u, ya, yb)
+    by2, py2 = fold_y(by, u, ya, yb), fold_y(py - 60, u, ya, yb)
     mx = W / 2; hit = FOLD1 + 0.05
     v = ease((t - FOLD0 - 0.2) / (hit - FOLD0 - 0.2))
     yc = (ya + yb) / 2 + 60
