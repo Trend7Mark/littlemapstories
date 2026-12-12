@@ -300,7 +300,7 @@ def scene(t):
 def labels(fr, t):
     cam = C.NOW["cam"]
     for i, (w, txt) in enumerate(SOUTH4):
-        t0 = WT(w) - 0.05; t1 = WT(SOUTH4[i + 1][0]) - 0.08 if i < 3 else T_SAF
+        t0 = WT(w) - 0.05; t1 = WT(SOUTH4[i + 1][0]) - 0.32 if i < 3 else T_SAF
         if t0 <= t < t1 + 0.3: tag(fr, W / 2, 400, txt, "yellow", t - t0, size=66, out=t1 - t0)
     if WT("Greek") - 0.1 <= t < WT("Which") - 0.1:
         ds = t - WT("Greek") + 0.1; bigtext(fr, "ARKTOS", ds, 99, y=420, size=170, col="sky")
@@ -329,7 +329,7 @@ def characters(fr, t):
     put(fr, "bear_ice", [bx, by], 0, 0, 230, WT("polar") - 0.15, WT("Arctic.") - 0.2, rock=4.0)
     if WT("penguins") - 0.15 <= t < WT("Way") - 0.1: coast_pin(fr, px, py, t - WT("penguins") + 0.15)
     pp = put(fr, "peng_wave", [px, py - PUP], 0, 0, 200, WT("penguins") - 0.15, WT("Way") - 0.1, rock=6.0)
-    if pp and WT("meet") <= t < WT("Look") - 0.05: bubble(fr, pp[0] + 30, pp[1], "?", t - WT("meet"), size=80)
+    if pp and WT("meet") <= t < WT("Look") + 0.15: bubble(fr, pp[0] + 30, pp[1], "?", t - WT("meet"), size=80, out=WT("Look") - 0.05 - WT("meet"))
     # the Arctic card: an ocean in the middle, land around it, then the floating sea ice
     cx, cy = W / 2, 720
     c = card(fr, t, True, cx, cy, WT("Arctic.") - 0.1, WT("slide") + 0.05, ice=ease((t - WT("sea") + 0.1) / 0.4),

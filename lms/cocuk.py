@@ -260,9 +260,9 @@ def bigtext(fr, text, ds, dur, y=330, size=190, col="yellow", x=W / 2):
     d.text((x + 6, yy + 10), text, font=f, fill=PLUM, anchor="mm", stroke_width=14, stroke_fill=PLUM)
     d.text((x, yy), text, font=f, fill=CANDY[col], anchor="mm", stroke_width=14, stroke_fill=PLUM)
     C.reg("bigtext", d.textbbox((x, yy), text, font=f, anchor="mm", stroke_width=14), text)
-def bubble(fr, x, y, text, ds, size=48):
-    """speech bubble above (x, y) = a head top"""
-    k = eback(ds / 0.3)
+def bubble(fr, x, y, text, ds, size=48, out=1e9):
+    """speech bubble above (x, y) = a head top (shrinks away after `out` seconds)"""
+    k = eback(ds / 0.3) * (1 - ease((ds - out) / 0.2))
     if k < 0.05: return
     f = C.nunito(int(size * k)); d = ImageDraw.Draw(fr); tw = d.textlength(text, font=f); x = min(max(x, tw / 2 + 70), W - tw / 2 - 70)
     bw, bh = tw / 2 + 34, size * 0.95 * k; y = max(180, y - bh - 46 * k)
