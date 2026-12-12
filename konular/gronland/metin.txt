@@ -1,0 +1,71 @@
+N14 - Why Greenland Looks as Big as Africa (Mercator projection)
+================================================================
+
+KAYNAKLAR / SOURCES
+- United Nations, "UN tells the world: Stop making Africa look small" (Greenland and Africa can look roughly equal on Mercator despite a large difference in actual area)
+  https://www.un.org/en/unis-nairobi/un-tells-world-stop-making-africa-look-small
+- Harvard Gazette, "Correcting the world map" (Africa and Greenland area comparison, Gerardus Mercator's 1569 map for navigation, polar exaggeration)
+  https://news.harvard.edu/gazette/story/2026/10/correcting-the-world-map/
+- Esri, ArcGIS Pro, "Mercator" (creator and date, straight courses of constant bearing, local angles and shapes, equatorial scale, increasing distortion toward both poles, Web Mercator)
+  https://pro.arcgis.com/en/pro-app/3.5/help/mapping/properties/mercator.htm
+- U.S. Geological Survey, "How are different map projections used?" (flattening the globe, Mercator directions and polar distortion, equal-area maps and relative sizes)
+  https://www.usgs.gov/faqs/how-are-different-map-projections-used
+- Google for Developers, "Map and tile coordinates" (Mercator-based web map, square tiles at different zoom levels, loading the tiles in view)
+  https://developers.google.com/maps/documentation/javascript/coordinates
+- EqualMap, "A fair map for a fair world, on Equal Earth" (visual comparison of Greenland, Canada and Africa on Mercator and Equal Earth, inconsistent ratio labels)
+  https://equalmap.org/
+
+KULLANILAN GERCEKLER
+- Greenland can look about as big as Africa on a Mercator world map. Africa covers many times Greenland's actual area.
+- In 1569, Gerardus Mercator presented a world map designed for sea navigation.
+- Straight lines on the classic Mercator map represent courses of constant compass bearing. The projection preserves angles and shapes locally.
+- Area exaggeration increases with distance from the equator in both hemispheres. It enlarges Greenland, northern Canada, northern Russia and the visible parts of Antarctica. The poles themselves cannot be shown.
+- Google Maps uses a Mercator variant for flat web maps. A square tile grid lets the browser load the pieces needed for each view and zoom level.
+- Moving a globe-based copy of Greenland toward the equator and projecting it again reduces the exaggeration. An equal-area map shows the true area ratio.
+
+KULLANILMAYAN SAYILAR (kaynaklar ayrisiyor)
+- Exact area ratio and square-kilometer totals omitted. Harvard and the UN give roughly 14 to 1. EqualMap's heading reads 10 times while its body says one-fourteenth. The narration uses "many times."
+- No exact shrink factor or claim that the whole island reaches true scale at the equator. On standard Mercator, true scale applies along the equator itself. Use the equal-area view for the final comparison.
+- No count of countries that fit inside Africa. Summing areas alone does not establish how outlines fit together.
+- No claim that every phone map uses Mercator or that tiling requires it. The example is Google's flat web map.
+
+VOICE TEXT (EN)
+----------------------------------------------------------------
+How can Greenland look as big as Africa when Africa is many times its size?
+Look at the map.
+Up here is Greenland.
+Down here is Africa.
+On this Mercator map, they look like a pretty fair match.
+Now watch what happens when we drag a copy of Greenland down to the equator.
+It's shrinking!
+Who put Greenland in the dryer?
+So why draw a map like this?
+In fifteen sixty-nine, a mapmaker named Gerardus Mercator made a world map for sailors.
+Draw a straight line between two ports.
+You could follow that course by keeping the same compass bearing.
+Zoom in close and even the angles and shapes stay true.
+Here's the catch.
+The farther you go from the equator toward either pole, the more the map stretches everything.
+That's why northern Canada, northern Russia and Antarctica look so huge.
+And guess where this old sailing trick still turns up?
+Google Maps uses a version of Mercator on the web.
+The map comes in square tiles, so your browser can load just the pieces you need.
+An equal-area map shows the real size difference.
+Back north on Mercator, Greenland's back to extra large!
+----------------------------------------------------------------
+
+KARAKTER ONERISI
+Karakterler (3):
+- Big-head cartoon sailor in a knitted cap holding a brass compass steady (no flags, no text).
+- Big-head cartoon mapmaker with round spectacles unrolling a chart (no flags, no text).
+- Big-head cartoon explorer in a puffy coat staring at a tiny Greenland cutout (no flags, no text).
+
+Objeler (8):
+- Unlabeled Mercator wall map with a fine blue grid and cropped polar edges.
+- Turquoise Greenland silhouette that shrinks as it slides toward the equator.
+- Golden Africa silhouette with a glowing equator running across it.
+- Round washing machine with a tiny turquoise sweater tumbling inside.
+- Wooden sailing ship with plain cream sails and a straight dotted wake.
+- Brass compass with a red needle and unlettered tick marks.
+- Phone screen filling with square pieces of an unlabeled map.
+- Oval equal-area world map with Greenland and Africa highlighted in matching scene colors.
