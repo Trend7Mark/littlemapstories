@@ -28,7 +28,7 @@ def WT(w, n=1, end=False):
     return _WT(w, n, end)
 
 # ------------------------------------------------------------------ timing
-WIPE0, WIPE_D = WE("snow!") + 0.35, 0.7      # bubble wipe from the warm beaches to the night sky
+WIPE0, WIPE_D = WE("snow!") + 0.1, 0.7      # bubble wipe from the warm beaches to the night sky
 CUT = WIPE0 + WIPE_D / 2
 FOLD0, FOLD1 = WT("folded") - 0.05, WT("map", 2) + 0.15   # the accordion fold
 END = WT("Here's") - 0.15
@@ -51,11 +51,11 @@ C.KEYS[:] = [K(0.0, (WORLD[0], WORLD[1], WORLD[2] * 1.05), "lin"), K(2.2, WORLD,
     K(T_ANT1 - 0.1, SOUTHP, "lin"), *mv(T_ANT1 - 0.1, 1.1, SOUTHP, SHEM), K(T_SAF, SHEM, "lin"), *mv(T_SAF, 1.1, SHEM, SAF),
     K(CUT - 0.01, SAF, "lin"), K(CUT, NORTH, "lin"), K(WT("Now", 2) - 0.25, NORTH, "lin"),
     *mv(WT("Now", 2) - 0.25, 1.4, NORTH, WORLD), K(WT("And", 3) - 0.2, WORLD, "lin"), *mv(WT("And", 3) - 0.2, 1.0, WORLD, ATL),
-    K(WT("But", 2) - 0.45, ATL, "lin"), *mv(WT("But", 2) - 0.45, 1.1, ATL, GAL), K(WT("Some", 2) - 0.2, GAL, "lin"),
-    *mv(WT("Some", 2) - 0.2, 1.3, GAL, ISA), K(WT("So") - 0.25, ISA, "lin"),
-    *mv(WT("So") - 0.25, 1.1, ISA, WORLD, "fly"), K(TOTAL + 5, WORLD, "lin")]
+    K(WT("But", 2) - 0.45, ATL, "lin"), *mv(WT("But", 2) - 0.45, 1.4, ATL, GAL), K(WT("Some", 2) - 0.2, GAL, "lin"),
+    *mv(WT("Some", 2) - 0.2, 1.3, GAL, ISA), K(WT("So") - 0.15, ISA, "lin"),
+    *mv(WT("So") - 0.15, 1.4, ISA, WORLD, "fly"), K(TOTAL + 5, WORLD, "lin")]
 C.LIVE["punches"] = [WT("snow!"), WT("stars"), WT("equator!"), WT("map", 2) + 0.2]
-KID.CAP_HIDE[:] = [(WIPE0 - 0.02, WT("Here's") - 0.03)]
+KID.CAP_HIDE[:] = [(WIPE0 - 0.02, WIPE0 + WIPE_D - 0.03)]   # the wipe never covers a caption
 
 # ------------------------------------------------------------------ polar cards: the globe seen from above one pole
 _D = json.load(open(os.path.join(C.ROOT, "data", "countries10.geojson")))
@@ -288,9 +288,9 @@ def scene(t):
     fr = C.base(t); cam = C.NOW["cam"]
     waves(fr, cam, t, SEA)
     if WT("warm") - 0.2 <= t < WT("But", 2) + 0.4:
-        warm_belt(fr, cam, t, glow(t, WT("warm") - 0.2, WT("But", 2) + 0.1, 0.4))
+        warm_belt(fr, cam, t, glow(t, WT("warm") - 0.2, WT("But", 2) - 0.5, 0.3))
     if WT("between") - 0.1 <= t < WT("Some", 2) - 0.2:
-        a = glow(t, WT("between") - 0.1, WT("Some", 2) - 0.5, 0.3)
+        a = glow(t, WT("between") - 0.1, WT("But", 2) - 0.5, 0.3)
         for i, (lo, la) in enumerate(GAL_COOL): cool_patch(fr, cam, t, lo, la, 60, a, i)
     if WT("But", 2) - 0.1 <= t < WT("So") + 0.3: eq_line(fr, cam, t, WT("But", 2) + 0.5)
     if WT("Some", 2) - 0.2 <= t < WT("So") + 0.2:
@@ -306,13 +306,13 @@ def labels(fr, t):
     for i, (w, txt) in enumerate(SOUTH4):
         t0 = WT(w) - 0.05; t1 = WT(SOUTH4[i + 1][0]) - 0.32 if i < 3 else T_SAF
         if t0 <= t < t1 + 0.3: tag(fr, W / 2, 400, txt, "yellow", t - t0, size=66, out=t1 - t0)
-    if WT("Greek") - 0.1 <= t < WT("Which") - 0.1:
+    if WT("Greek") - 0.1 <= t < WT("bear?", 2) + 0.3:
         ds = t - WT("Greek") + 0.1; bigtext(fr, "ARKTOS", ds, 99, y=420, size=170, col="sky")
-        if t >= WT("bear.") - 0.1: tag(fr, W / 2, 590, "= BEAR", "white", t - WT("bear.") + 0.1, size=60)
+        if t >= WT("Greek") + 0.5: tag(fr, W / 2, 590, "= BEAR", "white", t - WT("Greek") - 0.5, size=60)
     if WT("Antarctic") - 0.1 <= t < WT("Now", 2) - 0.2:
         ds = t - WT("Antarctic") + 0.1
         tag(fr, W / 2, 300, "ARCTIC", "sky", ds, size=56)
-        if t >= WT("opposite") - 0.1: tag(fr, W / 2, 1180, "ANTARCTIC", "mint", t - WT("opposite") + 0.1, size=56)
+        tag(fr, W / 2, 1180, "ANTARCTIC", "mint", ds - 0.25, size=56)
         if t >= WT("opposite") - 0.1:
             p = ease((t - WT("opposite") + 0.1) / 0.5)
             for sx in (-1, 1):
@@ -322,10 +322,10 @@ def labels(fr, t):
     if WT("equator!") - 0.1 <= t < WT("It's", 3) + 0.2 + 1.2 and t < WT("Cold") - 0.2:
         x, y = scr(cam, -86.0, 0.0); tag(fr, x + 60, y - 70, "EQUATOR", "yellow", t - WT("equator!") + 0.1, size=44)
     if WT("Galápagos") - 0.05 <= t < WT("Some", 2) - 0.3: tag(fr, W / 2, 330, "GALÁPAGOS", "mint", t - WT("Galápagos") + 0.05, size=58)
-    if WT("Some", 2) + 0.9 <= t < WT("So") - 0.2:
+    if WT("Some", 2) + 0.9 <= t < WT("So") - 0.05:
         x, y = scr(cam, -90.4, 0.0); tag(fr, min(x, W - 200), y - 60, "EQUATOR", "yellow", t - WT("Some", 2) - 0.9, size=44)
-    if WT("Isabela") - 0.05 <= t < WT("So") - 0.2:
-        tag(fr, W / 2, 1150, "ISABELA ISLAND", "mint", t - WT("Isabela") + 0.05, size=52)
+    if WT("Isabela") - 0.3 <= t < WT("So") - 0.05:
+        tag(fr, W / 2, 1150, "ISABELA ISLAND", "mint", t - WT("Isabela") + 0.3, size=52)
 
 
 def characters(fr, t):
@@ -387,13 +387,13 @@ def characters(fr, t):
         if WT("ice", 2) - 0.1 <= t < WT("And", 3):              # a lonely slab of ice melts away
             x, y = scr(cam, -28.0, -8.0); k = 1 - ease((t - WT("ice", 2) - 0.1) / 0.45)
             if k > 0.05: im = C.spr("ice"); im = im.resize((int(200 * (0.6 + 0.4 * k)), max(2, int(200 * im.height / im.width * k))), Image.BICUBIC); C.paste(fr, im, x - im.width / 2, y - im.height)
-        if WT("long") - 0.1 <= t < WT("But", 2) - 0.1:      # the long swim between cool patches
+        if WT("long") - 0.1 <= t < WT("But", 2) - 0.3:      # the long swim between cool patches
             u = ease((t - WT("long")) / (WT("food.") - WT("long") + 0.3)); d = ImageDraw.Draw(fr)
             for v in np.linspace(0, u, 24)[:-1]: x, y = swim(cam, v); d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(255, 252, 246, 230))
-            x, y = swim(cam, u); x2, _ = swim(cam, min(1, u + 0.02))
-            icon(fr, "gal_swim", x, y - 10, 120, WT("long") - 0.1, WT("But", 2) - 0.2, flip=x2 < x, bob=4)
+            u = 0.8 * u; x, y = swim(cam, u); x2, _ = swim(cam, min(1, u + 0.02))
+            icon(fr, "gal_swim", x, y - 10, 120, WT("long") - 0.1, WT("But", 2) - 0.6, flip=x2 < x, bob=4)
         for i, (lo, la) in enumerate(GAL_COOL[:2]):
-            x, y = scr(cam, lo, la); icon(fr, "fish", x, y, 100, WT("packed") - 0.1 + 0.15 * i, WT("But", 2) - 0.2)
+            x, y = scr(cam, lo, la); icon(fr, "fish", x, y, 100, WT("packed") - 0.1 + 0.15 * i, WT("But", 2) - 0.6)
     # the Galápagos penguin at the equator
     gx, gy = scr(cam, -91.0, -0.35)
     put(fr, "gal_rock", [gx, gy], 0, 0, 230, WT("waving") - 0.1, WT("north", 2) - 0.1, rock=6.0, leave="swap")
