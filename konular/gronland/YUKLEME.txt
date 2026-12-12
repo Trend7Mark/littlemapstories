@@ -1,0 +1,131 @@
+GRONLAND SHORT (N14) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (cocuk stili, Python motoru)
+- Video: out/gronland.mp4 (dikey 1080x1920; kapak videoya gomulmedi)
+- Kapak: out/kapak_studio/<secilen>_1080x1920.png (YouTube ve Reels), <secilen>_grid_3x4.png (Instagram izgarasi)
+  Secenekler: out/kapak_studio/kapak_secenekleri.jpg (kapak_studio.py): A SAME SIZE?, B 14x BIGGER, C WHO SHRANK GREENLAND?, D YOUR MAP LIES!, E yazisiz
+- Altyazilar: out/altyazi/gronland_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > gronland.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: secilen kapagin _1080x1920.png dosyasi.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; "Kapak duzenle" > "Film rulosundan ekle" > secilen kapak,
+   profil izgarasi icin grid_3x4'e gore ortala. Metin: INSTAGRAM REELS bolumu. Otomatik altyazi acik.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de gronland_en.srt yukle.
+
+SES: ElevenReader kaydi (Clara, kullanici hazirladi). Muzik ve efektler motorda uretildi (telifsiz).
+GORSEL VERI: Natural Earth 1:10m (kamu mali). Kopya Gronland kure uzerinde dondurulerek tasindi (gercek boyut);
+adil harita kartı Gall-Peters tipi esit alan izdusumu.
+KAYNAKLAR: metin.txt (UN, Harvard Gazette, Esri ArcGIS, USGS, Google Maps Platform, EqualMap).
+
+
+=====================================================================
+ENGLISH (ana dil)
+=====================================================================
+Title: Who Shrank Greenland? 🗺️
+
+Description:
+On most world maps Greenland looks about as big as Africa. In real life Africa is about 14 times bigger! 🌍
+
+The reason is the Mercator map, made in 1569 by Gerardus Mercator for sailors. On his map a straight line between two ports is a course you can follow with one steady compass direction, and up close angles and shapes stay true. The catch: the farther you go from the equator toward the poles, the more the map stretches everything, so Greenland, northern Canada, northern Russia and Antarctica look huge. Watch what happens when we carry a copy of Greenland down to the equator at its true size. Many phone maps still use a version of Mercator, served in square tiles so only the pieces you need load. A fair-size (equal-area) map shows the real difference.
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#greenland #africa #mercator #maps #geography #truesize #mapfacts #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: ¿Quién encogió Groenlandia? 🗺️
+
+Descripcion:
+En la mayoría de los mapas del mundo, Groenlandia parece casi tan grande como África. ¡En la realidad, África es unas 14 veces más grande! 🌍
+
+La razón es el mapa de Mercator, hecho en 1569 por Gerardus Mercator para los marineros. En su mapa, una línea recta entre dos puertos es una ruta que se puede seguir con un solo rumbo de brújula, y de cerca los ángulos y las formas se ven correctos. La trampa: cuanto más te alejas del ecuador hacia los polos, más estira todo el mapa, por eso Groenlandia, el norte de Canadá, el norte de Rusia y la Antártida se ven enormes. Mira lo que pasa cuando llevamos una copia de Groenlandia al ecuador con su tamaño real. Muchos mapas del teléfono todavía usan una versión de Mercator, en mosaicos cuadrados para cargar solo las partes que necesitas. Un mapa de áreas iguales muestra la diferencia real.
+
+Síguenos para más mapas explicados.
+
+#groenlandia #africa #mercator #mapas #geografia #tamañoreal #curiosidades #shorts
+
+
+=====================================================================
+PORTUGUES (BRASIL)
+=====================================================================
+Titulo: Quem encolheu a Groenlândia? 🗺️
+
+Descricao:
+Na maioria dos mapas-múndi, a Groenlândia parece quase do tamanho da África. Na vida real, a África é umas 14 vezes maior! 🌍
+
+O motivo é o mapa de Mercator, feito em 1569 por Gerardus Mercator para marinheiros. No mapa dele, uma linha reta entre dois portos é uma rota que dá para seguir com uma única direção na bússola, e de perto os ângulos e as formas ficam certos. O porém: quanto mais você se afasta do equador rumo aos polos, mais o mapa estica tudo, por isso a Groenlândia, o norte do Canadá, o norte da Rússia e a Antártida parecem enormes. Veja o que acontece quando levamos uma cópia da Groenlândia até o equador no tamanho real. Muitos mapas de celular ainda usam uma versão de Mercator, em quadradinhos para carregar só os pedaços de que você precisa. Um mapa de áreas iguais mostra a diferença real.
+
+Siga para mais mapas explicados.
+
+#groenlandia #africa #mercator #mapas #geografia #tamanhoreal #curiosidades #shorts
+
+
+=====================================================================
+FRANCAIS
+=====================================================================
+Titre : Qui a rétréci le Groenland ? 🗺️
+
+Description :
+Sur la plupart des cartes du monde, le Groenland a l'air presque aussi grand que l'Afrique. En réalité, l'Afrique est environ 14 fois plus grande ! 🌍
+
+La raison, c'est la carte de Mercator, créée en 1569 par Gerardus Mercator pour les marins. Sur sa carte, une ligne droite entre deux ports est un cap qu'on peut suivre avec une seule direction de boussole, et de près les angles et les formes restent justes. Le hic : plus on s'éloigne de l'équateur vers les pôles, plus la carte étire tout, d'où un Groenland, un nord du Canada, un nord de la Russie et un Antarctique énormes. Regarde ce qui se passe quand on emmène une copie du Groenland jusqu'à l'équateur à sa vraie taille. Beaucoup de cartes sur téléphone utilisent encore une version de Mercator, en tuiles carrées pour ne charger que les morceaux utiles. Une carte à aires égales montre la vraie différence.
+
+Abonne-toi pour plus de cartes expliquées.
+
+#groenland #afrique #mercator #cartes #geographie #vraietaille #lesaviezvous #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Wer hat Grönland geschrumpft? 🗺️
+
+Beschreibung:
+Auf den meisten Weltkarten sieht Grönland fast so groß aus wie Afrika. In Wirklichkeit ist Afrika etwa 14-mal größer! 🌍
+
+Der Grund ist die Mercator-Karte, die Gerardus Mercator 1569 für Seeleute zeichnete. Auf seiner Karte ist eine gerade Linie zwischen zwei Häfen ein Kurs, dem man mit einer einzigen Kompassrichtung folgen kann, und aus der Nähe stimmen Winkel und Formen. Der Haken: Je weiter man vom Äquator zu den Polen geht, desto mehr dehnt die Karte alles, deshalb sehen Grönland, Nordkanada, Nordrussland und die Antarktis riesig aus. Schau, was passiert, wenn wir eine Kopie von Grönland in echter Größe zum Äquator bringen. Viele Handykarten nutzen noch eine Version von Mercator, in quadratischen Kacheln, damit nur die nötigen Teile laden. Eine flächentreue Karte zeigt den echten Unterschied.
+
+Folge uns für mehr Karten, einfach erklärt.
+
+#grönland #afrika #mercator #karten #geografie #echtegröße #wusstestdu #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+greenland, africa, greenland vs africa, mercator projection, true size of countries, map projection, why is greenland so big on maps, gerardus mercator, 1569 map, rhumb line, equal area map, web mercator, map tiles, geography for kids, maps explained, map shorts, little map stories
+
+AYARLAR
+- Kitle: KARAR SENIN. Video cocuk stilinde ama kanal genel izleyiciye. "Cocuklar icin yapildi" secilirse yorumlar ve
+  kisisellestirilmis reklamlar kapanir; once kanal geneli icin karar ver. Onceki videolar: "Cocuklar icin yapilmamis".
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Greenland looks as big as Africa... but Africa is about 14 times bigger! 🗺️
+Blame a sailors' map from 1569 that stretches everything near the poles.
+Follow @littlemapstories for more maps, explained!
+#greenland #africa #mercator #maps #geography #reels #didyouknow
+
+SABIT YORUM
+Which country do you think looks way bigger on the map than it really is? 🗺️👇 We might shrink it next!
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
