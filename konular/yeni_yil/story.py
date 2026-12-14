@@ -112,7 +112,7 @@ def gcam(t):
     if T_ROLL0 <= t and keys[i_f - 1][0] <= t <= keys[i_f + 1][0]:
         a, b = keys[i_f - 1], keys[i_f + 1]; u = (t - a[0]) / (b[0] - a[0])
         lat = a[2] + (b[2] - a[2]) * _smooth(u)
-        return G.Cam(follow_lon(t) - 360.0, lat, a[3], W / 2, a[4])
+        return G.Cam(follow_lon(t) - 360.0, lat, a[3] * (1 + 0.012 * math.sin(2 * math.pi * t / 5.3)), W / 2, a[4])
     ks = [k for k in keys if k[0] != "FOLLOW"]
     for a, b in zip(ks, ks[1:]):
         if a[0] <= t <= b[0]: break
@@ -212,10 +212,11 @@ def scene(t):
     C.NOW["t"] = t; C.REG.clear()
     cam = gcam(t); NOW["cam"] = cam
     fr = sky(t)
-    if cam.R < 3000:      # a soft glow behind the globe
-        gl = Image.new("L", (W, H), 0); dg = ImageDraw.Draw(gl); r = cam.R * 1.12
-        dg.ellipse((cam.cx - r, cam.cy - r, cam.cx + r, cam.cy + r), fill=90)
-        gl = gl.filter(ImageFilter.GaussianBlur(cam.R * 0.08))
+    gk = max(0.0, min(1.0, (5000.0 - cam.R) / 3500.0))
+    if gk > 0:            # a soft glow behind the globe, fading out smoothly in the close-ups
+        gl = Image.new("L", (W, H), 0); dg = ImageDraw.Draw(gl); r = cam.R + min(cam.R * 0.12, 70)
+        dg.ellipse((cam.cx - r, cam.cy - r, cam.cx + r, cam.cy + r), fill=int(90 * gk))
+        gl = gl.filter(ImageFilter.GaussianBlur(min(cam.R * 0.08, 40)))
         fr.paste(Image.new("RGBA", (W, H), (150, 190, 255, 255)), (0, 0), gl)
     if WT("As") - 0.1 <= t < WT("So") + 0.2:      # the moon crosses the sky behind the globe
         u = ease((t - WT("As")) / (WT("another.") - WT("As") + 0.4))
@@ -281,11 +282,11 @@ def labels(fr, t):
         tag(fr, safe_x(x, y, "THE AMERICAS", 56), y, "THE AMERICAS", "yellow", t - WT("Americas") + 0.1, size=56, out=WT("But") - 0.35 - WT("Americas"))
     if WT("International") - 0.1 <= t < WT("Samoa") - 0.9:
         tag(fr, W / 2, 300, "INTERNATIONAL DATE LINE", "yellow", t - WT("International") + 0.1, size=50, out=WT("Samoa") - 1.15 - WT("International"))
-    if WT("Samoa") + 0.1 <= t < WT("And", 4) - 0.2:
-        x, y, z = P(*SAMOA); x -= 90; tag(fr, safe_x(x - 40, y + 150, "SAMOA", 50), y + 150, "SAMOA", "mint", t - WT("Samoa") - 0.1, size=50)
+    if WT("Samoa") + 0.1 <= t < WT("And", 4) + 0.1:
+        x, y, z = P(*SAMOA); x -= 90; tag(fr, safe_x(x - 40, y + 150, "SAMOA", 50), y + 150, "SAMOA", "mint", t - WT("Samoa") - 0.1, size=50, out=WT("And", 4) - 0.45 - WT("Samoa") - 0.1)
         x, y, z = P(*ASAM); x += 90; dlx = P(-171.25, -14.3)[0]; yy = y + 230
         wA = tag_w("AMERICAN SAMOA", 34)
-        tag(fr, min(920 - wA / 2, max(dlx + wA / 2 + 14, x + 30)), yy, "AMERICAN SAMOA", "coral", t - WT("American") - 0.05, size=34)
+        tag(fr, min(920 - wA / 2, max(dlx + wA / 2 + 14, x + 30)), yy, "AMERICAN SAMOA", "coral", t - WT("American") - 0.05, size=34, out=WT("And", 4) - 0.45 - WT("American") + 0.05)
     OFF = WT("watch.", end=True) - 0.05
     if WT("Baker") - 0.1 <= t < OFF:
         x, y, z = P(*BAKER); x += 130; y += 40; tag(fr, x, y + 120, "BAKER", "mint", t - WT("Baker") + 0.1, size=48, out=OFF - 0.3 - WT("Baker") + 0.1)
@@ -321,7 +322,11 @@ def characters(fr, t):
         u = ease((t - WT("As")) / (WT("another.") - WT("As") + 0.4))
         icon(fr, "clock", 170, 1180, 240, WT("midnight") - 0.1, WT("So") - 0.1, rock=8.0 if t < WT("midnight") + 0.8 else 0.0)
     if WT("travels!") - 0.1 <= t < WT("travels!") + 1.2:
-        arrow(fr, (W - 140, 1200), (140, 1200), CANDY["yellow"], prog=ease((t - WT("travels!") + 0.1) / 0.6), w=26, head=64)
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        arrow(lay, (W - 140, 1200), (140, 1200), CANDY["yellow"], prog=ease((t - WT("travels!") + 0.1) / 0.6), w=26, head=64)
+        fa = 1 - ease((t - WT("travels!") - 0.9) / 0.3)
+        if fa < 1: lay.putalpha(lay.getchannel("A").point(lambda v: int(v * fa)))
+        fr.alpha_composite(lay)
     # Kiritimati: the very first cheers
     if WT("travels!") + 1.0 <= t < T_ROLL0 + 0.7:
         x, y, z = P(*KIRI)
@@ -344,7 +349,7 @@ def characters(fr, t):
         date_card(fr, W / 2 + 160, 640, 330, "DEC" if t < flip else "JAN", "31" if t < flip else "1", WT("Cross") - 0.1, WT("Samoa") - 1.0)
         if t >= flip: sparkles(fr, W / 2 + 160, 580, t - flip, n=10, r=220)
     # Samoa and American Samoa: close neighbours, a whole day apart
-    if WT("Samoa") - 0.2 <= t < WT("And", 4) - 0.1:
+    if WT("Samoa") - 0.2 <= t < WT("And", 4) + 0.3:
         sx, sy, _ = P(*SAMOA); ax, ay, _ = P(*ASAM); sx -= 90; ax += 90
         icon(fr, "island", sx - 30, sy + 40, 190, WT("Samoa") - 0.1, WT("And", 4) - 0.2, bob=2)
         icon(fr, "island", ax + 10, ay + 30, 190, WT("American") - 0.25, WT("And", 4) - 0.2, bob=2)
@@ -388,8 +393,10 @@ def characters(fr, t):
             if z > 0.3: fw(fr, x, y - 50, 160 * z, WT("first", 4) + 0.3 * i, n=4, gap=1.3)
     # so when is it YOUR turn?
     if WT("So", 3) - 0.15 <= t:
-        p = put(fr, "bear_point", on_top(cam), 0, 0, 320, WT("So", 3) - 0.15, TOTAL + 1, enter="swap")
-        if p and t >= WT("turn?") - 0.1: bubble(fr, p[0] + 130, p[1] + 10, "?", t - WT("turn?") + 0.1, size=90)
+        top = cam.cy - cam.R + 26
+        icon(fr, "bear_point", cam.cx, top - 160, 320, WT("So", 3) - 0.15, TOTAL + 1, bob=0)
+        p = (cam.cx, top - 320)
+        if t >= WT("turn?") - 0.1: bubble(fr, p[0] + 130, p[1] + 10, "?", t - WT("turn?") + 0.1, size=90)
         icon(fr, "balloons", 170, 1150, 280, WT("when") - 0.1, TOTAL + 1, bob=8)
         icon(fr, "confetti", 850, 640, 240, WT("your") - 0.1, TOTAL + 1, bob=5)
         fw(fr, 230, 330, 280, WT("your") - 0.1, n=2, gap=0.9)

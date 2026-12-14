@@ -147,7 +147,7 @@ def render(cam, size, shade=None, step=1):
 
 def outline(fr, cam, w=9):
     """plum rim around the globe (drawn only when the edge is on screen)"""
-    if cam.R > 3000: return
+    if cam.R > 40000: return
     d = ImageDraw.Draw(fr); r = cam.R + w / 2
     d.ellipse((cam.cx - r, cam.cy - r, cam.cx + r, cam.cy + r), outline=PLUM + (255,), width=w)
 
