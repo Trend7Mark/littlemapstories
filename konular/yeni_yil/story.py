@@ -101,7 +101,7 @@ K = C.K
 START = (120.0, 12.0, 300.0)
 KIRI_V = (KIRI[0], KIRI[1] - 0.6, 8.0)
 PAC = (-175.0, -10.0, 70.0)
-SAM_V = (-171.25, -14.1, 4.2)
+SAM_V = (-171.05, -14.1, 4.2)
 BAK_V = (-176.55, 0.45, 2.9)
 ALL = (10.0, 8.0, 390.0)
 def mv(t0, d, a, b, mode="ease"): return [K(t0, a, "lin"), K(t0 + d, b, mode)]
@@ -114,7 +114,7 @@ C.KEYS[:] = [K(0.0, (START[0], START[1], START[2] * 1.06), "lin"), K(2.4, START,
     K(WT("But") - 0.1, (-80.0, 12.0, 120.0), "lin"), K(WT("There's") + 0.4, PAC, "ease"),
     K(WT("Samoa") - 1.0, PAC, "lin"), K(WT("Samoa") + 0.2, SAM_V, "ease"),
     K(WT("And", 4) - 0.2, SAM_V, "lin"), K(WT("Two") - 0.1, BAK_V, "ease"),
-    K(WT("watch.", end=True) + 0.05, BAK_V, "lin"), K(WT("first", 4) - 0.05, ALL, "fly"), K(TOTAL + 5, ALL, "lin")]
+    K(WT("watch.", end=True) - 0.2, BAK_V, "lin"), K(WT("watch.", end=True) + 0.35, (-176.5, 5.0, 60.0), "ease"), K(WT("first", 4) + 0.25, ALL, "ease"), K(TOTAL + 5, ALL, "lin")]
 C.LIVE["punches"] = [WT("travels!"), WT("Europe!"), WT("day!"), WT("later!")]
 SEA = [(150, 20), (170, -30), (200, 10), (210, -20), (60, -20), (80, 5), (-30, 20), (-20, -25), (-130, 10), (-150, -30), (0, -40)]
 
@@ -128,7 +128,7 @@ def fw(fr, x, y, h, t0, n=3, gap=1.25, t1=1e9):
         s = h * (0.3 + 0.7 * eout(ds / 0.4)); al = 1 - ease((ds - 0.55) / 0.5)
         im = C.spr("firework").resize((max(2, int(s)), max(2, int(s))), Image.BICUBIC)
         if al < 1: im.putalpha(im.getchannel("A").point(lambda v: int(v * al)))
-        xx, yy = x, min(y, 1460 - im.height / 2)
+        xx, yy = x, min(y, 1320 - im.height / 2)
         if yy + im.height / 2 > 950: xx = min(xx, 920 - im.width / 2)
         C.paste(fr, im, xx - im.width / 2, yy - im.height / 2)
 def fw_at(fr, cam, lon, lat, h, t, dy=-150, n=3, seed=0):
@@ -165,6 +165,9 @@ def dateline(fr, cam, t, t0, a=1.0):
             v0, v1 = i / n, min((i + 0.55) / n, u)
             if v0 >= u: break
             d.line([(x0 + (x1 - x0) * v0, y0 + (y1 - y0) * v0), (x0 + (x1 - x0) * v1, y0 + (y1 - y0) * v1)], fill=col, width=10)
+def tag_w(text, size): return ImageDraw.Draw(Image.new("RGBA", (1, 1))).textlength(text, font=C.nunito(size)) + 64
+def safe_x(x, y, text, size):
+    w = tag_w(text, size); return min(x, 920 - w / 2) if y + size > 950 else min(x, W - 24 - w / 2)
 def glow(t, a, b, fade=0.25): return ease((t - a) / fade) * (1 - ease((t - b) / fade))
 
 # ------------------------------------------------------------------ the scene
@@ -184,17 +187,18 @@ def labels(fr, t):
     for i, (w, txt, pl) in enumerate(ROLL):
         t0 = (WT("New", 3) if i == 0 else WT(w)) - 0.05; t1 = max(t0 + 1.7, WT("Hour") + 0.3 if i == 4 else 0)
         if t0 <= t < t1 + 0.3:
-            x, y = scr(cam, *pl); y = min(max(y - 170, 300), 1250); x = min(max(x, 230), 760 if y > 880 else 850)
+            x, y = scr(cam, *pl); y = min(max(y + 110, 300), 1250); x = safe_x(max(x, 230), y, txt, 58)
             tag(fr, x, y, txt, "yellow", t - t0, size=58, out=t1 - t0)
     if WT("Americas") - 0.1 <= t < WT("But") - 0.1: tag(fr, W / 2, 400, "THE AMERICAS", "yellow", t - WT("Americas") + 0.1, size=66, out=WT("But") - 0.35 - WT("Americas"))
     if WT("International") - 0.1 <= t < WT("Samoa") - 0.9:
         tag(fr, W / 2, 400, "INTERNATIONAL DATE LINE", "yellow", t - WT("International") + 0.1, size=52, out=WT("Samoa") - 1.15 - WT("International"))
     if WT("Samoa") + 0.1 <= t < WT("And", 4) - 0.2:
         x, y = scr(cam, *SAMOA); tag(fr, x - 40, y + 150, "SAMOA", "mint", t - WT("Samoa") - 0.1, size=50)
-        x, y = scr(cam, *ASAM); tag(fr, min(x + 30, W - 310), y + 230, "AMERICAN SAMOA", "coral", t - WT("American") - 0.05, size=44)
-    if WT("Baker") - 0.1 <= t < WT("From", 2) - 0.1:
+        x, y = scr(cam, *ASAM); dlx = scr(cam, -171.25, -14.3)[0]
+        tag(fr, max(dlx + tag_w("AMERICAN SAMOA", 36) / 2 + 14, safe_x(x + 30, y + 230, "AMERICAN SAMOA", 36)), y + 230, "AMERICAN SAMOA", "coral", t - WT("American") - 0.05, size=36)
+    if WT("Baker") - 0.1 <= t < WT("watch.", end=True) - 0.3:
         x, y = scr(cam, *BAKER); tag(fr, x, y + 120, "BAKER", "mint", t - WT("Baker") + 0.1, size=48)
-    if WT("Howland.") - 0.1 <= t < WT("From", 2) - 0.1:
+    if WT("Howland.") - 0.1 <= t < WT("watch.", end=True) - 0.3:
         x, y = scr(cam, *HOWL); tag(fr, x - 230, y - 40, "HOWLAND", "mint", t - WT("Howland.") + 0.1, size=48)
 
 def characters(fr, t):
@@ -241,9 +245,9 @@ def characters(fr, t):
         for i, (lo, la) in enumerate([(100, 30), (60, 45), (30, 0), (10, 20), (70, 15), (120, 50), (25, 55), (-5, 40), (45, 30), (90, 60), (15, -15), (130, 0)]):
             x, y = scr(cam, lo, la); fw(fr, x, y - 60, 170, WT("Hour") + 0.22 * i, n=3, gap=1.0, t1=WT("Americas"))
     put(fr, "bear_horn", [180, 1350], 0, 0, 280, WT("Hour") - 0.1, WT("Then", 2) - 0.1)
-    put(fr, "bear_thumbs", [180, 1350], 0, 0, 280, WT("Then", 2) - 0.1, WT("But") - 0.1, enter="swap")
+    put(fr, "bear_thumbs", [180, 1350], 0, 0, 280, WT("Then", 2) - 0.1, WT("But") - 0.1, enter="swap", leave="swap")
     # the funny part: the zigzag line, the calendar jumps a whole day
-    put(fr, "bear_puzzled", [180, 1350], 0, 0, 290, WT("But") - 0.1, WT("Cross") - 0.1, enter="drop", leave="swap")
+    put(fr, "bear_puzzled", [180, 1350], 0, 0, 290, WT("But") - 0.1, WT("Cross") - 0.1, enter="swap", leave="swap")
     put(fr, "bear_amazed", [180, 1350], 0, 0, 290, WT("Cross") - 0.1, WT("Samoa") - 0.9, enter="swap")
     if WT("Cross") - 0.1 <= t < WT("Samoa") - 0.9:
         flip = WT("jumps") - 0.05
@@ -267,12 +271,13 @@ def characters(fr, t):
     # the very last place: two empty islands, only seabirds
     if WT("And", 4) - 0.2 <= t < WT("From", 2) + 0.3:
         bx, by = scr(cam, *BAKER); hx, hy = scr(cam, *HOWL)
-        icon(fr, "island", hx, hy, 170, WT("Two") + 0.1, WT("From", 2), bob=2)
-        icon(fr, "island", bx, by, 170, WT("Two") + 0.3, WT("From", 2), bob=2)
-        put(fr, "bird_group", [hx + 10, hy - 40], 0, 0, 200, WT("seabirds") - 0.1, WT("From", 2), hop=5)
-        put(fr, "bird_cheer", [bx + 10, by - 40], 0, 0, 190, WT("seabirds") + 0.05, WT("From", 2), hop=6)
+        OFF = WT("watch.", end=True) - 0.3                          # everything leaves before the camera pulls back
+        icon(fr, "island", hx, hy, 170, WT("Two") + 0.1, OFF, bob=2)
+        icon(fr, "island", bx, by, 170, WT("Two") + 0.3, OFF, bob=2)
+        put(fr, "bird_group", [hx + 10, hy - 40], 0, 0, 200, WT("seabirds") - 0.1, OFF, hop=5)
+        put(fr, "bird_cheer", [bx + 10, by - 40], 0, 0, 190, WT("seabirds") + 0.05, OFF, hop=6)
         if t < WT("seabirds") - 0.1: icon(fr, "moon", W - 220, 330, 200, WT("very", 2) - 0.1, WT("seabirds") - 0.3, bob=4)
-        fw(fr, bx - 260, by - 470, 220, WT("watch.") - 0.4, n=2, gap=1.1); fw(fr, hx + 270, hy - 420, 200, WT("watch.") + 0.1, n=2, gap=1.1)
+        fw(fr, bx - 260, by - 470, 220, WT("seabirds") + 0.3, n=1); fw(fr, hx + 270, hy - 420, 200, WT("watch.") - 0.5, n=1)
     # first cheer to last: more than a day
     if WT("From", 2) - 0.1 <= t:
         k0 = WT("first", 4)
@@ -294,7 +299,7 @@ def characters(fr, t):
 
 def frame(t):
     fr = scene(t)
-    labels(fr, t); characters(fr, t)
+    characters(fr, t); labels(fr, t)
     return C.finish(fr, t)
 
 class Sfx(KID.Sfx):
@@ -327,7 +332,7 @@ def audio():
     s.add("fw", WT("cheers", 2), 0.8); s.add("boing", WT("almost", 2), 0.4)
     s.add("fw", WT("whole", 2) + 0.4, 0.8); s.add("twinkle", WT("later!"), 0.8)
     s.add("whoosh", WT("And", 4) - 0.2, 0.4, d=1.6); s.add("pop2", WT("Two") + 0.1, 0.7); s.add("pop2", WT("seabirds") - 0.1, 0.8)
-    s.add("fw", WT("watch.") - 0.4, 0.6)
+    s.add("fw", WT("seabirds") + 0.3, 0.6); s.add("fw", WT("watch.") - 0.5, 0.5)
     s.add("whoosh", WT("From", 2) - 0.15, 0.45, d=2.0); s.add("slideup", WT("takes") - 0.1, 0.35, d=1.2); s.add("spin", WT("more") - 0.1, 0.2, d=1.5)
     s.add("pop2", WT("So", 3) - 0.15, 0.8); s.add("fw", WT("your") - 0.1, 0.8); s.add("twinkle", WT("turn?"), 0.9)
     return s.write(os.path.join(S.out, "sfx.wav")), KID.music(TOTAL, os.path.join(S.out, "music.wav"))
