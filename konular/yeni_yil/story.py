@@ -27,10 +27,10 @@ END = WT("But") - 0.15
 
 # ------------------------------------------------------------------ places (strip longitudes)
 KIRI = (202.6, 1.9)                 # Kiritimati (-157.4)
-SAMOA = (188.15, -13.85)            # Upolu (-171.85)
-ASAM = (189.3, -14.3)               # Tutuila (-170.7)
-BAKER = (183.52, 0.19)              # Baker Island (-176.48)
-HOWL = (183.38, 0.81)               # Howland Island (-176.62)
+SAMOA = (-171.85, -13.85)           # Upolu (left-hand copy of the Pacific: the camera keeps going west)
+ASAM = (-170.7, -14.3)              # Tutuila
+BAKER = (-176.48, 0.19)             # Baker Island
+HOWL = (-176.62, 0.81)              # Howland Island
 NZ, AUS, ASIA, AFR, EUR, AMER = (174.0, -41.0), (134.0, -25.0), (100.0, 32.0), (22.0, 5.0), (12.0, 48.0), (-90.0, 20.0)
 
 # the date line (right-hand Pacific copy, lon + 360 east of 180): pockets keep Baker and Howland east of it,
@@ -49,11 +49,11 @@ def in_west(x, y):
     return ins
 
 # ------------------------------------------------------------------ the New Year front: L(t) in strip longitude
-LK = [(0.0, 999), (WT("Kiritimati,") - 0.05, 999), (WT("Kiritimati,") + 0.25, 201.5), (WT("Then") - 0.2, 190.0),
+LK = [(0.0, 999), (WT("Kiritimati,") - 0.05, 999), (WT("Kiritimati,") - 0.04, 211.0), (WT("Kiritimati,") + 0.75, 201.5), (WT("Then") - 0.2, 190.0),
       (WT("Zealand,"), 176.0), (WT("Australia,"), 154.0), (WT("Asia,"), 128.0), (WT("Africa,"), 45.0), (WT("Europe!"), 10.0),
       (WT("Hour"), -5.0), (WT("Then", 2), -25.0), (WT("Americas"), -60.0), (WT("party."), -120.0), (WT("Line."), -150.0),
       (WT("almost", 2) - 0.3, -160.0), (WT("whole", 2) - 0.1, -168.0), (WT("whole", 2) + 0.4, -172.0),
-      (WT("Baker") - 0.1, -173.5), (WT("Baker") + 0.3, -181.0), (TOTAL + 1, -181.0)]
+      (WT("Howland.") + 0.2, -175.6), (WT("seabirds") - 0.1, -177.4), (WT("seabirds") + 0.5, -181.0), (TOTAL + 1, -181.0)]
 def L(t):
     for (a, la), (b, lb) in zip(LK, LK[1:]):
         if a <= t <= b:
@@ -83,7 +83,9 @@ def night(fr, t):
     e = e_of(lon.ravel(), lat.ravel()).reshape(gh, gw)
     lit = (e >= lt).astype(np.float32)
     sig = 26.0 / (cam.s * C.MAP["K"])                          # the golden front is about 26 px wide at any zoom
-    glow = np.exp(-((e - lt) / sig) ** 2) * (lt < 900) * (1 - ease((t - WT("Baker") - 0.3) / 0.5))
+    vis = max(1 - ease((t - WT("whole", 2) - 0.6) / 0.4), ease((t - WT("Howland.")) / 0.3)) * ease((t - WT("Kiritimati,") + 0.05) / 0.4)
+    vis *= 1 - ease((t - WT("seabirds") - 0.5) / 0.5)
+    glow = np.exp(-((e - lt) / sig) ** 2) * (lt < 900) * vis
     up = lambda a, r: np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR).filter(ImageFilter.GaussianBlur(r)), np.float32)[..., None] / 255
     m, g = up(lit, 6), up(np.clip(glow, 0, 1), 10)
     a = np.asarray(fr.convert("RGB"), np.float32)
@@ -98,21 +100,21 @@ def night(fr, t):
 K = C.K
 START = (120.0, 12.0, 300.0)
 KIRI_V = (KIRI[0], KIRI[1] - 0.6, 8.0)
-PAC = (185.0, -10.0, 70.0)
-SAM_V = (188.75, -14.1, 4.2)
-BAK_V = (183.45, 0.45, 3.4)
+PAC = (-175.0, -10.0, 70.0)
+SAM_V = (-171.25, -14.1, 4.2)
+BAK_V = (-176.55, 0.45, 2.9)
 ALL = (10.0, 8.0, 390.0)
 def mv(t0, d, a, b, mode="ease"): return [K(t0, a, "lin"), K(t0 + d, b, mode)]
 C.KEYS[:] = [K(0.0, (START[0], START[1], START[2] * 1.06), "lin"), K(2.4, START, "ease"),
     *mv(WT("travels!") - 0.1, 1.8, START, KIRI_V), K(WT("Then") - 0.25, KIRI_V, "lin"),
-    K(WT("Zealand,") - 0.1, (176.0, -28.0, 75.0), "ease"), K(WT("Australia,") - 0.1, (140.0, -22.0, 80.0), "ease"),
+    K(WT("Zealand,") - 0.1, (181.0, -28.0, 75.0), "ease"), K(WT("Australia,") - 0.1, (140.0, -22.0, 80.0), "ease"),
     K(WT("Asia,") - 0.1, (105.0, 22.0, 95.0), "ease"), K(WT("Africa,") - 0.1, (30.0, 10.0, 100.0), "ease"),
     K(WT("Europe!") - 0.1, (15.0, 38.0, 95.0), "ease"), K(WT("Hour") + 0.4, (40.0, 15.0, 230.0), "ease"),
     K(WT("Then", 2) - 0.2, (40.0, 15.0, 230.0), "lin"), K(WT("Americas") + 0.2, (-80.0, 12.0, 120.0), "ease"),
-    K(WT("But") - 0.1, (-80.0, 12.0, 120.0), "lin"), K(WT("There's") + 0.2, PAC, "fly"),
+    K(WT("But") - 0.1, (-80.0, 12.0, 120.0), "lin"), K(WT("There's") + 0.4, PAC, "ease"),
     K(WT("Samoa") - 1.0, PAC, "lin"), K(WT("Samoa") + 0.2, SAM_V, "ease"),
     K(WT("And", 4) - 0.2, SAM_V, "lin"), K(WT("Two") - 0.1, BAK_V, "ease"),
-    K(WT("From", 2) - 0.15, BAK_V, "lin"), K(WT("first", 4) + 0.9, ALL, "fly"), K(TOTAL + 5, ALL, "lin")]
+    K(WT("watch.", end=True) + 0.05, BAK_V, "lin"), K(WT("first", 4) - 0.05, ALL, "fly"), K(TOTAL + 5, ALL, "lin")]
 C.LIVE["punches"] = [WT("travels!"), WT("Europe!"), WT("day!"), WT("later!")]
 SEA = [(150, 20), (170, -30), (200, 10), (210, -20), (60, -20), (80, 5), (-30, 20), (-20, -25), (-130, 10), (-150, -30), (0, -40)]
 
@@ -126,7 +128,9 @@ def fw(fr, x, y, h, t0, n=3, gap=1.25, t1=1e9):
         s = h * (0.3 + 0.7 * eout(ds / 0.4)); al = 1 - ease((ds - 0.55) / 0.5)
         im = C.spr("firework").resize((max(2, int(s)), max(2, int(s))), Image.BICUBIC)
         if al < 1: im.putalpha(im.getchannel("A").point(lambda v: int(v * al)))
-        C.paste(fr, im, x - im.width / 2, y - im.height / 2)
+        xx, yy = x, min(y, 1460 - im.height / 2)
+        if yy + im.height / 2 > 950: xx = min(xx, 920 - im.width / 2)
+        C.paste(fr, im, xx - im.width / 2, yy - im.height / 2)
 def fw_at(fr, cam, lon, lat, h, t, dy=-150, n=3, seed=0):
     """fireworks over a place, starting when the front reaches it"""
     t0 = lit_time(lon, lat)
@@ -151,7 +155,7 @@ def date_card(fr, x, y, h, top, num, t0, t1=1e9, flip=0.0):
 def dateline(fr, cam, t, t0, a=1.0):
     p = ease((t - t0) / 1.2)
     if p <= 0: return
-    P = [scr(cam, lo, la) for lo, la in DL]
+    P = [scr(cam, lo - 360.0, la) for lo, la in DL]
     seg = np.r_[0, np.cumsum([math.hypot(b[0] - a_[0], b[1] - a_[1]) for a_, b in zip(P, P[1:])])]; total = seg[-1] * p
     d = ImageDraw.Draw(fr); col = CANDY["yellow"] + (int(255 * a),)
     for (x0, y0), (x1, y1), s0, s1 in zip(P, P[1:], seg, seg[1:]):
@@ -177,15 +181,17 @@ def labels(fr, t):
     cam = C.NOW["cam"]
     if WT("Kiritimati,") - 0.05 <= t < WT("Then") - 0.3:
         x, y = scr(cam, *KIRI); tag(fr, x, y + 120, "KIRITIMATI", "yellow", t - WT("Kiritimati,") + 0.05, size=58, out=WT("Then") - 0.55 - WT("Kiritimati,"))
-    for i, (w, txt, _) in enumerate(ROLL):
-        t0 = WT(w) - 0.05; t1 = WT(ROLL[i + 1][0]) - 0.3 if i < 4 else WT("Hour") + 0.3
-        if t0 <= t < t1 + 0.3: tag(fr, W / 2, 400, txt, "yellow", t - t0, size=66, out=t1 - t0)
+    for i, (w, txt, pl) in enumerate(ROLL):
+        t0 = (WT("New", 3) if i == 0 else WT(w)) - 0.05; t1 = max(t0 + 1.7, WT("Hour") + 0.3 if i == 4 else 0)
+        if t0 <= t < t1 + 0.3:
+            x, y = scr(cam, *pl); y = min(max(y - 170, 300), 1250); x = min(max(x, 230), 760 if y > 880 else 850)
+            tag(fr, x, y, txt, "yellow", t - t0, size=58, out=t1 - t0)
     if WT("Americas") - 0.1 <= t < WT("But") - 0.1: tag(fr, W / 2, 400, "THE AMERICAS", "yellow", t - WT("Americas") + 0.1, size=66, out=WT("But") - 0.35 - WT("Americas"))
     if WT("International") - 0.1 <= t < WT("Samoa") - 0.9:
         tag(fr, W / 2, 400, "INTERNATIONAL DATE LINE", "yellow", t - WT("International") + 0.1, size=52, out=WT("Samoa") - 1.15 - WT("International"))
     if WT("Samoa") + 0.1 <= t < WT("And", 4) - 0.2:
         x, y = scr(cam, *SAMOA); tag(fr, x - 40, y + 150, "SAMOA", "mint", t - WT("Samoa") - 0.1, size=50)
-        x, y = scr(cam, *ASAM); tag(fr, min(x + 30, W - 260), y + 230, "AMERICAN SAMOA", "coral", t - WT("American") - 0.05, size=44)
+        x, y = scr(cam, *ASAM); tag(fr, min(x + 30, W - 310), y + 230, "AMERICAN SAMOA", "coral", t - WT("American") - 0.05, size=44)
     if WT("Baker") - 0.1 <= t < WT("From", 2) - 0.1:
         x, y = scr(cam, *BAKER); tag(fr, x, y + 120, "BAKER", "mint", t - WT("Baker") + 0.1, size=48)
     if WT("Howland.") - 0.1 <= t < WT("From", 2) - 0.1:
@@ -230,14 +236,18 @@ def characters(fr, t):
         for i, (lo, la) in enumerate([NZ, AUS, (151, -34), ASIA, (116, 40), (139.7, 35.7), (77, 28), AFR, (31, 30), (28, -26), EUR, (2.3, 48.9), (-0.1, 51.5),
                                       (-43, -22), (-74, 40.7), (-99, 19.4), (-118, 34), (-58, -34.6), (-79, 43.7)]):
             fw_at(fr, cam, lo, la, 230 if cam.s > 0.3 else 170, t, n=2, seed=i)
+    # hour after hour: a wave of fireworks all over the lit half of the world
+    if WT("Hour") - 0.1 <= t < WT("Americas") + 0.5:
+        for i, (lo, la) in enumerate([(100, 30), (60, 45), (30, 0), (10, 20), (70, 15), (120, 50), (25, 55), (-5, 40), (45, 30), (90, 60), (15, -15), (130, 0)]):
+            x, y = scr(cam, lo, la); fw(fr, x, y - 60, 170, WT("Hour") + 0.22 * i, n=3, gap=1.0, t1=WT("Americas"))
     put(fr, "bear_horn", [180, 1350], 0, 0, 280, WT("Hour") - 0.1, WT("Then", 2) - 0.1)
     put(fr, "bear_thumbs", [180, 1350], 0, 0, 280, WT("Then", 2) - 0.1, WT("But") - 0.1, enter="swap")
     # the funny part: the zigzag line, the calendar jumps a whole day
     put(fr, "bear_puzzled", [180, 1350], 0, 0, 290, WT("But") - 0.1, WT("Cross") - 0.1, enter="drop", leave="swap")
     put(fr, "bear_amazed", [180, 1350], 0, 0, 290, WT("Cross") - 0.1, WT("Samoa") - 0.9, enter="swap")
-    if WT("calendar") - 0.15 <= t < WT("Samoa") - 0.9:
+    if WT("Cross") - 0.1 <= t < WT("Samoa") - 0.9:
         flip = WT("jumps") - 0.05
-        date_card(fr, W / 2 + 120, 760, 330, "DEC" if t < flip else "JAN", "31" if t < flip else "1", WT("calendar") - 0.15, WT("Samoa") - 1.0)
+        date_card(fr, W / 2 + 120, 760, 330, "DEC" if t < flip else "JAN", "31" if t < flip else "1", WT("Cross") - 0.1, WT("Samoa") - 1.0)
         if t >= flip: sparkles(fr, W / 2 + 120, 700, t - flip, n=10, r=220)
     # Samoa and American Samoa: close neighbours, a whole day apart
     if WT("Samoa") - 0.2 <= t < WT("And", 4) - 0.1:
@@ -253,7 +263,6 @@ def characters(fr, t):
         if WT("almost", 2) - 0.1 <= t:
             flip = WT("whole", 2) + 0.35
             date_card(fr, ax + 40, ay - 420, 230, "DEC" if t < flip else "JAN", "31" if t < flip else "1", WT("almost", 2) - 0.1, WT("And", 4) - 0.3)
-            if WT("a", 6) - 0.1 <= t < flip: icon(fr, "clock", ax + 250, ay - 640, 170, WT("a", 6) - 0.1, flip + 0.1, spin=-720.0, bob=0)
             if t >= flip: fw(fr, ax + 60, ay - 640, 230, flip, n=3, gap=1.1)
     # the very last place: two empty islands, only seabirds
     if WT("And", 4) - 0.2 <= t < WT("From", 2) + 0.3:
@@ -262,15 +271,15 @@ def characters(fr, t):
         icon(fr, "island", bx, by, 170, WT("Two") + 0.3, WT("From", 2), bob=2)
         put(fr, "bird_group", [hx + 10, hy - 40], 0, 0, 200, WT("seabirds") - 0.1, WT("From", 2), hop=5)
         put(fr, "bird_cheer", [bx + 10, by - 40], 0, 0, 190, WT("seabirds") + 0.05, WT("From", 2), hop=6)
-        if t < WT("seabirds") - 0.1: icon(fr, "moon", W - 220, 330, 200, WT("very", 2) - 0.1, WT("seabirds") - 0.1, bob=4)
+        if t < WT("seabirds") - 0.1: icon(fr, "moon", W - 220, 330, 200, WT("very", 2) - 0.1, WT("seabirds") - 0.3, bob=4)
         fw(fr, bx - 260, by - 470, 220, WT("watch.") - 0.4, n=2, gap=1.1); fw(fr, hx + 270, hy - 420, 200, WT("watch.") + 0.1, n=2, gap=1.1)
     # first cheer to last: more than a day
     if WT("From", 2) - 0.1 <= t:
         k0 = WT("first", 4)
-        xk, yk = scr(cam, *KIRI); xb, yb = scr(cam, BAKER[0] - 360.0, BAKER[1])      # the last place: the left-hand copy, a whole trip later
-        xk, xb = min(xk, W - 110), max(xb, 110)
-        if t >= k0 + 0.6:
-            icon(fr, "kidA_cheer", xk, yk - 90, 150, k0 + 0.6, WT("So", 3) - 0.1, bob=3)
+        xk, yk = scr(cam, *KIRI); xb, yb = scr(cam, *BAKER)      # the last place: the left-hand copy, a whole trip later
+        xk, xb = min(xk, 850), max(xb, 110)
+        if t >= k0:
+            icon(fr, "kidA_cheer", xk, yk - 90, 150, k0, WT("So", 3) - 0.1, bob=3)
             icon(fr, "bird_cheer", xb, yb - 80, 140, WT("last,", 3) - 0.1, WT("So", 3) - 0.1, bob=3)
         if WT("takes") - 0.1 <= t < WT("So", 3) - 0.1:
             arrow(fr, (xk - 60, yk - 230), (xb + 60, yk - 230), CANDY["yellow"], prog=ease((t - WT("takes") + 0.1) / 1.6), w=20, head=50)
@@ -312,10 +321,10 @@ def audio():
     for w in ("Zealand,", "Australia,", "Asia,", "Africa,", "Europe!"): s.add("fw", WT(w) - 0.05, 0.7)
     for k in (0.0, 0.6, 1.2, 1.9, 2.5): s.add("fw", WT("Hour") + k, 0.6)
     s.add("whoosh", WT("Then", 2) - 0.2, 0.4, d=1.2); s.add("fw", WT("Americas") + 0.3, 0.7); s.add("fw", WT("party.") + 0.1, 0.6)
-    s.add("whoosh", WT("But") - 0.1, 0.35, d=1.6); s.add("slideup", WT("zigzag") - 0.2, 0.4, d=1.2); s.add("pop2", WT("calendar") - 0.15, 0.7)
+    s.add("whoosh", WT("But") - 0.1, 0.35, d=1.6); s.add("slideup", WT("zigzag") - 0.2, 0.15, d=1.2); s.add("pop2", WT("Cross") - 0.1, 0.7)
     s.add("ding", WT("jumps") - 0.05, 0.6); s.add("twinkle", WT("day!"), 0.8)
     s.add("whoosh", WT("Samoa") - 1.0, 0.4, d=1.2); s.add("pop2", WT("Samoa") + 0.1, 0.7); s.add("pop2", WT("American") - 0.05, 0.7)
-    s.add("fw", WT("cheers", 2), 0.8); s.add("boing", WT("almost", 2), 0.4); s.add("spin", WT("a", 6) - 0.1, 0.25, d=0.9)
+    s.add("fw", WT("cheers", 2), 0.8); s.add("boing", WT("almost", 2), 0.4)
     s.add("fw", WT("whole", 2) + 0.4, 0.8); s.add("twinkle", WT("later!"), 0.8)
     s.add("whoosh", WT("And", 4) - 0.2, 0.4, d=1.6); s.add("pop2", WT("Two") + 0.1, 0.7); s.add("pop2", WT("seabirds") - 0.1, 0.8)
     s.add("fw", WT("watch.") - 0.4, 0.6)
