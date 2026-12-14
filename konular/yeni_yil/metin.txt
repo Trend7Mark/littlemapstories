@@ -1,0 +1,49 @@
+C8 - Who Says Happy New Year First?
+================================================================
+
+KAYNAKLAR / SOURCES
+- National Geographic, "Who celebrates the new year first and last? It's complicated." (Kiribati first, Baker and Howland last, date line)
+  https://www.nationalgeographic.com/culture/article/new-year-map-first-last-countries-international-date-line
+- Time in Samoa (Wikipedia, with sources) (Samoa moved from UTC-11 to UTC+13 at the end of 2011 by skipping 30 December; American Samoa stays at UTC-11)
+  https://en.wikipedia.org/wiki/Time_in_Samoa
+- ABC News Australia, "Samoa skips Friday in time zone change" (2011-12-30)
+  https://www.abc.net.au/news/2011-12-30/samoa-skips-friday-in-time-zone-change/3753350
+- U.S. Fish and Wildlife Service, Baker Island and Howland Island National Wildlife Refuges (uninhabited, seabird colonies)
+  https://www.fws.gov/refuge/baker-island
+  https://www.fws.gov/refuge/howland-island
+
+KULLANILAN GERCEKLER
+- The Earth turns, so midnight moves around the world from east to west; New Year arrives zone by zone.
+- Kiritimati (Line Islands, Kiribati, UTC+14) is the first inhabited place to reach midnight.
+- Samoa (UTC+13) and American Samoa (UTC-11) are close neighbours on opposite sides of the date line: their New Year is a whole day apart (24 h).
+- Baker and Howland islands (UTC-12, uninhabited wildlife refuges) are the last land to reach midnight.
+- From the first zone (UTC+14) to the last (UTC-12) is more than a day (26 h).
+
+KULLANILMAYAN SAYILAR (kaynaklar ayrisiyor)
+- No exact distance between Samoa and American Samoa (sources say about 100 km or "under an hour's flight"); the script says "close neighbours".
+- No "last inhabited place" claim (sources name American Samoa or Niue); the script says "almost last".
+- No count of time zones (more than 24 because of half and quarter hours).
+
+VOICE TEXT (EN)
+----------------------------------------------------------------
+Who gets to say Happy New Year first?
+Look at the map.
+Our Earth spins like a slow merry-go-round.
+As it turns, midnight sweeps across the world, one place after another.
+So New Year doesn't arrive everywhere at once.
+It travels!
+The very first cheers come from Kiritimati, a tiny island in the middle of the Pacific Ocean.
+Then midnight rolls west.
+New Zealand, Australia, Asia, Africa, Europe!
+Hour after hour, a new wave of fireworks!
+Then the Americas join the party.
+But here's the funny part.
+There's a zigzag line in the ocean called the International Date Line.
+Cross it, and the calendar jumps a whole day!
+Samoa and American Samoa are close neighbours, on opposite sides of that line.
+So Samoa cheers almost first, and American Samoa almost last, a whole day later!
+And the very last place of all?
+Two empty little islands called Baker and Howland.
+Only seabirds are there to watch.
+From the first cheer to the last, New Year takes more than a day to go around the world!
+So when is it your turn?
