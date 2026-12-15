@@ -41,3 +41,7 @@ labels = ["A Ilk", "B 1 gun fark", "C Son", "D Bir gunden fazla", "E Yazisiz"]
 print(KP.compare_sheet(made, os.path.join(OUT, "kapak_secenekleri.jpg"), w=300))
 subprocess.run([sys.executable, os.path.join(ROOT, "araclar", "thumbnail_sheet.py"), *made, "--labels", *labels,
                 "--shorts", "--safe", "--out", os.path.join(OUT, "teslim")], check=True)
+
+if sys.argv[1:2] == ["ilk-kare"]:                   # python kapak_studio.py ilk-kare B -> out/yeni_yil_kapakli.mp4
+    pick = next(p for p in made if os.path.basename(p).startswith(sys.argv[2]))
+    print(C.cover_first_frame(os.path.join(HERE, "out", "yeni_yil.mp4"), pick, os.path.join(HERE, "out", "yeni_yil_kapakli.mp4")))

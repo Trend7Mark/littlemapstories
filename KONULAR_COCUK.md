@@ -17,7 +17,7 @@ kaynaklar farklıysa kesin sayı verilmez; anlatım İngilizce, altyazı 5 dil, 
 | Ç5 | Why Maps Put North on Top | Kuzeyin yukarıda olması bir alışkanlık; ters harita da doğru. | Yön, pusula | Harita ters döner, karakter amuda kalkar |
 | Ç6 ⭐ | Why a Flat Map Can't Be Perfect | Portakal kabuğu düz bir kâğıda yırtılmadan serilemez. | Küre ve harita, izdüşüm | Portakal kabuğu soyulur, harita olur |
 | Ç7 ⭐ | The Lines That Make Every Address on Earth | Enlem ve boylam ızgarası ile Dünya'daki her yerin bir "adresi" var. | Enlem, boylam, koordinat | Izgarada hazine avı |
-| Ç8 ⭐ | Why New Year Arrives at Different Times | Yeni yıl önce Pasifik adalarında, en son başka adalarda kutlanır. | Saat dilimleri, tarih değiştirme çizgisi | Havai fişekler haritada dalga gibi ilerler |
+| Ç8 ⭐ ✅ | Who Says Happy New Year First? (YAPILDI: konular/yeni_yil) | Yeni yıl önce Pasifik adalarında, en son başka adalarda kutlanır. | Saat dilimleri, tarih değiştirme çizgisi | Havai fişekler haritada dalga gibi ilerler |
 | Ç9 | The Place Where the Sun Doesn't Set | Kutuplara yakın yerlerde yazın güneş gün boyu batmaz. | Kutup günü, kutup gecesi | Uyumaya çalışan karakter, güneş inatla yerinde |
 | Ç10 ⭐ | Why the Moon Moves the Ocean | Ay okyanusu çeker; gelgit kıyıda su çekilip geri gelir. | Gelgit, çekim | Ay ipiyle denizi çeker |
 

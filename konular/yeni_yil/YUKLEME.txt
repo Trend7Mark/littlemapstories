@@ -1,0 +1,130 @@
+YENI YIL SHORT (C8) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (cocuk stili, Python motoru, duz harita)
+- Video: out/yeni_yil_kapakli.mp4 (dikey 1080x1920, ilk karelerde kapak B)
+- Kapak (secilen: B): out/kapak_studio/B_one_day_apart_1080x1920.png (YouTube ve Reels), B_one_day_apart_grid_3x4.png (Instagram izgarasi)
+  Secenekler: out/kapak_studio/kapak_secenekleri.jpg (kapak_studio.py): A FIRST ONE!, B 1 DAY APART!, C LAST ONE?, D MORE THAN A DAY!, E yazisiz
+- Altyazilar: out/altyazi/yeni_yil_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > yeni_yil_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: B_one_day_apart_1080x1920.png.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin B_one_day_apart_1080x1920.png, izgara icin B_one_day_apart_grid_3x4.png. Metin: INSTAGRAM REELS bolumu.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de yeni_yil_en.srt yukle.
+
+SES: ElevenReader kaydi (Clara, kullanici hazirladi). Muzik ve efektler motorda uretildi (telifsiz).
+GORSEL VERI: Natural Earth 1:10m (kamu mali). Tarih cizgisi yaklasik cizim (cocuk stili).
+KARAKTERLER: kullanicinin yukledigi sprite sayfasi (genel karakterler).
+ZAMANLAMA: en iyi yayin donemi Aralik sonu (yilbasindan once).
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: Who Says Happy New Year First? 🎆🌍
+
+Description:
+New Year doesn't arrive everywhere at once. It travels around the world! 🗺️
+
+As the Earth turns, midnight sweeps from place to place. The very first cheers come from Kiritimati, a tiny island in the Pacific. Then midnight rolls west: New Zealand, Australia, Asia, Africa, Europe and the Americas. Across the zigzag International Date Line, Samoa and American Samoa are close neighbours, yet their New Year comes a whole day apart. And the very last land of all? Baker and Howland, two empty islands where only seabirds watch. 🐦
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#newyear #happynewyear #dateline #timezones #maps #geography #kids #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: ¿Quién dice ¡Feliz Año Nuevo! primero? 🎆🌍
+
+Descripcion:
+El Año Nuevo no llega a todas partes a la vez. ¡Viaja alrededor del mundo! 🗺️
+
+Mientras la Tierra gira, la medianoche pasa de un lugar a otro. Los primeros vítores llegan desde Kiritimati, una islita del Pacífico. Luego la medianoche avanza hacia el oeste: Nueva Zelanda, Australia, Asia, África, Europa y las Américas. A ambos lados de la Línea Internacional de Cambio de Fecha, Samoa y Samoa Americana son vecinas cercanas, pero su Año Nuevo llega con un día entero de diferencia. ¿Y la última tierra de todas? Baker y Howland, dos islas vacías donde solo miran las aves marinas. 🐦
+
+Síguenos para más mapas explicados.
+
+#añonuevo #felizañonuevo #husoshorarios #mapas #geografia #niños #shorts
+
+
+=====================================================================
+PORTUGUES (BRASIL)
+=====================================================================
+Titulo: Quem diz Feliz Ano Novo primeiro? 🎆🌍
+
+Descricao:
+O Ano Novo não chega a todo lugar ao mesmo tempo. Ele viaja pelo mundo! 🗺️
+
+Enquanto a Terra gira, a meia-noite passa de lugar em lugar. Os primeiros vivas vêm de Kiritimati, uma ilhazinha no Pacífico. Depois a meia-noite segue para o oeste: Nova Zelândia, Austrália, Ásia, África, Europa e as Américas. Em lados opostos da Linha Internacional de Data, Samoa e Samoa Americana são vizinhas próximas, mas o Ano Novo delas chega com um dia inteiro de diferença. E a última terra de todas? Baker e Howland, duas ilhas vazias onde só as aves marinhas assistem. 🐦
+
+Siga para mais mapas explicados.
+
+#anonovo #felizanonovo #fusohorario #mapas #geografia #criancas #shorts
+
+
+=====================================================================
+FRANCAIS
+=====================================================================
+Titre : Qui dit Bonne année en premier ? 🎆🌍
+
+Description :
+Le Nouvel An n'arrive pas partout en même temps. Il fait le tour du monde ! 🗺️
+
+Pendant que la Terre tourne, minuit passe d'un endroit à l'autre. Les tout premiers hourras viennent de Kiritimati, une toute petite île du Pacifique. Puis minuit file vers l'ouest : Nouvelle-Zélande, Australie, Asie, Afrique, Europe et les Amériques. De part et d'autre de la ligne de changement de date, les Samoa et les Samoa américaines sont proches voisines, mais leur Nouvel An arrive à une journée d'écart. Et la toute dernière terre ? Baker et Howland, deux îles désertes où seuls les oiseaux marins regardent. 🐦
+
+Abonne-toi pour plus de cartes expliquées.
+
+#nouvelan #bonneannee #fuseauxhoraires #cartes #geographie #enfants #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Wer sagt zuerst Frohes neues Jahr? 🎆🌍
+
+Beschreibung:
+Das neue Jahr kommt nicht überall gleichzeitig an. Es reist um die Welt! 🗺️
+
+Während sich die Erde dreht, wandert Mitternacht von Ort zu Ort. Der allererste Jubel kommt von Kiritimati, einer winzigen Insel im Pazifik. Dann rollt Mitternacht nach Westen: Neuseeland, Australien, Asien, Afrika, Europa und die Amerikas. Auf beiden Seiten der Internationalen Datumsgrenze sind Samoa und Amerikanisch-Samoa enge Nachbarn, doch ihr neues Jahr beginnt einen ganzen Tag auseinander. Und das allerletzte Land? Baker und Howland, zwei leere Inseln, auf denen nur Seevögel zuschauen. 🐦
+
+Folge uns für mehr Karten, einfach erklärt.
+
+#neujahr #silvester #zeitzonen #karten #geografie #kinder #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+who celebrates new year first, new year first, new year last, happy new year, international date line, time zones for kids, kiritimati, christmas island kiribati, samoa, american samoa, baker island, howland island, midnight around the world, new year around the world, geography for kids, maps for kids, little map stories
+
+AYARLAR
+- Kitle: KARAR SENIN. Video cocuk stilinde ama kanal genel izleyiciye. "Cocuklar icin yapildi" secilirse yorumlar ve
+  kisisellestirilmis reklamlar kapanir; C1 ile ayni secimi yap.
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Who says Happy New Year first? 🎆 Midnight travels around the whole world!
+Samoa and American Samoa are neighbours... but a whole DAY apart! 🗓️
+Follow @littlemapstories for more maps, explained!
+#newyear #happynewyear #dateline #timezones #maps #geography #reels #didyouknow
+
+SABIT YORUM
+Where will YOU be when midnight reaches you this year? 🎆👇
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra). Yilbasindan once, Aralik icinde yayinla.
