@@ -1,0 +1,47 @@
+C3 - Why It's Summer in Australia at Christmas
+================================================================
+
+KAYNAKLAR / SOURCES
+- NASA Space Place, "What Causes the Seasons?" (the tilt of Earth's axis, not the distance to the Sun; the axis keeps pointing the same way
+  all year; the hemisphere tilted toward the Sun gets more direct sunlight and longer days)
+  https://spaceplace.nasa.gov/seasons/
+- timeanddate.com, "Perihelion and Aphelion" (Earth is closest to the Sun in early January, farthest in early July)
+  https://www.timeanddate.com/astronomy/perihelion-aphelion-solstice.html
+
+KULLANILAN GERCEKLER
+- Seasons come from the tilt of Earth's axis, not from how close Earth is to the Sun.
+- The axis leans the same way in space all year while Earth goes around the Sun.
+- In December the southern half leans toward the Sun: more direct sunshine and long days (summer in Australia);
+  the northern half leans away (winter). In June it is the other way around.
+- Earth is closest to the Sun in early January, during the northern winter.
+- In Australia, Christmas falls in summer; beach days and outdoor meals are a well-known part of it.
+
+KULLANILMAYAN SAYILAR
+- No tilt angle (sources give 23.4 or 23.5 degrees) and no distances in km; the script says "a little tipped over" and "closest".
+
+VOICE TEXT (EN)
+----------------------------------------------------------------
+Why is it summer in Australia at Christmas?
+Look at the map.
+In December, lots of kids up north build snowmen.
+But down in Australia, it's hot!
+Santa swaps his big coat for shorts, and families head to the beach.
+So why?
+Is Australia closer to the Sun?
+Nope!
+Here's a surprise: in early January, the whole Earth is at its closest to the Sun.
+And it's still winter up north!
+The real secret is a tilt.
+Our Earth is a little bit tipped over, like a spinning top leaning to one side.
+And it keeps leaning the same way all year, as it travels around the Sun.
+In December, the bottom half of the world leans toward the Sun.
+The sunshine hits it straight on, and the days are long.
+That's summer!
+The top half leans away.
+Short days, slanting sunshine.
+That's winter.
+Six months later, in June, it flips.
+Now the north gets summer, and Australia gets its winter.
+So while someone up north is sledding at Christmas, someone down south is building a sandcastle!
+Which Christmas would you pick?
+Snowy... or sunny?
