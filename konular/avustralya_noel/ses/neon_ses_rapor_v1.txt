@@ -1,0 +1,47 @@
+VERDICT: PROBLEMS
+
+Audio heard clearly (74.8 s mono MP3). Overall narration is clean, accurate, and engaging, with localized level/gating, pacing, and words.json timing issues to fix before final mix.
+
+1. Script vs. Audio
+- 00:00.1-01:14.4: Exact word-for-word match across all 185 words in VOICE TEXT (EN). No skipped, added, repeated, or changed words.
+
+2. Pronunciation
+- No mispronunciations found. All check words are clear and natural: Australia (00:01.5, 00:09.1, 00:18.0, 01:03.1), snowmen (00:07.4), Santa (00:11.7), January (00:23.2), spinning top (00:35.4-00:36.1), slanting (00:55.5), sledding (01:06.5), sandcastle (01:10.0).
+
+3. Expressiveness
+- Works well: curious opening question (00:00.1-00:02.8); genuinely excited "it's hot!" (00:10.3-00:11.1); crisp, playful "Nope!" (00:20.2-00:20.7); convincingly whispery/secretive "The real secret is a tilt." (00:29.8-00:31.9); bright, joyful "That's summer!" (00:51.1-00:51.8) contrasting nicely with cooler "That's winter." (00:57.0-00:57.7); lively, bouncy "it flips." (01:00.2-01:00.9); warm, playful closing "Snowy... or sunny?" (01:12.8-01:14.4).
+- Slightly flat/uneven: 00:22.7-00:27.0 ("in early January, the whole Earth is at its closest to the Sun.") sounds more informational than amazed, though "Here's a surprise:" (00:21.3) and "And it's still winter up north!" (00:27.4) carry good surprise. At 01:13.9-01:14.4, "or sunny?" is a bit quick compared to the drawn-out "Snowy...".
+
+4. Audio Quality & Pacing
+- 00:29.8-00:31.9 ("The real secret is a tilt."): Whisper volume drops ~15-18 dB below normal speech; "The" (00:29.8) is very faint, and the silence gate cuts tightly between whispered words (00:30.8-00:31.0, 00:31.6-00:31.8), leaving the whisper slightly choppy and at risk of being buried under music/SFX. Boost this line ~6-10 dB and ease the gate.
+- Cleanliness: No clicks, robotic glitches, distracting breaths, or cut-off soft word endings (vs. raw.webm, only the 5.16 s lead-in and ~8.2 s tail silence were removed; internal pauses were gated to silence without clipping final consonants like -t, -p, -ch, -s, -k).
+- Pacing (149 WPM overall): Clear and lively for ages 6-8, slightly brisk for ages 4-5 in dense explanation lines (00:32.5-00:46.3, ~195-205 WPM). Specifically rushed: "Look at the map." (00:03.6-00:04.3, 4 words in 0.63 s) and "Which Christmas would you pick?" (01:11.1-01:12.4). A slightly longer beat after "Look at the map." (00:04.3) would give young kids time to find the map visually.
+
+5. words.json Spot-Check (tolerance ~0.2 s)
+- Requested words — all OK within 0.2 s:
+  * Australia: 1.46 s (OK), 9.12 s (OK), 18.00 s (OK), 63.06 s (OK)
+  * December: 4.96 s (OK), 42.80 s (OK)
+  * hot!: 10.70 s (OK; final /t/ release at 11.10 s)
+  * Santa: 11.70 s (OK)
+  * beach.: 15.74 s (OK)
+  * Nope!: 20.20 s (OK; onset ~20.26 s)
+  * January,: 23.20 s (OK)
+  * tilt.: 31.46 s (OK; onset ~31.38 s, final /t/ at 31.84 s)
+  * top: 35.72 s (OK; onset ~35.80 s), 52.46 s (OK)
+  * summer: 0.78 s (OK), 51.50 s (OK), 62.28 s (OK)
+  * winter: 28.10 s (OK), 57.44 s (OK), 64.16 s (OK)
+  * June,: 59.52 s (OK)
+  * flips.: 60.34 s (OK; onset ~60.42 s)
+  * sandcastle!: 70.04 s (OK)
+  * sunny?: 74.02 s (OK)
+- Low-confidence words — all OK within 0.2 s:
+  * Earth (~24.7 s): 24.72 s matches within ~0.08 s (actual onset ~24.80 s).
+  * Earth (~32.7 s): 32.70 s matches within ~0.08 s (actual onset ~32.78 s).
+  * north (~61.8 s): 61.76 s matches cleanly.
+- Out-of-tolerance words found (>0.2 s early; start absorbs the preceding pause):
+  * "The" listed 29.20 s -> actual start ~29.81 s (+0.61 s)
+  * "is" listed 30.74 s -> actual start ~31.03 s (+0.29 s)
+  * "as" listed 40.36 s -> actual start ~40.71 s (+0.35 s)
+  * "and" listed 48.90 s -> actual start ~49.17 s (+0.27 s)
+  * "Six" listed 57.70 s -> actual start ~58.23 s (+0.53 s)
+  * "or" listed 73.54 s -> actual start ~73.89 s (+0.35 s)
