@@ -108,7 +108,7 @@ def earth_pop(fr, x, y, h, t0, t1, flip=False):
     if k > 0.04: earth_at(fr, x, y + 4 * math.sin((t - t0) * 3.1), h * k, flip=flip)
 
 # ------------------------------------------------------------------ the space panel
-OCX, OCY, ORX, ORY = W / 2, 760, 380, 300
+OCX, OCY, ORX, ORY = W / 2, 760, 300, 300
 def orbit_pt(th): return OCX + ORX * math.cos(th), OCY + ORY * math.sin(th)
 def space(fr, t):
     a = space_a(t)
@@ -223,8 +223,8 @@ def characters(fr, t):
         if p and t >= WT("why?") - 0.1: bubble(fr, p[0] + 120, p[1] + 10, "?", t - WT("why?") + 0.1, size=86, out=WT("Is", 2) - 0.2 - WT("why?"))
         put(fr, "bear_wave", [W / 2 - 220, 1340], 0, 0, 360, WT("Nope!") - 0.1, SPACE0 + 0.1, enter="swap", leave="swap")
         x, y = scr(cam, *AUS)
-        m = ease((t - WT("closer") + 0.2) / 0.7) * (1 - ease((t - WT("Nope!") + 0.05) / 0.35))
-        icon(fr, "sun", W - 180 + (x + 120 - W + 180) * m, 340 + (y - 260 - 340) * m, 220, WT("Is", 2) - 0.1, SPACE0, bob=4)
+        m = ease((t - WT("Is", 2)) / 0.75) * (1 - ease((t - WT("Nope!") + 0.05) / 0.35))
+        icon(fr, "sun", W - 180 + (x + 60 - W + 180) * m, 340 + (y - 190 - 340) * m, 220, WT("Is", 2) - 0.1, SPACE0, bob=4)
         bigtext(fr, "NOPE!", t - WT("Nope!") + 0.05, SPACE0 - WT("Nope!") + 0.2, y=700, size=200, col="coral")
     # space: drawn as one panel over the map
     space(fr, t)
@@ -259,7 +259,7 @@ def characters(fr, t):
             icon(fr, "sun", xe + 40, ye - 140, 170, WT("Now") - 0.1, WT("So", 2) - 0.1, bob=3)
             put(fr, "bear_cold", [xa - 230, ya + 170], 0, 0, 230, WT("Australia", 4) - 0.1, WT("So", 2) - 0.1)
             if WT("Australia", 4) <= t < WT("So", 2) - 0.1:
-                arrow(fr, (xa - 160, ya - 10), (xa - 60, ya - 40), CANDY["sky"], prog=ease((t - WT("Australia", 4)) / 0.4), w=12, head=30)
+                arrow(fr, (xa - 120, ya + 90), (xa - 75, ya + 35), CANDY["white"], prog=ease((t - WT("Australia", 4)) / 0.4), w=12, head=30)
     # sledding up north, a sandcastle down south
     if WT("So", 2) - 0.1 <= t < WT("Which") + 0.2:
         xe, ye = scr(cam, *EUR); xs, ys = scr(cam, *SYD)

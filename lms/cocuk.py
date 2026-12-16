@@ -296,7 +296,9 @@ def arrow(fr, a, b, col, prog=1.0, w=18, head=44):
     bx, by = x1 - head * 0.8 * math.cos(ang), y1 - head * 0.8 * math.sin(ang)
     hp = [(x1, y1), (bx + head * 0.62 * math.cos(ang + math.pi / 2), by + head * 0.62 * math.sin(ang + math.pi / 2)),
           (bx - head * 0.62 * math.cos(ang + math.pi / 2), by - head * 0.62 * math.sin(ang + math.pi / 2))]
-    d.line([(x0, y0), (bx, by)], fill=PLUM + (255,), width=w + 12); d.polygon(hp, fill=PLUM + (255,), outline=PLUM + (255,), width=10)
+    gx, gy = sum(p[0] for p in hp) / 3, sum(p[1] for p in hp) / 3     # PIL draws a polygon's outline inside it: grow the dark head instead
+    ho = [(gx + (px - gx) * 1.4 + 3 * math.cos(ang), gy + (py - gy) * 1.4 + 3 * math.sin(ang)) for px, py in hp]
+    d.line([(x0, y0), (bx, by)], fill=PLUM + (255,), width=w + 12); d.polygon(ho, fill=PLUM + (255,))
     d.line([(x0, y0), (bx, by)], fill=col + (255,), width=w); d.polygon(hp, fill=col + (255,))
     C.reg("arrow", (min(x0, x1) - 10, min(y0, y1) - 10, max(x0, x1) + 10, max(y0, y1) + 10), "arrow")
 def waves(fr, cam, t, pts, s=26):
