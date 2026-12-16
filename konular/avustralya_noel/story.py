@@ -34,8 +34,8 @@ def season(t):
     for (a, va), (b, vb) in zip(SK, SK[1:]):
         if a <= t <= b: return va + (vb - va) * ease((t - a) / max(1e-6, b - a))
     return SK[-1][1]
-SPACE0, SPACE1 = WT("Here's") - 0.25, WT("The", 12) - 0.2     # the space panel: "Here's a surprise" .. "The sunshine"
-JUN0, JUN1 = WT("Six") - 0.25, WT("Now") - 0.2                # a second, short space panel: "Six months later, in June, it flips"
+SPACE0, SPACE1 = WT("Here's") + 0.15, WT("The", 12) - 0.2     # the space panel: "Here's a surprise" .. "The sunshine"
+JUN0, JUN1 = WT("Six") + 0.35, WT("Now") - 0.2                # a second, short space panel: "Six months later, in June, it flips"
 def space_a(t): return max(ease((t - SPACE0) / 0.45) * (1 - ease((t - SPACE1) / 0.45)), ease((t - JUN0) / 0.35) * (1 - ease((t - JUN1) / 0.35)))
 
 def tint(fr, t):
@@ -71,14 +71,15 @@ C.KEYS[:] = [K(0.0, (ALL[0], ALL[1], ALL[2] * 1.06), "lin"), K(2.6, ALL, "ease")
     K(WT("So") - 0.2, AUS_V, "lin"), K(WT("Is", 2) + 0.2, ALL, "ease"),
     K(WT("The", 12) - 0.6, ALL, "lin"), K(WT("The", 12) + 0.4, AUS_V, "ease"),
     K(WT("The", 14) - 0.3, AUS_V, "lin"), K(WT("away.") + 0.2, NORTH_V, "ease"),
-    K(WT("Six") - 0.3, NORTH_V, "lin"), K(WT("June") + 0.2, ALL, "ease"), K(TOTAL + 5, ALL, "lin")]
+    K(WT("Six") + 0.3, NORTH_V, "lin"), K(WT("June") + 0.2, ALL, "ease"), K(TOTAL + 5, ALL, "lin")]
 C.LIVE["punches"] = [WT("hot!"), WT("Nope!"), WT("tilt."), WT("summer!", 2), WT("flips.")]
 SEA = [(-20, 30), (-25, -10), (65, -20), (85, -5), (75, 10), (110, -45), (160, -15), (175, -40), (160, 25), (185, 10), (40, -40), (0, -30)]
 _r = np.random.default_rng(11); STARS = [(_r.uniform(30, W - 30), _r.uniform(120, H - 40), _r.uniform(3, 7)) for _ in range(100)]
 
 # ------------------------------------------------------------------ helpers
 def glow(t, a, b, fade=0.25): return ease((t - a) / fade) * (1 - ease((t - b) / fade))
-def rays(fr, pts, col, k, w=14, head=36):
+def rays(fr, pts, col, k, w=14, head=36, t=None, t1=1e9):
+    if t is not None: k *= 1 - ease((t - t1 + 0.3) / 0.25)        # the rays pull back before their Sun leaves
     for a, b in pts: arrow(fr, a, b, col, prog=k, w=w, head=head)
 def dashed(d, P, col, w=6, on=18, off=14):
     seg = 0.0
@@ -124,55 +125,55 @@ def space(fr, t):
     if a < 0.6: return
     if t >= JUN0 - 0.5:                                  # June: the same lean, the Earth now on the other side of the Sun
         dd = ImageDraw.Draw(fr)
-        icon(fr, "sun", 850, 700, 210, JUN0, JUN1, bob=0)
-        earth_pop(fr, W / 2 - 150, 700, 500, JUN0, JUN1)
+        icon(fr, "sun", 850, 700, 210, JUN0, JUN1 - 0.25, bob=0)
+        earth_pop(fr, W / 2 - 150, 700, 500, JUN0, JUN1 - 0.25)
         if t >= WT("June") - 0.1: tag(fr, W / 2 - 150, 340, "JUNE", "mint", t - WT("June") + 0.1, size=56, out=JUN1 - 0.25 - WT("June"))
         if t >= WT("flips") - 0.1:
             sparkles(fr, 520, 590, t - WT("flips") + 0.1, n=8, r=110)
-            rays(fr, [((730, 605), (592, 605)), ((730, 650), (600, 650)), ((730, 695), (605, 695))], CANDY["yellow"], ease((t - WT("flips") + 0.1) / 0.5))
+            rays(fr, [((730, 605), (592, 605)), ((730, 650), (600, 650)), ((730, 695), (605, 695))], CANDY["yellow"], ease((t - WT("flips") + 0.1) / 0.5), t=t, t1=JUN1 - 0.25)
         return
     t_tilt, t_orb, t_dec = WT("The", 6) - 0.25, WT("And", 3) - 0.15, WT("In", 5) - 0.15
     d = ImageDraw.Draw(fr)
     # 1) early January, the whole Earth at its closest to the Sun ... and still winter up north
-    if t < t_tilt + 0.3:
-        k = 1 - ease((t - t_tilt) / 0.3)
+    if t < t_tilt:
+        k = 1 - ease((t - t_tilt + 0.3) / 0.3)
         dashed(d, [orbit_pt(i / 60 * 2 * math.pi) for i in range(61)], (200, 210, 255, int(200 * k)), w=6)
-        icon(fr, "sun", OCX + 45, OCY, 230, SPACE0 + 0.2, t_tilt, bob=0)
+        icon(fr, "sun", OCX + 45, OCY, 230, SPACE0 + 0.2, t_tilt - 0.3, bob=0)
         th = -1.3 + 1.3 * ease((t - WT("in", 4) + 0.1) / (WT("closest") - WT("in", 4) + 0.2))   # rolls to the right of the Sun: its southern half leans toward it
         x, y = orbit_pt(th)
         if t >= SPACE0 + 0.3: earth_at(fr, x, y, 190, a=k)
-        if WT("January") - 0.1 <= t: tag(fr, W / 2, 400, "JANUARY", "yellow", t - WT("January") + 0.1, size=50, out=t_tilt - WT("January"))
+        if WT("January") - 0.1 <= t: tag(fr, W / 2, 400, "JANUARY", "yellow", t - WT("January") + 0.1, size=50, out=t_tilt - 0.3 - WT("January"))
         if WT("closest") - 0.1 <= t < t_tilt:
             cx, cy = (x + OCX + 45) / 2, (y + OCY) / 2; sparkles(fr, cx, cy, t - WT("closest") + 0.1, n=8, r=90)
-        if WT("still") - 0.2 <= t:
-            icon(fr, "snowman", x + 40, y - 200, 150, WT("still") - 0.2, t_tilt, bob=3)
+        if WT("winter") - 0.15 <= t:
+            icon(fr, "snowman", x + 40, y - 200, 150, WT("winter") - 0.15, t_tilt - 0.3, bob=3)
     # 2) the real secret is a tilt: like a spinning top leaning to one side
-    if t_tilt <= t < t_orb + 0.2:
+    if t_tilt <= t < t_orb:
         k = 1 - ease((t - t_orb) / 0.25)
-        earth_pop(fr, W / 2 - 120 * ease((t - WT("like") + 0.2) / 0.4), 730, 540, t_tilt, t_orb)
+        earth_pop(fr, W / 2 - 120 * ease((t - WT("like") + 0.2) / 0.4), 730, 540, t_tilt, t_orb - 0.3)
         if WT("tilt.") - 0.1 <= t: sparkles(fr, W / 2, 470, t - WT("tilt.") + 0.1, n=10, r=260)
         if WT("tipped") - 0.1 <= t < WT("like") + 0.3:
             arrow(fr, (W / 2 + 210, 420), (W / 2 + 300, 560), CANDY["yellow"], prog=ease((t - WT("tipped") + 0.1) / 0.5), w=16, head=40)
-        if WT("like") - 0.2 <= t: icon(fr, "top", W / 2 + 280, 820, 320, WT("like") - 0.2, t_orb, bob=0, rock=6.0)
+        if WT("like") - 0.2 <= t: icon(fr, "top", W / 2 + 280, 820, 320, WT("like") - 0.2, t_orb - 0.3, bob=0, rock=6.0)
     # 3) it keeps leaning the same way all year, as it travels around the Sun
-    if t_orb <= t < t_dec + 0.2:
-        k = 1 - ease((t - t_dec) / 0.25)
+    if t_orb <= t < t_dec:
+        k = 1 - ease((t - t_dec + 0.3) / 0.25)
         dashed(d, [orbit_pt(i / 60 * 2 * math.pi) for i in range(61)], (200, 210, 255, int(220 * k)), w=6)
-        icon(fr, "sun", OCX + 45, OCY, 210, t_orb, t_dec, bob=0)
+        icon(fr, "sun", OCX + 45, OCY, 210, t_orb, t_dec - 0.3, bob=0)
         u = ease((t - WT("as") + 0.2) / (WT("Sun", 3) - WT("as") + 0.6)) if t >= WT("as") - 0.2 else 0.0
         for j in range(4):                                  # four seasons' places, the Earth leans the same way in each
             th = math.pi + j * math.pi / 2 + u * 2 * math.pi * 0.25
             x, y = orbit_pt(th); earth_at(fr, x, y, 160 if j != 1 else 180, a=k * (1.0 if j == 0 or t >= WT("same") - 0.1 + 0.15 * j else 0.0))
-        if WT("same") - 0.1 <= t: tag(fr, W / 2, 250, "SAME LEAN ALL YEAR", "mint", t - WT("same") + 0.1, size=58, out=t_dec - 0.2 - WT("same"))
+        if WT("same") - 0.1 <= t: tag(fr, W / 2, 250, "SAME LEAN ALL YEAR", "mint", t - WT("same") + 0.1, size=58, out=t_dec - 0.5 - WT("same"))
     # 4) in December the bottom half leans toward the Sun
     if t_dec <= t:
-        icon(fr, "sun", 170, 700, 210, t_dec, SPACE1, bob=0)
-        earth_pop(fr, W / 2 + 160, 700, 500, t_dec, SPACE1)
+        icon(fr, "sun", 170, 700, 210, t_dec, SPACE1 - 0.3, bob=0)
+        earth_pop(fr, W / 2 + 160, 700, 500, t_dec, SPACE1 - 0.3)
         if t >= WT("December", 2) - 0.1: tag(fr, W / 2 + 160, 340, "DECEMBER", "yellow", t - WT("December", 2) + 0.1, size=52, out=SPACE1 - 0.25 - WT("December", 2))
         if t >= WT("bottom") - 0.1:
             sparkles(fr, W / 2 + 0, 820, t - WT("bottom") + 0.1, n=8, r=110)
         if t >= WT("leans") - 0.1:
-            rays(fr, [((300, 715), (520, 715)), ((300, 755), (528, 755)), ((300, 795), (548, 795))], CANDY["yellow"], ease((t - WT("leans") + 0.1) / 0.6))
+            rays(fr, [((300, 715), (520, 715)), ((300, 755), (528, 755)), ((300, 795), (548, 795))], CANDY["yellow"], ease((t - WT("leans") + 0.1) / 0.6), t=t, t1=SPACE1 - 0.3)
 
 # ------------------------------------------------------------------ the scene
 def scene(t):
@@ -229,29 +230,29 @@ def characters(fr, t):
     # space: drawn as one panel over the map
     space(fr, t)
     if WT("Here's") - 0.1 <= t < WT("The", 6) - 0.3:
-        put(fr, "bear_amazed", [190, 1350], 0, 0, 280, WT("Here's") - 0.1, WT("still") - 0.2, leave="swap")
-        put(fr, "bear_cold", [190, 1350], 0, 0, 280, WT("still") - 0.2, WT("The", 6) - 0.3, enter="swap")
+        put(fr, "bear_amazed", [190, 1350], 0, 0, 280, SPACE0 + 0.15, WT("winter") - 0.15, leave="swap")
+        put(fr, "bear_cold", [190, 1350], 0, 0, 280, WT("winter") - 0.15, WT("The", 6) - 0.3, enter="swap")
     if WT("And", 3) - 0.15 <= t < WT("In", 5) - 0.15:
         put(fr, "bear_point", [180, 1350], 0, 0, 260, WT("same") - 0.1, WT("In", 5) - 0.2)
     # the sunshine hits it straight on: summer in Australia
     if WT("The", 12) - 0.3 <= t < WT("The", 14) + 0.2:
         x, y = scr(cam, *AUS)
-        icon(fr, "sun", x + 20, 500, 210, WT("The", 12) - 0.1, WT("The", 14) - 0.1, bob=3)
+        icon(fr, "sun", x + 20, 500, 210, SPACE1 + 0.35, WT("The", 14) - 0.1, bob=3)
         if t >= WT("straight") - 0.1:
-            rays(fr, [((x - 120, 630), (x - 120, y - 150)), ((x + 20, 630), (x + 20, y - 170)), ((x + 160, 630), (x + 160, y - 150))], CANDY["yellow"], ease((t - WT("straight") + 0.1) / 0.5))
+            rays(fr, [((x - 120, 630), (x - 120, y - 150)), ((x + 20, 630), (x + 20, y - 170)), ((x + 160, 630), (x + 160, y - 150))], CANDY["yellow"], ease((t - WT("straight") + 0.1) / 0.5), t=t, t1=WT("The", 14) - 0.1)
         if t >= WT("days") - 0.1: icon(fr, "umbrella", min(scr(cam, *SYD)[0], 860), scr(cam, *SYD)[1] - 20, 200, WT("days") - 0.1, WT("The", 14) - 0.1, bob=2)
         put(fr, "bear_swim", [200, 1350], 0, 0, 300, WT("That's") - 0.15, WT("The", 14) - 0.1, hop=8)
-        bigtext(fr, "SUMMER!", t - WT("That's") + 0.05, WT("The", 14) - WT("That's") - 0.1, y=300, size=150, col="yellow")
+        bigtext(fr, "SUMMER!", t - WT("That's") + 0.5, WT("The", 14) - WT("That's") + 0.4, y=300, size=150, col="yellow")
     # the top half leans away: short days, slanting sunshine, winter
-    if WT("The", 14) - 0.1 <= t < WT("Six") + 0.2:
-        icon(fr, "sun", 820, 860, 170, WT("Short") - 0.1, WT("Six") - 0.1, bob=2)
+    if WT("The", 14) - 0.1 <= t < WT("Six") + 0.4:
+        icon(fr, "sun", 820, 860, 170, WT("Short") - 0.1, WT("Six"), bob=2)
         if t >= WT("slanting") - 0.1:
             xk, yk = scr(C.NOW["cam"], *EUR)
-            rays(fr, [((740, 800 + 70 * j), (xk + 150, 860 + 70 * j)) for j in range(3)], CANDY["yellow"], ease((t - WT("slanting") + 0.1) / 0.6), w=12, head=32)
+            rays(fr, [((740, 800 + 70 * j), (xk + 150, 860 + 70 * j)) for j in range(3)], CANDY["yellow"], ease((t - WT("slanting") + 0.1) / 0.6), w=12, head=32, t=t, t1=WT("Six"))
         x, y = scr(cam, *EUR)
-        put(fr, "boy_snowman", [x - 40, y + 60], 0, 0, 300, WT("Short") - 0.1, WT("Six") - 0.1)
-        put(fr, "bear_cold", [160, 1360], 0, 0, 270, WT("That's", 2) - 0.15, WT("Six") - 0.1)
-        bigtext(fr, "WINTER", t - WT("That's", 2) + 0.05, WT("Six") - WT("That's", 2) - 0.1, y=330, size=150, col="sky")
+        put(fr, "boy_snowman", [x - 40, y + 60], 0, 0, 300, WT("Short") - 0.1, WT("Six"))
+        put(fr, "bear_cold", [160, 1360], 0, 0, 270, WT("That's", 2) - 0.15, WT("Six"))
+        bigtext(fr, "WINTER", t - WT("That's", 2) + 0.5, WT("Six") - WT("That's", 2) + 0.5, y=330, size=150, col="sky")
     # six months later, in June, it flips
     if WT("Six") - 0.1 <= t < WT("So", 2) + 0.2:
         if t >= WT("Now") - 0.1:
@@ -287,12 +288,12 @@ def audio():
     s.add("whoosh", WT("But") - 0.2, 0.4, d=1.6); s.add("boing", WT("hot!") - 0.1, 0.5); s.add("pop2", WT("Santa") - 0.1, 0.7)
     s.add("twinkle", WT("shorts") - 0.1, 0.8); s.add("pop2", WT("families") - 0.1, 0.7)
     s.add("whoosh", WT("So") - 0.2, 0.35, d=1.4); s.add("slideup", WT("closer") - 0.2, 0.15, d=0.8); s.add("boing", WT("Nope!") - 0.05, 0.6)
-    s.add("whoosh", SPACE0, 0.4, d=1.2); s.add("ding", WT("closest") - 0.1, 0.5); s.add("pop2", WT("still") - 0.2, 0.6)
-    s.add("twinkle", WT("tilt.") - 0.1, 0.7); s.add("wobble", WT("like") - 0.2, 0.4, d=1.6); s.add("whoosh", WT("as") - 0.2, 0.3, d=1.4)
+    s.add("whoosh", SPACE0, 0.4, d=1.2); s.add("ding", WT("closest") - 0.1, 0.5); s.add("pop2", WT("winter") - 0.15, 0.6)
+    s.add("twinkle", WT("tilt.") + 0.4, 0.5); s.add("wobble", WT("like") - 0.2, 0.4, d=1.6); s.add("whoosh", WT("as") - 0.2, 0.3, d=1.4)
     s.add("pop2", WT("In", 5) - 0.15, 0.7); s.add("slideup", WT("leans") - 0.1, 0.15, d=0.8)
     s.add("whoosh", WT("The", 12) - 0.3, 0.4, d=1.2); s.add("twinkle", WT("That's") - 0.1, 0.8)
     s.add("whoosh", WT("The", 14) - 0.3, 0.35, d=1.4); s.add("pop2", WT("That's", 2) - 0.1, 0.6)
-    s.add("whoosh", WT("Six") - 0.3, 0.35, d=1.4); s.add("spin", WT("flips") - 0.1, 0.25, d=0.9); s.add("pop2", WT("Now") - 0.1, 0.6)
+    s.add("whoosh", JUN0 - 0.1, 0.35, d=1.4); s.add("spin", WT("flips") - 0.1, 0.25, d=0.9); s.add("pop2", WT("Now") - 0.1, 0.6)
     s.add("pop2", WT("sledding") - 0.2, 0.7); s.add("pop2", WT("sandcastle") - 0.2, 0.7)
     s.add("pop2", WT("Snowy") - 0.15, 0.7); s.add("pop2", WT("sunny") - 0.15, 0.7); s.add("twinkle", WT("sunny"), 0.9)
     return s.write(os.path.join(S.out, "sfx.wav")), KID.music(TOTAL, os.path.join(S.out, "music.wav"))
