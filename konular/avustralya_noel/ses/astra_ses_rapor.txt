@@ -1,0 +1,11 @@
+VERDICT: PROBLEMS
+- 0.00–75.20 | No direct listening available. I checked the full MP3 with faster-whisper, waveform, pitch and level analysis, plus raw recording spot checks. Timing issues below. Pronunciation, emotion and subtle artifacts still need a listening pass.
+- 0.00–75.20 | All 185 words match in order. No skips, additions, repeats or substitutions detected. ASR recognized Australia, Santa, snowmen, sandcastle, sledding, spinning top, slanting and January. No clear pronunciation flag.
+- 29.59 and 40.75 | Two early words.json cues fall in pauses. Move “The” in “The real secret” to about 30.19 and “as” in “as it travels” to about 41.11.
+- 0.18–2.85 | Opening pitch sweeps up and down, consistent with curiosity. Strong high accent on “hot!” at 11.07 and a short upward bounce on “Nope!” at 20.59 fit the brief.
+- 21.57–27.38 | Surprise peaks on “early,” then January falls in pitch. The fact gets a more measured delivery. At 30.19–32.28 the much quieter, mostly unvoiced secret line fits a whisper.
+- 51.49–52.22 and 60.61–61.28 | High pitch peaks support joyful “That's summer!” and playful “it flips.” At 73.25–74.83 “Snowy” rises, pauses 0.45 s, then “sunny” peaks higher and falls. Playful contrast, warmth unverified.
+- 0.00–75.20 | No digital clipping or clear cut-off detected. Soft releases remain after “hot” (~11.50), “tilt” (~32.23) and “flips” (~61.20). Strong high-frequency burst at 31.79 near the initial T of “tilt” merits a listen. No confirmed click, intrusive breath or robotic glitch.
+- 32.83–42.58 | About 148 wpm overall, likely manageable with the pauses. These 31 words approach 191 wpm including pauses. Give younger viewers more time after “one side” at 37.80.
+- words.json | Estimated starts agree within ~0.2 s at these file cues (seconds): Australia 1.50, December 5.35, hot 11.07, Santa 12.13, beach 16.13, Nope 20.59, January 23.57, tilt 31.85, top 36.11, December 43.19, summer 51.87, winter 57.81, June 59.91, flips 60.73, sandcastle 70.43, sunny 74.41.
+- 25.11, 33.07, 62.15 | All three low-confidence file starts agree with reanalysis (Earth ~25.12, Earth ~33.10, north ~62.16). The supplied rough times 24.7, 32.7 and 61.8 are early. “Our” begins around 32.83, before its 33.05 cue.

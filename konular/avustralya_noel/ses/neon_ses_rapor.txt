@@ -1,0 +1,50 @@
+VERDICT: OK
+
+Audio heard clearly (75.2 s mono MP3; v2). All v1 audio issues are resolved and the narration is ready for final mix; only tiny remaining timing offsets on four function words in words.json are noted below.
+
+1. Script vs. Audio
+- 00:00.2-01:14.8: Exact word-for-word match across all 185 words in VOICE TEXT (EN). No skipped, added, repeated, or changed words.
+
+2. Pronunciation
+- No mispronunciations. All check words are clear and natural: Australia (00:01.5, 00:09.5, 00:18.4, 01:03.5), snowmen (00:07.8), Santa (00:12.1), January (00:23.6), spinning top (00:35.8-00:36.5), slanting (00:55.9), sledding (01:06.9), sandcastle (01:10.4).
+
+3. Expressiveness
+- Works well: curious opening question (00:00.2-00:02.8); excited "it's hot!" (00:10.7-00:11.5); playful "Nope!" (00:20.6-00:21.1); clearly audible yet convincingly whispery/secretive "The real secret is a tilt." (00:30.2-00:32.3); joyful "That's summer!" (00:51.5-00:52.2) contrasting with cooler "That's winter." (00:57.5-00:58.1); lively, playful "it flips." (01:00.6-01:01.2); warm, playful closing "Snowy... or sunny?" (01:13.3-01:14.8).
+- Minor notes (unchanged from v1): "in early January, the whole Earth is at its closest to the Sun." (00:23.1-00:27.4) leans informational rather than amazed (framed well by "Here's a surprise:" at 00:21.7 and "And it's still winter up north!" at 00:27.8); "or sunny?" (01:14.3-01:14.8) is slightly quick after the drawn-out "Snowy...".
+
+4. Audio Quality, v2 Fixes & Pacing
+- Whisper boost (+8 dB) & gentler silence gate (00:30.2-00:32.3): Fixed. The line now sits ~10-11 dB below normal speech (~-36.6 dB RMS) instead of ~15-18 dB, stays clean without clipping (peak 0.49 on the crisp initial /t/ of "tilt." at 00:31.79), and the gentler gate removes the v1 choppiness between whispered words.
+- Pause after "Look at the map." (00:04.3-00:05.2): Fixed. Now a clean, click-free ~0.88 s pause (+0.35 s added), giving young children a natural beat to find the map before "In December,".
+- Cleanliness: No clicks, robotic glitches, distracting breaths, or cut-off soft word endings (vs. raw.webm, final consonants like -p on "map." at 00:04.30, -t on "hot!" at 00:11.51 and "tilt." at 00:32.23, and -th on "Earth" at 00:33.51 are all intact).
+- Pacing (~148 WPM overall): Good and lively for ages 4-8 (especially 6-8); dense middle explanation lines (00:32.8-00:46.7) and "Which Christmas would you pick?" (01:11.5-01:12.8) remain slightly brisk for 4-year-olds but clear.
+
+5. words.json Spot-Check (tolerance ~0.2 s)
+- All 15 requested words — OK within 0.2 s:
+  * Australia: 1.50 s, 9.51 s, 18.39 s, 63.45 s (all OK)
+  * December,: 5.35 s, 43.19 s (OK)
+  * hot!: 11.07 s (OK; final /t/ release at 11.51 s)
+  * Santa: 12.13 s (OK; onset ~12.18 s)
+  * beach.: 16.13 s (OK)
+  * Nope!: 20.59 s (OK; onset ~20.65 s)
+  * January,: 23.57 s (OK)
+  * tilt.: 31.85 s (OK; initial /t/ burst ~31.78 s, final /t/ at 32.23 s)
+  * top: 36.11 s, 52.85 s (OK)
+  * summer: 0.82 s, 51.87 s, 62.69 s (OK)
+  * winter: 28.49 s, 57.81 s, 64.55 s (OK)
+  * June,: 59.91 s (OK)
+  * flips.: 60.73 s (OK; onset ~60.82 s)
+  * sandcastle!: 70.43 s (OK)
+  * sunny?: 74.41 s (OK)
+- All 3 low-confidence words — OK within 0.2 s:
+  * Earth (was ~24.7 s): listed 25.11 s, actual onset ~25.20 s (+0.09 s, OK)
+  * Earth (was ~32.7 s): listed 33.07 s, actual onset ~33.15 s (+0.08 s, OK)
+  * north (was ~61.8 s): listed 62.15 s, matches cleanly (OK)
+- Recheck of the 6 v1 out-of-tolerance words:
+  * and: FIXED (listed 49.552 s; actual onset ~49.55 s)
+  * Six: FIXED (listed 58.670 s; actual onset ~58.64 s)
+  * or: FIXED (listed 74.282 s; actual onset ~74.28 s)
+  * The: STILL EARLY — listed 29.590 s -> actual start ~30.18 s (+0.59 s; absorbs pause before whisper line)
+  * is: STILL EARLY — listed 31.130 s (in "secret is a tilt") -> actual start ~31.40 s (+0.27 s; absorbs whisper gap)
+  * as: STILL EARLY — listed 40.750 s (in "year, as it travels") -> actual start ~41.10 s (+0.35 s; absorbs comma pause)
+- Newly noticed minor timing issue:
+  * Our: LATE — listed [33.050, 33.070] (collapsed to 0.02 s) -> actual start ~32.81 s (-0.24 s)
