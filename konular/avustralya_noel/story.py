@@ -124,12 +124,12 @@ def space(fr, t):
     if a < 0.6: return
     if t >= JUN0 - 0.5:                                  # June: the same lean, the Earth now on the other side of the Sun
         dd = ImageDraw.Draw(fr)
-        icon(fr, "sun", W - 190, 980, 230, JUN0, JUN1, bob=0)
+        icon(fr, "sun", 850, 700, 210, JUN0, JUN1, bob=0)
         earth_pop(fr, W / 2 - 150, 700, 500, JUN0, JUN1)
         if t >= WT("June") - 0.1: tag(fr, W / 2 - 150, 340, "JUNE", "mint", t - WT("June") + 0.1, size=56, out=JUN1 - 0.25 - WT("June"))
         if t >= WT("flips") - 0.1:
-            dd.arc((W / 2 - 150 - 250, 700 - 250, W / 2 - 150 + 250, 700 + 250), 280, 20, fill=CANDY["yellow"] + (255,), width=16)
-            rays(fr, [((W - 300, 950), (W / 2 + 40, 560)), ((W - 300, 1000), (W / 2 + 70, 680)), ((W - 300, 900), (W / 2 + 10, 450))], CANDY["yellow"], ease((t - WT("flips") + 0.1) / 0.5))
+            sparkles(fr, 520, 590, t - WT("flips") + 0.1, n=8, r=110)
+            rays(fr, [((730, 605), (592, 605)), ((730, 650), (600, 650)), ((730, 695), (605, 695))], CANDY["yellow"], ease((t - WT("flips") + 0.1) / 0.5))
         return
     t_tilt, t_orb, t_dec = WT("The", 6) - 0.25, WT("And", 3) - 0.15, WT("In", 5) - 0.15
     d = ImageDraw.Draw(fr)
@@ -137,13 +137,13 @@ def space(fr, t):
     if t < t_tilt + 0.3:
         k = 1 - ease((t - t_tilt) / 0.3)
         dashed(d, [orbit_pt(i / 60 * 2 * math.pi) for i in range(61)], (200, 210, 255, int(200 * k)), w=6)
-        icon(fr, "sun", OCX, OCY, 230, SPACE0 + 0.2, t_tilt, bob=0)
+        icon(fr, "sun", OCX + 45, OCY, 230, SPACE0 + 0.2, t_tilt, bob=0)
         th = -1.3 + 1.3 * ease((t - WT("in", 4) + 0.1) / (WT("closest") - WT("in", 4) + 0.2))   # rolls to the right of the Sun: its southern half leans toward it
         x, y = orbit_pt(th)
         if t >= SPACE0 + 0.3: earth_at(fr, x, y, 190, a=k)
         if WT("January") - 0.1 <= t: tag(fr, W / 2, 400, "JANUARY", "yellow", t - WT("January") + 0.1, size=50, out=t_tilt - WT("January"))
         if WT("closest") - 0.1 <= t < t_tilt:
-            cx, cy = (x + OCX) / 2, (y + OCY) / 2; sparkles(fr, cx, cy, t - WT("closest") + 0.1, n=8, r=90)
+            cx, cy = (x + OCX + 45) / 2, (y + OCY) / 2; sparkles(fr, cx, cy, t - WT("closest") + 0.1, n=8, r=90)
         if WT("still") - 0.2 <= t:
             icon(fr, "snowman", x + 40, y - 200, 150, WT("still") - 0.2, t_tilt, bob=3)
     # 2) the real secret is a tilt: like a spinning top leaning to one side
@@ -158,21 +158,21 @@ def space(fr, t):
     if t_orb <= t < t_dec + 0.2:
         k = 1 - ease((t - t_dec) / 0.25)
         dashed(d, [orbit_pt(i / 60 * 2 * math.pi) for i in range(61)], (200, 210, 255, int(220 * k)), w=6)
-        icon(fr, "sun", OCX, OCY, 210, t_orb, t_dec, bob=0)
+        icon(fr, "sun", OCX + 45, OCY, 210, t_orb, t_dec, bob=0)
         u = ease((t - WT("as") + 0.2) / (WT("Sun", 3) - WT("as") + 0.6)) if t >= WT("as") - 0.2 else 0.0
         for j in range(4):                                  # four seasons' places, the Earth leans the same way in each
             th = math.pi + j * math.pi / 2 + u * 2 * math.pi * 0.25
             x, y = orbit_pt(th); earth_at(fr, x, y, 160 if j != 1 else 180, a=k * (1.0 if j == 0 or t >= WT("same") - 0.1 + 0.15 * j else 0.0))
-        if WT("same") - 0.1 <= t: tag(fr, W / 2, 380, "SAME LEAN ALL YEAR", "mint", t - WT("same") + 0.1, size=46, out=t_dec - 0.2 - WT("same"))
+        if WT("same") - 0.1 <= t: tag(fr, W / 2, 250, "SAME LEAN ALL YEAR", "mint", t - WT("same") + 0.1, size=58, out=t_dec - 0.2 - WT("same"))
     # 4) in December the bottom half leans toward the Sun
     if t_dec <= t:
-        icon(fr, "sun", 170, 980, 230, t_dec, SPACE1, bob=0)
+        icon(fr, "sun", 170, 700, 210, t_dec, SPACE1, bob=0)
         earth_pop(fr, W / 2 + 160, 700, 500, t_dec, SPACE1)
         if t >= WT("December", 2) - 0.1: tag(fr, W / 2 + 160, 340, "DECEMBER", "yellow", t - WT("December", 2) + 0.1, size=52, out=SPACE1 - 0.25 - WT("December", 2))
         if t >= WT("bottom") - 0.1:
-            d.arc((W / 2 + 160 - 250, 700 - 250, W / 2 + 160 + 250, 700 + 250), 100, 200, fill=CANDY["yellow"] + (255,), width=16)
+            sparkles(fr, W / 2 + 0, 820, t - WT("bottom") + 0.1, n=8, r=110)
         if t >= WT("leans") - 0.1:
-            rays(fr, [((290, 960), (560, 880)), ((290, 1010), (600, 960)), ((290, 900), (520, 800))], CANDY["yellow"], ease((t - WT("leans") + 0.1) / 0.6))
+            rays(fr, [((300, 715), (520, 715)), ((300, 755), (528, 755)), ((300, 795), (548, 795))], CANDY["yellow"], ease((t - WT("leans") + 0.1) / 0.6))
 
 # ------------------------------------------------------------------ the scene
 def scene(t):
@@ -221,11 +221,10 @@ def characters(fr, t):
     if WT("So") - 0.1 <= t < SPACE0 + 0.3:
         p = put(fr, "bear_puzzled", [W / 2 - 220, 1340], 0, 0, 360, WT("So") - 0.1, WT("Nope!") - 0.1, leave="swap")
         if p and t >= WT("why?") - 0.1: bubble(fr, p[0] + 120, p[1] + 10, "?", t - WT("why?") + 0.1, size=86, out=WT("Is", 2) - 0.2 - WT("why?"))
-        put(fr, "bear_thumbs", [W / 2 - 220, 1340], 0, 0, 360, WT("Nope!") - 0.1, SPACE0 + 0.1, enter="swap", leave="swap")
-        icon(fr, "sun", W - 180, 340, 220, WT("Is", 2) - 0.1, SPACE0, bob=4)
-        if WT("closer") - 0.2 <= t < WT("Nope!") + 0.1:
-            x, y = scr(cam, *AUS)
-            arrow(fr, (x, y - 40), (W - 260, 430), CANDY["yellow"], prog=ease((t - WT("closer") + 0.2) / 0.6) * (1 - ease((t - WT("Nope!") + 0.1) / 0.2)), w=16, head=40)
+        put(fr, "bear_wave", [W / 2 - 220, 1340], 0, 0, 360, WT("Nope!") - 0.1, SPACE0 + 0.1, enter="swap", leave="swap")
+        x, y = scr(cam, *AUS)
+        m = ease((t - WT("closer") + 0.2) / 0.7) * (1 - ease((t - WT("Nope!") + 0.05) / 0.35))
+        icon(fr, "sun", W - 180 + (x + 120 - W + 180) * m, 340 + (y - 260 - 340) * m, 220, WT("Is", 2) - 0.1, SPACE0, bob=4)
         bigtext(fr, "NOPE!", t - WT("Nope!") + 0.05, SPACE0 - WT("Nope!") + 0.2, y=700, size=200, col="coral")
     # space: drawn as one panel over the map
     space(fr, t)
@@ -237,12 +236,12 @@ def characters(fr, t):
     # the sunshine hits it straight on: summer in Australia
     if WT("The", 12) - 0.3 <= t < WT("The", 14) + 0.2:
         x, y = scr(cam, *AUS)
-        icon(fr, "sun", x + 20, 330, 230, WT("The", 12) - 0.1, WT("The", 14) - 0.1, bob=3)
+        icon(fr, "sun", x + 20, 500, 210, WT("The", 12) - 0.1, WT("The", 14) - 0.1, bob=3)
         if t >= WT("straight") - 0.1:
-            rays(fr, [((x - 120, 470), (x - 120, y - 170)), ((x + 20, 470), (x + 20, y - 190)), ((x + 160, 470), (x + 160, y - 170))], CANDY["yellow"], ease((t - WT("straight") + 0.1) / 0.5))
+            rays(fr, [((x - 120, 630), (x - 120, y - 150)), ((x + 20, 630), (x + 20, y - 170)), ((x + 160, 630), (x + 160, y - 150))], CANDY["yellow"], ease((t - WT("straight") + 0.1) / 0.5))
         if t >= WT("days") - 0.1: icon(fr, "umbrella", min(scr(cam, *SYD)[0], 860), scr(cam, *SYD)[1] - 20, 200, WT("days") - 0.1, WT("The", 14) - 0.1, bob=2)
         put(fr, "bear_swim", [200, 1350], 0, 0, 300, WT("That's") - 0.15, WT("The", 14) - 0.1, hop=8)
-        bigtext(fr, "SUMMER!", t - WT("That's") + 0.05, WT("The", 14) - WT("That's") - 0.1, y=720, size=150, col="yellow")
+        bigtext(fr, "SUMMER!", t - WT("That's") + 0.05, WT("The", 14) - WT("That's") - 0.1, y=300, size=150, col="yellow")
     # the top half leans away: short days, slanting sunshine, winter
     if WT("The", 14) - 0.1 <= t < WT("Six") + 0.2:
         icon(fr, "sun", 820, 860, 170, WT("Short") - 0.1, WT("Six") - 0.1, bob=2)
@@ -258,7 +257,9 @@ def characters(fr, t):
         if t >= WT("Now") - 0.1:
             xe, ye = scr(cam, *EUR); xa, ya = scr(cam, *AUS)
             icon(fr, "sun", xe + 40, ye - 140, 170, WT("Now") - 0.1, WT("So", 2) - 0.1, bob=3)
-            put(fr, "bear_cold", [xa - 250, ya + 170], 0, 0, 230, WT("Australia", 4) - 0.1, WT("So", 2) - 0.1)
+            put(fr, "bear_cold", [xa - 230, ya + 170], 0, 0, 230, WT("Australia", 4) - 0.1, WT("So", 2) - 0.1)
+            if WT("Australia", 4) <= t < WT("So", 2) - 0.1:
+                arrow(fr, (xa - 160, ya - 10), (xa - 60, ya - 40), CANDY["sky"], prog=ease((t - WT("Australia", 4)) / 0.4), w=12, head=30)
     # sledding up north, a sandcastle down south
     if WT("So", 2) - 0.1 <= t < WT("Which") + 0.2:
         xe, ye = scr(cam, *EUR); xs, ys = scr(cam, *SYD)
@@ -269,8 +270,8 @@ def characters(fr, t):
     if WT("Which") - 0.15 <= t:
         put(fr, "santa_coat", [250, 1120], 0, 0, 340, WT("Snowy") - 0.15, TOTAL + 1)
         icon(fr, "snowman", 250, 640, 220, WT("Snowy") - 0.05, TOTAL + 1, bob=3)
-        put(fr, "santa_cool", [W - 250, 1120], 0, 0, 340, WT("sunny") - 0.15, TOTAL + 1)
-        icon(fr, "sandcastle", W - 250, 650, 200, WT("sunny") - 0.05, TOTAL + 1, bob=3)
+        put(fr, "santa_cool", [W - 275, 1120], 0, 0, 340, WT("sunny") - 0.15, TOTAL + 1)
+        icon(fr, "sandcastle", W - 275, 650, 200, WT("sunny") - 0.05, TOTAL + 1, bob=3)
         p = put(fr, "bear_amazed", [W / 2, 1350], 0, 0, 300, WT("Which") - 0.15, TOTAL + 1)
         if p and t >= WT("pick") - 0.1: bubble(fr, p[0] + 120, p[1] + 10, "?", t - WT("pick") + 0.1, size=86)
 
