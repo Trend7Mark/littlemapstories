@@ -34,7 +34,7 @@ def season(t):
     for (a, va), (b, vb) in zip(SK, SK[1:]):
         if a <= t <= b: return va + (vb - va) * ease((t - a) / max(1e-6, b - a))
     return SK[-1][1]
-SPACE0, SPACE1 = WT("Here's") + 0.15, WT("The", 12) - 0.2     # the space panel: "Here's a surprise" .. "The sunshine"
+SPACE0, SPACE1 = WT("Here's") + 0.5, WT("The", 12) - 0.2     # the space panel: "Here's a surprise" .. "The sunshine"
 JUN0, JUN1 = WT("Six") + 0.35, WT("Now") - 0.2                # a second, short space panel: "Six months later, in June, it flips"
 def space_a(t): return max(ease((t - SPACE0) / 0.45) * (1 - ease((t - SPACE1) / 0.45)), ease((t - JUN0) / 0.35) * (1 - ease((t - JUN1) / 0.35)))
 
@@ -125,8 +125,8 @@ def space(fr, t):
     if a < 0.6: return
     if t >= JUN0 - 0.5:                                  # June: the same lean, the Earth now on the other side of the Sun
         dd = ImageDraw.Draw(fr)
-        icon(fr, "sun", 850, 700, 210, JUN0, JUN1 - 0.25, bob=0)
-        earth_pop(fr, W / 2 - 150, 700, 500, JUN0, JUN1 - 0.25)
+        icon(fr, "sun", 850, 700, 210, JUN0 + 0.2, JUN1 - 0.25, bob=0)
+        earth_pop(fr, W / 2 - 150, 700, 500, JUN0 + 0.2, JUN1 - 0.25)
         if t >= WT("June") - 0.1: tag(fr, W / 2 - 150, 340, "JUNE", "mint", t - WT("June") + 0.1, size=56, out=JUN1 - 0.25 - WT("June"))
         if t >= WT("flips") - 0.1:
             sparkles(fr, 520, 590, t - WT("flips") + 0.1, n=8, r=110)
@@ -220,7 +220,7 @@ def characters(fr, t):
         put(fr, "girl_wave", [min(sx - 120, 760), sy + 160], 0, 0, 260, WT("families") - 0.05, WT("So") - 0.1)
     # so why? closer to the Sun? nope!
     if WT("So") - 0.1 <= t < SPACE0 + 0.3:
-        p = put(fr, "bear_puzzled", [W / 2 - 220, 1340], 0, 0, 360, WT("So") - 0.1, WT("Nope!") - 0.1, leave="swap")
+        p = put(fr, "bear_puzzled", [W / 2 - 220, 1340], 0, 0, 360, WT("So") + 0.2, WT("Nope!") - 0.1, leave="swap")
         if p and t >= WT("why?") - 0.1: bubble(fr, p[0] + 120, p[1] + 10, "?", t - WT("why?") + 0.1, size=86, out=WT("Is", 2) - 0.2 - WT("why?"))
         put(fr, "bear_wave", [W / 2 - 220, 1340], 0, 0, 360, WT("Nope!") - 0.1, SPACE0 + 0.1, enter="swap", leave="swap")
         x, y = scr(cam, *AUS)
@@ -229,11 +229,11 @@ def characters(fr, t):
         bigtext(fr, "NOPE!", t - WT("Nope!") + 0.05, SPACE0 - WT("Nope!") + 0.2, y=700, size=200, col="coral")
     # space: drawn as one panel over the map
     space(fr, t)
-    if WT("Here's") - 0.1 <= t < WT("The", 6) - 0.3:
+    if WT("Here's") - 0.1 <= t < WT("The", 6) + 0.1:
         put(fr, "bear_amazed", [190, 1350], 0, 0, 280, SPACE0 + 0.15, WT("winter") - 0.15, leave="swap")
-        put(fr, "bear_cold", [190, 1350], 0, 0, 280, WT("winter") - 0.15, WT("The", 6) - 0.3, enter="swap")
-    if WT("And", 3) - 0.15 <= t < WT("In", 5) - 0.15:
-        put(fr, "bear_point", [180, 1350], 0, 0, 260, WT("same") - 0.1, WT("In", 5) - 0.2)
+        put(fr, "bear_cold", [190, 1350], 0, 0, 280, WT("winter") - 0.15, WT("The", 6) - 0.55, enter="swap")
+    if WT("And", 3) - 0.15 <= t < WT("In", 5) + 0.2:
+        put(fr, "bear_point", [180, 1350], 0, 0, 260, WT("same") - 0.1, WT("In", 5) - 0.45)
     # the sunshine hits it straight on: summer in Australia
     if WT("The", 12) - 0.3 <= t < WT("The", 14) + 0.2:
         x, y = scr(cam, *AUS)
@@ -242,7 +242,7 @@ def characters(fr, t):
             rays(fr, [((x - 120, 630), (x - 120, y - 150)), ((x + 20, 630), (x + 20, y - 170)), ((x + 160, 630), (x + 160, y - 150))], CANDY["yellow"], ease((t - WT("straight") + 0.1) / 0.5), t=t, t1=WT("The", 14) - 0.1)
         if t >= WT("days") - 0.1: icon(fr, "umbrella", min(scr(cam, *SYD)[0], 860), scr(cam, *SYD)[1] - 20, 200, WT("days") - 0.1, WT("The", 14) - 0.1, bob=2)
         put(fr, "bear_swim", [200, 1350], 0, 0, 300, WT("That's") - 0.15, WT("The", 14) - 0.1, hop=8)
-        bigtext(fr, "SUMMER!", t - WT("That's") + 0.5, WT("The", 14) - WT("That's") + 0.4, y=300, size=150, col="yellow")
+        bigtext(fr, "SUMMER!", t - WT("That's") + 0.2, WT("The", 14) - WT("That's") + 0.5, y=300, size=150, col="yellow")
     # the top half leans away: short days, slanting sunshine, winter
     if WT("The", 14) - 0.1 <= t < WT("Six") + 0.4:
         icon(fr, "sun", 820, 860, 170, WT("Short") - 0.1, WT("Six"), bob=2)
@@ -252,7 +252,7 @@ def characters(fr, t):
         x, y = scr(cam, *EUR)
         put(fr, "boy_snowman", [x - 40, y + 60], 0, 0, 300, WT("Short") - 0.1, WT("Six"))
         put(fr, "bear_cold", [160, 1360], 0, 0, 270, WT("That's", 2) - 0.15, WT("Six"))
-        bigtext(fr, "WINTER", t - WT("That's", 2) + 0.5, WT("Six") - WT("That's", 2) + 0.5, y=330, size=150, col="sky")
+        bigtext(fr, "WINTER", t - WT("That's", 2) + 0.2, WT("Six") - WT("That's", 2) + 0.55, y=330, size=150, col="sky")
     # six months later, in June, it flips
     if WT("Six") - 0.1 <= t < WT("So", 2) + 0.2:
         if t >= WT("Now") - 0.1:
