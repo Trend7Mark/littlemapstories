@@ -47,21 +47,24 @@ def move(at, view, duration=0.85, mode="ease"):
     C.KEYS.extend([C.K(at, (x, y - span * 0.02, span), "lin"), C.K(at + duration, view, mode)])
 
 
-move(WT("three") - 0.45, ISLES, 0.75)
+move(WT("three") - 0.25, ISLES, 0.7)
 move(WT("and", 2), USA)
-move(WT("in"), PAIR, 1.25, "fly")
+move(WT("in"), (-67, 21, 16), 0.6)
+C.KEYS.append(C.K(WT("in") + 1.25, PAIR, "ease"))
 quake = WT("earthquake")
 for i in range(10):
     offset = 0.012 * (-1) ** i * (1 - i / 9)
     move(quake + i * 0.08, (PAIR[0] + offset, PAIR[1] + offset * 0.5, PAIR[2]), 0.065)
-move(WT("in", 2), DEN, 1.32, "fly")
+move(WT("in", 2), (-28, 38, 95), 0.55)
+C.KEYS.append(C.K(WT("in", 2) + 1.32, DEN, "ease"))
 move(WT("then", 5), (-38, 30, 143), 1.25)
 WW_END = WT("right") - 0.42
 move(WW_END, CANAL, 0.95)
 move(WT("so"), USA)
 move(WT("Denmark", 5), DEN, 1, "fly")
 move(WT("America", 4), ICE, 1.5)
-move(WT("on"), ISLES, 1.52, "fly")
+move(WT("on"), (-60, 26, 24), 0.8)
+C.KEYS.append(C.K(WT("on") + 1.52, ISLES, "ease"))
 move(WT("six"), USA, 1)
 move(WT("today"), ISLES, 1)
 move(WT("cars") - 0.36, (-64.93, 18.38, 0.38), 0.65)
@@ -76,7 +79,7 @@ C.LIVE["punches"] = [
     WT("no"),
     WT("tie"),
     WT("nervous"),
-    WT("million"),
+    WT("twenty-five"),
     WT("yes"),
     WT("all"),
     WT("up"),
@@ -182,9 +185,9 @@ def scene(fr, t):
         C.bigtext(fr, text, t - start, dur, 305, 139)
 
     if t < WT("three"):
-        C.put(fr, "gov_coins" if t >= WT("sold") else "gov_proud", [455, 920], 0, 0, 340, WT("Denmark") - 0.6, WT("three") - 0.45)
-        C.put(fr, "gold", [655, 1255], 0, 0, 155, WT("Denmark") - 0.6, WT("three") - 0.45)
-        if t < WT("three") - 0.3:
+        C.put(fr, "gov_coins" if t >= WT("sold") else "gov_proud", [455, 920], 0, 0, 340, WT("Denmark") - 0.6, WT("three") - 0.25)
+        C.put(fr, "gold", [655, 1255], 0, 0, 155, WT("Denmark") - 0.6, WT("three") - 0.25)
+        if t < WT("three") - 0.25:
             C.path_line(fr, cam, [(7.5, 53.5), (-5, 50), (-30, 38), THOMAS], DK, C.cl((t - WT("once")) / 1.6), 9, True)
             C.face(fr, *pos(CPH), 87, "smug" if t < WT("sold") else "laugh")
             label(CPH, "DENMARK", WT("Denmark") - 0.5, -138)
@@ -193,7 +196,7 @@ def scene(fr, t):
             if t >= WT("sold"):
                 C.stamp(fr, "SOLD", t - WT("sold"), x=250, y=860, size=48)
         if t >= WT("gold"):
-            C.bigtext(fr, "GOLD!", t - WT("gold"), WT("three") - 0.3 - WT("gold"), 468, 107, C.YEL)
+            C.bigtext(fr, "GOLD!", t - WT("gold"), WT("three") - 0.25 - WT("gold") + 0.3, 468, 107, C.YEL)
     elif t < WT("and", 2):
         if t < WT("danish"):
             title("THREE ISLANDS", WT("three"))
@@ -299,7 +302,7 @@ def scene(fr, t):
             actor("gov_proud", 283, 1160, 385, WT("but"), "ONE THING...", WT("asked"))
             actor("dip_note", 722, 1170, 365, WT("little", 2))
             title("A LITTLE NOTE", WT("one"))
-            C.tag(fr, 540, 575, "SIGNED AUG 1916", US, t - WT("note"), 40)
+            C.tag(fr, 540, 575, "SIGNED AUG 1916", US, t - WT("one"), 40)
     elif t < WT("on"):
         C.bigtext(fr, "ALL OF GREENLAND", t - WT("all"), 4, 244, 81)
         k = C.ease((t - WT("America", 4)) / 0.7)
@@ -349,9 +352,9 @@ def scene(fr, t):
 
 def audio():
     s = C.Sfx(TOTAL)
-    for at, _, _, _, mode in C.KEYS:
-        if mode in ("ease", "fly") and not quake <= at < WT("then", 4):
-            s.add("whoosh", at - 0.8)
+    for at, _, _, _, mode in C.KEYS[1:-1]:
+        if mode == "lin" and not quake <= at < WT("then", 4):
+            s.add("whoosh", at, d=1.0)
     for sound, cues in [
         (
             "pop",
@@ -378,7 +381,7 @@ def audio():
                 WT("tie"),
                 WT("first"),
                 WT("1916"),
-                WT("million"),
+                WT("twenty-five"),
                 WT("1917"),
                 WT("joined"),
                 WT("three", 2),
