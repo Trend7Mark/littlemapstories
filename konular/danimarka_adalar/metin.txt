@@ -1,0 +1,47 @@
+Y1 - DANIMARKA ADALARI: "Denmark Sold Islands to America for Gold"  (Short, ~75-85 sn, esprili, canli Python)
+====================================================
+Baslik: Denmark Sold Islands to America for Gold 🗺️
+Kapak yazisi = baslik.
+
+KAYNAKLAR VE DOGRULANAN BILGILER
+- Danimarka Bati Hint Adalari: St. Thomas, St. John, St. Croix. Bugun ABD Virjin Adalari; trafik soldan akar.
+- 1867: Seward St. Thomas + St. John icin 7,5 milyon $ anlasmasi; Danimarka onayladi, ABD Senatosu onaylamadi.
+  Ekim 1867 kasirgasi, Kasim 1867 deprem + tsunami; nedenler arasinda Johnson azil kavgasi ve fiyat da var
+  -> metinde "The American Senate said... maybe not" (tek neden diye sunulmuyor).
+- 1902: Folketing kabul etti, Landsting 22 Ekim 1902'de 32-32 (1 cekimser) beraberlikle reddetti.
+- 1. Dunya Savasi: ABD, Almanya'nin Danimarka'yi ele gecirip adalari us yapmasindan korktu; Panama Kanali 1914'te acildi.
+- 4 Agustos 1916: New York'ta antlasma (Lansing - Brun), 25.000.000 $ altin.
+- 14 Aralik 1916: Danimarka'da danisma referandumu (evet cogunlukta); Aralik 1916 Rigsdag onayi (20/22 Aralik farkli -> tarih yok).
+- Lansing beyani (4 Agustos 1916): ABD, Danimarka'nin siyasi ve ekonomik cikarlarini tum Gronland'a yaymasina itiraz etmeyecek.
+- 31 Mart 1917: Devir Gunu, bayrak degisti. ABD 6 Nisan 1917'de savasa girdi (6 gun sonra).
+  (en.wikipedia.org/wiki/Treaty_of_the_Danish_West_Indies; en.wikipedia.org/wiki/1916_Danish_West_Indian_Islands_sale_referendum;
+   history.state.gov FRUS 1917; nordics.info Lansing declaration; natmus.dk Transfer Day; stthomashistoricaltrust.org)
+
+SESLENDIRME (ElevenReader, Alex Wright) = metin_reader.txt
+----------------------------------------------------------------
+Denmark once owned a little piece of the Caribbean. Then it sold it. For gold.
+
+Three islands. Saint Thomas, Saint John and Saint Croix. The Danish West Indies. Danish flags, Danish street names, palm trees.
+
+And America wanted them. For a long time.
+
+In 1867, it almost bought two of them. Then a hurricane hit. Then an earthquake. Then a giant wave. The American Senate said... maybe not.
+
+In 1902, they tried again. This time, Denmark said no. Well... half of Denmark. The vote was thirty-two to thirty-two. A tie. And a tie means no.
+
+Then came the First World War. And America got nervous. If Germany grabbed Denmark, it could grab the islands too. Right next to the brand new Panama Canal.
+
+So in 1916, America made an offer. Twenty-five million dollars. In gold.
+
+Denmark held a vote. This time: yes.
+
+But Denmark asked for one more thing. A little note. America won't mind if Denmark spreads out over all of Greenland. America signed it.
+
+On the thirty-first of March, 1917, the Danish flag came down. The American flag went up. Six days later, America joined the war.
+
+Today, they're the US Virgin Islands. And cars there still drive on the left.
+
+Three islands. One tie. Twenty-five million in gold.
+
+Would you have sold them?
+----------------------------------------------------------------
