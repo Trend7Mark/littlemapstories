@@ -42,25 +42,26 @@ ICE = (-42, 71, 85)
 C.KEYS[:] = [C.K(WT("Denmark"), ATL, "lin")]
 
 
-def move(at, view, duration=0.85):
+def move(at, view, duration=0.85, mode="ease"):
     _, x, y, span, _ = C.KEYS[-1]
-    C.KEYS.extend([C.K(at, (x, y - span * 0.02, span), "lin"), C.K(at + duration, view, "ease")])
+    C.KEYS.extend([C.K(at, (x, y - span * 0.02, span), "lin"), C.K(at + duration, view, mode)])
 
 
 move(WT("three") - 0.45, ISLES, 0.75)
 move(WT("and", 2), USA)
-move(WT("in"), PAIR, 1.25)
+move(WT("in"), PAIR, 1.25, "fly")
 quake = WT("earthquake")
 for i in range(10):
     offset = 0.012 * (-1) ** i * (1 - i / 9)
     move(quake + i * 0.08, (PAIR[0] + offset, PAIR[1] + offset * 0.5, PAIR[2]), 0.065)
-move(WT("in", 2), DEN, 1.32)
+move(WT("in", 2), DEN, 1.32, "fly")
 move(WT("then", 5), (-38, 30, 143), 1.25)
-move(WT("too"), CANAL, 1.1)
+WW_END = WT("right") - 0.42
+move(WW_END, CANAL, 0.95)
 move(WT("so"), USA)
-move(WT("Denmark", 5), DEN, 1)
+move(WT("Denmark", 5), DEN, 1, "fly")
 move(WT("America", 4), ICE, 1.5)
-move(WT("on"), ISLES, 1.52)
+move(WT("on"), ISLES, 1.52, "fly")
 move(WT("six"), USA, 1)
 move(WT("today"), ISLES, 1)
 move(WT("cars") - 0.36, (-64.93, 18.38, 0.38), 0.65)
@@ -133,7 +134,7 @@ def road(fr, k):
     lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     x0, x1, y0, y1 = 140, 900, 1030, 1200
-    x1 = x0 + (x1 - x0) * k
+    x0 = x1 - (x1 - x0) * k
     d.rounded_rectangle((x0, y0, x1, y1), 26, fill=(92, 92, 100, 235), outline=C.INK + (255,), width=5)
     for x in range(int(x0) + 30, int(x1) - 40, 70):
         d.rectangle((x, 1111, x + 38, 1119), fill=(255, 255, 255, 230))
@@ -181,25 +182,25 @@ def scene(fr, t):
         C.bigtext(fr, text, t - start, dur, 305, 139)
 
     if t < WT("three"):
-        actor("gov_coins" if t >= WT("sold") else "gov_proud", 455, 920, 340, WT("Denmark") - 0.6)
-        actor("gold", 655, 1255, 155, WT("Denmark") - 0.6)
+        C.put(fr, "gov_coins" if t >= WT("sold") else "gov_proud", [455, 920], 0, 0, 340, WT("Denmark") - 0.6, WT("three") - 0.45)
+        C.put(fr, "gold", [655, 1255], 0, 0, 155, WT("Denmark") - 0.6, WT("three") - 0.45)
         if t < WT("three") - 0.3:
             C.path_line(fr, cam, [(7.5, 53.5), (-5, 50), (-30, 38), THOMAS], DK, C.cl((t - WT("once")) / 1.6), 9, True)
             C.face(fr, *pos(CPH), 87, "smug" if t < WT("sold") else "laugh")
             label(CPH, "DENMARK", WT("Denmark") - 0.5, -138)
             flag(fr, *pos(THOMAS), width=102)
             label(THOMAS, "CARIBBEAN", WT("little"))
-        if t >= WT("sold"):
-            C.stamp(fr, "SOLD", t - WT("sold"), x=250, y=860, size=48)
+            if t >= WT("sold"):
+                C.stamp(fr, "SOLD", t - WT("sold"), x=250, y=860, size=48)
         if t >= WT("gold"):
-            C.bigtext(fr, "GOLD!", t - WT("gold"), 2, 468, 107, C.YEL)
+            C.bigtext(fr, "GOLD!", t - WT("gold"), WT("three") - 0.3 - WT("gold"), 468, 107, C.YEL)
     elif t < WT("and", 2):
         if t < WT("danish"):
             title("THREE ISLANDS", WT("three"))
         else:
             title("DANISH WEST INDIES", WT("danish"), "r")
-        actor("woman_laugh", 196, 1185, 298, WT("three"))
-        actor("fisher_shrug", 393, 1200, 236, WT("islands"))
+        actor("woman_laugh", 196, 1185, 298, WT("islands"))
+        actor("fisher_shrug", 393, 1200, 236, WT("islands") + 0.25)
         actor("gov_proud", 800, 1070, 253, WT("danish"))
         if t < WT("flags"):
             label(THOMAS, "St. Thomas", WT("Saint"), -92)
@@ -216,7 +217,7 @@ def scene(fr, t):
         title("AMERICA", WT("America"), "b")
         if t >= WT("wanted"):
             C.face(fr, *pos((-94, 38)), 116, "smug")
-        actor("dip_offer", 740, 1050, 355, WT("and", 2), "MINE?", WT("wanted"))
+        actor("dip_offer", 740, 1050, 355, WT("and", 2) + 0.5, "MINE?", WT("wanted"))
         C.tag(fr, 380, 1120, "STILL WAITING...", US, t - WT("long"), 46)
     elif t < WT("in", 2):
         year("1867", WT("1867"), 11)
@@ -228,10 +229,10 @@ def scene(fr, t):
             actor("gov_shock", 237, 1260, 295, WT("then", 2))
             if t < quake:
                 actor("storm", 570, 734, 286, WT("hurricane"))
-            elif t < WT("then", 4):
+            elif t < WT("giant"):
                 title("EARTHQUAKE!", quake, "r", 2)
             elif t < WT("American"):
-                actor("wave", 605, 1240, 310, WT("then", 4))
+                actor("wave", 605, 1240, 310, WT("giant"))
             else:
                 actor(
                     "sen_stop" if t >= WT("maybe") else "sen_no",
@@ -251,18 +252,19 @@ def scene(fr, t):
                 C.face(fr, *pos((9.4, 56.5)), 99, "worried")
             actor("mp_yes", 270, 1180, 380, WT("half"), "YES!", WT("Denmark", 3), True)
         else:
-            actor("mp_yes", 197, 1180, 327, WT("vote"))
-            actor("mp_no", 793, 1180, 327, WT("vote"))
+            k = C.ease((t - WT("vote")) / 0.35)
+            actor("mp_yes", 270 - 73 * k, 1180, 380 - 53 * k, WT("half"))
+            actor("mp_no", 710 + 83 * k, 1180, 380 - 53 * k, WT("they"))
             actor("scale", 499, 1130, 305, WT("vote"))
             for x, n, color in [(208, 1, (43, 140, 79)), (797, 2, DK)]:
                 C.tag(fr, x, 702, "32", color, t - WT("thirty-two", n), 98)
             title("TIE" if t < WT("means") else "TIE = NO", WT("tie"), "r")
     elif t < WT("so"):
-        if t < WT("right"):
+        if t < WW_END:
             title("WORLD WAR I", WT("first"), "r")
-        else:
+        elif t >= WT("right"):
             title("BRAND NEW CANAL", WT("right"), "b")
-        if WT("war") <= t < WT("too"):
+        if WT("war") <= t < WW_END:
             C.face(fr, *pos((-87, 39)), 84, "sweat" if t >= WT("nervous") else "worried")
             if t >= WT("Germany"):
                 C.path_line(
@@ -272,7 +274,7 @@ def scene(fr, t):
                 label((10, 51), "GERMANY?", WT("Germany"), 40, (76, 66, 66))
                 label(CPH, "DENMARK", WT("Denmark", 4), -80)
             actor("dip_nervous", 720, 1345, 280, WT("America", 2), "WHAT IF?", WT("if"))
-        elif t >= WT("too"):
+        elif t >= WW_END:
             if t >= WT("next"):
                 C.path_line(fr, cam, [(-79.7, 9.1), (-72, 14), THOMAS], DK, C.cl((t - WT("next")) / 0.7), 8, True)
                 C.dot(fr, *pos(THOMAS), 17)
@@ -289,21 +291,24 @@ def scene(fr, t):
         actor("gold", 328, 1220, 172, WT("in", 4))
     elif t < WT("America", 4):
         if t < WT("but"):
-            title("DENMARK VOTES", WT("held"), "r")
+            title("DENMARK VOTES", WT("held") + 0.35, "r")
+            C.tag(fr, 540, 575, "DEC 1916", DK, t - WT("vote", 2), 40)
             actor("ballot", 297, 1170, 268, WT("vote", 2))
-            actor("mp_yes", 718, 1180, 393, WT("Denmark", 5), "YES!", WT("yes"), True)
+            actor("mp_yes", 718, 1180, 393, WT("held") + 0.35, "YES!", WT("yes"), True)
         else:
             actor("gov_proud", 283, 1160, 385, WT("but"), "ONE THING...", WT("asked"))
             actor("dip_note", 722, 1170, 365, WT("little", 2))
-            title("A LITTLE NOTE", WT("note"))
+            title("A LITTLE NOTE", WT("one"))
+            C.tag(fr, 540, 575, "SIGNED AUG 1916", US, t - WT("note"), 40)
     elif t < WT("on"):
         C.bigtext(fr, "ALL OF GREENLAND", t - WT("all"), 4, 244, 81)
+        k = C.ease((t - WT("America", 4)) / 0.7)
         actor(
             "dip_sign" if t >= WT("signed") else "dip_note",
-            233,
-            1305,
-            296,
-            WT("America", 4),
+            722 - 489 * k,
+            1170 + 135 * k,
+            365 - 69 * k,
+            WT("little", 2),
             "SIGNED!" if t >= WT("signed") else "FINE BY ME.",
             WT("mind"),
         )
@@ -312,7 +317,7 @@ def scene(fr, t):
     elif t < WT("six"):
         title("31 MARCH", WT("thirty-first"))
         C.bigtext(fr, "1917", t - WT("1917"), 6, 559, 112)
-        actor("sailor_salute" if t >= WT("up") else "sailor_rope", 304, 1245, 325, WT("March"))
+        actor("sailor_salute" if t >= WT("up") else "sailor_rope", 304, 1245, 325, WT("1917"))
         if t >= WT("the", 9):
             us = t >= WT("American", 2)
             lift = (
@@ -321,19 +326,19 @@ def scene(fr, t):
             flag(fr, *pos(CROIX), us, 185, lift)
     elif t < WT("today"):
         title("SIX DAYS LATER", WT("six"))
-        actor("sailor_salute", 738, 1180, 357, WT("six"))
+        actor("sailor_salute", 738, 1180, 357, WT("six") + 0.7)
         if t >= WT("America", 6):
             C.face(fr, *pos((-95, 39)), 115, "worried")
         title("US JOINS WWI", WT("joined"), "b", 2)
     elif t < WT("three", 2):
         title("US VIRGIN ISLANDS", WT("US"), "b")
-        C.put(fr, "woman_laugh", [264, 1230], 0, 0, 354, WT("today"), WT("cars") - 0.36)
+        C.put(fr, "woman_laugh", [264, 1230], 0, 0, 354, WT("US"), WT("cars") - 0.36)
         if WT("US") <= t < WT("cars") - 0.36:
             flag(fr, *pos(CROIX), True, 154, stars=50)
         if t >= WT("cars"):
             road(fr, C.ease((t - WT("cars")) / 0.4))
-            actor("car", 760 - 460 * C.ease((t - WT("cars") - 0.3) / 2.2), 1192, 92, WT("cars"))
-            title("KEEP LEFT!", WT("left"), "y", 2)
+            actor("car", 760 - 460 * C.ease((t - WT("cars") - 0.3) / 1.8), 1192, 92, WT("cars"))
+            title("KEEP LEFT!", WT("drive"), "y", 2)
     else:
         title("THREE ISLANDS", WT("three", 2), "b")
         title("ONE TIE", WT("one", 2), "r", 2)
@@ -345,7 +350,7 @@ def scene(fr, t):
 def audio():
     s = C.Sfx(TOTAL)
     for at, _, _, _, mode in C.KEYS:
-        if mode == "ease" and not quake <= at < WT("then", 4):
+        if mode in ("ease", "fly") and not quake <= at < WT("then", 4):
             s.add("whoosh", at - 0.8)
     for sound, cues in [
         (
@@ -386,7 +391,7 @@ def audio():
     ]:
         for at in cues:
             s.add(sound, at, 0.75)
-    s.add("waves", WT("giant"), 0.7, d=1.6)
+    s.add("waves", WT("giant"), 0.7, d=1.4)
     return s.write(os.path.join(S.out, "sfx.wav")), C.make_music(TOTAL, os.path.join(S.out, "music.wav"))
 
 
