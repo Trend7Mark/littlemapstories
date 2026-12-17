@@ -3,31 +3,36 @@ S1 - OSMANLI: "The Empire That Lasted 600 Years"  (Short, ~80 sn, canli Python, 
 Baslik: The Empire That Lasted 600 Years 🗺️
 Kapak yazisi = baslik.
 
-KAYNAKLAR VE DOGRULANAN BILGILER (taslak; seslendirmeden once tek tek kontrol edilecek)
-- Kurulus geleneksel olarak ~1299 (kaynaklar 1299-1302 arasi) -> "Around 1299".
-- Bursa 1326 (Orhan). Rumeli'ye gecis: Gelibolu 1354.
-- Istanbul'un fethi 29 Mayis 1453, II. Mehmed, buyuk toplar.
-- 1517 Misir (Memluklar), 1526 Mohac, 1538 Preveze.
-- Zirvede Cezayir'den Irak'a, Macaristan'dan Yemen'e (16.-17. yy).
+KAYNAKLAR VE DOGRULANAN BILGILER (dogrulandi, 17 Aralik 2026)
+- Kurulus: 1299 geleneksel ve sembolik bir tarih; akademik kaynaklar 1302 Bafeus'u da veriyor -> "Around 1300".
+- Orhan Bursa'yi aldi (1326, yaygin tarih; metinde yil yok).
+- Gelibolu 1354: deprem surlari ve kasabalari yikti, Suleyman Pasa direnissiz girdi; Avrupa'daki ilk kalici toprak.
+  (1352 Cimpe kalesi daha once alinmisti -> metinde "first lasting foothold".)
+- 1453 II. Mehmed, buyuk toplar, Istanbul'un fethi.
+- 1517 Misir, 1526 Mohac, 1538 Preveze.
+- Zirve: Cezayir'den Basra Korfezi'ne, Macaristan'dan Yemen'e; bazi uc bolgeler vasal/yari ozerkti -> "its power reached".
+  (En genis sinir kimi kaynakta 16. yy, kimi kaynakta 1683 -> metinde yil yok.)
 - Viyana kusatmalari 1529 ve 1683.
-- Kayiplar: Yunanistan (1830), Sirbistan (1878 bagimsizlik), Cezayir (1830 Fransa), Balkan Savaslari 1912-13.
+- Kayiplar: Yunanistan (1830), Sirbistan (1878), Cezayir (1830, Fransa), Balkan Savaslari (1912-13).
 - Canakkale 1915: Itilaf cikarmasi basarisiz.
-- Saltanat 1 Kasim 1922'de kaldirildi; Ankara baskent 13 Ekim 1923; Cumhuriyet 29 Ekim 1923.
-  (Britannica "Ottoman Empire"; en.wikipedia.org/wiki/Ottoman_Empire; tr.wikipedia.org/wiki/Osmanli_Imparatorlugu)
+- Saltanat 1 Kasim 1922'de kaldirildi; Ankara baskent 13 Ekim 1923; Cumhuriyet 29 Ekim 1923 ("a year later").
+  (en.wikipedia.org/wiki/Rise_of_the_Ottoman_Empire; en.wikipedia.org/wiki/Fall_of_Gallipoli;
+   en.wikipedia.org/wiki/Territorial_evolution_of_the_Ottoman_Empire; en.wikipedia.org/wiki/Abolition_of_the_Ottoman_sultanate;
+   en.wikipedia.org/wiki/Proclamation_of_the_Republic_of_Turkey; worldhistory.org/Ottoman_Empire)
 
 SESLENDIRME (ElevenReader, Alex Wright) = metin_reader.txt
 ----------------------------------------------------------------
 It started as a tiny principality in Anatolia. It ended up ruling parts of three continents. For more than six hundred years.
 
-Around 1299, a leader called Osman ruled a small Turkish state. Small. Very small.
+Around 1300, a leader called Osman ruled a small Turkish state. Small. Very small.
 
-His son took Bursa. Then, in 1354, they crossed into Europe.
+His son took Bursa. Then, in 1354, an earthquake shook the walls of Gallipoli. They moved in. Their first lasting foothold in Europe.
 
 In 1453, Mehmed the Second brought giant cannons to Constantinople. The city fell. Now it was Istanbul, the capital of an empire.
 
 Then the map exploded. 1517: Egypt. 1526: Mohács, and the road into Hungary. 1538: Preveza, a famous win at sea.
 
-At its height, the empire stretched from Algeria to Iraq, and from Hungary to Yemen.
+At its height, its power reached from Algeria to the Persian Gulf, and from Hungary to Yemen.
 
 Twice, its armies reached the gates of Vienna. In 1529. And in 1683. Both times, they turned back.
 
