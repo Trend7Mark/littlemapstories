@@ -63,7 +63,7 @@ move(WT("America", 4), ICE, 1.5)
 move(WT("on"), ISLES, 1.52)
 move(WT("six"), USA, 1)
 move(WT("today"), ISLES, 1)
-move(WT("cars") - 0.2, (-64.93, 18.31, 0.38), 0.8)
+move(WT("cars") - 0.36, (-64.93, 18.38, 0.38), 0.65)
 move(WT("three", 2), END, 0.7)
 C.KEYS.append(C.K(TOTAL + 1, END, "lin"))
 C.LIVE["punches"] = [
@@ -84,7 +84,7 @@ C.LIVE["punches"] = [
 ]
 
 
-def flag(fr, x, y, us=False, width=128, lift=1):
+def flag(fr, x, y, us=False, width=128, lift=1, stars=48):
     """Dannebrog or the 1917 US ensign. The halyard moves along a fixed pole."""
     d = ImageDraw.Draw(fr)
     h = round(width * (0.53 if us else 0.75))
@@ -109,14 +109,37 @@ def flag(fr, x, y, us=False, width=128, lift=1):
         for i in range(1, 13, 2):
             band(0, i / 13, 1, (i + 1) / 13, "white")
         band(0, 0, 0.41, 7 / 13, (32, 52, 106))
-        for i in range(8):
-            for j in range(6):
-                d.circle(point((i + 0.5) * 0.41 / 8, (j + 0.5) * 7 / 78), width * 0.011, "white")
+        if stars == 50:  # 9 rows of 6 and 5
+            for j in range(9):
+                n = 6 if j % 2 == 0 else 5
+                for i in range(n):
+                    u = (i + (0.5 if n == 6 else 1.0)) * 0.41 / 6
+                    d.circle(point(u, (j + 0.5) * 7 / 117), width * 0.011, "white")
+        else:
+            for i in range(8):
+                for j in range(6):
+                    d.circle(point((i + 0.5) * 0.41 / 8, (j + 0.5) * 7 / 78), width * 0.011, "white")
     else:
         band(0, 6 / 14, 1, 8 / 14, "white")
         band(6 / 18, 0, 8 / 18, 1, "white")
     band(0, 0, 1, 1, None, True)
     C.reg("flag", (x - 4, y - mast - h * 0.07, x + width + 3, y), "USA" if us else "Denmark")
+
+
+def road(fr, k):
+    """two-lane road strip for 'drive on the left': grey band, dashed centre line, arrow in the lower (left-hand) lane"""
+    if k <= 0.02:
+        return
+    lay = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    x0, x1, y0, y1 = 140, 900, 1030, 1200
+    x1 = x0 + (x1 - x0) * k
+    d.rounded_rectangle((x0, y0, x1, y1), 26, fill=(92, 92, 100, 235), outline=C.INK + (255,), width=5)
+    for x in range(int(x0) + 30, int(x1) - 40, 70):
+        d.rectangle((x, 1111, x + 38, 1119), fill=(255, 255, 255, 230))
+    if k > 0.9:
+        d.polygon([(200, 1160), (240, 1137), (240, 1183)], fill=(255, 214, 64, 255))
+    fr.alpha_composite(lay)
 
 
 def frame(t):
@@ -161,13 +184,13 @@ def scene(fr, t):
         actor("gov_coins" if t >= WT("sold") else "gov_proud", 455, 920, 340, WT("Denmark") - 0.6)
         actor("gold", 655, 1255, 155, WT("Denmark") - 0.6)
         if t < WT("three") - 0.3:
-            C.path_line(fr, cam, [CPH, (-5, 50), (-30, 38), THOMAS], DK, C.cl((t - WT("once")) / 1.6), 9, True)
+            C.path_line(fr, cam, [(7.5, 53.5), (-5, 50), (-30, 38), THOMAS], DK, C.cl((t - WT("once")) / 1.6), 9, True)
             C.face(fr, *pos(CPH), 87, "smug" if t < WT("sold") else "laugh")
             label(CPH, "DENMARK", WT("Denmark") - 0.5, -138)
             flag(fr, *pos(THOMAS), width=102)
             label(THOMAS, "CARIBBEAN", WT("little"))
         if t >= WT("sold"):
-            C.stamp(fr, "SOLD", t - WT("sold"), x=200, y=770, size=60)
+            C.stamp(fr, "SOLD", t - WT("sold"), x=250, y=860, size=48)
         if t >= WT("gold"):
             C.bigtext(fr, "GOLD!", t - WT("gold"), 2, 468, 107, C.YEL)
     elif t < WT("and", 2):
@@ -196,7 +219,7 @@ def scene(fr, t):
         actor("dip_offer", 740, 1050, 355, WT("and", 2), "MINE?", WT("wanted"))
         C.tag(fr, 380, 1120, "STILL WAITING...", US, t - WT("long"), 46)
     elif t < WT("in", 2):
-        year("1867", WT("1867"), 10)
+        year("1867", WT("1867"), 11)
         if WT("almost") <= t < WT("then", 2):
             label(THOMAS, "St. Thomas", WT("almost"), -95)
             label(JOHN, "St. John", WT("two"), -95)
@@ -221,7 +244,7 @@ def scene(fr, t):
                 )
                 title("US SENATE", WT("Senate"), "b", 2)
     elif t < WT("then", 5):
-        year("1902", WT("1902"), 8.5)
+        year("1902", WT("1902"), 9.3)
         if t < WT("vote"):
             actor("mp_no", 710, 1180, 380, WT("they"), "NO!", WT("no"), True)
             if WT("tried") <= t < WT("half"):
@@ -241,14 +264,14 @@ def scene(fr, t):
             title("BRAND NEW CANAL", WT("right"), "b")
         if WT("war") <= t < WT("too"):
             C.face(fr, *pos((-87, 39)), 84, "sweat" if t >= WT("nervous") else "worried")
-            actor("dip_nervous", 610, 1320, 295, WT("America", 2), "WHAT IF?", WT("if"))
             if t >= WT("Germany"):
-                label((10, 51), "GERMANY?", WT("Germany"), 40, (76, 66, 66))
-                label(CPH, "DENMARK", WT("Denmark", 4), -80)
                 C.path_line(
-                    fr, cam, [(9, 55), (-10, 50), (-30, 41), (-48, 29), THOMAS], DK, C.cl((t - WT("could")) / 0.65), 10, True
+                    fr, cam, [(9, 55), (-10, 52), (-30, 45), (-48, 34), THOMAS], DK, C.cl((t - WT("could")) / 0.65), 10, True
                 )
                 C.dot(fr, *pos(THOMAS), 17)
+                label((10, 51), "GERMANY?", WT("Germany"), 40, (76, 66, 66))
+                label(CPH, "DENMARK", WT("Denmark", 4), -80)
+            actor("dip_nervous", 720, 1345, 280, WT("America", 2), "WHAT IF?", WT("if"))
         elif t >= WT("too"):
             if t >= WT("next"):
                 C.path_line(fr, cam, [(-79.7, 9.1), (-72, 14), THOMAS], DK, C.cl((t - WT("next")) / 0.7), 8, True)
@@ -304,12 +327,12 @@ def scene(fr, t):
         title("US JOINS WWI", WT("joined"), "b", 2)
     elif t < WT("three", 2):
         title("US VIRGIN ISLANDS", WT("US"), "b")
-        C.put(fr, "woman_laugh", [264, 1230], 0, 0, 354, WT("today"), WT("cars") - 0.3)
-        if WT("US") <= t < WT("cars"):
-            flag(fr, *pos(CROIX), True, 154)
-        if t >= WT("cars") - 0.25:
-            cx, cy = pos(THOMAS)
-            actor("car", cx + 90 - 160 * C.ease((t - WT("cars")) / 2.35), cy + 60, 200, WT("cars") - 0.2)
+        C.put(fr, "woman_laugh", [264, 1230], 0, 0, 354, WT("today"), WT("cars") - 0.36)
+        if WT("US") <= t < WT("cars") - 0.36:
+            flag(fr, *pos(CROIX), True, 154, stars=50)
+        if t >= WT("cars"):
+            road(fr, C.ease((t - WT("cars")) / 0.4))
+            actor("car", 760 - 460 * C.ease((t - WT("cars") - 0.3) / 2.2), 1192, 92, WT("cars"))
             title("KEEP LEFT!", WT("left"), "y", 2)
     else:
         title("THREE ISLANDS", WT("three", 2), "b")
