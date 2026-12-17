@@ -1,5 +1,6 @@
 # Little Map Stories: savaş sahneli konular (50)
 
+Dünya tarihine damga vurmuş savaşlar; Osmanlı ağırlıklı değil (yalnızca S1 ve S21 Çanakkale).
 Hepsi tek harita üzerinde anlatılır: ordular ok olarak ilerler, cepheler çizgi olarak kayar, ülke renkleri el değiştirir.
 Kurallar: kan yok, silah kimseye doğrultulmaz; askerler ve komutanlar genel karikatür tipleri, gerçek kişi portresi yok.
 Kaynaklar farklı sayı veriyorsa metinde kesin sayı yok (ölü sayıları, ordu büyüklükleri).
@@ -20,18 +21,18 @@ Kaynaklar farklı sayı veriyorsa metinde kesin sayı yok (ölü sayıları, ord
 | S11 ⭐ | The Biggest Land Empire Ever | Moğollar Kore'den Macaristan'a kadar ulaştı. | Bozkırdan yayılan renk |
 | S12 | Alexander's Long March | İskender Makedonya'dan İndus'a yürüdü. | Uzun ok |
 | S13 | The Armada and the Storm | 1588 İspanyol Armadası fırtınalarda dağıldı. | Manş → İskoçya → İrlanda |
-| S14 ⭐ | The Siege of Vienna 1683 | Osmanlı ordusu Viyana önünde; kurtarma ordusu tepeden indi. | Balkanlar → Viyana |
-| S15 | Mohács: Two Hours That Changed Hungary | 1526 Mohács Meydan Muharebesi. | Tuna boyu |
-| S16 | Chaldiran: Cannons vs Horsemen | 1514 Osmanlı-Safevi savaşı. | Anadolu → İran sınırı |
-| S17 ⭐ | The Door to Anatolia | 1071 Malazgirt. | Doğu Anadolu, açılan kapı |
-| S18 | The Sultan Who Was Captured | 1402 Ankara Savaşı, Timur. | Orta Asya'dan gelen ok |
-| S19 | The Sea Battle of Preveza | 1538 Barbaros'un deniz zaferi. | İyon Denizi |
-| S20 | Lepanto | 1571 Akdeniz'in büyük kadırga savaşı. | Korint Körfezi |
+| S14 ⭐ | The First World War Was in 1756 | Yedi Yıl Savaşı Avrupa, Amerika, Hindistan ve okyanuslarda aynı anda yaşandı. | Dört kıtada yanan cepheler |
+| S15 | Athens vs Sparta | MÖ 431-404 Peloponez Savaşı: deniz gücü kara gücüne karşı. | Ege, iki renk |
+| S16 ⭐ | 13 Colonies vs an Empire | Amerikan Bağımsızlık Savaşı (1775-83). | Doğu kıyısı, Atlantik ötesi filo |
+| S17 ⭐ | One Country, Two Armies | Amerikan İç Savaşı (1861-65): kuzey ve güney. | ABD ikiye bölünüyor, Mississippi |
+| S18 ⭐ | A Trench From the Sea to Switzerland | 1. Dünya Savaşı Batı Cephesi yıllarca neredeyse kıpırdamadı. | Kuzey Denizi → İsviçre çizgisi |
+| S19 | The Battle That Turned the Pacific | 1942 Midway: uçak gemileri birbirini hiç görmeden savaştı. | Pasifik, uçan oklar |
+| S20 ⭐ | Island Hopping to Japan | 1942-45 Pasifik'te adadan adaya ilerleyiş. | Adalar arasında zıplayan ok |
 | S21 ⭐ | Gallipoli | 1915 Çanakkale çıkarması başarısız oldu. | Boğaz, çıkarma kıyıları |
-| S22 | The Army That Surrendered at Kut | 1916 Kûtülammâre kuşatması. | Dicle boyu |
-| S23 | Frozen at Sarıkamış | 1914-15 kış harekâtı. | Kar fırtınası, dağlar |
-| S24 ⭐ | 22 Days at Sakarya | 1921 Sakarya Meydan Muharebesi. | Ankara'ya yaklaşan cephe |
-| S25 | The Great Offensive | 1922 Büyük Taarruz, İzmir'e yürüyüş. | Afyon → İzmir oku |
+| S22 ⭐ | D-Day | 6 Haziran 1944 Normandiya çıkarması. | Manş'ı geçen filo, beş plaj |
+| S23 | The Front Line That Swung Like a Door | Kore Savaşı'nda cephe Pusan'dan Yalu'ya gidip geri geldi. | Yarımadada inip çıkan çizgi |
+| S24 | The Long War in Vietnam | Vietnam Savaşı: kuzey-güney, Ho Chi Minh Yolu. | Komşu ülkelerden geçen yol |
+| S25 | The Deadliest Civil War You Never Heard Of | Taiping İsyanı (1850-64), kayıp sayıları tartışmalı. | Güney Çin, Nanjing |
 | S26 | The Crimean War | 1853-56: Kırım, telgraf ve hemşireler. | Karadeniz |
 | S27 | 1066: The Year England Changed | Hastings, Normanlar. | Normandiya → İngiltere |
 | S28 | Vikings at the Gates of Paris | 845 Seine nehrinden gelen gemiler. | Seine boyu |
@@ -54,9 +55,9 @@ Kaynaklar farklı sayı veriyorsa metinde kesin sayı yok (ölü sayıları, ord
 | S45 | Isandlwana | 1879 Zulu zaferi. | Güney Afrika |
 | S46 ⭐ | The African Country That Was Never Colonised | 1896 Adwa, Etiyopya. | Kolonyal renklerin ortasında boş ülke |
 | S47 | The Great Siege of Malta | 1565 Malta kuşatması. | Akdeniz'in ortası |
-| S48 | Constantinople's Chain | Haliç'i kapatan zincir ve karadan yürütülen gemiler (istanbul videosunun derinleşmesi). | Haliç |
+| S48 | The Boer War | 1899-1902 Güney Afrika: İngiltere ve Boer cumhuriyetleri. | İki küçük cumhuriyet, büyük imparatorluk |
 | S49 | The Sea Peoples | Tunç Çağı'nın çöküşü, gizemli istilacılar. | Doğu Akdeniz |
 | S50 | The Long Walk of the Ten Thousand | MÖ 401 Yunan paralı askerler Karadeniz'e yürüdü. | Mezopotamya → Trabzon |
 
 ## İlk sıra önerisi
-S1 (Osmanlı, kullanıcının seçimi) → S2 → S3 → S9 → S36.
+S1 (Osmanlı, kullanıcının seçimi) → S18 → S9 → S22 → S36 → S2.
