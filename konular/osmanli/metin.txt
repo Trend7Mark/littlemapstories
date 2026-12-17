@@ -1,0 +1,43 @@
+S1 - OSMANLI: "The Empire That Lasted 600 Years"  (Short, ~80 sn, canli Python, savas sahneli)
+====================================================
+Baslik: The Empire That Lasted 600 Years 🗺️
+Kapak yazisi = baslik.
+
+KAYNAKLAR VE DOGRULANAN BILGILER (taslak; seslendirmeden once tek tek kontrol edilecek)
+- Kurulus geleneksel olarak ~1299 (kaynaklar 1299-1302 arasi) -> "Around 1299".
+- Bursa 1326 (Orhan). Rumeli'ye gecis: Gelibolu 1354.
+- Istanbul'un fethi 29 Mayis 1453, II. Mehmed, buyuk toplar.
+- 1517 Misir (Memluklar), 1526 Mohac, 1538 Preveze.
+- Zirvede Cezayir'den Irak'a, Macaristan'dan Yemen'e (16.-17. yy).
+- Viyana kusatmalari 1529 ve 1683.
+- Kayiplar: Yunanistan (1830), Sirbistan (1878 bagimsizlik), Cezayir (1830 Fransa), Balkan Savaslari 1912-13.
+- Canakkale 1915: Itilaf cikarmasi basarisiz.
+- Saltanat 1 Kasim 1922'de kaldirildi; Ankara baskent 13 Ekim 1923; Cumhuriyet 29 Ekim 1923.
+  (Britannica "Ottoman Empire"; en.wikipedia.org/wiki/Ottoman_Empire; tr.wikipedia.org/wiki/Osmanli_Imparatorlugu)
+
+SESLENDIRME (ElevenReader, Alex Wright) = metin_reader.txt
+----------------------------------------------------------------
+It started as a tiny principality in Anatolia. It ended up ruling parts of three continents. For more than six hundred years.
+
+Around 1299, a leader called Osman ruled a small Turkish state. Small. Very small.
+
+His son took Bursa. Then, in 1354, they crossed into Europe.
+
+In 1453, Mehmed the Second brought giant cannons to Constantinople. The city fell. Now it was Istanbul, the capital of an empire.
+
+Then the map exploded. 1517: Egypt. 1526: Mohács, and the road into Hungary. 1538: Preveza, a famous win at sea.
+
+At its height, the empire stretched from Algeria to Iraq, and from Hungary to Yemen.
+
+Twice, its armies reached the gates of Vienna. In 1529. And in 1683. Both times, they turned back.
+
+After that, the map slowly shrank. War after war. Treaty after treaty. Greece. Serbia. Algeria. The Balkans.
+
+Then came the First World War. At Gallipoli, the Ottoman army stopped a huge Allied landing.
+
+But the empire was exhausted. In 1922, the sultanate was abolished. A year later, a new country was born: Turkey, with Ankara as its capital.
+
+One small state. Three continents. Six hundred years.
+
+Which empire should we map next?
+----------------------------------------------------------------
