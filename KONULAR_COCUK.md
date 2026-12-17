@@ -12,7 +12,7 @@ kaynaklar farklıysa kesin sayı verilmez; anlatım İngilizce, altyazı 5 dil, 
 |---|---|---|---|---|
 | Ç1 ⭐ ✅ | Why Polar Bears Never Meet Penguins (YAPILDI: konular/ayi_penguen) | Kutup ayıları kuzeyde, penguenler (neredeyse hep) güneyde; doğada karşılaşmazlar. | Yarım küreler, kutuplar | Küre ikiye ayrılır; ayı ile penguen mektuplaşır |
 | Ç2 ⭐ | The Line That Cuts the World in Half | Ekvatorda bir ayağın kuzeyde, bir ayağın güneyde durabilir. | Ekvator, enlem | Çizgi küreyi kemer gibi sarar |
-| Ç3 ⭐ | Why It's Summer in Australia at Christmas | Biz üşürken Avustralya'da plaj zamanı: Dünya eğik. | Mevsimler, eksen eğikliği | Noel Baba şortla sörf yapar |
+| Ç3 ⭐ ✅ | Why It's Summer in Australia at Christmas | Biz üşürken Avustralya'da plaj zamanı: Dünya eğik. | Mevsimler, eksen eğikliği | Noel Baba şortla sörf yapar |
 | Ç4 ⭐ | Why It's Night in Japan When It's Day Here | Dünya döndükçe gece ve gündüz haritada dolaşır. | Dönme, gece-gündüz | Karanlık bant kayar; uyuyan/uyanan karakterler |
 | Ç5 | Why Maps Put North on Top | Kuzeyin yukarıda olması bir alışkanlık; ters harita da doğru. | Yön, pusula | Harita ters döner, karakter amuda kalkar |
 | Ç6 ⭐ | Why a Flat Map Can't Be Perfect | Portakal kabuğu düz bir kâğıda yırtılmadan serilemez. | Küre ve harita, izdüşüm | Portakal kabuğu soyulur, harita olur |

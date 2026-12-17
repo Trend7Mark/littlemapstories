@@ -1,0 +1,145 @@
+AVUSTRALYA NOEL SHORT (C3) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (cocuk stili, Python motoru, duz harita + uzay panelleri)
+- Video: out/avustralya_noel_kapakli.mp4 (dikey 1080x1920, ilk karelerde kapak B)
+- Kapak (secilen: B): out/kapak_studio/B_snowy_or_sunny_1080x1920.png (YouTube ve Reels), B_snowy_or_sunny_grid_3x4.png (Instagram izgarasi)
+  Secenekler: out/kapak_studio/kapak_secenekleri.jpg (kapak_studio.py): A SUMMER CHRISTMAS?!, B SNOWY OR SUNNY?, C IT'S THE TILT!, D HOT SANTA!, E yazisiz
+- Altyazilar: out/altyazi/avustralya_noel_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > avustralya_noel_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: B_snowy_or_sunny_1080x1920.png.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin B_snowy_or_sunny_1080x1920.png, izgara icin B_snowy_or_sunny_grid_3x4.png. Metin: INSTAGRAM REELS bolumu.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de avustralya_noel_en.srt yukle.
+
+SES: ElevenReader kaydi (Clara, kullanici hazirladi). Muzik ve efektler motorda uretildi (telifsiz).
+GORSEL VERI: Natural Earth 1:10m (kamu mali). Yorunge ve egiklik basitlestirilmis cizim (cocuk stili, olceksiz).
+KARAKTERLER: kullanicinin ChatGPT'de urettigi sprite sayfalari (genel karakterler).
+KAYNAKLAR: NASA Space Place "What Causes the Seasons?"; timeanddate.com perihelion (Ocak 2-5).
+ZAMANLAMA: en iyi yayin donemi Noel'den once (Aralik ortasi-sonu).
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: Why Is It Summer in Australia at Christmas? 🎅☀️
+
+Description:
+In December, kids up north build snowmen, but in Australia Santa swaps his coat for shorts! 🏖️
+
+Is Australia closer to the Sun? Nope! In early January the whole Earth is at its closest to the Sun, and it's still winter up north. The real secret is a tilt: our Earth leans a little, like a spinning top, and it keeps leaning the same way all year. In December the bottom half leans toward the Sun and gets summer. Six months later, it flips. ❄️☀️
+
+Which Christmas would you pick: snowy or sunny?
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#christmas #australia #seasons #science #maps #geography #kids #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: ¿Por qué es verano en Australia en Navidad? 🎅☀️
+
+Descripcion:
+En diciembre, los niños del norte hacen muñecos de nieve, ¡pero en Australia Papá Noel cambia su abrigo por pantalones cortos! 🏖️
+
+¿Está Australia más cerca del Sol? ¡Nop! A principios de enero toda la Tierra está lo más cerca posible del Sol, y en el norte sigue siendo invierno. El verdadero secreto es una inclinación: nuestra Tierra está un poco inclinada, como una peonza, y se inclina hacia el mismo lado todo el año. En diciembre la mitad de abajo se inclina hacia el Sol y tiene verano. Seis meses después, todo se da la vuelta. ❄️☀️
+
+¿Qué Navidad elegirías: con nieve o con sol?
+
+Sigue para ver más mapas explicados.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#navidad #australia #estaciones #ciencia #mapas #geografia #niños #shorts
+
+
+=====================================================================
+PORTUGUES (BRASIL)
+=====================================================================
+Titulo: Por que é verão na Austrália no Natal? 🎅☀️
+
+Descricao:
+Em dezembro, as crianças lá do norte fazem bonecos de neve, mas na Austrália o Papai Noel troca o casacão por bermuda! 🏖️
+
+A Austrália está mais perto do Sol? Nada disso! No começo de janeiro a Terra inteira está o mais perto possível do Sol, e ainda é inverno no norte. O verdadeiro segredo é uma inclinação: nossa Terra é um pouquinho inclinada, como um pião, e continua inclinada para o mesmo lado o ano todo. Em dezembro a metade de baixo se inclina para o Sol e tem verão. Seis meses depois, tudo se inverte. ❄️☀️
+
+Qual Natal você escolheria: com neve ou com sol?
+
+Siga para ver mais mapas explicados.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#natal #australia #estacoes #ciencia #mapas #geografia #criancas #shorts
+
+
+=====================================================================
+FRANCAIS
+=====================================================================
+Titre : Pourquoi c'est l'été en Australie à Noël ? 🎅☀️
+
+Description :
+En décembre, les enfants du nord font des bonshommes de neige, mais en Australie le père Noël change son manteau pour un short ! 🏖️
+
+L'Australie est-elle plus près du Soleil ? Non ! Début janvier, toute la Terre est au plus près du Soleil, et c'est toujours l'hiver au nord. Le vrai secret, c'est une inclinaison : notre Terre penche un peu, comme une toupie, et elle penche du même côté toute l'année. En décembre, la moitié du bas penche vers le Soleil et a l'été. Six mois plus tard, tout s'inverse. ❄️☀️
+
+Quel Noël tu choisirais : avec de la neige ou du soleil ?
+
+Abonne-toi pour plus de cartes expliquées.
+Instagram : https://www.instagram.com/littlemapstories/
+
+#noel #australie #saisons #science #cartes #geographie #enfants #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Warum ist in Australien an Weihnachten Sommer? 🎅☀️
+
+Beschreibung:
+Im Dezember bauen Kinder im Norden Schneemänner, aber in Australien tauscht der Weihnachtsmann seinen Mantel gegen Shorts! 🏖️
+
+Ist Australien näher an der Sonne? Nö! Anfang Januar ist die ganze Erde der Sonne am nächsten, und im Norden ist trotzdem Winter. Das echte Geheimnis ist eine Neigung: Unsere Erde ist ein bisschen schief, wie ein Kreisel, und sie neigt sich das ganze Jahr in dieselbe Richtung. Im Dezember neigt sich die untere Hälfte zur Sonne und hat Sommer. Sechs Monate später dreht es sich um. ❄️☀️
+
+Welches Weihnachten würdest du wählen: verschneit oder sonnig?
+
+Folge für mehr erklärte Karten.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#weihnachten #australien #jahreszeiten #wissenschaft #karten #geografie #kinder #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+why is it summer in australia at christmas, christmas in australia, summer christmas, seasons for kids, why do we have seasons, earth tilt, axial tilt for kids, southern hemisphere, perihelion, santa in shorts, science for kids, geography for kids, maps for kids, little map stories
+
+AYARLAR
+- Kitle: KARAR SENIN. Video cocuk stilinde ama kanal genel izleyiciye. "Cocuklar icin yapildi" secilirse yorumlar ve
+  kisisellestirilmis reklamlar kapanir; C1 ve C8 ile ayni secimi yap.
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Why is it summer in Australia at Christmas? 🎅☀️ It's not about being closer to the Sun...
+It's the TILT! 🌍 Snowy or sunny, which Christmas would you pick?
+Follow @littlemapstories for more maps, explained!
+#christmas #australia #seasons #science #maps #geography #reels #didyouknow
+
+SABIT YORUM
+Snowy Christmas ❄️ or sunny Christmas ☀️? Tell us yours! 👇
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra). Noel'den once, en gec 23 Aralik'ta yayinla.
