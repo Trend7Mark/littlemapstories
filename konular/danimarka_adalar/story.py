@@ -31,7 +31,8 @@ parts = sorted(C.V.countries([VI])[VI].geoms, key=lambda g: -g.area)
 CROIX, THOMAS, JOHN = [(p.centroid.x, p.centroid.y) for p in parts[:3]]
 CPH = (12.57, 55.68)
 ATL = (-29, 30, 125)
-ISLES = (-64.83, 18.065, 1.12)
+ISLES = (-64.83, 18.02, 1.12)
+END = (-64.83, 18.0, 1.45)
 USA = (-86, 32, 57)
 PAIR = (-64.85, 18.25, 0.56)
 DEN = (10.3, 55.3, 9)
@@ -61,9 +62,9 @@ move(WT("America", 4), ICE, 1.5)
 move(WT("on"), ISLES, 1.52)
 move(WT("six"), USA, 1)
 move(WT("today"), ISLES, 1)
-move(WT("cars"), (-64.94, 18.32, 0.29), 0.8)
-move(WT("three", 2), (-64.83, 18.14, 1.62), 0.7)
-C.KEYS.append(C.K(TOTAL + 1, (-64.83, 18.14, 1.62), "lin"))
+move(WT("cars"), (-64.93, 18.26, 0.62), 0.8)
+move(WT("three", 2), END, 0.7)
+C.KEYS.append(C.K(TOTAL + 1, END, "lin"))
 C.LIVE["punches"] = [
     WT("sold"),
     WT("gold"),
@@ -233,7 +234,10 @@ def scene(fr, t):
                 C.tag(fr, x, 702, "32", color, t - WT("thirty-two", n), 98)
             title("TIE" if t < WT("means") else "TIE = NO", WT("tie"), "r")
     elif t < WT("so"):
-        title("WORLD WAR I", WT("first"), "r")
+        if t < WT("right"):
+            title("WORLD WAR I", WT("first"), "r")
+        else:
+            title("BRAND NEW CANAL", WT("right"), "b")
         if WT("war") <= t < WT("too"):
             C.face(fr, *pos((-87, 39)), 84, "sweat" if t >= WT("nervous") else "worried")
             actor("dip_nervous", 449, 1270, 310, WT("America", 2), "WHAT IF?", WT("if"))
@@ -241,12 +245,13 @@ def scene(fr, t):
                 label((10, 51), "GERMANY?", WT("Germany"), 105, (76, 66, 66))
                 label(CPH, "DENMARK", WT("Denmark", 4), -80)
                 C.path_line(
-                    fr, cam, [(6, 53), (-62, 48), THOMAS], DK, C.cl((t - WT("could")) / 0.65), 10, True
+                    fr, cam, [(9, 55), (-10, 50), (-30, 41), (-48, 29), THOMAS], DK, C.cl((t - WT("could")) / 0.65), 10, True
                 )
                 C.dot(fr, *pos(THOMAS), 17)
         elif t >= WT("too"):
             actor("sub", 254 + 302 * C.ease((t - WT("right")) / 2.6), 917, 145, WT("right"))
             if t >= WT("next"):
+                C.path_line(fr, cam, [(-79.7, 9.1), (-72, 14), THOMAS], DK, C.cl((t - WT("next")) / 0.7), 8, True)
                 C.dot(fr, *pos(THOMAS), 17)
                 label(THOMAS, "ISLANDS", WT("next"), -80)
                 C.dot(fr, *pos((-79.7, 9.1)), 16)
@@ -303,14 +308,15 @@ def scene(fr, t):
             if t >= WT("US"):
                 flag(fr, *pos(CROIX), True, 154)
         else:
-            actor("car", 712 - 438 * C.ease((t - WT("cars")) / 2.35), 990, 218, WT("cars"))
+            cx, cy = pos(THOMAS)
+            actor("car", cx + 170 - 300 * C.ease((t - WT("cars")) / 2.35), cy + 60, 120, WT("cars"))
             title("KEEP LEFT!", WT("left"), "y", 2)
     else:
         title("THREE ISLANDS", WT("three", 2), "b")
         title("ONE TIE", WT("one", 2), "r", 2)
-        C.bigtext(fr, "$25,000,000", t - WT("twenty-five", 2), TOTAL, 716, 117, C.YEL)
-        actor("gold", 731, 1160, 143, WT("gold", 3))
-        actor("gov_coins", 295, 1320, 263, WT("three", 2), "WOULD YOU SELL?", WT("would"))
+        C.bigtext(fr, "$25,000,000", t - WT("twenty-five", 2), TOTAL, 905, 100, C.YEL)
+        actor("gold", 840, 1345, 130, WT("gold", 3))
+        actor("gov_coins", 215, 1345, 250, WT("three", 2), "WOULD YOU SELL?", WT("would"))
 
 
 def audio():
