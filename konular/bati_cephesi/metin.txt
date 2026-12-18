@@ -1,0 +1,44 @@
+S18 - BATI CEPHESI: "A Trench From the Sea to Switzerland"  (Short, ~85 sn, canli Python, savas sahneli)
+====================================================
+Baslik: A Trench From the Sea to Switzerland 🗺️
+
+KAYNAKLAR VE DOGRULANAN BILGILER (dogrulandi, 18 Aralik 2026)
+- Hat Kuzey Denizi'nden (Nieuwpoort) Isvicre sinirina; uzunluk kaynaga gore 640-765 km -> metinde sayi yok.
+- Agustos 1914 Almanya Belcika uzerinden Paris'e (Schlieffen plani); Eylul 1914 Marne'da durduruldu.
+- Marne taksileri: Paris taksileri asker tasidi (sayilar degisiyor -> "some").
+- Denize kosu: Eylul-Ekim/Kasim 1914, iki taraf kuzeye dogru birbirinin kanadini dolasmaya calisti.
+- Yser: Ekim 1914 sonu Belcikalilar Nieuwpoort savaklarini acip ovayi deniz suyuyla bastirdi (tarih kaynaga gore 25-30 Ekim -> gun yok).
+- Noel ateskesi 1914: bazi kesimlerde askerler el sikisti, futbol oynandi ("some").
+- Verdun 21 Subat - 18 Aralik 1916 (~10 ay). Somme: tanklar ilk kez 15 Eylul 1916; toplam ilerleme 5-7 mil -> "a few miles".
+- 1918 bahar taarruzu (21 Mart), ardindan Yuz Gun taarruzu (8 Agustos), Amerikan birlikleri; ateskes 11 Kasim 1918 saat 11.
+- Gec 1914 - Mart 1918 hat neredeyse sabit -> "more than three years".
+  (en.wikipedia.org/wiki/Battle_of_the_Yser; en.wikipedia.org/wiki/Battle_of_the_Somme; nam.ac.uk/explore/battle-somme;
+   history.com/this-day-in-history/september-15/tanks-introduced-into-warfare-at-the-somme; en.wikipedia.org/wiki/Taxis_of_the_Marne;
+   en.wikipedia.org/wiki/Christmas_truce; en.wikipedia.org/wiki/Battle_of_Verdun; en.wikipedia.org/wiki/Armistice_of_11_November_1918)
+
+SESLENDIRME (ElevenReader, Alex Wright) = metin_reader.txt
+----------------------------------------------------------------
+In 1914, armies dug a ditch from the sea all the way to Switzerland. And for more than three years, it barely moved.
+
+August 1914: Germany marched through Belgium, heading for Paris. France rushed soldiers to the front. Some even rode in Paris taxis!
+
+At the River Marne, the Germans were stopped. So they started digging.
+
+Then both sides raced north, each trying to get around the other. Nobody won the race. They just ran out of land, and hit the sea.
+
+The Belgians even opened the sea gates and flooded their own fields to stop the Germans.
+
+Now one line of trenches ran from the North Sea to the Swiss border. Between them: no man's land.
+
+At Christmas 1914, some soldiers climbed out, shook hands, and even played football. Then it was back to the trenches.
+
+1916: Verdun. Ten months of fighting. The line hardly moved. The Somme: tanks appeared for the first time. After months of battle, the Allies gained only a few miles.
+
+Spring 1918: Germany tried one last huge push. The line finally broke loose. Then the Allies, with fresh American troops, pushed back. And kept pushing.
+
+November 11th, 1918, at 11 o'clock: the guns went silent.
+
+More than four years of war. And most of it was fought in one long ditch.
+
+Which war should we map next?
+----------------------------------------------------------------

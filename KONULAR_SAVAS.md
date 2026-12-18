@@ -25,7 +25,7 @@ Kaynaklar farklı sayı veriyorsa metinde kesin sayı yok (ölü sayıları, ord
 | S15 | Athens vs Sparta | MÖ 431-404 Peloponez Savaşı: deniz gücü kara gücüne karşı. | Ege, iki renk |
 | S16 ⭐ | 13 Colonies vs an Empire | Amerikan Bağımsızlık Savaşı (1775-83). | Doğu kıyısı, Atlantik ötesi filo |
 | S17 ⭐ | One Country, Two Armies | Amerikan İç Savaşı (1861-65): kuzey ve güney. | ABD ikiye bölünüyor, Mississippi |
-| S18 ⭐ | A Trench From the Sea to Switzerland | 1. Dünya Savaşı Batı Cephesi yıllarca neredeyse kıpırdamadı. | Kuzey Denizi → İsviçre çizgisi |
+| S18 ⭐ 🔨 | A Trench From the Sea to Switzerland | 1. Dünya Savaşı Batı Cephesi yıllarca neredeyse kıpırdamadı. | Kuzey Denizi → İsviçre çizgisi |
 | S19 | The Battle That Turned the Pacific | 1942 Midway: uçak gemileri birbirini hiç görmeden savaştı. | Pasifik, uçan oklar |
 | S20 ⭐ | Island Hopping to Japan | 1942-45 Pasifik'te adadan adaya ilerleyiş. | Adalar arasında zıplayan ok |
 | S21 ⭐ | Gallipoli | 1915 Çanakkale çıkarması başarısız oldu. | Boğaz, çıkarma kıyıları |
