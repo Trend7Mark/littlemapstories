@@ -312,13 +312,15 @@ def battle(kind, start, end, point=None, cloud=0, lead=0.0):
     start_fire = start + lead
     duration = end - start_fire
     n = max(2, round(duration / 0.35))
-    raw = C.barrage(start_fire, end, n, seed=7 + len(BATTLES))
+    # Keep later shot patterns stable after combining the two sieges.
+    index = len(BATTLES) + int(start > SIEGES[1])
+    raw = C.barrage(start_fire, end, n, seed=7 + index)
     # Limit the jitter so neighboring shots cannot bunch or leave a long gap.
     shots = []
     for i, (at, u, scale) in enumerate(raw):
         beat = start_fire + i * duration / n
         shots.append((beat + (at - beat) * 0.22, u, scale))
-    rng = C.np.random.default_rng(31 + len(BATTLES))
+    rng = C.np.random.default_rng(31 + index)
     booms, nxt = [], start_fire
     for at, u, scale in shots:
         if at >= nxt and at < end - 0.3:
@@ -332,12 +334,11 @@ battle("wall", WT("Second"), WT("fell") + 0.32, lead=0.6)
 battle("egypt", WT("Egypt"), WT("1526"), (36.0, 30.4), 0.6)
 battle("moh", WT("Mohács"), WT("road") + 0.3, MOH, 1.15)
 battle("sea", WT("Preveza"), WT("at", 2), lead=0.5)
-battle("vienna", SIEGES[0], SIEGES[1], VIE, 1.75)
-battle("vienna", SIEGES[1], WT("back") + 0.18, VIE, 1.75)
-battle("war", WT("war"), WT("war", 2), (22, 43), 1.3)
-battle("war", WT("war", 2), WT("treaty"), (12, 38), 1.3)
+battle("vienna", SIEGES[0], WT("turned") + 0.15, VIE, 1.15)
+battle("war", WT("war"), WT("war", 2), (22, 43), 0.88)
+battle("war", WT("war", 2), WT("treaty"), (32, 39), 0.95)
 for (start, point), end in zip(LOSSES, [a for a, _ in LOSSES[1:]] + [WT("then", 3)]):
-    battle("loss", start, end, point, 1.3)
+    battle("loss", start, end, point, 0.75)
 battle("coast", WT("Gallipoli", 2), WT("but"))
 
 
@@ -356,18 +357,9 @@ def splash(fr, x, y, age):
 
 
 def battles(fr, t):
-    C.fight(fr, 395, 918, t - WT("moved"), 0.89, 0.57, swords=False)
-    if WT("fell") <= t < WT("Istanbul"):
-        for i, x in enumerate((480, 608, 725)):
-            C.smoke(
-                fr,
-                x,
-                930 - 10 * (i % 2),
-                t - WT("fell"),
-                WT("Istanbul") - WT("fell"),
-                0.45,
-                i != 1,
-            )
+    for x, scale, delay in ((590, 0.55, 0), (622, 0.42, 0.16)):
+        start = WT("fell") + delay
+        C.smoke(fr, x, 920, t - start, WT("Istanbul") - start, scale, x == 590)
     for (kind, start, end, point, cloud, shots), booms in zip(BATTLES, BOOMS):
         if not start <= t < end:
             continue
@@ -379,9 +371,10 @@ def battles(fr, t):
                 x, y = x + 150, y - 40
         columns = {"vienna": (468, 904), "sea": (380, 1150), "coast": (490, 1070)}
         if kind in columns:
-            C.smoke(fx, *columns[kind], age - 0.22, duration - 0.22, 0.65 if kind == "sea" else 0.75, True)
+            delay = 0.72 if kind == "sea" else 0.22
+            C.smoke(fx, *columns[kind], age - delay, duration - delay, {"sea": 0.65, "vienna": 0.54}.get(kind, 0.75), True)
         if cloud:
-            C.fight(fx, x, y, age, duration, cloud, swords=kind != "egypt")
+            C.fight(fx, x, y, age, duration, cloud, swords=kind not in ("egypt", "loss", "vienna", "war"))
         for i, (at, u, scale) in enumerate(shots):
             dt = t - at
             if not 0 <= dt < 1:
@@ -392,13 +385,17 @@ def battles(fr, t):
             elif kind == "sea":
                 tx, ty = 497 + side * 84, 935 + 145 * u
             elif kind == "vienna":
-                tx, ty = x + 81 * side, y - 95 + 74 * u
+                tx, ty = x + 48 * side, y - 62 + 56 * u
             elif kind == "coast":
                 tx, ty = 455 + 166 * u, 1140 - 305 * u
                 splash(fx, 346 + 75 * u, 1175 + 45 * u, dt)
             else:
                 tx, ty = x + side * cloud * 87, y + (u - 0.42) * 145
             size = 1.4 if kind == "coast" else max(1.2, 1.5 * scale)
+            if kind == "vienna":
+                size = min(size, 1.1)
+            elif kind in ("loss", "war"):
+                size = 0.9
             C.blast(fx, round(tx), round(ty), dt, size, dur=0.94, seed=i)
         if kind == "sea":
             for at, u, _ in shots:
@@ -412,22 +409,17 @@ def battles(fr, t):
                 else:
                     tip = (465, 770) if kind == "wall" else (656, 836)
                 C.muzzle(fx, *tip, t - at, -1 if kind == "vienna" else 1, 1.4)
+        if kind in ("vienna", "war"):
+            # Keep the blades visible above the cannon smoke as the cloud shrinks.
+            shrink = min(1, (end - t) / 0.3)
+            k = C.eback(age / 0.3) * shrink
+            C.crossed_swords(fx, x, y - 95 * cloud * k, age, cloud * 0.9 * shrink)
         fx.paste((0, 0, 0, 0), (C.SAFE_RIGHT, 950, C.W, C.H))  # only the caption corner is kept clear
         fx.paste((0, 0, 0, 0), (0, 1380, C.W, C.H))
         layer = fx
         fr.alpha_composite(C.fade(layer, min(1, (end - t) / 0.28)))
-        if kind == "vienna":
-            C.put(
-                fr,
-                "cannon",
-                [711, 898],
-                0,
-                0,
-                95,
-                SIEGES[0] - 0.3,
-                WT("turned"),
-                flip=True,
-            )
+    # Let the cannon animate through both ends of the barrage.
+    C.put(fr, "cannon", [711, 898], 0, 0, 95, SIEGES[0] - 0.3, WT("turned"), flip=True)
 
 
 def scene(fr, t):
@@ -679,7 +671,7 @@ def scene(fr, t):
             WT("reached", 2) + 0.25,
             WT("after"),
         )
-        pin(VIE, "VIENNA", WT("Vienna"), BLUE, -215)
+        pin(VIE, "VIENNA", WT("Vienna"), BLUE, -255)
         if t < WT("1529"):
             title("TWICE", WT("twice") + 0.25)
         elif t < WT("1683"):
@@ -701,7 +693,7 @@ def scene(fr, t):
                 WT("Greece"),
             )
             if t < WT("treaty"):
-                big("WAR AFTER WAR", WT("war"), 84, 590)
+                big("WAR AFTER WAR", WT("war"), 84, 546)
             else:
                 big("TREATY AFTER TREATY", WT("treaty"), 71, 590)
         else:
