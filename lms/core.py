@@ -464,7 +464,7 @@ class Story:
 # ------------------------------------------------------------------ sound
 class Sfx:
     """sfx track: s.add(kind, at, gain); kinds: whoosh pop thud boing scratch ding wind waves;
-    war: boom blast clash whistle (one shots), gunfire battle front drums rumble (beds, length d)"""
+    war: boom blast clash whistle(d: one blast) splash (one shots), gunfire battle front siege drums rumble (beds, length d)"""
     SR = 44100
     def __init__(s, total):
         s.n = int(total * s.SR); s.buf = np.zeros(s.n, np.float32); s.r = np.random.default_rng(7)
@@ -501,10 +501,14 @@ class Sfx:
             return (x * 0.06).astype(np.float32)
         if kind == "whistle":  # an officer's trench whistle (two short blasts)
             t = s.T(1.0); x = np.sin(2 * np.pi * (2350 * t + 1.6 * np.sin(2 * np.pi * 34 * t))) * 0.7 + 0.25 * np.sin(2 * np.pi * (4700 * t))
-            x += s.lp(r.standard_normal(len(t)), 3) * 0.35  # breath
-            env = ((t < 0.32) | ((t > 0.42) & (t < 0.95))).astype(float); env = s.lp(env, 300)
-            return (x * env * 0.07).astype(np.float32)
-        if kind in ("gunfire", "battle", "front", "drums", "rumble"):
+            x += s.lp(r.standard_normal(len(t)), 8) * 0.10  # breath
+            env = (t < d) if d else ((t < 0.32) | ((t > 0.42) & (t < 0.95)))  # d: one blast of d seconds
+            env = s.lp(env.astype(float), 300)
+            return (x * env * 0.18).astype(np.float32)
+        if kind == "splash":  # a cannonball into the sea
+            t = s.T(0.35); n_ = r.standard_normal(len(t))
+            return ((s.lp(n_, 4) - s.lp(n_, 24)) * np.exp(-t * 9) * 0.9).astype(np.float32)
+        if kind in ("gunfire", "battle", "front", "siege", "drums", "rumble"):
             m = int((d or 3.0) * SR); x = np.zeros(m); t = np.arange(m) / SR
             def shot(at, g, k):
                 st = int(at * SR); L = min(int(0.12 * SR), m - st)
@@ -513,13 +517,13 @@ class Sfx:
                 for at in np.cumsum(r.exponential(0.16, int(m / SR / 0.16) + 5)):
                     if at < m / SR - 0.15: shot(at, r.uniform(0.08, 0.3), 70)
                 x = s.lp(x, 4)
-            if kind in ("battle", "front"):  # a crowd roar under it
+            if kind in ("battle", "front", "siege"):  # a crowd roar under it
                 x += s.lp(s.lp(r.standard_normal(m), 40), 30) * (0.9 + 0.3 * np.sin(2 * np.pi * 0.7 * t)) * 0.55
             if kind == "battle":  # swords and the odd cannon
                 for at in np.cumsum(r.exponential(0.33, int(m / SR / 0.33) + 5)):
                     st = int(at * SR); c = s.sig("clash")[:max(0, m - st)]
                     if st < m: x[st:st + len(c)] += c * r.uniform(0.5, 1.0)
-            if kind in ("battle", "front"):
+            if kind in ("battle", "front", "siege"):  # siege: roar + distant cannon, no rifles (before guns)
                 for at in np.cumsum(r.exponential(1.4 if kind == "battle" else 0.9, int(m / SR) + 5)):
                     st = int(at * SR); b = s.lp(s.sig("boom"), 6)[:max(0, m - st)]
                     if st < m: x[st:st + len(b)] += b * r.uniform(0.35, 0.6)

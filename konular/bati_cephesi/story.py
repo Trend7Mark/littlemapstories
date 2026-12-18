@@ -425,7 +425,7 @@ def battles(fr, t, pos, route):
             return max(313, x), y + side*58
         if name == "verdun":
             # clear of the VERDUN tag, the 10 MONTHS text and the tired soldier's face
-            return min(650, max(440, x + side*60)), max(900, y + side*42)
+            return min(650, max(495, x + side*60)), max(900, y + side*42)
         if name == "line" and t < WT("between"):
             return max(326, x + side*65), y + side*42
         if name == "somme":
@@ -441,7 +441,11 @@ def battles(fr, t, pos, route):
         x, y = round(x), round(y)
         age = t - at
         if i % 3 == 0 and y > 845 and (name != "push" or i % 2 == 0):
-            C.smoke(fx, x, y, age - 0.32, 1.85, 0.75 if name == "verdun" else 0.7, dark=True)
+            k = max(0.0, min(1.0, (stop + 0.3 - t) / 0.3))
+            plume = Image.new("RGBA", fx.size) if k < 1 else fx
+            C.smoke(plume, x, y, age - 0.32, 1.85, 0.75 if name == "verdun" else 0.7, dark=True)
+            if k < 1:
+                fx.alpha_composite(C.fade(plume, k))
         hits.append((x, y, age, scale, i, max(0.0, min(1.0, (stop + 0.3 - t) / 0.3))))
     for x, y, age, scale, i, k in hits:
         if k >= 1:
@@ -813,7 +817,7 @@ def audio():
         buf[cut - 440:cut] *= np.linspace(1, 0, 440)
         buf[cut:] = 0
     # the officer's whistle ends the truce, in the pause after "football." (not over the words)
-    s.add("whistle", WT("football") + 0.47, 0.32 * 0.40)
+    s.add("whistle", WT("football") + 0.04, 0.45, d=0.45)
     sf.write(music, track, rate)
     return s.write(os.path.join(S.out, "sfx.wav")), music
 

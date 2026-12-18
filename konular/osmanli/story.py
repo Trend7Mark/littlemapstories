@@ -329,7 +329,7 @@ def battle(kind, start, end, point=None, cloud=0, lead=0.0):
 
 
 battle("wall", WT("Second"), WT("fell") + 0.32, lead=0.6)
-battle("egypt", WT("Egypt"), WT("1526"), (34.6, 30.8), 0.85)
+battle("egypt", WT("Egypt"), WT("1526"), (36.0, 30.4), 0.6)
 battle("moh", WT("Mohács"), WT("road") + 0.3, MOH, 1.15)
 battle("sea", WT("Preveza"), WT("at", 2), lead=0.5)
 battle("vienna", SIEGES[0], SIEGES[1], VIE, 1.75)
@@ -362,10 +362,10 @@ def battles(fr, t):
             C.smoke(
                 fr,
                 x,
-                890 - 45 * (i % 2),
+                915 - 25 * (i % 2),
                 t - WT("fell"),
                 WT("Istanbul") - WT("fell"),
-                0.7,
+                0.45,
                 i != 1,
             )
     for (kind, start, end, point, cloud, shots), booms in zip(BATTLES, BOOMS):
@@ -381,7 +381,7 @@ def battles(fr, t):
         if kind in columns:
             C.smoke(fx, *columns[kind], age - 0.22, duration - 0.22, 0.65 if kind == "sea" else 0.75, True)
         if cloud:
-            C.fight(fx, x, y, age, duration, cloud)
+            C.fight(fx, x, y, age, duration, cloud, swords=kind != "egypt")
         for i, (at, u, scale) in enumerate(shots):
             dt = t - at
             if not 0 <= dt < 1:
@@ -412,7 +412,9 @@ def battles(fr, t):
                 else:
                     tip = (465, 770) if kind == "wall" else (656, 836)
                 C.muzzle(fx, *tip, t - at, -1 if kind == "vienna" else 1, 1.4)
-        layer = fx.crop((0, 0, C.SAFE_RIGHT, 1380))
+        fx.paste((0, 0, 0, 0), (C.SAFE_RIGHT, 950, C.W, C.H))  # only the caption corner is kept clear
+        fx.paste((0, 0, 0, 0), (0, 1380, C.W, C.H))
+        layer = fx
         fr.alpha_composite(C.fade(layer, min(1, (end - t) / 0.28)))
         if kind == "vienna":
             C.put(
@@ -833,7 +835,7 @@ def audio():
     for (kind, start, end, _, cloud, shots), booms in zip(BATTLES, BOOMS):
         guns = C.Sfx(end - start)
         # sieges and the sea battle: guns and shouting, no swords
-        bed = {"coast": "gunfire", "wall": "front", "sea": "front"}.get(kind, "battle")
+        bed = {"coast": "gunfire", "wall": "siege", "sea": "siege"}.get(kind, "battle")
         guns.add(bed, 0, 0.78, d=end - start)
         if cloud:
             guns.add("clash", 0, 0.64)
@@ -841,7 +843,7 @@ def audio():
             guns.add("boom", at - start, g)
         if kind == "sea":  # cannonballs falling into the water
             for at, u, _ in shots[1::2]:
-                guns.add("whoosh", at - start, 0.2)
+                guns.add("splash", at - start, 0.55)
         offset = int(start * guns.SR)
         fade = min(guns.n, int(0.28 * guns.SR))
         guns.buf[-fade:] *= C.np.linspace(1, 0, fade)
