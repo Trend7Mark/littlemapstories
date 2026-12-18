@@ -61,7 +61,7 @@ move(WT("after"), WIDE, 1.7, (21, 42, 32))
 move(WT("treaty", 2), (14, 39, 43))
 move(WT("then", 3), (26.24, 40.2, 1.32), 2, (24, 40, 9))
 move(WT("but"), (32, 35, 29), 1.7, (28, 39, 8))
-move(WT("year"), (34.2, 38, 23))
+move(WT("later"), (34.2, 38, 23))
 move(WT("one"), HOME, 0.55)
 move(WT("three", 2) - 0.15, WIDE, 1.26, (29, 35, 26))
 C.KEYS.append(C.K(TOTAL + 1, WIDE, "lin"))
@@ -141,6 +141,9 @@ land.update(
             (27.3, 40.45),
             (30.7, 41.3),
             (30.6, 39.5),
+            (29.6, 39.3),
+            (28.6, 39.45),
+            (27.6, 39.15),
             (27, 38.8),
         ])),
         "bridge": tr.intersection(Point(26.64, 40.43).buffer(0.113)),
@@ -187,7 +190,7 @@ def owners(t):
         return dict.fromkeys(PEAK, RED)
     if t < WT("bursa") or t >= WT("one"):
         return {"seed": RED}
-    if t < WT("1354") + 0.6:
+    if t < WT("1354"):
         return {"bursa": RED}
     if t < WT("in", 5):
         return dict.fromkeys(["asia"] + (["bridge"] if t >= WT("moved") else []), RED)
@@ -205,10 +208,12 @@ def owners(t):
     if t >= WT("born"):
         return {"Turkey": GREEN}
     if t >= WT("but"):
-        return {"Turkey": RED}
+        return {"Turkey_ww": RED}
     names = set(PEAK)
-    if WT("armies") + 0.30 <= t < WT("1683"):
-        names -= set(["buda", "Iraq", "south", "Tunisia", "tripoli"])
+    if WT("reached", 2) + 0.30 <= t < WT("1683"):
+        names -= set(["Iraq", "south", "Tunisia", "tripoli"])
+    if WT("1529") <= t < WT("1683"):
+        names.discard("buda")
     if t >= WT("shrank"):
         names.remove("buda")
     if t >= WT("war", 2):
@@ -466,7 +471,7 @@ def scene(fr, t):
         )
     elif t < WT("at", 2):
         big("1538", WT("1538"))
-        actor("barbaros_laugh", 747, 1270, 321, WT("1538"), WT("at", 2))
+        actor("barbaros_laugh", 747, 1270, 321, WT("Preveza") - 0.6, WT("at", 2))
         actor(
             "galley",
             197 + 159 * C.ease((t - WT("Preveza")) / 1.72),
@@ -570,26 +575,27 @@ def scene(fr, t):
         )
     elif t < WT("later"):
         if t < WT("in", 8):
+            if t >= WT("exhausted") + 0.15:
+                C.face(fr, *pos((34.5, 39.0)), 95, "sad", t - WT("exhausted") - 0.15)
             if t >= WT("was", 2):
-                C.face(fr, 615, 800, 95, "sad", t - WT("was", 2))
                 title("EXHAUSTED", WT("was", 2), "r")
         else:
             big("1922", WT("1922"))
-            actor("throne", 500, 1170, 350, WT("1922"), WT("later") + 0.3)
+            actor("throne", 500, 1170, 350, WT("1922"), WT("later"))
             title("SULTANATE", WT("sultanate"), "y", 2)
-            if t >= WT("abolished"):
-                C.stamp(fr, "ABOLISHED", t - WT("abolished") + 0.04, x=480, y=1235, size=56)
+            if t >= WT("abolished") - 0.15:
+                C.stamp(fr, "ABOLISHED", t - WT("abolished") + 0.19, x=480, y=1235, size=56)
     elif t < WT("one"):
         actor(
             "ata_hat" if t < WT("born") else "ata_wave",
             204,
             1260,
             362,
-            WT("year"),
+            WT("later"),
             WT("one"),
         )
         if t < WT("Turkey"):
-            title("A YEAR LATER", WT("year"))
+            title("A YEAR LATER", WT("later"))
         else:
             title("TURKEY", WT("Turkey"), "b")
         pin(ANK, "ANKARA", WT("Ankara"), BLUE)
@@ -600,7 +606,7 @@ def scene(fr, t):
             origin(WT("one"))
         title("THREE CONTINENTS", WT("three", 2), "b", 2)
         big("600 YEARS", WT("six", 2), 110, 725)
-        actor("osman_proud", 190, 1300, 280, WT("one"), TOTAL + 1)
+        actor("osman_proud", 190, 1300, 280, WT("small", 4) + 0.25, TOTAL + 1)
         C.tag(fr, 615, 1290, "WHICH EMPIRE NEXT?", BLUE, t - WT("which"), 42)
 
 
