@@ -1,0 +1,648 @@
+"""The Ottoman Empire on one continuous map. Use kare <seconds...> or denetle."""
+
+import math
+import os
+import sys
+from functools import lru_cache
+from PIL import Image, ImageDraw
+from shapely.geometry import Point, Polygon
+from shapely.ops import unary_union
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", ".."))
+import lms.core as C
+
+C.setup_map(-45, 100, 81, -55, K=90, fill_holes=["Egypt"])
+S = C.Story(HERE)
+WT, TOTAL = S.WT, S.total
+RED, BLUE = (165, 37, 53), (35, 115, 177)
+START = (30.18, 40.02)
+BURSA = (29.06, 40.19)
+GEL = (26.67, 40.41)
+CITY = (28.97, 41.01)
+MOH = (18.68, 45.99)
+PRE = (20.75, 38.96)
+VIE = (16.37, 48.21)
+ANK = (32.86, 39.93)
+WIDE = (26, 28, 76)
+HOME = (29.6, 39.55, 7)
+STRAIT = (26.65, 40.29, 1.85)
+quake = WT("earthquake")
+C.KEYS[:] = [C.K(WT("it"), (29, 38.8, 13), "lin")]
+flights = []
+
+
+def move(at, view, duration=0.85, mid=None):
+    _, x, y, span, _ = C.KEYS[-1]
+    assert at >= C.KEYS[-1][0]
+    flights.append(at)
+    C.KEYS.append(C.K(at, (x, y - span * 0.02, span), "lin"))
+    if mid:
+        C.KEYS.append(C.K(at + duration * 0.5, mid, "ease"))
+    C.KEYS.append(C.K(at + duration, view, "ease"))
+
+
+move(WT("it", 2), WIDE, 1.45, (29, 35, 32))
+move(WT("around") - 0.4, HOME, 1.45, (30, 36, 27))
+move(WT("small", 2) - 0.2, (30.08, 39.92, 2.3))
+move(WT("his") - 0.25, (29.28, 40, 3.5), 0.72)
+move(WT("then"), STRAIT, 1.45, (28, 40, 5))
+for i in range(12):
+    j = 0.035 * (-1) ** i * (1 - i / 12)
+    C.KEYS.append(C.K(quake + i * 0.075, (26.65 + j, 40.29 + j * 0.6, 1.85), "ease"))
+move(WT("in", 5), (28.84, 40.93, 1.75), 1.4, (27.85, 40.65, 4.7))
+move(WT("then", 2), (30, 34, 39), 1.65, (29, 39, 9))
+move(WT("1517"), (31, 26, 22))
+move(WT("1526") - 0.32, (18.8, 45, 13), 1.4, (26, 37, 32))
+move(WT("1538") - 0.1, (20.4, 38.4, 7), 1.15, (19, 42, 15))
+move(WT("at", 2) - 0.3, WIDE, 1.44, (23, 36, 26))
+move(WT("twice") + 0.32, (16.52, 47.65, 8), 1.48, (20, 42, 30))
+move(WT("after"), WIDE, 1.7, (21, 42, 32))
+move(WT("treaty", 2), (14, 39, 43))
+move(WT("then", 3), (26.24, 40.2, 1.32), 2, (24, 40, 9))
+move(WT("but"), (32, 35, 29), 1.7, (28, 39, 8))
+move(WT("year"), (34.2, 38, 23))
+move(WT("one") - 0.3, HOME, 0.8)
+move(WT("three", 2) - 0.48, WIDE, 1.26, (29, 35, 26))
+C.KEYS.append(C.K(TOTAL + 1, WIDE, "lin"))
+C.LIVE["punches"] = [
+    WT("tiny"),
+    WT("six"),
+    WT("very"),
+    quake,
+    WT("fell"),
+    WT("exploded"),
+    WT("win"),
+    WT("both"),
+    WT("stopped"),
+    WT("born"),
+    WT("six", 2),
+]
+
+# Schematic inland limits. All shorelines come from Natural Earth.
+BALKANS = ["Bulgaria", "Albania", "North Macedonia", "Kosovo", "Bosnia and Herzegovina"]
+LEVANT = ["Syria", "Lebanon", "Israel", "Palestine", "Jordan"]
+land = C.V.countries(
+    BALKANS
+    + LEVANT
+    + [
+        "Turkey",
+        "Republic of Serbia",
+        "Greece",
+        "Algeria",
+        "Libya",
+        "Tunisia",
+        "Egypt",
+        "Iraq",
+        "Saudi Arabia",
+        "Yemen",
+        "Hungary",
+    ]
+)
+land["Serbia"] = land.pop("Republic of Serbia")
+
+
+def region(name, *line):
+    return land[name].intersection(Polygon(line))
+
+
+tr = land["Turkey"]
+land.update(
+    {
+        "seed": Point(START).buffer(0.085),
+        "bursa": region(
+            "Turkey",
+            (28.85, 40.17),
+            (28.97, 40.34),
+            (29.27, 40.37),
+            (29.6, 40.29),
+            (29.92, 40.38),
+            (30.34, 40.19),
+            (30.28, 39.93),
+            (30.06, 39.8),
+            (29.77, 39.89),
+            (29.34, 39.93),
+            (29.21, 40.08),
+        ),
+        "asia": region(
+            "Turkey",
+            (25.8, 39.1),
+            (25.8, 40.06),
+            (26.39, 40.18),
+            (26.61, 40.32),
+            (27.3, 40.45),
+            (30.7, 41.3),
+            (30.6, 39.5),
+            (27, 38.8),
+        ),
+        "bridge": tr.intersection(Point(26.64, 40.43).buffer(0.113)),
+        "west": region(
+            "Turkey", (25, 36), (25, 42.5), (36, 42.5), (35, 39), (32, 37), (30, 36)
+        ),
+        "siege": region(
+            "Turkey", (25, 36), (25, 42.5), (36, 42.5), (35, 39), (32, 37), (30, 36)
+        ).difference(Point(CITY).buffer(0.085)),
+        "coast": region(
+            "Algeria", (-2, 36), (-1, 34), (5, 33), (9, 33.5), (9, 38), (-2, 38)
+        ),
+        "tripoli": region("Libya", (9, 34), (11, 30), (19, 29), (25, 29), (25, 34)),
+        "hejaz": region(
+            "Saudi Arabia", (34, 30), (37, 30), (41, 21), (43, 16), (41, 16), (34, 26)
+        ),
+        "south": region("Yemen", (42, 18), (45, 17), (45, 12), (42, 12)),
+        "buda": region(
+            "Hungary", (17.6, 45), (17.95, 47), (19, 47.65), (20.4, 47.3), (21.3, 45)
+        ),
+    }
+)
+PEAK = (
+    BALKANS
+    + LEVANT
+    + [
+        "Turkey",
+        "Serbia",
+        "Greece",
+        "Egypt",
+        "Iraq",
+        "Tunisia",
+        "coast",
+        "tripoli",
+        "hejaz",
+        "south",
+        "buda",
+    ]
+)
+
+
+def owners(t):
+    if WT("ruling") <= t < WT("around") or t >= WT("three", 2):
+        return dict.fromkeys(PEAK, RED)
+    if t < WT("bursa") or t >= WT("one"):
+        return {"seed": RED}
+    if t < WT("1354"):
+        return {"bursa": RED}
+    if t < WT("in", 5):
+        return dict.fromkeys(["asia"] + (["bridge"] if t >= WT("moved") else []), RED)
+    if t < WT("exploded"):
+        return dict.fromkeys(
+            ["siege" if t < WT("fell") else "west", "Bulgaria", "North Macedonia"], RED
+        )
+    if t < WT("height"):
+        names = BALKANS + LEVANT + ["Turkey", "Serbia", "Greece"]
+        if t >= WT("Egypt"):
+            names += ["Egypt", "hejaz"]
+        if t >= WT("1538"):
+            names += ["Iraq", "coast"]
+        return dict.fromkeys(names, RED)
+    if t >= WT("born"):
+        return {"Turkey": BLUE}
+    if t >= WT("exhausted"):
+        return {"Turkey": RED}
+    names = set(PEAK)
+    if WT("twice") + 0.4 <= t < WT("1683"):
+        names -= set(["buda", "Iraq", "south", "Tunisia", "tripoli"])
+    if t >= WT("shrank"):
+        names.remove("buda")
+    if t >= WT("war", 2):
+        names.remove("south")
+    if t >= WT("Greece"):
+        names.remove("Greece")
+    if t >= WT("Serbia"):
+        names.remove("Serbia")
+    if t >= WT("Algeria", 2):
+        names.remove("coast")
+    if t >= WT("Balkans"):
+        names -= set(BALKANS + ["Tunisia", "tripoli", "Egypt"])
+    return dict.fromkeys(names, RED)
+
+
+@lru_cache(None)
+def realm(names):
+    return unary_union([land[name] for name in names])
+
+
+def frame(t):
+    fr = C.base(t)
+    state = owners(t)
+    C.fill(
+        fr, C.NOW["cam"], realm(tuple(sorted(state))), next(iter(state.values())), 0.73
+    )
+    scene(fr, t)
+    return C.finish(fr, t)
+
+
+def audit_frame(t):
+    C.NOW.update(t=t, cam=C.camera(t))
+    C.REG.clear()
+    fr = Image.new("RGBA", (C.W, C.H), (92, 138, 150))
+    scene(fr, t)
+    C.caption(fr, t)
+    return fr.convert("RGB")
+
+
+def arrow(fr, a, b, k, label):
+    if k < 0.1:
+        return
+    x, y = a
+    u, v = b
+    dx, dy = u - x, v - y
+    length = math.hypot(dx, dy)
+    x1, y1 = x + k * dx, y + k * dy
+    dx, dy = dx / length, dy / length
+    d = ImageDraw.Draw(fr)
+    for col, w in [(C.INK, 16), (C.YEL, 8)]:
+        d.line((x, y, x1, y1), col, w)
+        for sign in [-1, 1]:
+            d.line(
+                (x1, y1, x1 - 21 * dx + sign * 14 * dy, y1 - 21 * dy - sign * 14 * dx),
+                col,
+                w,
+            )
+    C.reg(
+        "arrow",
+        (min(x, x1) - 12, min(y, y1) - 12, max(x, x1) + 12, max(y, y1) + 12),
+        label,
+    )
+
+
+def scene(fr, t):
+    cam = C.NOW["cam"]
+
+    def pos(p):
+        return C.scr(cam, *p)
+
+    def actor(name, x, y, h, start, end, line=None, cue=None, flip=False):
+        slide = (1 - C.ease((t - start) / 0.42)) * 85
+        head = C.put(
+            fr,
+            name,
+            [x + (-slide if x < 540 else slide), y],
+            0,
+            0,
+            h,
+            start,
+            end - 0.3,
+            flip=flip,
+        )
+        if head and line and t < end - 0.3:
+            C.bubble(fr, *head, line, t - cue, True)
+
+    def title(text, start, style="y", slot=1):
+        C.sticker(fr, text, style, t - start, slot)
+
+    def big(text, start, size=146, y=324):
+        C.bigtext(fr, text, t - start, TOTAL, y, size, C.YEL)
+
+    def pin(p, text, start, color=RED, dy=-80, dx=0):
+        if t <= start:
+            return
+        x, y = pos(p)
+        r = round(17 * C.eback((t - start) / 0.28))
+        if r > 1:
+            C.dot(fr, x, y, r)
+            C.reg("dot", (x - r, y - r, x + r, y + r), text)
+        C.tag(fr, x + dx, y + dy, text, color, t - start, 39)
+
+    def origin(start):
+        x, y = pos(START)
+        r = 26 + 5 * math.sin((t - start) * 6)
+        ImageDraw.Draw(fr).circle((x, y), r, RED, C.INK, 5)
+        C.reg("marker", (x - r, y - r, x + r, y + r), "principality")
+
+    opening = WT("it") - 0.65
+    if t < WT("around"):
+        actor(
+            "osman_proud" if t < WT("tiny") else "osman_point",
+            220,
+            1250,
+            392,
+            opening,
+            WT("ruling"),
+            "HERE!",
+            WT("started"),
+        )
+        if t < WT("ruling"):
+            title("TINY STATE", opening)
+            origin(opening)
+            C.face(
+                fr,
+                790,
+                1050,
+                123,
+                "shocked" if t >= WT("tiny") else "happy",
+                t - opening,
+            )
+            C.tag(fr, 658, 710, "ANATOLIA", RED, t - WT("Anatolia"), 46)
+        else:
+            title("THREE CONTINENTS", WT("three"))
+            actor("kanuni_proud", 175, 1315, 291, WT("ruling"), WT("around"))
+            C.face(fr, 545, 813, 76, "smug", t - WT("continents"))
+            big("600+ YEARS", WT("six"), 112, 590)
+    elif t < WT("his"):
+        big("AROUND 1300", WT("around"), 108)
+        actor(
+            "osman_proud" if t < WT("ruled") else "osman_point",
+            230,
+            1240,
+            406,
+            WT("leader"),
+            WT("his"),
+        )
+        C.tag(fr, 228, 693, "OSMAN", RED, t - WT("Osman"), 45)
+        if t >= WT("around"):
+            origin(WT("around"))
+            C.face(
+                fr,
+                793,
+                1060,
+                112,
+                "happy" if t < WT("small", 2) else "shocked",
+                t - WT("1300"),
+            )
+        if t >= WT("very"):
+            title("VERY SMALL", WT("very"), "r", 2)
+        else:
+            title("SMALL", WT("small"), "y", 2)
+    elif t < WT("in", 5):
+        actor(
+            "orhan_cheer" if t < quake or t >= WT("moved") else "orhan_shock",
+            204,
+            1255,
+            331,
+            WT("his"),
+            WT("in", 5),
+        )
+        if t < WT("then"):
+            title("ORHAN", WT("son"))
+            pin(BURSA, "BURSA", WT("Bursa"))
+        else:
+            big("1354", WT("1354"))
+            actor(
+                "wall",
+                (
+                    565 + 16 * math.sin(52 * (t - quake)) * C.cl(1 - (t - quake))
+                    if t >= quake
+                    else 565
+                ),
+                871,
+                190,
+                WT("an"),
+                WT("they"),
+            )
+            if t < WT("they"):
+                title("EARTHQUAKE!", quake, "r", 2)
+            else:
+                title("FIRST FOOTHOLD", WT("first"), "y", 2)
+                C.tag(fr, 530, 690, "EUROPE", RED, t - WT("in", 4), 42)
+                arrow(
+                    fr,
+                    pos((26.79, 40.25)),
+                    pos((26.69, 40.365)),
+                    C.ease((t - WT("moved")) / 0.46),
+                    "crossing",
+                )
+            pin(
+                GEL,
+                "GALLIPOLI",
+                WT("Gallipoli"),
+                dy=91 - 187 * C.ease((t - WT("they")) / 0.36),
+                dx=-222 * math.sin(math.pi * C.ease((t - WT("they")) / 0.36)),
+            )
+    elif t < WT("then", 2):
+        big("1453", WT("1453"))
+        actor(
+            "fatih_point" if t < WT("fell") else "fatih_win",
+            135,
+            860,
+            283,
+            WT("Mehmed"),
+            WT("then", 2),
+        )
+        actor("cannon", 370, 905, 175, WT("giant"), WT("fell") + 0.3)
+        actor("wall", 569, 885, 108, WT("1453"), WT("fell") + 0.3)
+        if t < WT("Istanbul"):
+            pin(CITY, "CONSTANTINOPLE", WT("Constantinople"), BLUE, -259)
+            if t < WT("to"):
+                title("MEHMED II", WT("Second"), "y", 2)
+            C.stamp(fr, "FELL", t - WT("fell"), x=631, y=1120, size=56)
+        else:
+            pin(CITY, "ISTANBUL", WT("Istanbul"))
+            title("CAPITAL", WT("capital"), "y", 2)
+    elif t < WT("1517"):
+        title("THE MAP", WT("map"))
+        big("EXPLODED!", WT("exploded"), 123, 620)
+        C.face(fr, 560, 895, 149, "shocked", t - WT("exploded"))
+    elif t < WT("1526"):
+        big("1517", WT("1517"))
+        title("EGYPT", WT("Egypt"), "y", 2)
+        C.face(fr, *pos((30, 26)), 131, "shocked", t - WT("Egypt"))
+    elif t < WT("1538"):
+        big("1526", WT("1526"))
+        actor("kanuni_proud", 230, 1250, 390, WT("1526"), WT("1538"))
+        pin(MOH, "MOHÁCS", WT("Mohács"), dy=92)
+        title("HUNGARY", WT("Hungary"), "y", 2)
+        arrow(
+            fr,
+            pos((18.7, 46.3)),
+            pos((19.04, 47.47)),
+            C.ease((t - WT("road")) / 0.55),
+            "road",
+        )
+    elif t < WT("at", 2):
+        big("1538", WT("1538"))
+        actor("barbaros_laugh", 747, 1270, 321, WT("1538"), WT("at", 2))
+        actor(
+            "galley",
+            197 + 159 * C.ease((t - WT("Preveza")) / 1.72),
+            1210,
+            239,
+            WT("Preveza"),
+            WT("at", 2),
+        )
+        pin(PRE, "PREVEZA", WT("Preveza"))
+        title("VICTORY AT SEA", WT("win"), "b", 2)
+    elif t < WT("twice") + 0.32:
+        big("AT ITS HEIGHT", WT("height"), 94, 276)
+        for name, cue, point, x, y, offset in [
+            ("ALGERIA", WT("Algeria"), (3, 36.6), 177, 621, 54),
+            ("PERSIAN GULF", WT("Persian"), (48, 30), 840, 699, 54),
+            ("HUNGARY", WT("Hungary", 2), (19.1, 47.3), 447, 470, 54),
+            ("YEMEN", WT("Yemen"), (44, 15.4), 687, 1300, -53),
+        ]:
+            C.tag(fr, x, y, name, RED, t - cue, 38)
+            arrow(fr, (x, y + offset), pos(point), C.ease((t - cue) / 0.28), name)
+    elif t < WT("after"):
+        back = t >= WT("turned")
+        actor(
+            "vien_cheer" if back else "vien_stop",
+            245,
+            1170,
+            358,
+            WT("gates"),
+            WT("after"),
+            "STOP!",
+            WT("1529"),
+            flip=True,
+        )
+        actor(
+            "jan_back" if back else "jan_march",
+            703 + 70 * C.ease((t - WT("turned")) / 0.95),
+            1260,
+            335,
+            WT("armies"),
+            WT("after"),
+        )
+        pin(VIE, "VIENNA", WT("Vienna"))
+        if t < WT("1529"):
+            title("TWICE", WT("twice") + 0.32)
+        elif t < WT("1683"):
+            big("1529", WT("1529"))
+        elif t < WT("both"):
+            big("1683", WT("1683"))
+        else:
+            title("TURNED BACK", WT("both"), "r")
+    elif t < WT("then", 3):
+        if t < WT("Greece"):
+            title("SHRINKING", WT("slowly"), "r")
+            actor("jan_tired", 221, 1300, 272, WT("war"), WT("treaty"))
+            actor(
+                "dip_scroll" if t < WT("treaty", 2) else "dip_sign",
+                216,
+                1300,
+                299,
+                WT("treaty"),
+                WT("Greece"),
+            )
+            if t < WT("treaty"):
+                big("WAR AFTER WAR", WT("war"), 84, 590)
+            else:
+                big("TREATY AFTER TREATY", WT("treaty"), 71, 590)
+        else:
+            for name, cue, p in reversed(
+                [
+                    ("GREECE", WT("Greece"), (22, 38)),
+                    ("SERBIA", WT("Serbia"), (21, 44)),
+                    ("ALGERIA", WT("Algeria", 2), (3, 36.5)),
+                    ("BALKANS", WT("Balkans"), (23, 42)),
+                ]
+            ):
+                if t >= cue:
+                    title("LOST TERRITORY", WT("Greece"), "b")
+                    pin(p, name, cue, BLUE)
+                    break
+    elif t < WT("but"):
+        title("WORLD WAR I", WT("first", 2), "b")
+        pin((26.285, 40.24), "GALLIPOLI", WT("Gallipoli", 2), dy=-214)
+        actor(
+            "kemal_1915",
+            765,
+            1280,
+            342,
+            WT("Ottoman"),
+            WT("but"),
+            "HOLD!",
+            WT("stopped"),
+            flip=True,
+        )
+        actor(
+            "allied_wade",
+            179 + 133 * C.ease((t - WT("huge")) / 0.88),
+            1270,
+            296,
+            WT("huge"),
+            WT("but"),
+        )
+    elif t < WT("year"):
+        if t < WT("in", 8):
+            C.face(fr, 544, 837, 150, "sad", t - WT("but"))
+            title("EXHAUSTED", WT("exhausted"), "r")
+        else:
+            big("1922", WT("1922"))
+            actor("throne", 500, 1170, 350, WT("1922"), WT("year"))
+            title("SULTANATE", WT("sultanate"), "y", 2)
+            if t >= WT("abolished"):
+                C.stamp(fr, "ABOLISHED", t - WT("abolished") + 0.04, y=1250, size=40)
+    elif t < WT("one"):
+        actor(
+            "ata_hat" if t < WT("born") else "ata_wave",
+            204,
+            1260,
+            362,
+            WT("year"),
+            WT("one"),
+        )
+        if t < WT("Turkey"):
+            title("A YEAR LATER", WT("year"))
+        else:
+            title("TURKEY", WT("Turkey"), "b")
+        pin(ANK, "ANKARA", WT("Ankara"), BLUE)
+        big("CAPITAL", WT("capital", 2), 88, 591)
+    else:
+        title("ONE SMALL STATE", WT("one"))
+        if t < WT("three", 2):
+            origin(WT("one"))
+        title("THREE CONTINENTS", WT("three", 2), "b", 2)
+        big("600 YEARS", WT("six", 2), 110, 725)
+        actor("osman_proud", 242, 1310, 302, WT("one"), TOTAL + 1)
+        C.tag(fr, 640, 1080, "WHICH EMPIRE NEXT?", BLUE, t - WT("which"), 54)
+
+
+def audio():
+    s = C.Sfx(TOTAL)
+    for at in flights:
+        s.add("whoosh", at, d=0.85)
+    for sound, cues in [
+        (
+            "thud",
+            [
+                quake,
+                WT("1453"),
+                WT("cannons"),
+                WT("fell"),
+                WT("exploded"),
+                WT("1529"),
+                WT("1683"),
+                WT("abolished"),
+            ],
+        ),
+        (
+            "pop",
+            [
+                WT("tiny"),
+                WT("Bursa"),
+                WT("moved"),
+                WT("Egypt"),
+                WT("Mohács"),
+                WT("Preveza"),
+                WT("Greece"),
+                WT("Serbia"),
+                WT("Algeria", 2),
+                WT("Balkans"),
+                WT("one"),
+                WT("three", 2),
+            ],
+        ),
+        ("boing", [WT("very"), WT("back")]),
+        (
+            "ding",
+            [
+                WT("six"),
+                WT("Istanbul"),
+                WT("win"),
+                WT("born"),
+                WT("six", 2),
+                WT("next"),
+            ],
+        ),
+    ]:
+        for at in cues:
+            s.add(sound, at, 0.75)
+    s.add("waves", WT("Preveza"), 0.5, d=1.7)
+    s.add("scratch", WT("treaty"), 0.6, d=1.2)
+    return s.write(os.path.join(S.out, "sfx.wav")), C.make_music(
+        TOTAL, os.path.join(S.out, "music.wav")
+    )
+
+
+if __name__ == "__main__":
+    C.main(S, audit_frame if sys.argv[1:2] == ["denetle"] else frame, audio, "osmanli")
