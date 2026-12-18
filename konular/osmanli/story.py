@@ -584,7 +584,9 @@ def scene(fr, t):
             actor("throne", 500, 1170, 350, WT("1922"), WT("later"))
             title("SULTANATE", WT("sultanate"), "y", 2)
             if t >= WT("abolished") - 0.15:
-                C.stamp(fr, "ABOLISHED", t - WT("abolished") + 0.19, x=480, y=1235, size=56)
+                k = min(1.0, (WT("later") - t) / 0.30)  # shrink with the throne
+                if k > 0.15:
+                    C.stamp(fr, "ABOLISHED", t - WT("abolished") + 0.19, x=480, y=1235, size=int(56 * k))
     elif t < WT("one"):
         actor(
             "ata_hat" if t < WT("born") else "ata_wave",
