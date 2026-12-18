@@ -8,7 +8,7 @@ renk değişimi, sınır çizimi).
 ## A. Takaslar ve satışlar (Surinam gibi)
 | # | Başlık | Kanca | Harita |
 |---|---|---|---|
-| Y1 ⭐ | Denmark Sold Islands to America for Gold | Danimarka 1917'de Karayipler'deki adalarını ABD'ye altın karşılığında sattı; bugün ABD Virjin Adaları. | Kopenhag → Karayipler, bayrak değişiyor |
+| Y1 ⭐ ✅ | Denmark Sold Islands to America for Gold | Danimarka 1917'de Karayipler'deki adalarını ABD'ye altın karşılığında sattı; bugün ABD Virjin Adaları. | Kopenhag → Karayipler, bayrak değişiyor |
 | Y2 ⭐ | Britain Traded an Island for Zanzibar | 1890'da İngiltere Kuzey Denizi'ndeki Helgoland'ı Almanya'ya verdi, karşılığında Zanzibar'ı aldı. | Helgoland ↔ Zanzibar takas oku |
 | Y3 | Sweden Had a Caribbean Island | Saint-Barthélemy 1784-1878 arası İsveç'indi; başkentinin adı hâlâ Gustavia. | Stockholm → Karayipler → Fransa'ya geri satış |
 | Y4 ⭐ | Latvia Once Had Colonies in Africa and the Caribbean | Küçük Kurland Dükalığı 1600'lerde Tobago'yu ve Gambiya'da bir adayı kolonileştirdi. | Baltık → Atlantik → Tobago ve Gambiya |

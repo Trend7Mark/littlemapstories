@@ -1,0 +1,150 @@
+DANIMARKA ADALARI SHORT (Y1) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
+- Video: out/danimarka_adalar_kapakli.mp4 (dikey 1080x1920, ilk karelerde kapak D)
+- Kapak (secilen: D): out/kapak_studio/D_and_greenland_1080x1920.png (YouTube ve Reels), D_and_greenland_grid_3x4.png (Instagram izgarasi)
+  Secenekler: out/kapak_studio/kapak_secenekleri.jpg (kapak_studio.py): A WHO SELLS ISLANDS?!, B 32 = 32, C IN GOLD!, D AND GREENLAND?!, E BYE BYE, DENMARK!
+- Altyazilar: out/altyazi/danimarka_adalar_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > danimarka_adalar_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: D_and_greenland_1080x1920.png.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin D_and_greenland_1080x1920.png, izgara icin D_and_greenland_grid_3x4.png. Metin: INSTAGRAM REELS bolumu.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de danimarka_adalar_en.srt yukle.
+
+SES: ElevenReader kaydi (Alex Wright, kullanici hazirladi). Muzik ve efektler motorda uretildi (telifsiz).
+GORSEL VERI: Natural Earth (kamu mali).
+KARAKTERLER: kullanicinin yukledigi sprite sayfalari (genel karakterler, gercek kisi yok).
+KAYNAKLAR: metin.txt (1867 antlasmasi, 1902 Landsting oylamasi 32-32, 1916 antlasmasi ve referandum,
+  Lansing beyani, 31 Mart 1917 devir, 6 Nisan 1917 ABD savasa giris).
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: Denmark Sold Islands to America for Gold 🏝️💰
+
+Description:
+Denmark once owned three islands in the Caribbean: Saint Thomas, Saint John and Saint Croix. Then it sold them to the United States. For gold! 🪙
+
+America tried to buy them in 1867, but a hurricane, an earthquake and a giant wave hit, and the US Senate never approved the deal. In 1902 Denmark's upper house tied 32 to 32, and a tie meant no. Then came the First World War, and America worried that Germany could grab the islands right next to the new Panama Canal. In 1916 the US offered 25 million dollars in gold, Denmark voted yes, and America also signed a note: it would not object to Denmark extending its control over all of Greenland. 🧊
+
+On 31 March 1917 the flag changed. Six days later, the US entered the war. Today they are the US Virgin Islands, and cars there still drive on the left. 🚗
+
+Would you have sold them?
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#history #maps #denmark #virginislands #greenland #geography #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Titulo: Dinamarca vendió unas islas a EE. UU. por oro 🏝️💰
+
+Descripcion:
+Dinamarca tuvo tres islas en el Caribe: Saint Thomas, Saint John y Saint Croix. Luego se las vendió a Estados Unidos. ¡Por oro! 🪙
+
+EE. UU. intentó comprarlas en 1867, pero llegaron un huracán, un terremoto y una ola gigante, y el Senado estadounidense nunca aprobó el acuerdo. En 1902 la cámara alta danesa empató 32 a 32, y un empate significaba no. Después llegó la Primera Guerra Mundial y EE. UU. temió que Alemania tomara las islas, justo al lado del nuevo Canal de Panamá. En 1916 EE. UU. ofreció 25 millones de dólares en oro, Dinamarca votó que sí y EE. UU. firmó además una nota: no se opondría a que Dinamarca extendiera su control a toda Groenlandia. 🧊
+
+El 31 de marzo de 1917 cambió la bandera. Seis días después, EE. UU. entró en la guerra. Hoy son las Islas Vírgenes de EE. UU., y allí los coches aún circulan por la izquierda. 🚗
+
+¿Tú las habrías vendido?
+
+Síguenos para más mapas explicados.
+
+#historia #mapas #dinamarca #islasvirgenes #groenlandia #geografia #shorts
+
+
+=====================================================================
+PORTUGUES (BRASIL)
+=====================================================================
+Titulo: A Dinamarca vendeu ilhas aos EUA por ouro 🏝️💰
+
+Descricao:
+A Dinamarca já teve três ilhas no Caribe: Saint Thomas, Saint John e Saint Croix. Depois vendeu para os Estados Unidos. Por ouro! 🪙
+
+Os EUA tentaram comprá-las em 1867, mas vieram um furacão, um terremoto e uma onda gigante, e o Senado americano nunca aprovou o acordo. Em 1902 a câmara alta dinamarquesa empatou em 32 a 32, e empate significava não. Aí veio a Primeira Guerra Mundial, e os EUA temeram que a Alemanha pegasse as ilhas, bem ao lado do novo Canal do Panamá. Em 1916 os EUA ofereceram 25 milhões de dólares em ouro, a Dinamarca votou sim, e os EUA ainda assinaram uma nota: não se oporiam a que a Dinamarca estendesse seu controle a toda a Groenlândia. 🧊
+
+Em 31 de março de 1917 a bandeira mudou. Seis dias depois, os EUA entraram na guerra. Hoje são as Ilhas Virgens Americanas, e lá os carros ainda andam pela esquerda. 🚗
+
+Você teria vendido?
+
+Siga para mais mapas explicados.
+
+#historia #mapas #dinamarca #ilhasvirgens #groenlandia #geografia #shorts
+
+
+=====================================================================
+FRANCAIS
+=====================================================================
+Titre : Le Danemark a vendu des îles aux États-Unis contre de l'or 🏝️💰
+
+Description :
+Le Danemark possédait trois îles dans les Caraïbes : Saint Thomas, Saint John et Sainte-Croix. Puis il les a vendues aux États-Unis. Contre de l'or ! 🪙
+
+Les États-Unis ont essayé de les acheter en 1867, mais un ouragan, un tremblement de terre et une vague géante ont frappé, et le Sénat américain n'a jamais approuvé l'accord. En 1902, la chambre haute danoise a voté 32 contre 32, et une égalité voulait dire non. Puis vint la Première Guerre mondiale : l'Amérique craignait que l'Allemagne s'empare des îles, juste à côté du nouveau canal de Panama. En 1916, les États-Unis ont offert 25 millions de dollars en or, le Danemark a voté oui, et l'Amérique a aussi signé une note : elle ne s'opposerait pas à ce que le Danemark étende son contrôle à tout le Groenland. 🧊
+
+Le 31 mars 1917, le drapeau a changé. Six jours plus tard, les États-Unis entraient en guerre. Aujourd'hui, ce sont les îles Vierges des États-Unis, et on y roule toujours à gauche. 🚗
+
+Et toi, tu les aurais vendues ?
+
+Abonne-toi pour plus de cartes expliquées.
+
+#histoire #cartes #danemark #ilesvierges #groenland #geographie #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Dänemark verkaufte Inseln für Gold an Amerika 🏝️💰
+
+Beschreibung:
+Dänemark besaß einmal drei Inseln in der Karibik: Saint Thomas, Saint John und Saint Croix. Dann verkaufte es sie an die USA. Für Gold! 🪙
+
+1867 wollten die USA sie kaufen, doch dann kamen ein Hurrikan, ein Erdbeben und eine Riesenwelle, und der US-Senat stimmte dem Vertrag nie zu. 1902 endete die Abstimmung im dänischen Oberhaus 32 zu 32, und Gleichstand hieß nein. Dann kam der Erste Weltkrieg, und Amerika fürchtete, Deutschland könnte sich die Inseln direkt neben dem neuen Panamakanal schnappen. 1916 boten die USA 25 Millionen Dollar in Gold, Dänemark stimmte mit Ja, und Amerika unterschrieb zusätzlich eine Note: Es werde nichts dagegen haben, wenn Dänemark seine Herrschaft auf ganz Grönland ausdehnt. 🧊
+
+Am 31. März 1917 wechselte die Flagge. Sechs Tage später traten die USA in den Krieg ein. Heute sind es die Amerikanischen Jungferninseln, und die Autos fahren dort immer noch links. 🚗
+
+Hättest du sie verkauft?
+
+Folge uns für mehr erklärte Karten.
+
+#geschichte #karten #daenemark #jungferninseln #groenland #geografie #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+danish west indies, us virgin islands, denmark sold islands, saint thomas, saint john, saint croix, transfer day 1917, greenland, panama canal, world war 1, history map, map animation, geography, little map stories
+
+AYARLAR
+- Kitle: Hayir, cocuklar icin yapilmadi (genel tarih videosu).
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Denmark once owned a piece of the Caribbean... and sold it for gold! 🏝️💰
+A 32-32 tie, a world war, and a little note about Greenland. 🧊
+Follow @littlemapstories for more maps, explained!
+#history #maps #denmark #virginislands #greenland #geography #reels #didyouknow
+
+SABIT YORUM
+Would YOU have sold them? 🏝️💰 And which map story should we tell next? 👇
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
