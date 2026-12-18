@@ -1,0 +1,153 @@
+OSMANLI SHORT (S1) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
+- Video: out/osmanli_kapakli.mp4 (dikey 1080x1920, ilk karelerde kapak)
+- Kapak: KAPAK_SECIMI (YouTube ve Reels), KAPAK_SECIMI (Instagram izgarasi)
+  Secenekler: out/kapak_studio/kapak_secenekleri.jpg (kapak_studio.py): A tiny_to_huge, B very_small, C giant_cannons, D three_continents, E gates_of_vienna
+- Altyazilar: out/altyazi/osmanli_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > osmanli_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: KAPAK_SECIMI.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin KAPAK_SECIMI, izgara icin KAPAK_SECIMI. Metin: INSTAGRAM REELS bolumu.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de osmanli_en.srt yukle.
+
+SES: ElevenReader (Alex Wright).
+GORSEL VERI: Natural Earth.
+KARAKTERLER: sprites/
+KAYNAKLAR: metin.txt (yaklasik 1300, Gelibolu, 1453, Viyana kusatmalari, saltanatin kaldirilmasi ve Cumhuriyet).
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: How the Ottoman Empire Reached 3 Continents 🗺️
+
+Description:
+How small was the Ottoman Empire at the start? Around 1300, Osman ruled a tiny state in Anatolia. His son took Bursa. Then an earthquake shook the walls of Gallipoli in 1354, and the Ottomans gained their first lasting foothold in Europe.
+
+In 1453, Mehmed II brought giant cannons to Constantinople. The city fell, and Istanbul became the imperial capital. At its height, Ottoman power reached from Algeria to the Persian Gulf and from Hungary to Yemen. 🌍
+
+Watch the map shrink with each war and treaty. In 1922, the sultanate was abolished. A year later, Ankara became the capital of the new Republic of Turkey.
+
+Which empire should we map next?
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#history #maps #ottomanempire #istanbul #geography #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Título: ¿Cómo llegó el Imperio otomano a 3 continentes? 🗺️
+
+Descripción:
+¿Qué tamaño tenía el Imperio otomano al principio? Hacia 1300, Osmán gobernaba un pequeño estado en Anatolia. Su hijo conquistó Bursa. En 1354, un terremoto sacudió las murallas de Galípoli y los otomanos consiguieron su primera base permanente en Europa.
+
+En 1453, Mehmed II llevó cañones gigantes a Constantinopla. La ciudad cayó y Estambul se convirtió en la capital del imperio. En su apogeo, el poder otomano se extendía de Argelia al golfo Pérsico y de Hungría a Yemen. 🌍
+
+Mira cómo se encoge el mapa guerra tras guerra, tratado tras tratado. En 1922 se abolió el sultanato. Un año después, Ankara se convirtió en la capital de la nueva República de Turquía.
+
+¿Qué imperio ponemos en el próximo mapa?
+
+Síguenos para descubrir más historias con mapas.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#historia #mapas #imperiootomano #estambul #geografía #shorts
+
+
+=====================================================================
+PORTUGUES (BRASIL)
+=====================================================================
+Título: Como o Império Otomano chegou a 3 continentes? 🗺️
+
+Descrição:
+Qual era o tamanho do Império Otomano no começo? Por volta de 1300, Osman governava um pequeno estado na Anatólia. Seu filho conquistou Bursa. Em 1354, um terremoto sacudiu as muralhas de Galípoli e os otomanos conseguiram sua primeira base permanente na Europa.
+
+Em 1453, Maomé II levou canhões gigantes a Constantinopla. A cidade caiu e Istambul virou a capital do império. No auge, o poder otomano ia da Argélia ao Golfo Pérsico e da Hungria ao Iêmen. 🌍
+
+Veja o mapa encolher a cada guerra e a cada tratado. Em 1922, o sultanato foi abolido. Um ano depois, Ancara se tornou a capital da nova República da Turquia.
+
+Qual império vamos mostrar no próximo mapa?
+
+Siga a gente para ver mais histórias em mapas.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#história #mapas #impériootomano #istambul #geografia #shorts
+
+
+=====================================================================
+FRANCAIS
+=====================================================================
+Titre : Comment l’Empire ottoman s’est étendu sur 3 continents 🗺️
+
+Description :
+Quelle taille faisait l’Empire ottoman au début ? Vers 1300, Osman dirigeait un tout petit État en Anatolie. Son fils a pris Bursa. En 1354, un séisme a secoué les remparts de Gallipoli et les Ottomans y ont établi leur première base durable en Europe.
+
+En 1453, Mehmed II a amené d’énormes canons à Constantinople. La ville est tombée et Istanbul est devenue la capitale de l’empire. À son apogée, le pouvoir ottoman s’étendait de l’Algérie au golfe Persique et de la Hongrie au Yémen. 🌍
+
+Regarde la carte rétrécir au fil des guerres et des traités. En 1922, le sultanat a été aboli. Un an plus tard, Ankara est devenue la capitale de la nouvelle République de Turquie.
+
+Quel empire aimerais-tu voir sur la prochaine carte ?
+
+Abonne-toi pour découvrir d’autres histoires en cartes.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#histoire #cartes #empireottoman #istanbul #géographie #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Wie sich das Osmanische Reich über 3 Kontinente ausbreitete 🗺️
+
+Beschreibung:
+Wie klein war das Osmanische Reich am Anfang? Um 1300 regierte Osman einen winzigen Staat in Anatolien. Sein Sohn eroberte Bursa. 1354 erschütterte ein Erdbeben die Mauern von Gallipoli. Dort errichteten die Osmanen ihren ersten festen Stützpunkt in Europa.
+
+1453 brachte Mehmed II. riesige Kanonen nach Konstantinopel. Die Stadt fiel und Istanbul wurde zur Hauptstadt des Reiches. Auf dem Höhepunkt reichte die Macht der Osmanen von Algerien bis zum Persischen Golf und von Ungarn bis zum Jemen. 🌍
+
+Sieh zu, wie die Karte mit jedem Krieg und jedem Vertrag schrumpft. 1922 wurde das Sultanat abgeschafft. Ein Jahr später wurde Ankara die Hauptstadt der neuen Republik Türkei.
+
+Welches Reich möchtest du auf der nächsten Karte sehen?
+
+Folge uns für mehr Geschichten in Karten.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geschichte #karten #osmanischesreich #istanbul #geografie #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+Ottoman Empire, Ottoman history, Osman, Anatolia, Bursa, Gallipoli, Mehmed II, fall of Constantinople, Istanbul, Mohács, Preveza, sieges of Vienna, World War I, Republic of Turkey, history map, map animation, geography, Little Map Stories
+
+AYARLAR
+- Kitle: Hayir, cocuklar icin yapilmadi (genel tarih videosu).
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+One tiny state in Anatolia. More than 600 years of history. 🗺️
+Watch the Ottoman Empire spread across three continents and see how its borders changed after wars and treaties. 🌍
+Follow @littlemapstories for more maps, explained!
+#history #maps #ottomanempire #istanbul #geography #reels #didyouknow
+
+SABIT YORUM
+Which part of the map surprised you most? 🗺️ Which empire should we map next? 👇
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).

@@ -1,0 +1,163 @@
+BATI CEPHESI SHORT (S18) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
+- Video: out/bati_cephesi_kapakli.mp4 (dikey 1080x1920)
+- Kapak: KAPAK_SECIMI (YouTube ve Reels)
+  Secenekler: out/kapak_studio/kapak_secenekleri.jpg (kapak_studio.py): A One Long Ditch, B Football Truce, C Taxi to War, D Four Years, E It Barely Moved
+- Altyazilar: out/altyazi/bati_cephesi_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > bati_cephesi_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: KAPAK_SECIMI.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin KAPAK_SECIMI, izgara icin secilen kapagin 3x4 surumu. Metin: INSTAGRAM REELS bolumu.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de bati_cephesi_en.srt yukle.
+
+SES: ElevenReader (Alex Wright).
+GORSEL VERI: story.py (hareketli harita).
+KARAKTERLER: sprites klasoru.
+KAYNAKLAR: metin.txt (Marne, Yser, 1914 Noel ateskesi, Verdun, Somme, 1918 taarruzlari ve ateskes).
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: How Did WWI Trenches Stretch From the Sea to Switzerland? 🗺️
+
+Description:
+In 1914, some French soldiers took Paris taxis to the front. 🚕
+
+After the German advance stopped at the Marne, both sides raced north to get around each other. They ran out of land. The Belgians even flooded their own fields to stop the Germans.
+
+A line of trenches now stretched from the North Sea to the Swiss border. For more than three years, the Western Front barely moved. At Christmas in 1914, some soldiers climbed out, shook hands and even played football. ⚽
+
+On November 11, 1918, at 11 o’clock, the guns fell silent.
+
+Which war should we map next?
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#history #maps #ww1 #westernfront #trenches #geography #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Título: ¿Cómo llegaron las trincheras del mar a Suiza? 🗺️
+
+Descripción:
+En 1914, algunos soldados franceses fueron al frente en taxis de París. 🚕
+
+Cuando frenaron el avance alemán en el Marne, ambos bandos corrieron hacia el norte para rodear al rival. Pero se les acabó la tierra. Los belgas hasta inundaron sus propios campos para detener a los alemanes.
+
+Una línea de trincheras se extendía desde el mar del Norte hasta la frontera suiza. Durante más de tres años, el frente occidental apenas se movió. En la Navidad de 1914, algunos soldados salieron de las trincheras, se dieron la mano y hasta jugaron al fútbol. ⚽
+
+El 11 de noviembre de 1918, a las 11, callaron las armas.
+
+¿Qué guerra mostramos ahora en el mapa?
+
+Síguenos para descubrir más historias con mapas.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#historia #mapas #primeraguerramundial #frenteoccidental #trincheras #geografía #shorts
+
+
+=====================================================================
+PORTUGUES (BRASIL)
+=====================================================================
+Título: Por que as trincheiras iam do mar até a Suíça? 🗺️
+
+Descrição:
+Em 1914, alguns soldados franceses foram para a frente de batalha nos táxis de Paris. 🚕
+
+Quando o avanço alemão parou no rio Marne, os dois lados correram para o norte, cada um tentando contornar o outro. Até que chegaram ao mar. Os belgas até alagaram os próprios campos para deter os alemães.
+
+Uma linha de trincheiras ia do mar do Norte até a fronteira suíça. Por mais de três anos, a frente ocidental mal saiu do lugar. No Natal de 1914, alguns soldados saíram das trincheiras, apertaram as mãos e até jogaram futebol. ⚽
+
+Em 11 de novembro de 1918, às 11 horas, as armas se calaram.
+
+Qual guerra vamos mostrar no próximo mapa?
+
+Siga a gente para ver mais histórias com mapas.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#história #mapas #primeiraguerramundial #frenteocidental #trincheiras #geografia #shorts
+
+
+=====================================================================
+FRANCAIS
+=====================================================================
+Titre : Pourquoi des tranchées de la mer jusqu’à la Suisse ? 🗺️
+
+Description :
+En 1914, des soldats français sont partis au front en taxi parisien. 🚕
+
+Une fois l’avancée allemande stoppée sur la Marne, les deux camps ont foncé vers le nord, chacun pour contourner l’autre. Ils ont fini par atteindre la mer. Les Belges ont même inondé leurs champs pour arrêter les Allemands.
+
+Une ligne de tranchées allait de la mer du Nord à la frontière suisse. Pendant plus de trois ans, le front de l’Ouest a à peine bougé. À Noël 1914, des soldats sont sortis des tranchées, se sont serré la main et ont même joué au foot. ⚽
+
+Le 11 novembre 1918, à 11 heures, les armes se sont tues.
+
+Quelle guerre veux-tu voir sur la prochaine carte ?
+
+Abonne-toi pour découvrir d’autres histoires en cartes.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#histoire #cartes #premiereguerremondiale #frontouest #tranchees #geographie #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Warum reichten die Schützengräben vom Meer bis zur Schweiz? 🗺️
+
+Beschreibung:
+1914 fuhren einige französische Soldaten in Pariser Taxis an die Front. 🚕
+
+Als der deutsche Vormarsch an der Marne zum Stillstand kam, eilten beide Seiten nach Norden. Jede wollte die andere umgehen. Dann standen sie am Meer. Die Belgier fluteten sogar ihre eigenen Felder, um die Deutschen aufzuhalten.
+
+Eine Linie aus Schützengräben reichte nun von der Nordsee bis zur Schweizer Grenze. Über drei Jahre lang bewegte sich die Westfront kaum. Weihnachten 1914 kletterten einige Soldaten aus den Gräben, gaben sich die Hand und spielten sogar Fußball. ⚽
+
+Am 11. November 1918 um 11 Uhr schwiegen die Waffen.
+
+Welchen Krieg sollen wir als Nächstes auf der Karte zeigen?
+
+Folge uns für mehr Geschichten auf der Landkarte.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geschichte #karten #ersterweltkrieg #westfront #schützengräben #geografie #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+world war 1, WWI, western front, trench warfare, race to the sea, Marne taxis, Battle of the Marne, Battle of the Yser, Christmas truce 1914, Verdun, Battle of the Somme, armistice 1918, history map, map animation, geography, little map stories
+
+AYARLAR
+- Kitle: Hayir, cocuklar icin yapilmadi (genel tarih videosu).
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+How did a line of trenches stretch from the North Sea to Switzerland? 🗺️
+In 1914, both sides raced north to get around each other. Then they ran out of land.
+Follow @littlemapstories for more maps, explained!
+#history #maps #ww1 #westernfront #trenches #geography #reels #didyouknow
+
+SABIT YORUM
+Which surprised you more, the Paris taxis 🚕 or the Christmas football game ⚽? Which war should we map next?
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
