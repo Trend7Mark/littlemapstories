@@ -282,7 +282,51 @@ def arrow(fr, a, b, k, label):
     )
 
 
+# Shared firing times, barrel tips and impact points in the approved camera views.
+SIEGES = (WT("1529"), WT("1683"))
+VOLLEYS = [
+    (WT("cannons"), 465, 770, 530, 790),
+    (WT("Constantinople"), 465, 770, 582, 785),
+    (WT("city"), 465, 770, 551, 780),
+    (WT("Preveza") + 0.52, 353, 1105, 485, 960),
+    (WT("win"), 438, 1105, 504, 985),
+    *((at, 656, 836, 517, 892) for at in SIEGES),
+]
+SHELLS = C.barrage(WT("Gallipoli", 2), WT("landing") + 0.3, 5, seed=7)
+LOSSES = [
+    (WT("Greece"), (22, 38)),
+    (WT("Serbia"), (21, 44)),
+    (WT("Algeria", 2), (3, 36.5)),
+    (WT("Balkans"), (23, 42)),
+]
+
+
+def battles(fr, t):
+    C.fight(fr, 395, 918, t - WT("moved"), 0.89, 0.57, swords=False)
+    C.smoke(fr, 590, 880, t - WT("fell"), WT("Istanbul") - WT("fell"), 0.39, True)
+    C.fight(fr, 492, 755, t - WT("Egypt"), 0.79, 0.54)
+    C.fight(fr, 523, 767, t - WT("Mohács"), WT("road") - WT("Mohács"), 0.91)
+    for at in SIEGES:
+        C.put(fr, "cannon", [711, 898], 0, 0, 95, at - 0.45, at + 0.69, flip=True)
+        C.fight(fr, 478, 1040, t - at - 0.19, 1.13, 0.75)
+    for at, x, y, tx, ty in VOLLEYS:
+        C.muzzle(fr, x, y, t - at, 1 if tx > x else -1, 0.72)
+        u = (t - at) / 0.19
+        if 0 < u < 1:
+            ball = (x + (tx - x) * u, y + (ty - y) * u - 23 * math.sin(math.pi * u))
+            ImageDraw.Draw(fr).circle(ball, 9, C.INK)
+        C.blast(fr, tx, ty, t - at - 0.19, 0.69, dur=0.78)
+    for at, x, y in [(WT("war"), 480, 752), (WT("war", 2), 313, 874)]:
+        C.fight(fr, x, y, t - at, 0.85, 0.67)
+    for at, place in LOSSES:
+        x, y = C.scr(C.NOW["cam"], *place)
+        C.fight(fr, x, y + 78, t - at, 0.69, 0.59)
+    for at, u, scale in SHELLS:
+        C.blast(fr, round(460 + 169 * u), round(1130 - 295 * u), t - at, 0.71 * scale, dur=0.85)
+
+
 def scene(fr, t):
+    battles(fr, t)
     cam = C.NOW["cam"]
 
     def pos(p):
@@ -620,13 +664,8 @@ def audio():
         (
             "thud",
             [
-                quake,
                 WT("1453"),
-                WT("cannons"),
-                WT("fell"),
                 WT("exploded"),
-                WT("1529"),
-                WT("1683"),
                 WT("abolished"),
             ],
         ),
@@ -636,13 +675,7 @@ def audio():
                 WT("tiny"),
                 WT("Bursa"),
                 WT("moved"),
-                WT("Egypt"),
-                WT("Mohács"),
                 WT("Preveza"),
-                WT("Greece"),
-                WT("Serbia"),
-                WT("Algeria", 2),
-                WT("Balkans"),
                 WT("one"),
                 WT("three", 2),
             ],
@@ -661,9 +694,30 @@ def audio():
         ),
     ]:
         for at in cues:
-            s.add(sound, at, 0.75)
+            s.add(sound, at, 0.40 if at == WT("win") else 0.75)
     s.add("waves", WT("Preveza"), 0.5, d=1.7)
     s.add("scratch", WT("treaty"), 0.6, d=0.65)
+    s.add("thud", quake, 0.60)
+    s.add("rumble", quake, 0.61, d=WT("walls") - quake)
+    s.add("drums", WT("Second"), 0.84, d=WT("cannons") - WT("Second"))
+    # Trim the artillery together. Its low-frequency peaks stack on rapid volleys.
+    guns = C.Sfx(TOTAL)
+    guns.add("blast", WT("fell"), 0.60)
+    s.add("battle", WT("Mohács"), 0.63, d=WT("and", 1) - WT("Mohács"))
+    for at in SIEGES:
+        s.add("drums", at - 1.18, 0.74, d=1.28)
+        s.add("battle", at + 0.19, 0.62, d=0.83)
+    for at, *_ in VOLLEYS:
+        guns.add("boom", at, 0.64)
+        guns.add("boom", at + 0.19, 0.60)
+    for at in [WT("Egypt"), WT("Mohács"), WT("war"), WT("war", 2)]:
+        s.add("clash", at, 0.82)
+    for at, _ in LOSSES:
+        s.add("clash", at, 0.74)
+    for at, _, scale in SHELLS:
+        guns.add("boom", at, max(0.60, 0.62 * scale))
+    s.add("gunfire", WT("huge"), 0.84, d=WT("but") - WT("huge") - 0.24)
+    s.buf += 0.24 * guns.buf
     return s.write(os.path.join(S.out, "sfx.wav")), C.make_music(
         TOTAL, os.path.join(S.out, "music.wav")
     )

@@ -1,5 +1,7 @@
 """A Trench From the Sea to Switzerland. Preview with kare or denetle."""
 
+import numpy as np
+import soundfile as sf
 import math
 import os
 import sys
@@ -330,6 +332,58 @@ def trench(fr, t, pos):
                     )
 
 
+# Each impact carries a screen position or a fractional vertex on the moving front.
+# Build once so previews, audio and the final frames use identical shell timing.
+def impacts():
+    for word, point in [
+        ("marched", (740, 650)), ("belgium", (556, 752)), ("heading", (402, 865)),
+        ("each", 5.65), ("around", 5.15), ("won", 4.35), ("ran", 3.5), ("hit", 2),
+        ("no", (548, 963)), ("back", (529, 1090)),
+        ("somme", 4.7), ("appeared", 4.2), ("battle", 5.24),
+        ("guns", 3.4),
+    ]:
+        yield WT(word), point, 0.82, "boom"
+
+    for start, stop, count, seed, first, last, size in [
+        (WT("three"), WT("moved"), 3, 4, 6, 11, 0.65),
+        (WT("trenches"), WT("border"), 4, 5, 4, 12, 0.8),
+        (WT("verdun"), WT("line", 2), 7, 6, 9.55, 11.1, 1.0),
+        (WT("huge"), WT("loose"), 6, 7, 5, 9, 0.96),
+        (WT("pushed"), WT("pushing"), 4, 8, 5.9, 7, 0.8),
+    ]:
+        for i, (at, u, scale) in enumerate(C.barrage(start, stop, count, seed)):
+            point = first + (last - first) * u
+            sound = "blast" if size >= 0.95 and i in (0, 4) else "boom"
+            yield at, point, size * scale, sound
+
+
+SHELLS = tuple(impacts())
+FIGHTS = [
+    (WT("marne"), WT("started"), (552, 786), 0.88),
+    (WT("push"), WT("then", 3), 4.25, 0.81),
+    (WT("finally"), WT("then", 3), 7.6, 0.77),
+]
+
+
+def battles(fr, t, pos):
+    line = boundary(t)
+
+    def locate(point):
+        if isinstance(point, tuple):
+            return point
+        i = int(point)
+        return pos(blend([line[i]], [line[i + 1]], point - i)[0])
+
+    if truce <= t < WT("back") or t >= WT("silent"):
+        return
+    for at, point, scale, _ in SHELLS:
+        if 0 <= t - at <= 0.9:
+            C.blast(fr, *locate(point), t - at, scale, dur=0.9)
+    for at, stop, point, scale in FIGHTS:
+        if at <= t < stop:
+            C.fight(fr, *locate(point), t - at, stop - at, scale)
+
+
 def scene(fr, t):
     cam = C.NOW["cam"]
 
@@ -365,6 +419,7 @@ def scene(fr, t):
         tag("SWITZERLAND", x - 190, y + 18, swiss, 35, BROWN)
 
     trench(fr, t, pos)
+    battles(fr, t, pos)
     if t < aug:
         big("1914", WT("1914"), WT("more"))
         actor("fr_dig", 292, 1300, 310, WT("in") - 0.65, aug)
@@ -657,9 +712,40 @@ def audio():
     for at in [WT("dug"), WT("started"), WT("raced")]:
         s.add("scratch", at, 0.5, d=0.85)
     s.add("waves", WT("flooded"), 0.55, d=1.9)
-    return s.write(os.path.join(S.out, "sfx.wav")), C.make_music(
-        TOTAL, os.path.join(S.out, "music.wav")
-    )
+    war = C.Sfx(TOTAL)
+    for at, _, _, sound in SHELLS:
+        war.add(sound, at, 0.60 if sound == "blast" else 0.68)
+    for at, _, _, _ in FIGHTS:
+        war.add("clash", at, 0.8)
+    war.add("whistle", WT("back"), 0.64)
+    for kind, at, stop in [
+        ("gunfire", WT("marched"), WT("paris")),
+        ("battle", WT("germans"), WT("so")),
+        ("front", WT("them"), truce),
+        ("front", WT("back"), verdun),
+        ("front", WT("ten"), WT("hardly")),
+        ("rumble", WT("tanks"), WT("after")),
+        ("battle", WT("last"), WT("finally")),
+        ("gunfire", WT("troops"), nov),
+        ("front", WT("11"), WT("silent")),
+    ]:
+        war.add(kind, at, 0.8, d=stop - at)
+
+    # Cut even the rolling shell tails. Leave the narration intact.
+    cut = int(WT("silent") * s.SR)
+    war.buf[int(truce * s.SR):int(WT("back") * s.SR)] = 0
+    war.buf[cut - 220:cut] *= np.linspace(1, 0, 220)
+    war.buf[cut:] = 0
+    # Trim the combined battle track for the overlapping Verdun and spring salvos.
+    s.buf += 0.32 * war.buf
+    music = C.make_music(TOTAL, os.path.join(S.out, "music.wav"))
+    track, rate = sf.read(music)
+    resume = int(end * rate)
+    track[cut - 440:cut] *= np.linspace(1, 0, 440)
+    track[cut:resume] = 0
+    track[resume:resume + 8820] *= np.linspace(0, 1, 8820)
+    sf.write(music, track, rate)
+    return s.write(os.path.join(S.out, "sfx.wav")), music
 
 
 if __name__ == "__main__":

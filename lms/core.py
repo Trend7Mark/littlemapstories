@@ -693,7 +693,8 @@ def blast(fr, x, y, ds, s=1.0, dur=1.25, seed=0):
     k = eout(min(1, ds / 0.45))
     puffs = [(cx + math.cos(a) * 58 * s * k * v, cy - 30 * s * k * v * 0.6 + math.sin(a) * 34 * s * k * v - 40 * s * u, (18 + 34 * k) * s * (1 - 0.25 * u))
              for a, v in zip(angs, spd)]
-    col = SMOKE[min(2, int(u * 3))]
+    # fire-orange -> charcoal -> grey: never white (white puffs + an orange core read as a fried egg)
+    col = (240, 112, 40) if ds < 0.22 else (96, 88, 86) if u < 0.55 else (150, 142, 136)
     _blob(d, puffs, col + (255,))
     if ds < 0.42:  # fireball inside the smoke
         fk = 1 - ds / 0.42
@@ -717,7 +718,8 @@ def fight(fr, x, y, ds, dur, s=1.0, swords=True):
     pts = [(R + math.cos(i * 0.7 + ds * 2.4) * (52 + 14 * math.sin(ds * 9 + ph[i])) * s * k,
             R + math.sin(i * 0.7 + ds * 2.4) * (34 + 10 * math.sin(ds * 7 + ph[i])) * s * k,
             (44 + 9 * math.sin(ds * 11 + ph[i])) * s * k) for i in range(9)]
-    _blob(d, pts, (232, 222, 200, 255))
+    _blob(d, pts, (178, 160, 136, 255))
+    _blob(d, [(px - 8 * s, py - 10 * s, r * 0.6) for px, py, r in pts[::2]], (206, 190, 166, 255), ink=False)
     step = int(ds / 0.13); h = _rng(x, y, step)
     for i in range(3):  # stars / sparks around the cloud, a new set every 0.13 s
         a = h.uniform(0, 2 * math.pi); rr = h.uniform(95, 130) * s * k
