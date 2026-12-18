@@ -46,17 +46,17 @@ verdun = WT("1916")
 spring = WT("spring")
 nov = WT("november")
 end = WT("more", 2)
-move(aug, (3.81, 49.58, 5.55), 1.25, (4.5, 49.2, 7))
+move(aug, (3.81, 49.58, 5.55), 1.25)
 move(WT("front"), (2.85, 48.84, 1.85), 0.75)
-move(race, (2.9, 50.17, 3.94), 1.1, (3, 49.36, 3.4))
-move(sea + 0.31, (2.8, 51.045, 0.59), 1.15, (2.85, 50.74, 1.85))
-move(now, WIDE, 1.45, (3.24, 50.25, 3.65))
-move(WT("between"), (2.87, 50.7, 0.84), 1.14, (3.42, 50.08, 3.6))
+move(race, (2.9, 50.17, 3.94), 1.1)
+move(sea + 0.31, (2.8, 51.045, 0.59), 1.15)
+move(now, WIDE, 1.45)
+move(WT("between"), (2.87, 50.7, 0.84), 1.14)
 move(verdun, (5.38, 49.03, 1.65), 1.48, (4.1, 49.75, 4.7))
 move(WT("moved", 2) + 0.12, (2.69, 49.96, 1.36), 1.05, (4, 49.44, 4.55))
-move(spring, (3.73, 49.57, 5.1), 1.32, (3.1, 49.75, 3.2))
+move(spring, (3.73, 49.57, 5.1), 1.32)
 move(nov, (4.05, 50.2, 2.6), 0.95)
-move(end, WIDE, 1.27, (4.7, 49.5, 5.55))
+move(end, WIDE, 1.27)
 C.KEYS.append(C.K(TOTAL + 1, WIDE, "lin"))
 C.LIVE["punches"] = [
     WT(w)
@@ -214,8 +214,29 @@ def regions(p, k, coast=None):
     ]
 
 
+def camera(t):
+    cam = C.camera(t)
+    # Follow the Yser as the field of view widens or narrows. Pan in
+    # proportion to visible width while keeping the uninterrupted zoom.
+    for start, duration, lon, span in ((now, 1.45, 2.8, 0.59), (WT("between"), 1.14, 2.87, 0.84)):
+        if start < t < start + duration:
+            u = (t - start) / duration
+            k = u ** 3 * (10 - 15 * u + 6 * u ** 2)
+            if start != now:
+                k = 1 - k
+            ratio = WIDE[2] / span
+            pan = (ratio ** k - 1) / (ratio - 1)
+            shift = (pan - k) * (WIDE[0] - lon) * C.MAP["K"]
+            cam.tu += shift
+            cam.C[0] += shift
+    return cam
+
+
 def frame(t):
-    fr = C.base(t)
+    C.NOW.update(t=t, cam=camera(t))
+    C.REG.clear()
+    ground = C.V.ground(C.NOW["cam"])
+    fr = C.grade(ground) if C.LIVE["on"] else ground.convert("RGBA")
     for geom, col in owners(t):
         if not geom.is_empty:
             C.fill(fr, C.NOW["cam"], geom, col, 0.73)
@@ -224,7 +245,7 @@ def frame(t):
 
 
 def audit_frame(t):
-    C.NOW.update(t=t, cam=C.camera(t))
+    C.NOW.update(t=t, cam=camera(t))
     C.REG.clear()
     fr = Image.new("RGBA", (C.W, C.H), (92, 138, 150))
     scene(fr, t)
@@ -233,18 +254,20 @@ def audit_frame(t):
 
 
 def arrow(fr, a, b, k, label):
-    if k < 0.1:
+    if k <= 0.001:
         return
     x, y = a
     u, v = blend([a], [b], k)[0]
     length = math.hypot(u - x, v - y)
     dx, dy = (u - x) / length, (v - y) / length
     d = ImageDraw.Draw(fr)
+    scale = min(1, length / 50)
     for color, width in [(C.INK, 23), (C.YEL, 12)]:
+        width = max(1, round(width * scale))
         d.line((x, y, u, v), color, width)
         for s in (-1, 1):
             d.line(
-                (u, v, u - 28 * dx + s * 20 * dy, v - 28 * dy - s * 20 * dx),
+                (u, v, u - scale * (28 * dx - s * 20 * dy), v - scale * (28 * dy + s * 20 * dx)),
                 color,
                 width,
             )
@@ -280,6 +303,7 @@ def trench(fr, t, pos):
     # Nieuwpoort is inland. Follow the last stretch out to the mapped shore.
     if p[0][0] == front[0][0] and a == 0 and route.length > 0:
         route = LineString([(2.75, shore), *route.coords])
+    spread = progress(t, WT("between") + 0.6, WT("no")) - progress(t, verdun, verdun + 0.4)
     # Clip before projection on the very tight Yser view.
     visible = route.intersection(C.view_box(C.NOW["cam"]))
     d = ImageDraw.Draw(fr)
@@ -289,17 +313,11 @@ def trench(fr, t, pos):
         line = LineString([pos(q) for q in part.coords]).intersection(
             box(-40, -40, 1120, 1960)
         )
-        # Leave a narrow opening for the clasped hands.
-        clasp = progress(t, WT("climbed"), WT("shook")) - progress(
-            t, WT("then", 2), WT("back")
-        )
-        if clasp > 0:
-            line = line.difference(box(420, 882 - 224 * clasp, 660, 882 + 224 * clasp))
         for seg in getattr(line, "geoms", [line]):
             if seg.length < 2:
                 continue
             pts = list(seg.coords)
-            band = 38 + 130 * (progress(t, WT("between") + 0.6, WT("no")) if WT("between") <= t < verdun else 0)
+            band = 38 + 130 * spread
             d.line(pts, (255, 232, 173), int(band), joint="curve")
             # Square traverses on alternate sides of the centreline.
             steps = []
@@ -315,14 +333,19 @@ def trench(fr, t, pos):
                         (u - (v - y) * m, v + (u - x) * m),
                     ]
                 )
-            w2 = 70 * progress(t, WT("between") + 0.6, WT("no")) if WT("between") <= t < verdun else 0
+            w2 = 70 * spread
             for off in ((-w2, w2) if w2 > 1 else (0,)):
                 sh = [(x + off, y) for x, y in steps]
                 d.line(sh, BROWN, 15, joint="curve")
                 d.line(sh, (140, 83, 42), 5, joint="curve")
+            # The soldiers deliberately stand over the trench. Only exclude their
+            # foreground area from the guide boxes, never from the painted line.
+            guide = seg
+            if WT("climbed") <= t < WT("back"):
+                guide = seg.difference(box(420, 658, 660, 1106))
             # Disjoint horizontal slices keep the empty corners of bends out of the audit.
             for y in range(554, 1330, 80):
-                piece = seg.intersection(box(-50, y, 1130, min(1330, y + 80)))
+                piece = guide.intersection(box(-50, y, 1130, min(1330, y + 80)))
                 if not piece.is_empty and not (WT("no") - 0.6 <= t < truce):
                     l, top, r, bot = piece.bounds
                     C.reg(
@@ -385,21 +408,19 @@ FIGHTS = [
 
 
 def battles(fr, t, pos, route):
-    # a shell lives 1.2 s; a salvo's last fireballs fade out over 0.3 s after it ends
-    active = [shell for shell in SHELLS if shell[1] <= t < min(shell[2] + 0.3, shell[1] + 1.2)]
+    active = [shell for shell in SHELLS if shell[1] <= t < min(shell[2], shell[1] + 1.2)]
     fights = [f for f in FIGHTS if f[0] <= t < f[1]]
     if not active and not fights:
         return
-    name = active[0][0] if active else "push"
     fx = Image.new("RGBA", fr.size)
-    visible = LineString([(330, 900), (760, 1100)])  # a fading salvo after its line left the screen
+    visible = LineString([(330, 900), (760, 1100)])
     if route is not None:
         path = LineString([pos(q) for q in route.coords])
         visible = path.intersection(box(190, 595, 880, 1150))
         if visible.is_empty:
             visible = path
 
-    def target(at, i, u):
+    def target(name, at, i, u):
         side = 1 if i % 2 else -1
         if name == "advance":
             k = progress(at, WT("marched"), WT("paris") + 0.45)
@@ -412,7 +433,7 @@ def battles(fr, t, pos, route):
             return min(730 if side > 0 else 575, x + 90*u - 45), max(1080, y + side*65)
         if name == "guns":
             return 435 + side*40, 780 + 150*u
-        if name == "return" or (name == "line" and t >= WT("no")):
+        if name == "return" or (name == "line" and at >= WT("no")):
             return 540 + side*52, 1000 + 145*u
         # Alternate banks and spread consecutive hits across different thirds.
         fraction = ((2*i) % 3 + u) / 3
@@ -426,7 +447,7 @@ def battles(fr, t, pos, route):
         if name == "verdun":
             # clear of the VERDUN tag, the 10 MONTHS text and the tired soldier's face
             return min(650, max(495, x + side*60)), max(900, y + side*42)
-        if name == "line" and t < WT("between"):
+        if name == "line" and at < WT("between"):
             return max(326, x + side*65), y + side*42
         if name == "somme":
             # clear of FIRST TANKS / ONLY A FEW MILES / SOMME
@@ -435,30 +456,28 @@ def battles(fr, t, pos, route):
 
     hits = []
     for name, at, stop, i, u, scale in active:
-        x, y = target(at, i, u)
+        x, y = target(name, at, i, u)
         if y > 790:
             x = min(x, C.SAFE_RIGHT - 110 * scale)
         x, y = round(x), round(y)
         age = t - at
+        k = max(0.0, min(1.0, (stop - t) / 0.3))
         if i % 3 == 0 and y > 845 and (name != "push" or i % 2 == 0):
-            k = max(0.0, min(1.0, (stop + 0.3 - t) / 0.3))
             plume = Image.new("RGBA", fx.size) if k < 1 else fx
-            C.smoke(plume, x, y, age - 0.32, 1.85, 0.75 if name == "verdun" else 0.7, dark=True)
+            C.smoke(plume, x, y, age - 0.32, 1.2 - 0.32, 0.75 if name == "verdun" else 0.7, dark=True)
             if k < 1:
                 fx.alpha_composite(C.fade(plume, k))
-        hits.append((x, y, age, scale, i, max(0.0, min(1.0, (stop + 0.3 - t) / 0.3))))
-    for x, y, age, scale, i, k in hits:
-        if k >= 1:
-            C.blast(fx, x, y, age, scale, dur=1.15, seed=i)
-        else:  # the salvo is over: this fireball fades instead of snapping off
-            one = Image.new("RGBA", fx.size)
-            C.blast(one, x, y, age, scale, dur=1.15, seed=i)
-            fx.alpha_composite(C.fade(one, k))
+        hits.append((name, x, y, age, scale, i, k))
+    for name, x, y, age, scale, i, k in hits:
+        layer = fx if k == 1 else Image.new("RGBA", fx.size)
+        C.blast(layer, x, y, age, scale, dur=1.15, seed=i)
         if name == "advance" and i % 2:
-            C.muzzle(fx, x - 95, y - 60, age, -1, 1.45)
+            C.muzzle(layer, x - 95, y - 60, age, -1, 1.45)
+        if k < 1:
+            fx.alpha_composite(C.fade(layer, k))
     for start, stop, scale in FIGHTS:
         if start <= t < stop:
-            if name == "marne":
+            if start == WT("marne"):
                 x, y = pos(boundary(t)[7])
                 x, y = min(550, x - 48), max(680, y - 125)
             else:
@@ -481,23 +500,37 @@ def scene(fr, t):
         offset = slide * (1 - progress(t, start, start + 0.45))
         return C.put(fr, name, [x + offset, y], 0, 0, h, start, stop - 0.3, flip, bob)
 
-    def tag(text, x, y, start, size=40, col=NAVY):
-        C.tag(fr, x, y, text, col, t - start, size)
+    # Reverse the entrance scale as each overlay leaves its scene.
+    cuts = (aug, WT("front"), WT("at"), race, sea + 0.31, now, WT("between"),
+            truce, WT("then", 2), verdun, WT("moved", 2) + 0.12, spring, nov, end, TOTAL + 1)
+    cut = next(c for c in cuts if c > t)
 
-    def title(text, start, style="y"):
-        C.sticker(fr, text, style, t - start, 1)
+    def age(start, stop=None):
+        remaining = (cut if stop is None else stop) - t
+        return min(t - start, 0.105 * (remaining / 0.20) ** 2)
+
+    def tag(text, x, y, start, size=40, col=NAVY, stop=None):
+        C.tag(fr, x, y, text, col, age(start, stop), size)
+
+    def title(text, start, style="y", stop=None):
+        C.sticker(fr, text, style, age(start, stop), 1)
 
     def big(text, start, stop, size=140):
         C.bigtext(fr, text, t - start, stop - start, 335, size)
 
     def face(x, y, expr, start):
-        C.face(fr, x, y, 83, expr, t - start)
+        C.face(fr, x, y, 83, expr, age(start))
+
+    paris_stop = WT("at") if t < race else nov
 
     def paris(start):
         x, y = pos((2.35, 48.86))
-        C.dot(fr, x, y)
+        radius = round(13 * min(1, max(0, C.eback(age(start, paris_stop) / 0.3))))
+        if not radius:
+            return
+        C.dot(fr, x, y, radius)
         C.reg("dot", (x - 14, y - 14, x + 14, y + 14), "Paris")
-        tag("PARIS", x, y + 73, start)
+        tag("PARIS", x, y + 73, start, stop=paris_stop)
 
     def ends(start, swiss):
         x, y = pos(boundary(t)[0])
@@ -515,20 +548,20 @@ def scene(fr, t):
         face(900, 728, "shocked" if t >= WT("dug") else "smug", WT("in") - 0.4)
         ends(WT("armies"), WT("to"))
         if t < WT("barely"):
-            title("3+ YEARS", WT("more"))
+            title("3+ YEARS", WT("more"), stop=WT("barely"))
         else:
             title("BARELY MOVED", WT("barely"), "r")
     elif t < WT("front"):
         big("AUG 1914", aug, WT("germany"), 120)
         if t < WT("france"):
-            title("BELGIUM", WT("through"))
+            title("BELGIUM", WT("through"), stop=WT("france"))
         else:
             title("TO THE FRONT", WT("france"), "b")
-        C.face(fr, 990, 530, 74, "smug", t - aug - 1.0)
+        C.face(fr, 990, 530, 74, "smug", age(aug + 1.0))
         face(125, 990, "worried", aug + 1.26)
         k = progress(t, WT("marched"), WT("paris") + 0.45)
         a0, a1 = pos((6.05, 50.75)), pos((3.1, 49.3))
-        arrow(fr, a0, a1, k, "advance")
+        arrow(fr, a0, a1, k * progress(t, WT("front"), WT("front") - 0.3), "advance")
         tip = blend([a0], [a1], max(k, 0.1))[0]
         actor(
             "de_march",
@@ -556,7 +589,7 @@ def scene(fr, t):
         )
     elif t < race:
         if t < WT("at"):
-            paris(WT("some"))
+            paris(WT("paris"))
             k = progress(t, WT("rode"), WT("at"))
             actor(
                 "taxi",
@@ -576,16 +609,16 @@ def scene(fr, t):
                 WT("at"),
                 slide=-45,
             )
-            if head:
-                C.bubble(fr, *head, "HOP IN!", t - WT("paris", 2), size=36)
-            title("PARIS TAXIS", WT("taxis"))
+            if head and t < WT("at") - 0.3:
+                C.bubble(fr, *head, "HOP IN!", age(WT("paris", 2), WT("at") - 0.3), size=36)
+            title("PARIS TAXIS", WT("paris", 2))
         else:
             x, y = pos((2.9, 48.95))
             tag("MARNE", x, y + 103, WT("marne"))
             head = actor("fr_stop", 212, 1090, 373, WT("river"), WT("started") + 0.3, True, -70)
             actor("fr_dig", 275, 1090, 340, WT("started") + 0.2, race, False)
             if head and t < WT("started"):
-                C.bubble(fr, *head, "HALT!", t - WT("stopped"), True)
+                C.bubble(fr, *head, "HALT!", age(WT("stopped"), WT("started")), True)
             k = progress(t, WT("so"), WT("started"))
             actor(
                 "de_shock",
@@ -601,11 +634,11 @@ def scene(fr, t):
     elif t < now:
         if t < sea + 0.31:
             if t < WT("hit"):
-                title("RACE NORTH", WT("raced"))
+                title("RACE NORTH", WT("raced"), stop=WT("hit"))
             k = progress(t, WT("raced"), sea)
             for side, name in [(-1, "uk_run"), (1, "de_march")]:
                 x = 510 + side * 120
-                arrow(fr, (x, 1110), (x, 550), k, name)
+                arrow(fr, (x, 1110), (x, 550), k * progress(t, cut, cut - 0.3), name)
                 actor(
                     name,
                     (231, 850)[side > 0],
@@ -620,7 +653,10 @@ def scene(fr, t):
             if t >= WT("nobody"):
                 tag("NO WINNER", 275, 1250, WT("nobody"))
             if t >= WT("hit"):
-                C.stamp(fr, "SEA!", t - WT("hit"), 540, 373, 68)
+                size = round(68 * min(progress(t, WT("hit"), WT("hit") + 0.15),
+                                      progress(t, cut, cut - 0.2)))
+                if size >= 3:
+                    C.stamp(fr, "SEA!", t - WT("hit"), 540, 373, size)
         else:
             actor("lock_wheel", 165, 965, 313, WT("belgians") + 0.61, now, slide=-64)
             actor(
@@ -633,7 +669,7 @@ def scene(fr, t):
                 slide=-40,
             )
             title("SEA GATES", WT("gates"))
-            k = progress(t, WT("flooded"), WT("germans", 2))
+            k = progress(t, WT("flooded"), WT("germans", 2)) * progress(t, now, now - 0.3)
             if k > 0.01:
                 a = pos(front[0])
                 flood = [
@@ -678,15 +714,32 @@ def scene(fr, t):
         k = progress(t, WT("climbed"), WT("hands")) - progress(
             t, WT("then", 2), WT("trenches", 2)
         )
-        actor(
-            "uk_hand", 254 + 192 * k, 1076, 360, WT("1914", 3), WT("played"), True, -72
-        )
+        played = WT("played")
+        step = progress(t, played - 0.27, played + 0.11)
+        x = 254 + 192 * k - (11 + 84 * k) * step
+        if t < played - 0.06:
+            actor("uk_hand", x, 1076, 360, WT("1914", 3), played + 0.3, True, -72)
+        elif t < played + 0.06:
+            # Blend full-height poses around the same foot position.
+            poses = []
+            for sprite in (C.spr("uk_hand").transpose(Image.FLIP_LEFT_RIGHT), C.spr("uk_kick")):
+                poses.append(sprite.resize((round(360 * sprite.width / sprite.height), 360)))
+            width = max(im.width for im in poses)
+            layers = []
+            for im in poses:
+                layer = Image.new("RGBA", (width, 360))
+                layer.paste(im, ((width - im.width) // 2, 0))
+                layers.append(layer.convert("RGBa"))
+            mix = (t - played + 0.06) / 0.12
+            pose = Image.blend(*layers, mix).convert("RGBA")
+            C.sprite_at(fr, pose, x, 1076 - 16 * mix, 360, label="uk_hand_to_kick")
+        else:
+            actor("uk_kick", x, 1060, 360, played - 0.4, WT("then", 2) + 0.3)
         actor("de_hand", 826 - 181 * k, 1055, 360, WT("1914", 3), WT("then", 2) + 0.3, True, 70)
-        actor("uk_kick", 243 + 108 * k, 1060, 357, WT("played"), WT("then", 2) + 0.3, slide=-80)
         actor("de_dig", 826 - 181 * k, 1055, 330, WT("then", 2) + 0.2, verdun, True)
         actor("uk_tired", 243 + 108 * k, 1070, 300, WT("then", 2) + 0.2, verdun)
-        if WT("football") <= t < WT("then", 2):
-            tag("FOOTBALL!", 340, 1200, WT("football"))
+        if WT("played") <= t < WT("then", 2):
+            tag("FOOTBALL!", 340, 1200, WT("played"))
     elif t < spring:
         if t < WT("moved", 2) + 0.12:
             big("1916", verdun, WT("ten"))
@@ -702,7 +755,7 @@ def scene(fr, t):
                 WT("moved", 2) + 0.12,
                 slide=-80,
             )
-            face(812, 805, "sad", WT("hardly"))
+            face(812, 805, "sad", WT("fighting"))
         else:
             x, y = pos(front[5])
             tag("SOMME", x - 155, y + 108, WT("somme"))
@@ -710,7 +763,7 @@ def scene(fr, t):
             k = progress(t, WT("tanks"), WT("battle"))
             actor("tank", 211 + 205 * k, 1295, 142, WT("tanks"), spring, slide=-65)
             if t < WT("only"):
-                title("FIRST TANKS", WT("tanks"))
+                title("FIRST TANKS", WT("tanks"), stop=WT("only"))
             else:
                 title("ONLY A FEW MILES", WT("only"))
     elif t < nov:
@@ -730,7 +783,7 @@ def scene(fr, t):
             True,
         )
         if t < WT("then", 3):
-            title("ONE LAST PUSH", WT("last"))
+            title("ONE LAST PUSH", WT("last"), stop=WT("then", 3))
         else:
             title("THE ALLIES", WT("allies", 2), "b")
             k = progress(t, WT("pushed"), nov)
@@ -767,11 +820,11 @@ def scene(fr, t):
         if t < WT("one", 3):
             big("4+ YEARS", WT("four"), WT("one", 3), 118)
         elif t < WT("which"):
-            title("ONE LONG DITCH", WT("one", 3))
+            title("ONE LONG DITCH", WT("one", 3), stop=WT("which"))
         else:
             tag("WHICH WAR NEXT?", 540, 350, WT("which"), 56)
         ends(WT("war") + 0.06, WT("most"))
-        actor("fr_cheer", 260, 1330, 353, WT("which"), TOTAL, slide=-87)
+        actor("fr_cheer", 260, 1330, 353, WT("which"), TOTAL + 1, slide=-87)
 
 
 def audio():
