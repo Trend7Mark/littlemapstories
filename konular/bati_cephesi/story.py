@@ -142,6 +142,8 @@ west = (
 )
 shore = west.intersection(LineString([(2.75, 51), (2.75, 52)])).bounds[3]
 east = countries["Germany"]
+# Alsace-Lorraine was German in 1914 (approximate 1871 border).
+ALSACE = Polygon([(5.9, 49.55), (5.95, 49.0), (6.6, 48.6), (7.0, 48.3), (7.0, 47.6), (7.6, 47.55), (8.3, 48.9), (8.2, 49.1), (6.4, 49.5)])
 britain = countries["United Kingdom"]
 
 
@@ -151,6 +153,16 @@ def progress(t, a, b):
 
 def blend(a, b, k):
     return [(x + (u - x) * k, y + (v - y) * k) for (x, y), (u, v) in zip(a, b)]
+
+
+def smooth(p, n=2):
+    # Chaikin corner cutting: rounded front, same ends.
+    for _ in range(n):
+        q = [p[0]]
+        for (x, y), (u, v) in zip(p, p[1:]):
+            q += [(0.75 * x + 0.25 * u, 0.75 * y + 0.25 * v), (0.25 * x + 0.75 * u, 0.25 * y + 0.75 * v)]
+        p = q + [p[-1]]
+    return p
 
 
 def boundary(t):
@@ -163,7 +175,9 @@ def boundary(t):
         p[10] = (5.39, 49.16 + 0.012 * math.sin((t - WT("fighting")) * 9))
     p[5] = (2.65 + 0.065 * progress(t, WT("gained"), WT("miles")), 50)
     p = blend(p, salient, progress(t, WT("huge"), WT("loose")))
-    return blend(p, final, progress(t, WT("pushed"), nov))
+    p = blend(p, final, progress(t, WT("pushed"), nov))
+    # Recap: back to the ditch that held most of the war (sea to Switzerland).
+    return blend(p, front, progress(t, WT("war"), WT("most")))
 
 
 def owners(t):
@@ -172,18 +186,24 @@ def owners(t):
         - progress(t, aug - 0.48, aug + 0.22)
         + progress(t, WT("marched"), WT("france"))
     )
-    return regions(tuple(boundary(t)), k)
+    coast = 0.85 * (1 - progress(t, WT("raced"), sea)) if aug - 0.48 <= t < sea + 0.3 else None
+    return regions(tuple(boundary(t)), k, coast)
 
 
 @lru_cache(maxsize=24)
-def regions(p, k):
+def regions(p, k, coast=None):
     held = west.intersection(
-        Polygon([(p[0][0], 53), *p, (7.15, 47.42), (10, 47.42), (10, 53)])
+        Polygon([(p[0][0], 53), *smooth(list(p)), (7.15, 47.42), (10, 47.42), (10, 53)])
     )
     # Rewind the occupation for August, then sweep southwest from the border.
     if k < 1:
         # An expanding arc crosses Belgium first and reaches the Marne last.
-        held = held.intersection(Point(6.22, 50.84).buffer(4.55 * k))
+        held = unary_union(
+            [held.intersection(Point(6.22, 50.84).buffer(4.55 * k)), held.intersection(ALSACE)]
+        )
+    if coast:
+        # West Flanders and the coast stayed free until the race reached the sea.
+        held = held.difference(Point(2.4, 51.2).buffer(coast))
     return [
         (east, OLIVE),
         (britain, ALLY),
@@ -239,6 +259,8 @@ def trench(fr, t, pos):
     p = boundary(t)
     a, b = 0, 1
     if t < aug:
+        if t < WT("dug"):
+            return
         b = (0.035 + 0.965 * progress(t, WT("dug"), WT("switzerland") + 0.25)) * (
             1 - progress(t, aug - 0.48, aug)
         )
@@ -252,7 +274,7 @@ def trench(fr, t, pos):
         b = pivot + (1 - pivot) * progress(t, WT("started"), WT("north"))
     if b <= a:
         return
-    route = substring(LineString(p), a, b, normalized=True)
+    route = substring(LineString(smooth(p)), a, b, normalized=True)
     # Nieuwpoort is inland. Follow the last stretch out to the mapped shore.
     if p[0][0] == front[0][0] and a == 0 and route.length > 0:
         route = LineString([(2.75, shore), *route.coords])
@@ -263,7 +285,7 @@ def trench(fr, t, pos):
         if part.is_empty or part.length == 0:
             continue
         line = LineString([pos(q) for q in part.coords]).intersection(
-            box(0, 554, 1080, 1330)
+            box(-40, -40, 1120, 1960)
         )
         # Leave a narrow opening for the clasped hands.
         clasp = progress(t, WT("climbed"), WT("shook")) - progress(
@@ -275,7 +297,8 @@ def trench(fr, t, pos):
             if seg.length < 2:
                 continue
             pts = list(seg.coords)
-            d.line(pts, (255, 232, 173), 38, joint="curve")
+            band = 38 + 72 * (progress(t, WT("between") + 0.6, WT("no")) if WT("between") <= t < verdun else 0)
+            d.line(pts, (255, 232, 173), int(band), joint="curve")
             # Square traverses on alternate sides of the centreline.
             steps = []
             for i in range(math.ceil(seg.length / 21)):
@@ -293,9 +316,9 @@ def trench(fr, t, pos):
             d.line(steps, BROWN, 15, joint="curve")
             d.line(steps, (140, 83, 42), 5, joint="curve")
             # Disjoint horizontal slices keep the empty corners of bends out of the audit.
-            for y in range(480, 1360, 80):
-                piece = seg.intersection(box(-50, y, 1130, y + 80))
-                if not piece.is_empty:
+            for y in range(554, 1330, 80):
+                piece = seg.intersection(box(-50, y, 1130, min(1330, y + 80)))
+                if not piece.is_empty and not (WT("no") - 0.6 <= t < truce):
                     l, top, r, bot = piece.bounds
                     C.reg(
                         "trench",
@@ -352,17 +375,20 @@ def scene(fr, t):
             title("BARELY MOVED", WT("barely"), "r")
     elif t < WT("front"):
         big("AUG 1914", aug, WT("germany"), 120)
-        title("BELGIUM", WT("through"))
-        C.face(fr, 958, 711, 74, "smug", t - WT("germany"))
+        if t < WT("france"):
+            title("BELGIUM", WT("through"))
+        else:
+            title("TO THE FRONT", WT("france"), "b")
+        C.face(fr, 958, 520, 74, "smug", t - aug - 1.0)
         face(125, 990, "worried", aug + 1.26)
         k = progress(t, WT("marched"), WT("paris") + 0.45)
-        arrow(fr, pos((5.42, 50.81)), pos((2.93, 49.12)), k, "advance")
+        arrow(fr, pos((6.05, 50.75)), pos((3.1, 49.3)), k, "advance")
         actor(
             "de_march",
-            809 - 53 * k,
-            1130 + 52 * k,
+            905 - 40 * k,
+            1240 + 30 * k,
             300,
-            WT("germany"),
+            aug + 0.8,
             WT("front"),
             False,
             35,
@@ -372,13 +398,13 @@ def scene(fr, t):
             paris(WT("paris"))
         actor(
             "fr_run",
-            184 + 113 * progress(t, WT("rushed"), WT("front")),
-            848,
+            630 + 20 * progress(t, WT("rushed"), WT("front")),
+            1330,
             295,
-            WT("france"),
+            WT("france") + 0.3,
             WT("front"),
             True,
-            -65,
+            20,
             True,
         )
     elif t < race:
@@ -387,8 +413,8 @@ def scene(fr, t):
             k = progress(t, WT("rode"), WT("at"))
             actor(
                 "taxi",
-                331 + 370 * k,
-                903 - 52 * k,
+                300 + 185 * k,
+                850 - 30 * k,
                 183,
                 WT("some"),
                 WT("at"),
@@ -396,8 +422,8 @@ def scene(fr, t):
             )
             head = actor(
                 "taxi_man",
-                498 + 205 * k,
-                1316 - 12 * k,
+                430 + 100 * k,
+                1200,
                 253,
                 WT("even"),
                 WT("at"),
@@ -409,7 +435,8 @@ def scene(fr, t):
         else:
             x, y = pos((2.9, 48.95))
             tag("MARNE", x, y + 103, WT("marne"))
-            head = actor("fr_stop", 275, 1090, 373, WT("river"), race, True, -70)
+            head = actor("fr_stop", 275, 1090, 373, WT("river"), WT("started") + 0.3, True, -70)
+            actor("fr_dig", 275, 1090, 340, WT("started") + 0.2, race, False)
             if head and t < WT("started"):
                 C.bubble(fr, *head, "HALT!", t - WT("stopped"), True)
             k = progress(t, WT("so"), WT("started"))
@@ -422,7 +449,8 @@ def scene(fr, t):
                 WT("started"),
                 slide=65,
             )
-            actor("de_dig", 787, 877, 260, WT("started"), race, True, 65)
+            gx, gy = pos(boundary(t)[7])
+            actor("de_dig", gx + 120, gy - 20, 260, WT("started"), race, True, 65)
     elif t < now:
         if t < sea + 0.31:
             if t < WT("hit"):
@@ -433,7 +461,7 @@ def scene(fr, t):
                 arrow(fr, (x, 1110), (x, 550), k, name)
                 actor(
                     name,
-                    516 + side * 323,
+                    516 + side * 345,
                     1210 - 360 * k,
                     277,
                     WT("both"),
@@ -450,9 +478,9 @@ def scene(fr, t):
             actor("lock_wheel", 176, 938, 313, WT("belgians") + 0.61, now, slide=-64)
             actor(
                 "sluice",
-                794,
-                787 - 85 * progress(t, WT("opened"), WT("gates") + 0.25),
-                205,
+                pos(front[0])[0] - 150,
+                pos(front[0])[1] - 70 - 40 * progress(t, WT("opened"), WT("gates") + 0.25),
+                160,
                 WT("opened"),
                 now,
                 slide=58,
@@ -462,7 +490,7 @@ def scene(fr, t):
             if k > 0.01:
                 a = pos(front[0])
                 flood = [
-                    (a[0] - 63 * (1 - k) + dx * k, a[1] - 68 * (1 - k) + dy * k)
+                    (a[0] - 20 - 63 * (1 - k) + dx * k, a[1] - 68 * (1 - k) + dy * k)
                     for dx, dy in [
                         (-68, -77),
                         (-48, 12),
@@ -493,29 +521,35 @@ def scene(fr, t):
         ends(WT("from", 2), WT("swiss"))
     elif t < verdun:
         if t < truce:
-            tag("NO MAN'S LAND", 273, 835, WT("no"), 45, BROWN)
-        else:
+            tag("NO MAN'S LAND", 540, 720, WT("no"), 45, BROWN)
+            actor("uk_tired", 230, 1080, 300, WT("between") + 1.2, truce, slide=-60)
+            actor("de_dig", 850, 1080, 300, WT("between") + 1.2, truce, True, 60)
+        elif t < WT("then", 2):
             title("CHRISTMAS 1914", WT("christmas"))
+        else:
+            title("BACK TO WAR", WT("then", 2), "r")
         k = progress(t, WT("climbed"), WT("hands")) - progress(
             t, WT("then", 2), WT("trenches", 2)
         )
         actor(
             "uk_hand", 254 + 192 * k, 1076, 360, WT("1914", 3), WT("played"), True, -72
         )
-        actor("de_hand", 826 - 181 * k, 1055, 360, WT("1914", 3), verdun, True, 70)
-        actor("uk_kick", 243 + 108 * k, 1060, 357, WT("played"), verdun, slide=-80)
-        if t >= WT("football"):
+        actor("de_hand", 826 - 181 * k, 1055, 360, WT("1914", 3), WT("then", 2) + 0.3, True, 70)
+        actor("uk_kick", 243 + 108 * k, 1060, 357, WT("played"), WT("then", 2) + 0.3, slide=-80)
+        actor("de_dig", 826 - 181 * k, 1055, 330, WT("then", 2) + 0.2, verdun, True)
+        actor("uk_tired", 243 + 108 * k, 1070, 300, WT("then", 2) + 0.2, verdun)
+        if WT("football") <= t < WT("then", 2):
             tag("FOOTBALL!", 340, 1200, WT("football"))
     elif t < spring:
         if t < WT("moved", 2) + 0.12:
             big("1916", verdun, WT("ten"))
             title("10 MONTHS", WT("ten"))
             x, y = pos(front[10])
-            tag("VERDUN", x - 43, y - 111, WT("verdun"), 45, BROWN)
+            tag("VERDUN", 230, 925, WT("verdun"), 45, BROWN)
             actor(
                 "fr16_tired",
-                304,
-                1275,
+                200,
+                1330,
                 359,
                 WT("verdun"),
                 WT("moved", 2) + 0.12,
@@ -553,6 +587,8 @@ def scene(fr, t):
         else:
             title("THE ALLIES", WT("allies", 2), "b")
             k = progress(t, WT("pushed"), nov)
+            if t >= WT("american"):
+                tag("US TROOPS", max(165, 139 + 339 * k), 1060, WT("american"), 44)
             actor(
                 "us_march",
                 139 + 339 * k,
@@ -586,9 +622,9 @@ def scene(fr, t):
         elif t < WT("which"):
             title("ONE LONG DITCH", WT("one", 3))
         else:
-            tag("WHICH WAR SHOULD WE MAP NEXT?", 540, 350, WT("which"), 40)
+            tag("WHICH WAR NEXT?", 540, 350, WT("which"), 56)
         ends(WT("war") + 0.06, WT("most"))
-        actor("fr_cheer", 269, 1172, 353, WT("which"), TOTAL, slide=-87)
+        actor("fr_cheer", 260, 1330, 353, WT("which"), TOTAL, slide=-87)
 
 
 def audio():
