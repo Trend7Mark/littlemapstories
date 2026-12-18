@@ -304,24 +304,34 @@ LOSSES = [
     (WT("Balkans"), (23, 42)),
 ]
 BATTLES = []
+BOOMS = []  # per battle: the bigger shells that get a boom (and a muzzle flash), >= 0.55 s apart
 
 
-def battle(kind, start, end, point=None, cloud=0):
-    duration = end - start
+def battle(kind, start, end, point=None, cloud=0, lead=0.0):
+    # lead: the drums play alone for this long before the first cannon
+    start_fire = start + lead
+    duration = end - start_fire
     n = max(2, round(duration / 0.35))
-    raw = C.barrage(start, end, n, seed=7 + len(BATTLES))
+    raw = C.barrage(start_fire, end, n, seed=7 + len(BATTLES))
     # Limit the jitter so neighboring shots cannot bunch or leave a long gap.
     shots = []
     for i, (at, u, scale) in enumerate(raw):
-        beat = start + i * duration / n
+        beat = start_fire + i * duration / n
         shots.append((beat + (at - beat) * 0.22, u, scale))
+    rng = C.np.random.default_rng(31 + len(BATTLES))
+    booms, nxt = [], start_fire
+    for at, u, scale in shots:
+        if at >= nxt and at < end - 0.3:
+            booms.append((at, rng.uniform(0.45, 0.8)))
+            nxt = at + rng.uniform(0.55, 0.85)
+    BOOMS.append(booms)
     BATTLES.append((kind, start, end, point, cloud, shots))
 
 
-battle("wall", WT("Second"), WT("fell") + 0.32)
-battle("egypt", WT("Egypt"), WT("1526"), (30, 29), 1.5)
-battle("moh", WT("Mohács"), WT("1538"), MOH, 1.8)
-battle("sea", WT("Preveza"), WT("at", 2))
+battle("wall", WT("Second"), WT("fell") + 0.32, lead=0.6)
+battle("egypt", WT("Egypt"), WT("1526"), (34.6, 30.8), 0.85)
+battle("moh", WT("Mohács"), WT("road") + 0.3, MOH, 1.15)
+battle("sea", WT("Preveza"), WT("at", 2), lead=0.5)
 battle("vienna", SIEGES[0], SIEGES[1], VIE, 1.75)
 battle("vienna", SIEGES[1], WT("back") + 0.18, VIE, 1.75)
 battle("war", WT("war"), WT("war", 2), (22, 43), 1.3)
@@ -355,10 +365,10 @@ def battles(fr, t):
                 890 - 45 * (i % 2),
                 t - WT("fell"),
                 WT("Istanbul") - WT("fell"),
-                1.25,
+                0.7,
                 i != 1,
             )
-    for kind, start, end, point, cloud, shots in BATTLES:
+    for (kind, start, end, point, cloud, shots), booms in zip(BATTLES, BOOMS):
         if not start <= t < end:
             continue
         age, duration = t - start, end - start
@@ -366,10 +376,10 @@ def battles(fr, t):
         if point:
             x, y = C.scr(C.NOW["cam"], *point)
             if kind == "moh":  # keep the cloud off Suleiman's turban
-                x, y = x + 90, y - 20
-        columns = {"vienna": (468, 904), "sea": (493, 1040), "coast": (490, 1070)}
+                x, y = x + 150, y - 40
+        columns = {"vienna": (468, 904), "sea": (380, 1150), "coast": (490, 1070)}
         if kind in columns:
-            C.smoke(fx, *columns[kind], age - 0.22, duration - 0.22, 1.26, True)
+            C.smoke(fx, *columns[kind], age - 0.22, duration - 0.22, 0.65 if kind == "sea" else 0.75, True)
         if cloud:
             C.fight(fx, x, y, age, duration, cloud)
         for i, (at, u, scale) in enumerate(shots):
@@ -394,9 +404,7 @@ def battles(fr, t):
             for at, u, _ in shots:
                 splash(fx, 456 + 90 * u, 1180 - 60 * u, t - at)
         if kind in ("wall", "sea", "vienna"):
-            first = WT("Second") + 0.28 if kind == "wall" else start + 0.28
-            for i in range(math.ceil(duration / 0.5)):
-                at = first + i * 0.5
+            for at, _ in booms:  # the flash and the boom are one shot
                 if not 0 <= t - at < 0.9 or at >= end - 0.24:
                     continue
                 if kind == "sea":
@@ -814,20 +822,26 @@ def audio():
     ]:
         for at in cues:
             s.add(sound, at, 0.40 if at == WT("win") else 0.75)
-    s.add("waves", WT("Preveza"), 0.5, d=1.7)
+    s.add("waves", WT("Preveza"), 0.5, d=WT("at", 2) - WT("Preveza") + 0.4)
+    s.add("drums", WT("Preveza"), 0.6, d=WT("at", 2) - WT("Preveza"))
     s.add("scratch", WT("treaty"), 0.6, d=0.65)
     s.add("thud", quake, 0.60)
     s.add("rumble", quake, 0.61, d=WT("walls") - quake)
     s.add("drums", WT("Second"), 0.84, d=WT("cannons") - WT("Second"))
     for at in SIEGES:
         s.add("drums", at - 1.18, 0.74, d=1.28)
-    for kind, start, end, _, cloud, shots in BATTLES:
+    for (kind, start, end, _, cloud, shots), booms in zip(BATTLES, BOOMS):
         guns = C.Sfx(end - start)
-        guns.add("gunfire" if kind == "coast" else "battle", 0, 0.78, d=end - start)
+        # sieges and the sea battle: guns and shouting, no swords
+        bed = {"coast": "gunfire", "wall": "front", "sea": "front"}.get(kind, "battle")
+        guns.add(bed, 0, 0.78, d=end - start)
         if cloud:
             guns.add("clash", 0, 0.64)
-        for at, _, scale in shots:
-            guns.add("boom", at - start, 0.66 * scale)
+        for at, g in booms:
+            guns.add("boom", at - start, g)
+        if kind == "sea":  # cannonballs falling into the water
+            for at, u, _ in shots[1::2]:
+                guns.add("whoosh", at - start, 0.2)
         offset = int(start * guns.SR)
         fade = min(guns.n, int(0.28 * guns.SR))
         guns.buf[-fade:] *= C.np.linspace(1, 0, fade)

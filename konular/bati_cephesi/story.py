@@ -362,19 +362,37 @@ def impacts():
 
 
 SHELLS = tuple(impacts())
+STOPS = {name: stop for name, _, stop in SALVOS}
+
+
+def boom_times():
+    # Only the bigger shells get a boom, never closer than 0.55 s (a grid sounds like a kick drum).
+    rng = np.random.default_rng(18)
+    out, nxt = [], {}
+    for name, at, stop, i, u, size in SHELLS:
+        if at >= nxt.get(name, 0) and at < stop - 0.25 and (size >= 1.35 or at >= nxt.get(name, 0) + 0.3):
+            out.append((at, rng.uniform(0.45, 0.8)))
+            nxt[name] = at + rng.uniform(0.55, 0.85)
+    return out
+
+
+BOOMS = boom_times()
 FIGHTS = [
     (WT("marne"), WT("started"), 1.8),
-    (WT("last"), WT("then", 3), 1.6),
-    (WT("then", 3), nov, 1.6),
+    (WT("last"), WT("then", 3), 1.15),
+    (WT("then", 3), nov, 1.15),
 ]
 
 
 def battles(fr, t, pos, route):
-    active = [shell for shell in SHELLS if shell[1] <= t < min(shell[2], shell[1] + 2.2)]
-    if not active:
+    # a shell lives 1.2 s; a salvo's last fireballs fade out over 0.3 s after it ends
+    active = [shell for shell in SHELLS if shell[1] <= t < min(shell[2] + 0.3, shell[1] + 1.2)]
+    fights = [f for f in FIGHTS if f[0] <= t < f[1]]
+    if not active and not fights:
         return
-    name = active[0][0]
+    name = active[0][0] if active else "push"
     fx = Image.new("RGBA", fr.size)
+    visible = LineString([(330, 900), (760, 1100)])  # a fading salvo after its line left the screen
     if route is not None:
         path = LineString([pos(q) for q in route.coords])
         visible = path.intersection(box(190, 595, 880, 1150))
@@ -406,25 +424,32 @@ def battles(fr, t, pos, route):
                 return max(455, x), min(1125, max(970, y + side*58))
             return max(313, x), y + side*58
         if name == "verdun":
-            return min(848, max(390, x + side*60)), y + side*42
+            # clear of the VERDUN tag, the 10 MONTHS text and the tired soldier's face
+            return min(650, max(440, x + side*60)), max(900, y + side*42)
         if name == "line" and t < WT("between"):
             return max(326, x + side*65), y + side*42
         if name == "somme":
-            return max(545, x + side*75), min(y, 1060)
+            # clear of FIRST TANKS / ONLY A FEW MILES / SOMME
+            return max(590, x + side*75), min(max(740, y), 1060)
         return x + side*65, y + side*42
 
     hits = []
-    for _, at, _, i, u, scale in active:
+    for name, at, stop, i, u, scale in active:
         x, y = target(at, i, u)
         if y > 790:
             x = min(x, C.SAFE_RIGHT - 110 * scale)
         x, y = round(x), round(y)
         age = t - at
         if i % 3 == 0 and y > 845 and (name != "push" or i % 2 == 0):
-            C.smoke(fx, x, y, age - 0.32, 1.85, 1.45 if name == "verdun" else 1.2, dark=True)
-        hits.append((x, y, age, scale, i))
-    for x, y, age, scale, i in hits:
-        C.blast(fx, x, y, age, scale, dur=1.15, seed=i)
+            C.smoke(fx, x, y, age - 0.32, 1.85, 0.75 if name == "verdun" else 0.7, dark=True)
+        hits.append((x, y, age, scale, i, max(0.0, min(1.0, (stop + 0.3 - t) / 0.3))))
+    for x, y, age, scale, i, k in hits:
+        if k >= 1:
+            C.blast(fx, x, y, age, scale, dur=1.15, seed=i)
+        else:  # the salvo is over: this fireball fades instead of snapping off
+            one = Image.new("RGBA", fx.size)
+            C.blast(one, x, y, age, scale, dur=1.15, seed=i)
+            fx.alpha_composite(C.fade(one, k))
         if name == "advance" and i % 2:
             C.muzzle(fx, x - 95, y - 60, age, -1, 1.45)
     for start, stop, scale in FIGHTS:
@@ -435,9 +460,9 @@ def battles(fr, t, pos, route):
             else:
                 x, y = pos(boundary(t)[5])
                 if start == WT("then", 3):
-                    x += 76
+                    x += 140
                     y -= 45
-            C.fight(fx, x, y, t - start, stop - start, scale)
+            C.fight(fx, x, y, t - start, stop - start, scale, swords=False)
     fx.paste((0, 0, 0, 0), (C.SAFE_RIGHT, 950, C.W, 1380))
     fr.alpha_composite(fx.crop((0, 200, C.W, 1380)), (0, 200))
 
@@ -771,15 +796,12 @@ def audio():
         s.add("scratch", at, 0.5, d=0.85)
     s.add("waves", WT("flooded"), 0.55, d=1.9)
     war = C.Sfx(TOTAL)
-    for name, at, _, _, _, _ in SHELLS:
-        war.add("boom", at, 0.76 if name == "verdun" else 0.62)
-    for at, _, _ in FIGHTS:
-        war.add("clash", at, 0.7)
-    war.add("whistle", WT("back"), 0.64)
+    for at, g in BOOMS:
+        war.add("boom", at, g)
     for name, at, stop in SALVOS:
-        bed = {"advance": "gunfire", "marne": "battle"}.get(name, "front")
+        bed = {"advance": "gunfire"}.get(name, "front")  # WWI: rifles and shells, no swords
         war.add(bed, at, 0.76, d=stop - at)
-    war.add("rumble", WT("tanks"), 0.8, d=WT("miles") - WT("tanks"))
+    war.add("rumble", WT("tanks"), 0.45, d=WT("miles") - WT("tanks"))
     s.buf += 0.32 * war.buf
     music = C.make_music(TOTAL, os.path.join(S.out, "music.wav"))
     track, rate = sf.read(music)
@@ -790,6 +812,8 @@ def audio():
         buf[pause:int(WT("back") * sr)] = 0
         buf[cut - 440:cut] *= np.linspace(1, 0, 440)
         buf[cut:] = 0
+    # the officer's whistle ends the truce, in the pause after "football." (not over the words)
+    s.add("whistle", WT("football") + 0.47, 0.32 * 0.40)
     sf.write(music, track, rate)
     return s.write(os.path.join(S.out, "sfx.wav")), music
 
