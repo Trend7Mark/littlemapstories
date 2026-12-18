@@ -362,7 +362,7 @@ def battles(fr, t):
             C.smoke(
                 fr,
                 x,
-                915 - 25 * (i % 2),
+                930 - 10 * (i % 2),
                 t - WT("fell"),
                 WT("Istanbul") - WT("fell"),
                 0.45,

@@ -817,7 +817,7 @@ def audio():
         buf[cut - 440:cut] *= np.linspace(1, 0, 440)
         buf[cut:] = 0
     # the officer's whistle ends the truce, in the pause after "football." (not over the words)
-    s.add("whistle", WT("football") + 0.04, 0.45, d=0.45)
+    s.add("whistle", WT("football", end=True) + 0.04, 0.45, d=0.42)
     sf.write(music, track, rate)
     return s.write(os.path.join(S.out, "sfx.wav")), music
 
