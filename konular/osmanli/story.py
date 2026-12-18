@@ -56,7 +56,7 @@ move(WT("1517"), (31, 26, 22))
 move(WT("1526") - 0.32, (18.8, 45, 13), 1.4, (26, 37, 32))
 move(WT("1538") - 0.1, (20.4, 38.4, 7), 1.15, (19, 42, 15))
 move(WT("at", 2) - 0.3, WIDE, 1.44, (23, 36, 26))
-move(WT("twice") + 0.55, (16.52, 47.65, 8), 1.48, (20, 42, 30))
+move(WT("twice") + 0.25, (16.52, 47.65, 8), 1.48, (20, 42, 30))
 move(WT("after"), WIDE, 1.7, (21, 42, 32))
 move(WT("treaty", 2), (14, 39, 43))
 move(WT("then", 3), (26.24, 40.2, 1.32), 2, (24, 40, 9))
@@ -100,6 +100,15 @@ land = C.V.countries(
     ]
 )
 land["Serbia"] = land.pop("Republic of Serbia")
+
+
+def drop_island(geom, lon, lat):
+    p = Point(lon, lat)
+    return unary_union([g for g in getattr(geom, "geoms", [geom]) if not g.contains(p)])
+
+
+land["Greece"] = drop_island(land["Greece"], 19.83, 39.62)  # Corfu stayed Venetian
+land["Turkey_ww"] = drop_island(land["Turkey"], 25.85, 40.16)  # Imbros: Allied base in 1915
 
 
 def region(name, *line):
@@ -198,7 +207,7 @@ def owners(t):
     if t >= WT("exhausted"):
         return {"Turkey": RED}
     names = set(PEAK)
-    if WT("twice") + 0.4 <= t < WT("1683"):
+    if WT("twice") + 0.25 <= t < WT("1683"):
         names -= set(["buda", "Iraq", "south", "Tunisia", "tripoli"])
     if t >= WT("shrank"):
         names.remove("buda")
@@ -216,6 +225,8 @@ def owners(t):
         names.discard("tripoli")
     if t >= WT("Balkans"):
         names -= set(BALKANS)
+    if t >= WT("then", 3):
+        names = (names - {"Turkey"}) | {"Turkey_ww"}
     return dict.fromkeys(names, RED)
 
 
@@ -466,7 +477,7 @@ def scene(fr, t):
         )
         pin(PRE, "PREVEZA", WT("Preveza"))
         title("VICTORY AT SEA", WT("win"), "b", 2)
-    elif t < WT("twice") + 0.55:
+    elif t < WT("twice") + 0.25:
         big("AT ITS HEIGHT", WT("height"), 94, 276)
         for name, cue, point, x, y, offset in [
             ("ALGERIA", WT("Algeria"), (3, 36.6), 177, 621, 54),
@@ -499,7 +510,7 @@ def scene(fr, t):
         )
         pin(VIE, "VIENNA", WT("Vienna"), BLUE)
         if t < WT("1529"):
-            title("TWICE", WT("twice") + 0.55)
+            title("TWICE", WT("twice") + 0.25)
         elif t < WT("1683"):
             big("1529", WT("1529"))
         elif t < WT("both"):
@@ -589,7 +600,7 @@ def scene(fr, t):
         title("THREE CONTINENTS", WT("three", 2), "b", 2)
         big("600 YEARS", WT("six", 2), 110, 725)
         actor("osman_proud", 190, 1300, 280, WT("one"), TOTAL + 1)
-        C.tag(fr, 590, 1090, "WHICH EMPIRE NEXT?", BLUE, t - WT("which"), 42)
+        C.tag(fr, 615, 1290, "WHICH EMPIRE NEXT?", BLUE, t - WT("which"), 42)
 
 
 def audio():
