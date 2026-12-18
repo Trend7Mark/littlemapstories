@@ -485,8 +485,11 @@ class Sfx:
             x = s.lp(s.lp(r.standard_normal(m), a), b) * g
             x *= (0.55 + 0.45 * np.sin(2 * np.pi * fq * np.arange(m) / SR)) * np.minimum(1, np.minimum(np.arange(m), m - np.arange(m)) / (fd * SR)); return x.astype(np.float32)
         if kind == "boom":  # cannon shot / shell landing: low thump + noise burst + crack
-            t = s.T(1.3); m = len(t); x = 0.55 * np.sin(2 * np.pi * (62 - 26 * t) * t) * np.exp(-t * 5.5)
-            x += s.lp(r.standard_normal(m), 18) * np.exp(-t * 7) * 0.9 + (r.standard_normal(m) * np.exp(-t * 90)) * 0.12
+            # every shot differs: pitch, decay, tail length and brightness (a fixed recipe sounds like a kick drum)
+            f0, dk, tl, br = r.uniform(50, 85), r.uniform(4, 7), r.uniform(1.6, 3.2), int(r.uniform(12, 30))
+            t = s.T(1.6); m = len(t); x = 0.55 * np.sin(2 * np.pi * (f0 - 0.4 * f0 * t) * t) * np.exp(-t * dk)
+            x += s.lp(r.standard_normal(m), br) * np.exp(-t * 7) * 0.8 + s.lp(s.lp(r.standard_normal(m), 60), 40) * np.exp(-t * tl) * 1.6
+            x += (r.standard_normal(m) * np.exp(-t * 90)) * r.uniform(0.05, 0.14)
             return (x * 0.55).astype(np.float32)
         if kind == "blast":  # a big explosion with a long rolling tail
             t = s.T(2.6); m = len(t); x = 0.6 * np.sin(2 * np.pi * (48 - 18 * t) * t) * np.exp(-t * 3)
@@ -497,9 +500,10 @@ class Sfx:
             x += r.standard_normal(len(t)) * np.exp(-t * 160) * 0.8
             return (x * 0.06).astype(np.float32)
         if kind == "whistle":  # an officer's trench whistle (two short blasts)
-            t = s.T(1.0); x = np.sin(2 * np.pi * (2900 * t + 0.9 * np.sin(2 * np.pi * 30 * t)))
+            t = s.T(1.0); x = np.sin(2 * np.pi * (2350 * t + 1.6 * np.sin(2 * np.pi * 34 * t))) * 0.7 + 0.25 * np.sin(2 * np.pi * (4700 * t))
+            x += s.lp(r.standard_normal(len(t)), 3) * 0.35  # breath
             env = ((t < 0.32) | ((t > 0.42) & (t < 0.95))).astype(float); env = s.lp(env, 300)
-            return (x * env * 0.09).astype(np.float32)
+            return (x * env * 0.07).astype(np.float32)
         if kind in ("gunfire", "battle", "front", "drums", "rumble"):
             m = int((d or 3.0) * SR); x = np.zeros(m); t = np.arange(m) / SR
             def shot(at, g, k):
@@ -527,7 +531,7 @@ class Sfx:
                         x[st:st + L] += acc * (0.5 * np.sin(2 * np.pi * (85 - 30 * tt) * tt) * np.exp(-tt * 9) + 0.08 * r.standard_normal(L) * np.exp(-tt * 40))
             if kind == "rumble":  # a tank: low engine throb and track rattle
                 x += 0.22 * np.sign(np.sin(2 * np.pi * 34 * t)) * (0.6 + 0.4 * np.sin(2 * np.pi * 4 * t))
-                x = s.lp(x, 30) + s.lp(r.standard_normal(m), 3) * 0.05 * (np.sin(2 * np.pi * 9 * t) > 0)
+                x = s.lp(s.lp(x, 40), 25) + s.lp(r.standard_normal(m), 18) * 0.12 * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t))
             fade_ = np.minimum(1, np.minimum(np.arange(m), m - np.arange(m)) / (0.35 * SR))
             return (x * fade_ * 0.5).astype(np.float32)
         raise KeyError(kind)
