@@ -330,58 +330,116 @@ def trench(fr, t, pos):
                         (l - 19, max(y, top - 19), r + 19, min(y + 80, bot + 19)),
                         "front",
                     )
+    return route
 
 
-# Each impact carries a screen position or a fractional vertex on the moving front.
-# Build once so previews, audio and the final frames use identical shell timing.
+# Each salvo drives both the picture and the boom track.
+SALVOS = [
+    ("opening", WT("three"), aug),
+    ("advance", WT("marched"), WT("front")),
+    ("marne", WT("marne"), WT("started")),
+    ("race", WT("each"), sea + 0.31),
+    ("line", WT("one"), truce),
+    ("return", WT("back"), verdun),
+    ("verdun", WT("verdun"), WT("moved", 2) + 0.12),
+    ("somme", WT("somme"), WT("miles")),
+    ("push", WT("last"), nov),
+    ("guns", WT("guns"), WT("silent")),
+]
+
+
 def impacts():
-    for word, point in [
-        ("marched", (740, 650)), ("belgium", (556, 752)), ("heading", (402, 865)),
-        ("each", 5.65), ("around", 5.15), ("won", 4.35), ("ran", 3.5), ("hit", 2),
-        ("no", (548, 963)), ("back", (529, 1090)),
-        ("somme", 4.7), ("appeared", 4.2), ("battle", 5.24),
-        ("guns", 3.4),
-    ]:
-        yield WT(word), point, 0.82, "boom"
-
-    for start, stop, count, seed, first, last, size in [
-        (WT("three"), WT("moved"), 3, 4, 6, 11, 0.65),
-        (WT("trenches"), WT("border"), 4, 5, 4, 12, 0.8),
-        (WT("verdun"), WT("line", 2), 7, 6, 9.55, 11.1, 1.0),
-        (WT("huge"), WT("loose"), 6, 7, 5, 9, 0.96),
-        (WT("pushed"), WT("pushing"), 4, 8, 5.9, 7, 0.8),
-    ]:
+    for seed, (name, start, stop) in enumerate(SALVOS):
+        heavy = name == "verdun"
+        count = round((stop - start) / (0.28 if heavy else 0.35))
+        step = (stop - start) / count
         for i, (at, u, scale) in enumerate(C.barrage(start, stop, count, seed)):
-            point = first + (last - first) * u
-            sound = "blast" if size >= 0.95 and i in (0, 4) else "boom"
-            yield at, point, size * scale, sound
+            # Retain a little jitter without leaving gaps between fireballs.
+            beat = start + i * step
+            at = beat + (at - beat) * (0.15 if heavy else 0.24)
+            size = min(1.8, max(1.2, scale * (1.85 if heavy else 1.48)))
+            yield name, at, stop, i, u, size
 
 
 SHELLS = tuple(impacts())
 FIGHTS = [
-    (WT("marne"), WT("started"), (552, 786), 0.88),
-    (WT("push"), WT("then", 3), 4.25, 0.81),
-    (WT("finally"), WT("then", 3), 7.6, 0.77),
+    (WT("marne"), WT("started"), 1.8),
+    (WT("last"), WT("then", 3), 1.6),
+    (WT("then", 3), nov, 1.6),
 ]
 
 
-def battles(fr, t, pos):
-    line = boundary(t)
-
-    def locate(point):
-        if isinstance(point, tuple):
-            return point
-        i = int(point)
-        return pos(blend([line[i]], [line[i + 1]], point - i)[0])
-
-    if truce <= t < WT("back") or t >= WT("silent"):
+def battles(fr, t, pos, route):
+    active = [shell for shell in SHELLS if shell[1] <= t < min(shell[2], shell[1] + 2.2)]
+    if not active:
         return
-    for at, point, scale, _ in SHELLS:
-        if 0 <= t - at <= 0.9:
-            C.blast(fr, *locate(point), t - at, scale, dur=0.9)
-    for at, stop, point, scale in FIGHTS:
-        if at <= t < stop:
-            C.fight(fr, *locate(point), t - at, stop - at, scale)
+    name = active[0][0]
+    fx = Image.new("RGBA", fr.size)
+    if route is not None:
+        path = LineString([pos(q) for q in route.coords])
+        visible = path.intersection(box(190, 595, 880, 1150))
+        if visible.is_empty:
+            visible = path
+
+    def target(at, i, u):
+        side = 1 if i % 2 else -1
+        if name == "advance":
+            k = progress(at, WT("marched"), WT("paris") + 0.45)
+            x, y = blend([pos((6.05, 50.75))], [pos((3.1, 49.3))], k * (0.55 + 0.45*u))[0]
+            return min(740, x + side*85), y - 85
+        if name == "marne":
+            return [(445, 565), (755, 1170), (650, 535), (405, 590)][i % 4]
+        if name == "push":
+            x, y = pos(boundary(t)[8 + i % 2])
+            return min(730 if side > 0 else 575, x + 90*u - 45), max(1080, y + side*65)
+        if name == "guns":
+            return 435 + side*40, 780 + 150*u
+        if name == "return" or (name == "line" and t >= WT("no")):
+            return 540 + side*52, 1000 + 145*u
+        # Alternate banks and spread consecutive hits across different thirds.
+        fraction = ((2*i) % 3 + u) / 3
+        x, y = visible.interpolate(fraction, normalized=True).coords[0]
+        if name == "race":
+            return min(600, x + side*60), min(1180, y)
+        if name == "opening":
+            if y > 860:
+                return max(455, x), min(1125, max(970, y + side*58))
+            return max(313, x), y + side*58
+        if name == "verdun":
+            return min(848, max(390, x + side*60)), y + side*42
+        if name == "line" and t < WT("between"):
+            return max(326, x + side*65), y + side*42
+        if name == "somme":
+            return max(545, x + side*75), min(y, 1060)
+        return x + side*65, y + side*42
+
+    hits = []
+    for _, at, _, i, u, scale in active:
+        x, y = target(at, i, u)
+        if y > 790:
+            x = min(x, C.SAFE_RIGHT - 110 * scale)
+        x, y = round(x), round(y)
+        age = t - at
+        if i % 3 == 0 and y > 845 and (name != "push" or i % 2 == 0):
+            C.smoke(fx, x, y, age - 0.32, 1.85, 1.45 if name == "verdun" else 1.2, dark=True)
+        hits.append((x, y, age, scale, i))
+    for x, y, age, scale, i in hits:
+        C.blast(fx, x, y, age, scale, dur=1.15, seed=i)
+        if name == "advance" and i % 2:
+            C.muzzle(fx, x - 95, y - 60, age, -1, 1.45)
+    for start, stop, scale in FIGHTS:
+        if start <= t < stop:
+            if name == "marne":
+                x, y = pos(boundary(t)[7])
+                x, y = min(550, x - 48), max(680, y - 125)
+            else:
+                x, y = pos(boundary(t)[5])
+                if start == WT("then", 3):
+                    x += 76
+                    y -= 45
+            C.fight(fx, x, y, t - start, stop - start, scale)
+    fx.paste((0, 0, 0, 0), (C.SAFE_RIGHT, 950, C.W, 1380))
+    fr.alpha_composite(fx.crop((0, 200, C.W, 1380)), (0, 200))
 
 
 def scene(fr, t):
@@ -418,8 +476,8 @@ def scene(fr, t):
         x, y = pos(front[-1])
         tag("SWITZERLAND", x - 190, y + 18, swiss, 35, BROWN)
 
-    trench(fr, t, pos)
-    battles(fr, t, pos)
+    route = trench(fr, t, pos)
+    battles(fr, t, pos, route)
     if t < aug:
         big("1914", WT("1914"), WT("more"))
         actor("fr_dig", 292, 1300, 310, WT("in") - 0.65, aug)
@@ -495,14 +553,14 @@ def scene(fr, t):
         else:
             x, y = pos((2.9, 48.95))
             tag("MARNE", x, y + 103, WT("marne"))
-            head = actor("fr_stop", 275, 1090, 373, WT("river"), WT("started") + 0.3, True, -70)
+            head = actor("fr_stop", 212, 1090, 373, WT("river"), WT("started") + 0.3, True, -70)
             actor("fr_dig", 275, 1090, 340, WT("started") + 0.2, race, False)
             if head and t < WT("started"):
                 C.bubble(fr, *head, "HALT!", t - WT("stopped"), True)
             k = progress(t, WT("so"), WT("started"))
             actor(
                 "de_shock",
-                795 + 60 * k,
+                855 + 15 * k,
                 868 - 160 * k,
                 326,
                 WT("germans"),
@@ -633,7 +691,7 @@ def scene(fr, t):
         k = progress(t, WT("huge"), WT("loose"))
         actor(
             "de18_rush",
-            809 - 289 * k,
+            835 - 150 * k,
             914,
             346,
             WT("germany", 2),
@@ -648,10 +706,10 @@ def scene(fr, t):
             title("THE ALLIES", WT("allies", 2), "b")
             k = progress(t, WT("pushed"), nov)
             if t >= WT("american"):
-                tag("US TROOPS", max(165, 139 + 339 * k), 1060, WT("american"), 44)
+                tag("US TROOPS", max(165, 139 + 151 * k), 1060, WT("american"), 44)
             actor(
                 "us_march",
-                139 + 339 * k,
+                139 + 151 * k,
                 1004,
                 312,
                 WT("american"),
@@ -661,7 +719,7 @@ def scene(fr, t):
             )
             actor(
                 "de18_back",
-                562 + 327 * k,
+                735 + 165 * k,
                 904,
                 321,
                 WT("allies", 2),
@@ -713,37 +771,25 @@ def audio():
         s.add("scratch", at, 0.5, d=0.85)
     s.add("waves", WT("flooded"), 0.55, d=1.9)
     war = C.Sfx(TOTAL)
-    for at, _, _, sound in SHELLS:
-        war.add(sound, at, 0.60 if sound == "blast" else 0.68)
-    for at, _, _, _ in FIGHTS:
-        war.add("clash", at, 0.8)
+    for name, at, _, _, _, _ in SHELLS:
+        war.add("boom", at, 0.76 if name == "verdun" else 0.62)
+    for at, _, _ in FIGHTS:
+        war.add("clash", at, 0.7)
     war.add("whistle", WT("back"), 0.64)
-    for kind, at, stop in [
-        ("gunfire", WT("marched"), WT("paris")),
-        ("battle", WT("germans"), WT("so")),
-        ("front", WT("them"), truce),
-        ("front", WT("back"), verdun),
-        ("front", WT("ten"), WT("hardly")),
-        ("rumble", WT("tanks"), WT("after")),
-        ("battle", WT("last"), WT("finally")),
-        ("gunfire", WT("troops"), nov),
-        ("front", WT("11"), WT("silent")),
-    ]:
-        war.add(kind, at, 0.8, d=stop - at)
-
-    # Cut even the rolling shell tails. Leave the narration intact.
-    cut = int(WT("silent") * s.SR)
-    war.buf[int(truce * s.SR):int(WT("back") * s.SR)] = 0
-    war.buf[cut - 220:cut] *= np.linspace(1, 0, 220)
-    war.buf[cut:] = 0
-    # Trim the combined battle track for the overlapping Verdun and spring salvos.
+    for name, at, stop in SALVOS:
+        bed = {"advance": "gunfire", "marne": "battle"}.get(name, "front")
+        war.add(bed, at, 0.76, d=stop - at)
+    war.add("rumble", WT("tanks"), 0.8, d=WT("miles") - WT("tanks"))
     s.buf += 0.32 * war.buf
     music = C.make_music(TOTAL, os.path.join(S.out, "music.wav"))
     track, rate = sf.read(music)
-    resume = int(end * rate)
-    track[cut - 440:cut] *= np.linspace(1, 0, 440)
-    track[cut:resume] = 0
-    track[resume:resume + 8820] *= np.linspace(0, 1, 8820)
+    for buf, sr in [(track, rate), (s.buf, s.SR)]:
+        cut = int(WT("silent") * sr)
+        pause = int(truce * sr)
+        buf[pause - 440:pause] *= np.linspace(1, 0, 440)
+        buf[pause:int(WT("back") * sr)] = 0
+        buf[cut - 440:cut] *= np.linspace(1, 0, 440)
+        buf[cut:] = 0
     sf.write(music, track, rate)
     return s.write(os.path.join(S.out, "sfx.wav")), music
 

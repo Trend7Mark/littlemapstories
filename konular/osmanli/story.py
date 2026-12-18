@@ -80,7 +80,14 @@ C.LIVE["punches"] = [
 ]
 
 # Schematic inland limits. All shorelines come from Natural Earth.
-BALKANS = ["Bulgaria", "Albania", "North Macedonia", "Kosovo", "Bosnia and Herzegovina", "Montenegro"]
+BALKANS = [
+    "Bulgaria",
+    "Albania",
+    "North Macedonia",
+    "Kosovo",
+    "Bosnia and Herzegovina",
+    "Montenegro",
+]
 LEVANT = ["Syria", "Lebanon", "Israel", "Palestine", "Jordan"]
 land = C.V.countries(
     BALKANS
@@ -108,7 +115,9 @@ def drop_island(geom, lon, lat):
 
 
 land["Greece"] = drop_island(land["Greece"], 19.83, 39.62)  # Corfu stayed Venetian
-land["Turkey_ww"] = drop_island(land["Turkey"], 25.85, 40.16)  # Imbros: Allied base in 1915
+land["Turkey_ww"] = drop_island(
+    land["Turkey"], 25.85, 40.16
+)  # Imbros: Allied base in 1915
 
 
 def region(name, *line):
@@ -133,19 +142,23 @@ land.update(
             (29.34, 39.93),
             (29.21, 40.08),
         ),
-        "asia": max(tr.geoms, key=lambda g: g.area).intersection(Polygon([
-            (25.8, 39.1),
-            (25.8, 40.06),
-            (26.39, 40.18),
-            (26.61, 40.32),
-            (27.3, 40.45),
-            (30.7, 41.3),
-            (30.6, 39.5),
-            (29.6, 39.3),
-            (28.6, 39.45),
-            (27.6, 39.15),
-            (27, 38.8),
-        ])),
+        "asia": max(tr.geoms, key=lambda g: g.area).intersection(
+            Polygon(
+                [
+                    (25.8, 39.1),
+                    (25.8, 40.06),
+                    (26.39, 40.18),
+                    (26.61, 40.32),
+                    (27.3, 40.45),
+                    (30.7, 41.3),
+                    (30.6, 39.5),
+                    (29.6, 39.3),
+                    (28.6, 39.45),
+                    (27.6, 39.15),
+                    (27, 38.8),
+                ]
+            )
+        ),
         "bridge": tr.intersection(Point(26.64, 40.43).buffer(0.113)),
         "west": region(
             "Turkey", (25, 36), (25, 42.5), (36, 42.5), (35, 39), (32, 37), (30, 36)
@@ -282,47 +295,129 @@ def arrow(fr, a, b, k, label):
     )
 
 
-# Shared firing times, barrel tips and impact points in the approved camera views.
+# Each entry shares its impact clock with the sound mix.
 SIEGES = (WT("1529"), WT("1683"))
-VOLLEYS = [
-    (WT("cannons"), 465, 770, 530, 790),
-    (WT("Constantinople"), 465, 770, 582, 785),
-    (WT("city"), 465, 770, 551, 780),
-    (WT("Preveza") + 0.52, 353, 1105, 485, 960),
-    (WT("win"), 438, 1105, 504, 985),
-    *((at, 656, 836, 517, 892) for at in SIEGES),
-]
-SHELLS = C.barrage(WT("Gallipoli", 2), WT("landing") + 0.3, 5, seed=7)
 LOSSES = [
     (WT("Greece"), (22, 38)),
     (WT("Serbia"), (21, 44)),
     (WT("Algeria", 2), (3, 36.5)),
     (WT("Balkans"), (23, 42)),
 ]
+BATTLES = []
+
+
+def battle(kind, start, end, point=None, cloud=0):
+    duration = end - start
+    n = max(2, round(duration / 0.35))
+    raw = C.barrage(start, end, n, seed=7 + len(BATTLES))
+    # Limit the jitter so neighboring shots cannot bunch or leave a long gap.
+    shots = []
+    for i, (at, u, scale) in enumerate(raw):
+        beat = start + i * duration / n
+        shots.append((beat + (at - beat) * 0.22, u, scale))
+    BATTLES.append((kind, start, end, point, cloud, shots))
+
+
+battle("wall", WT("Second"), WT("fell") + 0.32)
+battle("egypt", WT("Egypt"), WT("1526"), (30, 29), 1.5)
+battle("moh", WT("Mohács"), WT("1538"), MOH, 1.8)
+battle("sea", WT("Preveza"), WT("at", 2))
+battle("vienna", SIEGES[0], SIEGES[1], VIE, 1.75)
+battle("vienna", SIEGES[1], WT("back") + 0.18, VIE, 1.75)
+battle("war", WT("war"), WT("war", 2), (22, 43), 1.3)
+battle("war", WT("war", 2), WT("treaty"), (12, 38), 1.3)
+for (start, point), end in zip(LOSSES, [a for a, _ in LOSSES[1:]] + [WT("then", 3)]):
+    battle("loss", start, end, point, 1.3)
+battle("coast", WT("Gallipoli", 2), WT("but"))
+
+
+def splash(fr, x, y, age):
+    if not 0 <= age < 0.62:
+        return
+    d = ImageDraw.Draw(fr)
+    u = age / 0.62
+    r = 22 + 98 * u
+    d.ellipse((x - r, y - 12, x + r, y + 12), outline="white", width=round(7 * (1 - u)))
+    for i in range(-3, 4):
+        px = x + 41 * i * u
+        py = y - (172 - 31 * abs(i)) * 4 * u * (1 - u)
+        w = 15 * (1 - u)
+        d.ellipse((px - w, py - 2 * w, px + w, py + 2 * w), "#b5efff", BLUE, 3)
 
 
 def battles(fr, t):
     C.fight(fr, 395, 918, t - WT("moved"), 0.89, 0.57, swords=False)
-    C.smoke(fr, 590, 880, t - WT("fell"), WT("Istanbul") - WT("fell"), 0.39, True)
-    C.fight(fr, 492, 755, t - WT("Egypt"), 0.79, 0.54)
-    C.fight(fr, 523, 767, t - WT("Mohács"), WT("road") - WT("Mohács"), 0.91)
-    for at in SIEGES:
-        C.put(fr, "cannon", [711, 898], 0, 0, 95, at - 0.45, at + 0.69, flip=True)
-        C.fight(fr, 478, 1040, t - at - 0.19, 1.13, 0.75)
-    for at, x, y, tx, ty in VOLLEYS:
-        C.muzzle(fr, x, y, t - at, 1 if tx > x else -1, 0.72)
-        u = (t - at) / 0.19
-        if 0 < u < 1:
-            ball = (x + (tx - x) * u, y + (ty - y) * u - 23 * math.sin(math.pi * u))
-            ImageDraw.Draw(fr).circle(ball, 9, C.INK)
-        C.blast(fr, tx, ty, t - at - 0.19, 0.69, dur=0.78)
-    for at, x, y in [(WT("war"), 480, 752), (WT("war", 2), 313, 874)]:
-        C.fight(fr, x, y, t - at, 0.85, 0.67)
-    for at, place in LOSSES:
-        x, y = C.scr(C.NOW["cam"], *place)
-        C.fight(fr, x, y + 78, t - at, 0.69, 0.59)
-    for at, u, scale in SHELLS:
-        C.blast(fr, round(460 + 169 * u), round(1130 - 295 * u), t - at, 0.71 * scale, dur=0.85)
+    if WT("fell") <= t < WT("Istanbul"):
+        for i, x in enumerate((480, 608, 725)):
+            C.smoke(
+                fr,
+                x,
+                890 - 45 * (i % 2),
+                t - WT("fell"),
+                WT("Istanbul") - WT("fell"),
+                1.25,
+                i != 1,
+            )
+    for kind, start, end, point, cloud, shots in BATTLES:
+        if not start <= t < end:
+            continue
+        age, duration = t - start, end - start
+        fx = Image.new("RGBA", fr.size)
+        if point:
+            x, y = C.scr(C.NOW["cam"], *point)
+            if kind == "moh":  # keep the cloud off Suleiman's turban
+                x, y = x + 90, y - 20
+        columns = {"vienna": (468, 904), "sea": (493, 1040), "coast": (490, 1070)}
+        if kind in columns:
+            C.smoke(fx, *columns[kind], age - 0.22, duration - 0.22, 1.26, True)
+        if cloud:
+            C.fight(fx, x, y, age, duration, cloud)
+        for i, (at, u, scale) in enumerate(shots):
+            dt = t - at
+            if not 0 <= dt < 1:
+                continue
+            side = (-1, 1, 0)[i % 3]
+            if kind == "wall":
+                tx, ty = 621 + side * 122, 735 + 205 * u
+            elif kind == "sea":
+                tx, ty = 497 + side * 84, 935 + 145 * u
+            elif kind == "vienna":
+                tx, ty = x + 81 * side, y - 95 + 74 * u
+            elif kind == "coast":
+                tx, ty = 455 + 166 * u, 1140 - 305 * u
+                splash(fx, 346 + 75 * u, 1175 + 45 * u, dt)
+            else:
+                tx, ty = x + side * cloud * 87, y + (u - 0.42) * 145
+            size = 1.4 if kind == "coast" else max(1.2, 1.5 * scale)
+            C.blast(fx, round(tx), round(ty), dt, size, dur=0.94, seed=i)
+        if kind == "sea":
+            for at, u, _ in shots:
+                splash(fx, 456 + 90 * u, 1180 - 60 * u, t - at)
+        if kind in ("wall", "sea", "vienna"):
+            first = WT("Second") + 0.28 if kind == "wall" else start + 0.28
+            for i in range(math.ceil(duration / 0.5)):
+                at = first + i * 0.5
+                if not 0 <= t - at < 0.9 or at >= end - 0.24:
+                    continue
+                if kind == "sea":
+                    tip = (279 + 159 * C.ease((at - start) / 1.72), 1105)
+                else:
+                    tip = (465, 770) if kind == "wall" else (656, 836)
+                C.muzzle(fx, *tip, t - at, -1 if kind == "vienna" else 1, 1.4)
+        layer = fx.crop((0, 0, C.SAFE_RIGHT, 1380))
+        fr.alpha_composite(C.fade(layer, min(1, (end - t) / 0.28)))
+        if kind == "vienna":
+            C.put(
+                fr,
+                "cannon",
+                [711, 898],
+                0,
+                0,
+                95,
+                SIEGES[0] - 0.3,
+                WT("turned"),
+                flip=True,
+            )
 
 
 def scene(fr, t):
@@ -372,7 +467,15 @@ def scene(fr, t):
 
     opening = WT("it") - 0.65
     if t < WT("around") or t >= WT("one"):
-        C.tag(fr, 540, 225, "OTTOMAN EMPIRE", RED, t - (opening if t < WT("around") else WT("one")), 56)
+        C.tag(
+            fr,
+            540,
+            225,
+            "OTTOMAN EMPIRE",
+            RED,
+            t - (opening if t < WT("around") else WT("one")),
+            56,
+        )
     if t < WT("around"):
         actor(
             "osman_proud" if t < WT("tiny") else "osman_point",
@@ -483,7 +586,7 @@ def scene(fr, t):
             WT("Mehmed"),
             WT("then", 2),
         )
-        actor("cannon", 370, 905, 175, WT("giant"), WT("fell") + 0.3)
+        actor("cannon", 370, 905, 175, WT("Second"), WT("fell") + 0.3)
         actor("wall", 569, 885, 108, WT("Mehmed") - 0.35, WT("fell") + 0.3)
         if t < WT("Istanbul"):
             pin(CITY, "CONSTANTINOPLE", WT("Constantinople"), BLUE, -259)
@@ -504,7 +607,16 @@ def scene(fr, t):
     elif t < WT("1538"):
         big("1526", WT("1526"))
         actor("kanuni_proud", 230, 1250, 390, WT("Mohács") - 0.3, WT("1538"))
-        pin(MOH, "MOHÁCS", WT("Mohács"), dy=92)
+        actor(
+            "jan_march",
+            147 + 192 * C.ease((t - WT("Mohács")) / 1.25),
+            821,
+            212,
+            WT("Mohács"),
+            WT("Hungary"),
+            flip=True,
+        )
+        pin(MOH, "MOHÁCS", WT("Mohács"), dy=197)
         title("HUNGARY", WT("Hungary"), "y", 2)
         arrow(
             fr,
@@ -557,7 +669,7 @@ def scene(fr, t):
             WT("reached", 2) + 0.25,
             WT("after"),
         )
-        pin(VIE, "VIENNA", WT("Vienna"), BLUE)
+        pin(VIE, "VIENNA", WT("Vienna"), BLUE, -215)
         if t < WT("1529"):
             title("TWICE", WT("twice") + 0.25)
         elif t < WT("1683"):
@@ -593,7 +705,7 @@ def scene(fr, t):
             ):
                 if t >= cue:
                     title("LOST TERRITORY", WT("Greece"), "b")
-                    pin(p, name, cue, BLUE)
+                    pin(p, name, cue, BLUE, -190)
                     break
     elif t < WT("but"):
         title("WORLD WAR I", WT("first", 2), "b")
@@ -630,7 +742,14 @@ def scene(fr, t):
             if t >= WT("abolished") - 0.15:
                 k = min(1.0, (WT("later") - t) / 0.30)  # shrink with the throne
                 if k > 0.15:
-                    C.stamp(fr, "ABOLISHED", t - WT("abolished") + 0.19, x=480, y=1235, size=int(56 * k))
+                    C.stamp(
+                        fr,
+                        "ABOLISHED",
+                        t - WT("abolished") + 0.19,
+                        x=480,
+                        y=1235,
+                        size=int(56 * k),
+                    )
     elif t < WT("one"):
         actor(
             "ata_hat" if t < WT("born") else "ata_wave",
@@ -700,24 +819,19 @@ def audio():
     s.add("thud", quake, 0.60)
     s.add("rumble", quake, 0.61, d=WT("walls") - quake)
     s.add("drums", WT("Second"), 0.84, d=WT("cannons") - WT("Second"))
-    # Trim the artillery together. Its low-frequency peaks stack on rapid volleys.
-    guns = C.Sfx(TOTAL)
-    guns.add("blast", WT("fell"), 0.60)
-    s.add("battle", WT("Mohács"), 0.63, d=WT("and", 1) - WT("Mohács"))
     for at in SIEGES:
         s.add("drums", at - 1.18, 0.74, d=1.28)
-        s.add("battle", at + 0.19, 0.62, d=0.83)
-    for at, *_ in VOLLEYS:
-        guns.add("boom", at, 0.64)
-        guns.add("boom", at + 0.19, 0.60)
-    for at in [WT("Egypt"), WT("Mohács"), WT("war"), WT("war", 2)]:
-        s.add("clash", at, 0.82)
-    for at, _ in LOSSES:
-        s.add("clash", at, 0.74)
-    for at, _, scale in SHELLS:
-        guns.add("boom", at, max(0.60, 0.62 * scale))
-    s.add("gunfire", WT("huge"), 0.84, d=WT("but") - WT("huge") - 0.24)
-    s.buf += 0.24 * guns.buf
+    for kind, start, end, _, cloud, shots in BATTLES:
+        guns = C.Sfx(end - start)
+        guns.add("gunfire" if kind == "coast" else "battle", 0, 0.78, d=end - start)
+        if cloud:
+            guns.add("clash", 0, 0.64)
+        for at, _, scale in shots:
+            guns.add("boom", at - start, 0.66 * scale)
+        offset = int(start * guns.SR)
+        fade = min(guns.n, int(0.28 * guns.SR))
+        guns.buf[-fade:] *= C.np.linspace(1, 0, fade)
+        s.buf[offset : offset + guns.n] += 0.28 * guns.buf
     return s.write(os.path.join(S.out, "sfx.wav")), C.make_music(
         TOTAL, os.path.join(S.out, "music.wav")
     )
