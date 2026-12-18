@@ -177,7 +177,7 @@ def boundary(t):
     p = blend(p, salient, progress(t, WT("huge"), WT("loose")))
     p = blend(p, final, progress(t, WT("pushed"), nov))
     # Recap: back to the ditch that held most of the war (sea to Switzerland).
-    return blend(p, front, progress(t, WT("war"), WT("most")))
+    return blend(p, front, progress(t, WT("more", 2), WT("war")))
 
 
 def owners(t):
@@ -297,7 +297,7 @@ def trench(fr, t, pos):
             if seg.length < 2:
                 continue
             pts = list(seg.coords)
-            band = 38 + 72 * (progress(t, WT("between") + 0.6, WT("no")) if WT("between") <= t < verdun else 0)
+            band = 38 + 130 * (progress(t, WT("between") + 0.6, WT("no")) if WT("between") <= t < verdun else 0)
             d.line(pts, (255, 232, 173), int(band), joint="curve")
             # Square traverses on alternate sides of the centreline.
             steps = []
@@ -313,8 +313,11 @@ def trench(fr, t, pos):
                         (u - (v - y) * m, v + (u - x) * m),
                     ]
                 )
-            d.line(steps, BROWN, 15, joint="curve")
-            d.line(steps, (140, 83, 42), 5, joint="curve")
+            w2 = 70 * progress(t, WT("between") + 0.6, WT("no")) if WT("between") <= t < verdun else 0
+            for off in ((-w2, w2) if w2 > 1 else (0,)):
+                sh = [(x + off, y) for x, y in steps]
+                d.line(sh, BROWN, 15, joint="curve")
+                d.line(sh, (140, 83, 42), 5, joint="curve")
             # Disjoint horizontal slices keep the empty corners of bends out of the audit.
             for y in range(554, 1330, 80):
                 piece = seg.intersection(box(-50, y, 1130, min(1330, y + 80)))
@@ -379,19 +382,21 @@ def scene(fr, t):
             title("BELGIUM", WT("through"))
         else:
             title("TO THE FRONT", WT("france"), "b")
-        C.face(fr, 958, 520, 74, "smug", t - aug - 1.0)
+        C.face(fr, 990, 530, 74, "smug", t - aug - 1.0)
         face(125, 990, "worried", aug + 1.26)
         k = progress(t, WT("marched"), WT("paris") + 0.45)
-        arrow(fr, pos((6.05, 50.75)), pos((3.1, 49.3)), k, "advance")
+        a0, a1 = pos((6.05, 50.75)), pos((3.1, 49.3))
+        arrow(fr, a0, a1, k, "advance")
+        tip = blend([a0], [a1], max(k, 0.1))[0]
         actor(
             "de_march",
-            905 - 40 * k,
-            1240 + 30 * k,
-            300,
-            aug + 0.8,
+            min(850, tip[0]),
+            tip[1] + 300,
+            270,
+            WT("marched"),
             WT("front"),
             False,
-            35,
+            20,
             True,
         )
         if t >= WT("paris"):
@@ -413,17 +418,17 @@ def scene(fr, t):
             k = progress(t, WT("rode"), WT("at"))
             actor(
                 "taxi",
-                300 + 185 * k,
-                850 - 30 * k,
-                183,
+                245 + 95 * k,
+                895 - 35 * k,
+                160,
                 WT("some"),
                 WT("at"),
-                slide=-75,
+                slide=-55,
             )
             head = actor(
                 "taxi_man",
-                430 + 100 * k,
-                1200,
+                420 + 40 * k,
+                1220,
                 253,
                 WT("even"),
                 WT("at"),
@@ -457,17 +462,17 @@ def scene(fr, t):
                 title("RACE NORTH", WT("raced"))
             k = progress(t, WT("raced"), sea)
             for side, name in [(-1, "uk_run"), (1, "de_march")]:
-                x = 510 + side * 141
+                x = 510 + side * 120
                 arrow(fr, (x, 1110), (x, 550), k, name)
                 actor(
                     name,
-                    516 + side * 345,
+                    (231, 850)[side > 0],
                     1210 - 360 * k,
                     277,
-                    WT("both"),
+                    max(WT("both"), race + 1.15),
                     sea + 0.31,
                     name == "uk_run",
-                    side * 50,
+                    -30,
                     True,
                 )
             if t >= WT("nobody"):
@@ -475,15 +480,15 @@ def scene(fr, t):
             if t >= WT("hit"):
                 C.stamp(fr, "SEA!", t - WT("hit"), 540, 373, 68)
         else:
-            actor("lock_wheel", 176, 938, 313, WT("belgians") + 0.61, now, slide=-64)
+            actor("lock_wheel", 165, 965, 313, WT("belgians") + 0.61, now, slide=-64)
             actor(
                 "sluice",
-                pos(front[0])[0] - 150,
-                pos(front[0])[1] - 70 - 40 * progress(t, WT("opened"), WT("gates") + 0.25),
-                160,
+                pos(front[0])[0] - 115,
+                pos(front[0])[1] - 20 - 25 * progress(t, WT("opened"), WT("gates") + 0.25),
+                145,
                 WT("opened"),
                 now,
-                slide=58,
+                slide=-40,
             )
             title("SEA GATES", WT("gates"))
             k = progress(t, WT("flooded"), WT("germans", 2))
@@ -513,7 +518,7 @@ def scene(fr, t):
                 patch = Polygon(flood)
                 for y in range(560, 1160, 40):
                     part = patch.intersection(box(0, y, 1080, y + 40))
-                    if not part.is_empty:
+                    if not part.is_empty and y > a[1] - 40:
                         C.reg("map", part.bounds, "Yser flood")
             tag("YSER", 414, 1178, WT("fields"))
     elif t < WT("between"):
@@ -523,7 +528,7 @@ def scene(fr, t):
         if t < truce:
             tag("NO MAN'S LAND", 540, 720, WT("no"), 45, BROWN)
             actor("uk_tired", 230, 1080, 300, WT("between") + 1.2, truce, slide=-60)
-            actor("de_dig", 850, 1080, 300, WT("between") + 1.2, truce, True, 60)
+            actor("de_dig", 815, 1080, 300, WT("between") + 1.2, truce, True, 30)
         elif t < WT("then", 2):
             title("CHRISTMAS 1914", WT("christmas"))
         else:
