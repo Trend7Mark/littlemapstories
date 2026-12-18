@@ -62,8 +62,8 @@ move(WT("treaty", 2), (14, 39, 43))
 move(WT("then", 3), (26.24, 40.2, 1.32), 2, (24, 40, 9))
 move(WT("but"), (32, 35, 29), 1.7, (28, 39, 8))
 move(WT("year"), (34.2, 38, 23))
-move(WT("one") - 0.3, HOME, 0.8)
-move(WT("three", 2) - 0.48, WIDE, 1.26, (29, 35, 26))
+move(WT("one"), HOME, 0.55)
+move(WT("three", 2) - 0.15, WIDE, 1.26, (29, 35, 26))
 C.KEYS.append(C.K(TOTAL + 1, WIDE, "lin"))
 C.LIVE["punches"] = [
     WT("tiny"),
@@ -187,7 +187,7 @@ def owners(t):
         return dict.fromkeys(PEAK, RED)
     if t < WT("bursa") or t >= WT("one"):
         return {"seed": RED}
-    if t < WT("1354"):
+    if t < WT("1354") + 0.6:
         return {"bursa": RED}
     if t < WT("in", 5):
         return dict.fromkeys(["asia"] + (["bridge"] if t >= WT("moved") else []), RED)
@@ -204,10 +204,10 @@ def owners(t):
         return dict.fromkeys(names, RED)
     if t >= WT("born"):
         return {"Turkey": GREEN}
-    if t >= WT("exhausted"):
+    if t >= WT("but"):
         return {"Turkey": RED}
     names = set(PEAK)
-    if WT("twice") + 0.25 <= t < WT("1683"):
+    if WT("armies") + 0.30 <= t < WT("1683"):
         names -= set(["buda", "Iraq", "south", "Tunisia", "tripoli"])
     if t >= WT("shrank"):
         names.remove("buda")
@@ -221,10 +221,8 @@ def owners(t):
         names.remove("coast")
     if t >= WT("treaty", 2):
         names -= set(["Tunisia", "Egypt"])
-    if t >= WT("Algeria", 2) + 0.4:
-        names.discard("tripoli")
     if t >= WT("Balkans"):
-        names -= set(BALKANS)
+        names -= set(BALKANS + ["tripoli"])
     if t >= WT("then", 3):
         names = (names - {"Turkey"}) | {"Turkey_ww"}
     return dict.fromkeys(names, RED)
@@ -340,6 +338,7 @@ def scene(fr, t):
         if t < WT("ruling"):
             title("TINY STATE", opening)
             origin(opening)
+        if t < WT("it", 2):
             C.face(
                 fr,
                 790,
@@ -349,7 +348,7 @@ def scene(fr, t):
                 t - opening,
             )
             C.tag(fr, 658, 710, "ANATOLIA", RED, t - WT("Anatolia"), 46)
-        else:
+        if t >= WT("ruling"):
             title("THREE CONTINENTS", WT("three"))
             actor("kanuni_proud", 175, 1315, 291, WT("ruling"), WT("around"))
             C.face(fr, 545, 813, 76, "smug", t - WT("continents"))
@@ -367,13 +366,14 @@ def scene(fr, t):
         C.tag(fr, 228, 693, "OSMAN", RED, t - WT("Osman"), 45)
         if t >= WT("around"):
             origin(WT("around"))
+        if t >= WT("around") + 1.0:
             C.face(
                 fr,
                 793,
                 1060,
                 112,
                 "happy" if t < WT("small", 2) else "shocked",
-                t - WT("1300"),
+                t - WT("around") - 1.0,
             )
         if t >= WT("very"):
             title("VERY SMALL", WT("very"), "r", 2)
@@ -435,10 +435,10 @@ def scene(fr, t):
             WT("then", 2),
         )
         actor("cannon", 370, 905, 175, WT("giant"), WT("fell") + 0.3)
-        actor("wall", 569, 885, 108, WT("1453"), WT("fell") + 0.3)
+        actor("wall", 569, 885, 108, WT("Mehmed") - 0.35, WT("fell") + 0.3)
         if t < WT("Istanbul"):
             pin(CITY, "CONSTANTINOPLE", WT("Constantinople"), BLUE, -259)
-            if t < WT("to"):
+            if t < WT("Constantinople"):
                 title("MEHMED II", WT("Second"), "y", 2)
             C.stamp(fr, "FELL", t - WT("fell"), x=620, y=1040, size=72)
         else:
@@ -454,7 +454,7 @@ def scene(fr, t):
         C.face(fr, *pos((30, 26)), 131, "shocked", t - WT("Egypt"))
     elif t < WT("1538"):
         big("1526", WT("1526"))
-        actor("kanuni_proud", 230, 1250, 390, WT("1526"), WT("1538"))
+        actor("kanuni_proud", 230, 1250, 390, WT("Mohács") - 0.3, WT("1538"))
         pin(MOH, "MOHÁCS", WT("Mohács"), dy=92)
         title("HUNGARY", WT("Hungary"), "y", 2)
         arrow(
@@ -505,7 +505,7 @@ def scene(fr, t):
             703 + 70 * C.ease((t - WT("turned")) / 0.95),
             1260,
             335,
-            WT("armies"),
+            WT("reached", 2) + 0.25,
             WT("after"),
         )
         pin(VIE, "VIENNA", WT("Vienna"), BLUE)
@@ -568,13 +568,14 @@ def scene(fr, t):
             WT("huge"),
             WT("but"),
         )
-    elif t < WT("year"):
+    elif t < WT("later"):
         if t < WT("in", 8):
-            C.face(fr, 615, 800, 95, "sad", t - WT("but"))
-            title("EXHAUSTED", WT("exhausted"), "r")
+            if t >= WT("was", 2):
+                C.face(fr, 615, 800, 95, "sad", t - WT("was", 2))
+                title("EXHAUSTED", WT("was", 2), "r")
         else:
             big("1922", WT("1922"))
-            actor("throne", 500, 1170, 350, WT("1922"), WT("year"))
+            actor("throne", 500, 1170, 350, WT("1922"), WT("later") + 0.3)
             title("SULTANATE", WT("sultanate"), "y", 2)
             if t >= WT("abolished"):
                 C.stamp(fr, "ABOLISHED", t - WT("abolished") + 0.04, x=480, y=1235, size=56)
@@ -606,7 +607,7 @@ def scene(fr, t):
 def audio():
     s = C.Sfx(TOTAL)
     for at in flights:
-        s.add("whoosh", at, d=0.85)
+        s.add("whoosh", at, 0.45 if abs(at - WT("1453")) < 0.4 else 1.0, d=0.85)
     for sound, cues in [
         (
             "thud",
@@ -654,7 +655,7 @@ def audio():
         for at in cues:
             s.add(sound, at, 0.75)
     s.add("waves", WT("Preveza"), 0.5, d=1.7)
-    s.add("scratch", WT("treaty"), 0.6, d=1.2)
+    s.add("scratch", WT("treaty"), 0.6, d=0.65)
     return s.write(os.path.join(S.out, "sfx.wav")), C.make_music(
         TOTAL, os.path.join(S.out, "music.wav")
     )
