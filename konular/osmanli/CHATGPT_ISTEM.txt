@@ -15,29 +15,32 @@ STYLE (identical in every sheet)
 - Thick even dark brown outline, soft two-tone cel shading with a light diagonal sheen, clean flat warm muted colors, vector look.
 - Every figure FULL BODY, head to feet. All figures in a sheet the same size. The same character looks exactly the same in every pose.
 - Historically inspired clothing. NO text, letters, logos, flags, banners with symbols, crescents, crosses, coats of arms, emblems or watermarks.
-- Generic storybook people, NOT portraits of real historical people. No blood, no injuries, no weapons held or pointed at anyone.
+- Historical figures should be recognizable from their classic portraits, drawn as friendly, respectful cartoons (never mocking).
+  Other people are generic storybook characters. No blood, no injuries, no weapons held or pointed at anyone.
 
 CHARACTERS
-- Early Turkish chieftain, around 1300: simple white wrapped turban, long olive-green kaftan, fur-trimmed vest, sash, short dark beard.
-- His son, a young chieftain: small red-and-white turban, blue kaftan, belt sash, short beard, energetic.
-- Young sultan, 1450s: tall white turban, rich red kaftan with gold trim, neat dark beard.
-- Ottoman foot soldier, 1500s-1600s: tall white felt cap falling down at the back, long blue coat, yellow boots, empty hands.
-- European city defender, 1600s: simple steel helmet with a brim, breastplate over a red shirt, empty hands.
-- Ottoman soldier, 1915: khaki uniform, khaki wrapped cloth helmet, puttees, empty hands.
+- Osman I (about 1300): as in his classic portraits: large white wrapped turban, long green kaftan, fur-trimmed robe, dark beard.
+- Orhan, his son: white turban, blue kaftan with a sash, dark beard, energetic.
+- Mehmed II, "the Conqueror" (1453): as in his classic portraits: tall white turban, red kaftan with gold trim, neat beard, hooked nose.
+- Suleiman the Magnificent (1520s-1560s): as in his classic portraits: very tall white turban, rich gold-and-white kaftan, thin moustache.
+- Hayreddin Barbarossa (1538 sea battle): big red beard, white turban, dark red admiral's kaftan.
+- Ottoman foot soldier (janissary), 1500s-1600s: tall white felt cap falling down at the back, long blue coat, yellow boots, empty hands.
+- Vienna defender, 1600s: simple steel helmet with a brim, breastplate over a red shirt, empty hands.
+- Mustafa Kemal at Gallipoli, 1915: as in his 1915 photographs: khaki officer's uniform, khaki officer's cap, light moustache, calm and determined.
 - Allied soldier, 1915: khaki uniform, flat round steel helmet, puttees, empty hands.
 - European diplomat, 1800s: black tailcoat, high collar, grey side whiskers.
-- Townspeople, 1920s Turkey: a man in a plain dark suit and red fez; a woman in a modest long coat and headscarf.
+- Mustafa Kemal Atatürk, 1923: as in his 1920s photographs: dark suit, white shirt, tie, light hair, blue eyes, kalpak (fur hat) held or worn.
 
-SHEET 1 (left to right): chieftain proud, hand on his chest | chieftain pointing ahead, excited |
-  son cheering with one fist up | son shocked, hands on his cheeks
-SHEET 2: sultan pointing forward, determined | sultan triumphant, both arms up |
-  sultan worried, sweating | sultan waving goodbye, a little sad
-SHEET 3: foot soldier marching | foot soldier cheering |
-  foot soldier tired, sitting on the ground | foot soldier walking away, looking back over his shoulder
-SHEET 4: city defender holding up one hand, "stop" | city defender cheering with relief |
-  1915 Ottoman soldier standing firm, arms folded | 1915 Allied soldier wading through water, surprised
+SHEET 1 (left to right): Osman proud, hand on his chest | Osman pointing ahead, excited |
+  Orhan cheering with one fist up | Orhan shocked, hands on his cheeks
+SHEET 2: Mehmed II pointing forward, determined | Mehmed II triumphant, both arms up |
+  Suleiman proud, arms folded | Suleiman disappointed, turning away
+SHEET 3: Barbarossa laughing, hands on his hips | janissary marching |
+  janissary tired, sitting on the ground | janissary walking away, looking back over his shoulder
+SHEET 4: Vienna defender holding up one hand, "stop" | Vienna defender cheering with relief |
+  Mustafa Kemal at Gallipoli standing firm, pointing ahead | Allied soldier wading through water, surprised
 SHEET 5: diplomat holding out a rolled paper scroll | diplomat signing a scroll with a quill pen |
-  1920s townsman in fez cheering | 1920s townswoman waving happily
+  Atatürk in 1923 smiling, waving his hat | Atatürk in 1923 standing proud, hand raised in greeting
 SHEET 6 (objects, same style, no markings at all): a giant bronze cannon on a wooden carriage, side view facing right |
   an old wooden galley with a row of oars and one plain sail, side view facing right, no flags |
   a section of old stone city wall with big cracks and falling stones | an empty ornate golden throne with a red cushion
