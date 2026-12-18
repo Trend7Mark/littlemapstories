@@ -463,7 +463,8 @@ class Story:
 
 # ------------------------------------------------------------------ sound
 class Sfx:
-    """sfx track: s.add(kind, at, gain); kinds: whoosh pop thud boing scratch ding wind waves"""
+    """sfx track: s.add(kind, at, gain); kinds: whoosh pop thud boing scratch ding wind waves;
+    war: boom blast clash whistle (one shots), gunfire battle front drums rumble (beds, length d)"""
     SR = 44100
     def __init__(s, total):
         s.n = int(total * s.SR); s.buf = np.zeros(s.n, np.float32); s.r = np.random.default_rng(7)
@@ -483,6 +484,52 @@ class Sfx:
             m = int((d or 4.0) * SR); a, b, g, fq, fd = (90, 60, 0.5, 0.25, 0.6) if kind == "wind" else (60, 40, 0.45, 0.4, 0.5)
             x = s.lp(s.lp(r.standard_normal(m), a), b) * g
             x *= (0.55 + 0.45 * np.sin(2 * np.pi * fq * np.arange(m) / SR)) * np.minimum(1, np.minimum(np.arange(m), m - np.arange(m)) / (fd * SR)); return x.astype(np.float32)
+        if kind == "boom":  # cannon shot / shell landing: low thump + noise burst + crack
+            t = s.T(1.3); m = len(t); x = 0.55 * np.sin(2 * np.pi * (62 - 26 * t) * t) * np.exp(-t * 5.5)
+            x += s.lp(r.standard_normal(m), 18) * np.exp(-t * 7) * 0.9 + (r.standard_normal(m) * np.exp(-t * 90)) * 0.12
+            return (x * 0.55).astype(np.float32)
+        if kind == "blast":  # a big explosion with a long rolling tail
+            t = s.T(2.6); m = len(t); x = 0.6 * np.sin(2 * np.pi * (48 - 18 * t) * t) * np.exp(-t * 3)
+            x += s.lp(s.lp(r.standard_normal(m), 30), 20) * np.exp(-t * 1.8) * 1.6 + r.standard_normal(m) * np.exp(-t * 60) * 0.15
+            return (x * 0.55).astype(np.float32)
+        if kind == "clash":  # two swords: an inharmonic metal clang
+            t = s.T(0.9); x = sum(np.sin(2 * np.pi * f * t + p) * np.exp(-t * k) for f, k, p in ((1180, 7, 0), (1873, 9, 1), (2654, 12, 2), (3530, 16, 3)))
+            x += r.standard_normal(len(t)) * np.exp(-t * 160) * 0.8
+            return (x * 0.06).astype(np.float32)
+        if kind == "whistle":  # an officer's trench whistle (two short blasts)
+            t = s.T(1.0); x = np.sin(2 * np.pi * (2900 * t + 0.9 * np.sin(2 * np.pi * 30 * t)))
+            env = ((t < 0.32) | ((t > 0.42) & (t < 0.95))).astype(float); env = s.lp(env, 300)
+            return (x * env * 0.09).astype(np.float32)
+        if kind in ("gunfire", "battle", "front", "drums", "rumble"):
+            m = int((d or 3.0) * SR); x = np.zeros(m); t = np.arange(m) / SR
+            def shot(at, g, k):
+                st = int(at * SR); L = min(int(0.12 * SR), m - st)
+                if L > 0: x[st:st + L] += g * r.standard_normal(L) * np.exp(-np.arange(L) / SR * k)
+            if kind in ("gunfire", "front"):  # rifles crackling in the distance
+                for at in np.cumsum(r.exponential(0.16, int(m / SR / 0.16) + 5)):
+                    if at < m / SR - 0.15: shot(at, r.uniform(0.08, 0.3), 70)
+                x = s.lp(x, 4)
+            if kind in ("battle", "front"):  # a crowd roar under it
+                x += s.lp(s.lp(r.standard_normal(m), 40), 30) * (0.9 + 0.3 * np.sin(2 * np.pi * 0.7 * t)) * 0.55
+            if kind == "battle":  # swords and the odd cannon
+                for at in np.cumsum(r.exponential(0.33, int(m / SR / 0.33) + 5)):
+                    st = int(at * SR); c = s.sig("clash")[:max(0, m - st)]
+                    if st < m: x[st:st + len(c)] += c * r.uniform(0.5, 1.0)
+            if kind in ("battle", "front"):
+                for at in np.cumsum(r.exponential(1.4 if kind == "battle" else 0.9, int(m / SR) + 5)):
+                    st = int(at * SR); b = s.lp(s.sig("boom"), 6)[:max(0, m - st)]
+                    if st < m: x[st:st + len(b)] += b * r.uniform(0.35, 0.6)
+            if kind == "drums":  # war drums: a big drum on a marching pattern + a dry snap
+                beat = 0.5
+                for i, acc in enumerate([1, 0, 0.6, 0, 1, 0.6, 0.6, 0] * int(m / SR / beat / 8 + 2)):
+                    if acc and i * beat < m / SR - 0.05:
+                        st = int(i * beat * SR); L = min(int(0.4 * SR), m - st); tt = np.arange(L) / SR
+                        x[st:st + L] += acc * (0.5 * np.sin(2 * np.pi * (85 - 30 * tt) * tt) * np.exp(-tt * 9) + 0.08 * r.standard_normal(L) * np.exp(-tt * 40))
+            if kind == "rumble":  # a tank: low engine throb and track rattle
+                x += 0.22 * np.sign(np.sin(2 * np.pi * 34 * t)) * (0.6 + 0.4 * np.sin(2 * np.pi * 4 * t))
+                x = s.lp(x, 30) + s.lp(r.standard_normal(m), 3) * 0.05 * (np.sin(2 * np.pi * 9 * t) > 0)
+            fade_ = np.minimum(1, np.minimum(np.arange(m), m - np.arange(m)) / (0.35 * SR))
+            return (x * fade_ * 0.5).astype(np.float32)
         raise KeyError(kind)
     def add(s, kind, at, g=1.0, d=None):
         x = s.sig(kind, d); st = int(at * s.SR); e = min(s.n, st + len(x))
@@ -620,6 +667,106 @@ def render_parallel(story, sfx_path, music_path, name, n=4):
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(T), mp4], check=True)
     for p in parts + [lst]: os.remove(p)
     print(mp4, T, f"{round(time.time() - t0)} s"); return mp4
+
+# ------------------------------------------------------------------ battle kit (war topics): explosions, fight clouds, smoke, crossed swords
+# Cartoon war on the map: no blood, nobody hit, nothing aimed at a person. Everything here is decoration (not registered
+# for the audit); call it under the characters. Times are pinned to words like everything else; the sounds of the same
+# events come from Sfx kinds boom / blast / gunfire / clash / battle / front / drums / whistle / rumble.
+def _rng(*k): return np.random.default_rng(abs(hash(tuple(round(float(v), 2) for v in k))) % (2 ** 32))
+SMOKE = [(236, 230, 218), (214, 206, 194), (186, 178, 168)]
+def _blob(d, pts, col, ink=True, w=5):
+    """overlapping circles drawn as ONE cartoon cloud: all outlines first, then all fills"""
+    if ink:
+        for x, y, r in pts: d.ellipse((x - r - w, y - r - w, x + r + w, y + r + w), fill=INK + (255,))
+    for x, y, r in pts: d.ellipse((x - r, y - r, x + r, y + r), fill=col)
+def _star(d, x, y, r, rot, col, n=4):
+    P = []
+    for i in range(2 * n):
+        a = rot + i * math.pi / n; rr = r if i % 2 == 0 else r * 0.38; P.append((x + rr * math.cos(a), y + rr * math.sin(a)))
+    d.polygon(P, fill=col, outline=INK + (255,), width=3)
+def blast(fr, x, y, ds, s=1.0, dur=1.25, seed=0):
+    """explosion where a cannonball / shell lands: flash, fireball, dirt, grey smoke drifting up and fading (dur s)"""
+    if ds < 0 or ds > dur: return
+    u = ds / dur; R = int(150 * s); im = Image.new("RGBA", (2 * R, 2 * R + int(60 * s)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cx, cy = R, R + int(40 * s); g = _rng(x, y, seed)
+    angs = g.uniform(0, 2 * math.pi, 7); spd = g.uniform(0.6, 1.0, 7)
+    k = eout(min(1, ds / 0.45))
+    puffs = [(cx + math.cos(a) * 58 * s * k * v, cy - 30 * s * k * v * 0.6 + math.sin(a) * 34 * s * k * v - 40 * s * u, (18 + 34 * k) * s * (1 - 0.25 * u))
+             for a, v in zip(angs, spd)]
+    col = SMOKE[min(2, int(u * 3))]
+    _blob(d, puffs, col + (255,))
+    if ds < 0.42:  # fireball inside the smoke
+        fk = 1 - ds / 0.42
+        _blob(d, [(cx + math.cos(a) * 30 * s, cy - 22 * s + math.sin(a) * 18 * s, 34 * s * fk) for a in angs[:6]], (255, 140, 36, 255), ink=False)
+        _blob(d, [(cx + math.cos(a) * 14 * s, cy - 24 * s + math.sin(a) * 9 * s, 22 * s * fk) for a in angs[:4]], (255, 222, 96, 255), ink=False)
+    if ds < 0.14:  # flash
+        _star(d, cx, cy - 20 * s, (60 + 380 * ds) * s, g.uniform(0, 1), (255, 244, 170, 255), 6)
+    for i in range(6):  # dirt clods: up and down again
+        a = -math.pi / 2 + g.uniform(-1.1, 1.1); v = g.uniform(110, 190) * s; tt = min(ds, 0.9)
+        px, py = cx + math.cos(a) * v * tt, cy + math.sin(a) * v * tt + 260 * s * tt * tt
+        if tt < 0.85: d.ellipse((px - 5 * s, py - 5 * s, px + 5 * s, py + 5 * s), fill=(110, 78, 52, 255))
+    a = 1.0 if u < 0.6 else 1 - (u - 0.6) / 0.4
+    paste(fr, fade(im, a), x - cx, y - cy)
+def fight(fr, x, y, ds, dur, s=1.0, swords=True):
+    """cartoon battle cloud: a churning dust ball with popping stars and sparks (two armies clashing); no blood"""
+    if ds < 0 or ds > dur: return
+    k = eback(min(1, ds / 0.3)) * (1 if ds < dur - 0.3 else max(0, (dur - ds) / 0.3))
+    if k < 0.03: return
+    R = int(190 * s); im = Image.new("RGBA", (2 * R, 2 * R), (0, 0, 0, 0)); d = ImageDraw.Draw(im); g = _rng(x, y)
+    ph = g.uniform(0, 6, 9)
+    pts = [(R + math.cos(i * 0.7 + ds * 2.4) * (52 + 14 * math.sin(ds * 9 + ph[i])) * s * k,
+            R + math.sin(i * 0.7 + ds * 2.4) * (34 + 10 * math.sin(ds * 7 + ph[i])) * s * k,
+            (44 + 9 * math.sin(ds * 11 + ph[i])) * s * k) for i in range(9)]
+    _blob(d, pts, (232, 222, 200, 255))
+    step = int(ds / 0.13); h = _rng(x, y, step)
+    for i in range(3):  # stars / sparks around the cloud, a new set every 0.13 s
+        a = h.uniform(0, 2 * math.pi); rr = h.uniform(95, 130) * s * k
+        _star(d, R + math.cos(a) * rr, R + math.sin(a) * rr * 0.75, h.uniform(14, 24) * s, h.uniform(0, 1), (YEL if i else (255, 255, 255)) + (255,))
+    for i in range(2):  # little dust puffs flung out
+        a = h.uniform(0, 2 * math.pi); rr = h.uniform(120, 160) * s * k
+        _blob(d, [(R + math.cos(a) * rr, R + math.sin(a) * rr * 0.7, 12 * s)], (220, 210, 190, 255), w=3)
+    paste(fr, im, x - R, y - R)
+    if swords: crossed_swords(fr, x, y - 95 * s * k, ds, s * 0.9)
+def crossed_swords(fr, x, y, ds, s=1.0):
+    """the map symbol for a battle: two crossed sabres, popping in"""
+    k = eback(min(1, max(0, ds) / 0.3))
+    if ds < 0 or k < 0.03: return
+    R = int(80 * s * k) + 2; im = Image.new("RGBA", (2 * R, 2 * R), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for sg in (-1, 1):
+        a = math.radians(45 * sg); L = 66 * s * k; bx, by = R - math.sin(a) * L * 0.5, R + math.cos(a) * L * 0.5
+        tx, ty = R + math.sin(a) * L * 0.5, R - math.cos(a) * L * 0.5
+        for col, w in ((INK, 15), ((214, 222, 230), 8)): d.line((bx, by, tx, ty), fill=col + (255,), width=max(1, int(w * s * k)))
+        gx, gy = R - math.sin(a) * L * 0.28, R + math.cos(a) * L * 0.28; q = 13 * s * k
+        d.line((gx - math.cos(a) * q, gy - math.sin(a) * q, gx + math.cos(a) * q, gy + math.sin(a) * q), fill=INK + (255,), width=max(1, int(9 * s * k)))
+        d.ellipse((bx - 7 * s * k, by - 7 * s * k, bx + 7 * s * k, by + 7 * s * k), fill=(176, 112, 52, 255), outline=INK + (255,), width=3)
+    paste(fr, im, x - R, y - R)
+def smoke(fr, x, y, ds, dur, s=1.0, dark=False):
+    """a column of smoke rising and leaning with the wind (a burning city, a siege, a sunk ship)"""
+    if ds < 0 or ds > dur: return
+    a = min(1, ds / 0.4, (dur - ds) / 0.6)
+    R = int(160 * s); im = Image.new("RGBA", (2 * R, 3 * R), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    col = (120, 112, 110, 255) if dark else (205, 198, 188, 255)
+    pts = []
+    for i in range(7):
+        v = ((ds * 0.55 + i / 7) % 1.0)
+        pts.append((R + 40 * s * v + 8 * s * math.sin(ds * 2 + i), 3 * R - 20 * s - v * 2.4 * R, (14 + 40 * v) * s))
+    _blob(d, pts, col, w=4)
+    paste(fr, fade(im, a), x - R, y - 3 * R + 20 * s)
+def muzzle(fr, x, y, ds, direction=1, s=1.0):
+    """cannon fire: a flash out of the barrel and a smoke puff that rolls forward (direction +1 right, -1 left)"""
+    if ds < 0 or ds > 0.9: return
+    R = int(170 * s); im = Image.new("RGBA", (2 * R, 2 * R), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    u = ds / 0.9; k = eout(min(1, ds / 0.35))
+    _blob(d, [(R + direction * (20 + 60 * k + 12 * i) * s, R - 10 * s * i - 20 * s * u, (16 + 20 * k - 4 * i) * s) for i in range(3)], (236, 230, 218, 255), w=4)
+    if ds < 0.12: _star(d, R + direction * 18 * s, R, (30 + 200 * ds) * s, 0.4, (255, 220, 90, 255), 5)
+    paste(fr, fade(im, 1 if u < 0.55 else 1 - (u - 0.55) / 0.45), x - R, y - R)
+def barrage(t0, t1, n, seed=1):
+    """n shell times between t0 and t1 (with a little jitter) and where along a path each one lands (0..1);
+    use the same call for the picture (blast) and the sound (boom), so they always agree"""
+    g = np.random.default_rng(seed); out = []
+    for i in range(n):
+        at = t0 + (t1 - t0) * (i + g.uniform(0.15, 0.85)) / n; out.append((float(at), float(g.uniform(0, 1)), float(g.uniform(0.8, 1.15))))
+    return out
 
 # ------------------------------------------------------------------ faces drawn on the map (a country "reacts")
 FACE = {  # lid (0 open .. 1 shut), brow tilt (+ = worried, - = angry, None = no brows), mouth
