@@ -5,7 +5,6 @@ from functools import lru_cache
 import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageOps
-from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -84,61 +83,12 @@ BACK = [
 PAN = [(-5, 53), (12, 54), *OUT]
 BLUE, RED, INK = (24, 71, 203), (204, 43, 36), (31, 34, 60)
 
-# Approximate blocs. Trace the western frontier through the Neman, Bug,
-# Galicia and Prut instead of showing modern Poland and Ukraine as a border.
-names = "France Belgium Netherlands Luxembourg Germany Poland Czechia Austria Hungary Slovakia Italy Slovenia Croatia Lithuania Latvia Estonia Belarus Ukraine Moldova Finland Russia Romania Denmark".split()
-countries = C.V.countries(names)
-land = unary_union([p.intersection(box(-7, 36, 52, 73)) for p in countries.values()])
-east = Polygon(
-    [
-        (20, 73),
-        (20, 56),
-        (21, 55.9),
-        (22.7, 55.1),
-        KOV,
-        (23.45, 54.35),
-        (23.7, 53.85),
-        (22.6, 53.48),
-        (22.5, 52.75),
-        (23.6, 52.1),
-        (24.1, 50.65),
-        (26.2, 50.23),
-        (26.35, 48.55),
-        (27, 48.2),
-        (28.1, 46.9),
-        (28.2, 45.4),
-        (30, 45.1),
-        (35, 43),
-        (52, 43),
-        (52, 73),
-    ]
-)
-russia = land.intersection(east).union(countries["Finland"])
-# Leave Austria and the Prussian Baltic coast neutral.
-west = (
-    unary_union(
-        [
-            countries[n].intersection(box(-7, 36, 25, 56))
-            for n in "France Belgium Netherlands Luxembourg Germany Poland Italy".split()
-        ]
-    )
-    .difference(russia)
-    .difference(
-        Polygon(
-            [
-                (11.5, 52.5),
-                (15, 52),
-                (17.8, 50),
-                (18.6, 50.8),
-                (17, 52.4),
-                (18, 53.4),
-                (23.5, 53.7),
-                (24, 56),
-                (11.5, 56),
-            ]
-        )
-    )
-)
+# Modern Natural Earth outlines approximate the two 1812 blocs.
+french = "France Belgium Netherlands Luxembourg Italy Germany Poland".split()
+eastern = "Russia Finland Estonia Latvia Lithuania Belarus Ukraine Moldova".split()
+countries = C.V.countries(french + eastern)
+west = unary_union([countries[n] for n in french])
+russia = unary_union([countries[n] for n in eastern])
 
 
 def ramp(t, a, b):
@@ -181,9 +131,10 @@ def mini(name, h):
         if name == "fr_march":
             pixels[b > r + 7, :3] = (26, 88, 230)
         else:
-            pixels[g > r + 5, :3] = (7, 110, 53)
+            pixels[(g > r) & (g > b + 5), :3] = (5, 91, 44)
         im = Image.fromarray(pixels)
-        im = ImageOps.mirror(im)
+        if name == "fr_march":  # swarm expects right-facing artwork
+            im = ImageOps.mirror(im)
     return im.resize((round(im.width * h / im.height), h), Image.Resampling.LANCZOS)
 
 
@@ -252,15 +203,19 @@ def wide(fr, t):
             opacity=0.52 * (1 - ramp(t, pencil, pencil + 1.5)),
         )
         path, arc = C._route(cam, BACK, screen=True)
-        k = ramp(t, pencil, pencil + 2.3)
+        k = ramp(t, pencil, WT("mark"))
         tip, j = C._sample(path, arc, k * arc[-1])
         if k:
-            ImageDraw.Draw(fr).line([*map(tuple, path[: j + 1]), tuple(tip)], INK, 6)
-            im = ImageOps.mirror(mini("pencil", 32)).rotate(
-                38, expand=True, resample=Image.Resampling.BICUBIC
+            points = [*map(tuple, path[: j + 1]), tuple(tip)]
+            draw = ImageDraw.Draw(fr)
+            draw.line(points, "#232127", 8, joint="curve")
+            grain = [(x, y + 3 + 1.5 * math.sin(x * 0.33)) for x, y in points]
+            draw.line(grain, "#393639", 2, joint="curve")
+            pencil_img = mini("pencil", 29)
+            im = ImageOps.mirror(pencil_img).rotate(
+                55, expand=True, resample=Image.Resampling.BICUBIC
             )
-            if k < 1:
-                C.paste(fr, im, tip[0] - 12, tip[1] - im.height + 15)
+            C.paste(fr, im, tip[0] - 13, tip[1] - im.height + 10)
 
 
 def battle(start, end):
@@ -286,26 +241,31 @@ def boom_times():
 def borodino(fr, t):
     x, y = C.scr(C.NOW["cam"], *BOR)
     a, b = WT("armies"), WT("pulled", 2)
-    cam = C.NOW["cam"]
     pull = ramp(t, b, close)
-    column(fr, t, [(40, 55.53), BOR], 2.75 - 1.45 * pull, 4, 90, 0.63, "ru_retreat")
-    C.smoke(fr, x, y - 40, t - a, b - a, 0.78, True)
-    C.fight(fr, x, y - 25, t - a, b - a, 1.05, swords=False)
+    column(fr, t, [(40, 55.53), BOR], 2.45 - 1.45 * pull, 4, 90, 0.63, "ru_retreat")
+    # Clear the last puffs before the advancing French reach the battlefield.
+    opacity = 1 - ramp(t, b - 0.15, b + 0.18)
+    if not opacity:
+        return
+    effects = Image.new("RGBA", fr.size)
+    C.smoke(effects, x - 19, y + 10, t - a, b - a, 0.93, True)
+    C.fight(effects, x, y - 25, t - a, b - a, 1.05, swords=False)
     for i, (at, u, s) in enumerate(shots):
-        C.blast(fr, x + 110 * (u - 0.5), y - 20, t - at, 1.05 * s, 0.85, i)
+        C.blast(effects, x + 110 * (u - 0.5), y - 20, t - at, 1.05 * s, 0.85, i)
     for i, (at, u, s) in enumerate(shots):
         age = (t - at + 0.09) * 0.72
         if 0 <= age < 1:
             side = (-1) ** i
             for flank in (-1, 1):
                 C.muzzle(
-                    fr,
-                    x + flank * 153,
-                    y - 130 + 180 * (u if flank == side else 1 - u),
+                    effects,
+                    x + flank * 96,
+                    y - 82 + 135 * (u if flank == side else 1 - u),
                     age,
                     -flank,
-                    1.25,
+                    1.4,
                 )
+    fr.alpha_composite(C.fade(effects, opacity))
 
 
 def advance(fr, t):
@@ -381,22 +341,20 @@ def moscow(fr, t):
     d = ImageDraw.Draw(fr)
     cam = C.NOW["cam"]
     x, y = C.scr(cam, *MOS)
-    for lon, lat, town in [(36.5, 56.33, "Klin"), (37.62, 54.19, "Tula")]:
-        u, v = C.scr(cam, lon, lat)
-        if close + 0.55 < t < turn - 0.4 and 145 < u < 810 and 470 < v < 1580:
-            C.dot(fr, u, v, 9)
-            label(fr, u, v + 34, town, 30)
+    if close + 0.65 <= t <= turn - 0.4:
+        u, v = C.scr(cam, 38.25, 55.42)
+        label(fr, u + 25, v - 54, "Moskva River", 30)
     C.march_path(fr, cam, [SMO, BOR, MOS], BLUE, 1, 7, arrow=False)
     art(fr, "church", x, y, 315)
     C.dot(fr, x, y)
     label(fr, x, y + 42, "Moscow", 44)
-    for j, dx in enumerate((-201, 185, -358)):
+    for j, (dx, dy) in enumerate([(-190, -45), (185, -80), (-335, -115), (298, 15)]):
         k = ramp(t, WT("caught") + j * 0.17, WT("caught") + j * 0.17 + 0.35) * (
             1 - ramp(t, wait, wait + 0.7)
         )
         if k:
-            flame = mini("campfire", max(2, round(190 * k)))
-            C.paste(fr, flame, x + dx - flame.width / 2, y - 25 - flame.height)
+            flame = mini("haystack_fire", max(2, round(165 * k)))
+            C.paste(fr, flame, x + dx - flame.width / 2, y + dy - flame.height)
     if t < wait:
         title(fr, t, close, empty, "WHO WAS WAITING FOR", "NAPOLEON IN MOSCOW?")
         title(fr, t, empty, WT("Then"), "MOSCOW", "ALMOST NOBODY")
@@ -625,14 +583,14 @@ def frame(t):
     fall, ice = season(t)
     # Separate water before applying blue owner colours or snow.
     rgb = np.asarray(fr)
-    land_mask = (
-        Image.fromarray(np.where(rgb[:, :, 0] > rgb[:, :, 2], 255, 0).astype("uint8"))
-        if ice
-        else None
+    land_mask = Image.fromarray(
+        np.where(rgb[:, :, 0] > rgb[:, :, 2], 255, 0).astype("uint8")
     )
     fr = C.grade(fr, {"saturation": 0.8})
+    ground = fr.copy()
     C.fill(fr, cam, russia, (int(29 + 26 * fall), 143, int(87 - 12 * fall)), 0.84)
-    C.fill(fr, cam, west, (32, 103, 228), 0.87)
+    C.fill(fr, cam, west, (80, 76, 224), 0.94)
+    fr = Image.composite(fr, ground, land_mask)
     if ice:
         snow = Image.new("RGBA", fr.size, (221, 244, 255))
         fr = Image.composite(Image.blend(fr, snow, 0.91 * ice), fr, land_mask)
