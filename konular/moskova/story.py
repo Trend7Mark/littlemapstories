@@ -21,7 +21,9 @@ i = S.tokens.index("eighteen")
 C.WORDS = (
     S.words[:i] + [(WT("eighteen"), WT("twelve", end=True), "1812,")] + S.words[i + 2 :]
 )
-WIDE, ROAD, CITY = (21, 51, 44), (30.9, 53.35, 18.8), (37.62, 55.3, 4)
+WIDE, ROAD, CITY = (21, 51, 44), (30.9, 53.35, 18.8), (37.25, 55.58, 3.8)
+FORD = (24.5, 53.45, 13)
+FIELD = (36.1, 54.35, 12)
 close, empty, wait = WT("who"), WT("almost"), WT("Napoleon", 3)
 turn, cold, crossing, home = WT("October"), WT("bitter"), WT("Berezina"), WT("remember")
 C.KEYS[:] = [
@@ -29,12 +31,20 @@ C.KEYS[:] = [
     for t, v in [
         (0, WIDE),
         (WT("line"), WIDE),
-        (WT("June"), ROAD),
-        (close - 0.45, ROAD),
+        (WT("June"), FORD),
+        (14.4, FORD),
+        (19.5, ROAD),
+        (21, ROAD),
+        (23.96, FIELD),
+        (close - 0.1, FIELD),
         (close + 0.65, CITY),
-        (turn - 1, CITY),
-        (turn + 0.45, ROAD),
-        (home - 0.3, ROAD),
+        (turn - 0.4, CITY),
+        (turn + 0.8, FIELD),
+        (44, FIELD),
+        (48, ROAD),
+        (54.5, ROAD),
+        (56.2, FORD),
+        (home - 0.3, FORD),
         (home + 0.85, WIDE),
         (TOTAL, WIDE),
     ]
@@ -70,7 +80,6 @@ BACK = [
     (26.4, 54.32),
     VIL,
     KOV,
-    (22.8, 54.9),
 ]
 PAN = [(-5, 53), (12, 54), *OUT]
 BLUE, RED, INK = (24, 71, 203), (204, 43, 36), (31, 34, 60)
@@ -105,7 +114,31 @@ east = Polygon(
     ]
 )
 russia = land.intersection(east).union(countries["Finland"])
-west = land.difference(russia).difference(countries["Romania"])
+# Leave Austria and the Prussian Baltic coast neutral.
+west = (
+    unary_union(
+        [
+            countries[n].intersection(box(-7, 36, 25, 56))
+            for n in "France Belgium Netherlands Luxembourg Germany Poland Italy".split()
+        ]
+    )
+    .difference(russia)
+    .difference(
+        Polygon(
+            [
+                (11.5, 52.5),
+                (15, 52),
+                (17.8, 50),
+                (18.6, 50.8),
+                (17, 52.4),
+                (18, 53.4),
+                (23.5, 53.7),
+                (24, 56),
+                (11.5, 56),
+            ]
+        )
+    )
+)
 
 
 def ramp(t, a, b):
@@ -116,19 +149,6 @@ def season(t):
     return ramp(t, 20, 33) * (1 - ramp(t, home, home + 1)), ramp(
         t, cold - 0.4, cold + 0.9
     ) * (1 - ramp(t, home, home + 1))
-
-
-def mood(t):
-    fall, ice = season(t)
-    return dict(
-        tint=(45, 168, 255),
-        amount=0.26 * ice,
-        saturation=1.02,
-        snow=ice * ramp(t, cold, cold + 0.45),
-    )
-
-
-C.LIVE["mood"] = mood
 
 
 def art(fr, name, x, y, h, flip=False, alpha=1):
@@ -154,7 +174,15 @@ def label(fr, x, y, text, size=42):
 @lru_cache(None)
 def mini(name, h):
     im = C.spr(name)
-    if name == "fr_march":
+    if name in ("fr_march", "ru_retreat"):
+        # Boost the dark uniform colours so the two ranks read at phone size.
+        pixels = np.array(im)
+        r, g, b = pixels[:, :, :3].astype(int).transpose(2, 0, 1)
+        if name == "fr_march":
+            pixels[b > r + 7, :3] = (26, 88, 230)
+        else:
+            pixels[g > r + 5, :3] = (7, 110, 53)
+        im = Image.fromarray(pixels)
         im = ImageOps.mirror(im)
     return im.resize((round(im.width * h / im.height), h), Image.Resampling.LANCZOS)
 
@@ -223,18 +251,16 @@ def wide(fr, t):
             1.9,
             opacity=0.52 * (1 - ramp(t, pencil, pencil + 1.5)),
         )
-        path, arc = C._route(cam, PAN[::-1], screen=True)
+        path, arc = C._route(cam, BACK, screen=True)
         k = ramp(t, pencil, pencil + 2.3)
         tip, j = C._sample(path, arc, k * arc[-1])
         if k:
             ImageDraw.Draw(fr).line([*map(tuple, path[: j + 1]), tuple(tip)], INK, 6)
-            im = ImageOps.mirror(mini("pencil", 40)).rotate(
+            im = ImageOps.mirror(mini("pencil", 32)).rotate(
                 38, expand=True, resample=Image.Resampling.BICUBIC
             )
             if k < 1:
                 C.paste(fr, im, tip[0] - 12, tip[1] - im.height + 15)
-        if t > TOTAL - 0.9:
-            column(fr, t, PAN, 6.3 + 6 * (t - TOTAL), 7, 68, 1.9)
 
 
 def battle(start, end):
@@ -260,14 +286,26 @@ def boom_times():
 def borodino(fr, t):
     x, y = C.scr(C.NOW["cam"], *BOR)
     a, b = WT("armies"), WT("pulled", 2)
-    label(fr, x - 186, y - 176, "Borodino")
-    C.smoke(fr, x, y, t - a, b - a, 0.6)
+    cam = C.NOW["cam"]
+    pull = ramp(t, b, close)
+    column(fr, t, [(40, 55.53), BOR], 2.75 - 1.45 * pull, 4, 90, 0.63, "ru_retreat")
+    C.smoke(fr, x, y - 40, t - a, b - a, 0.78, True)
+    C.fight(fr, x, y - 25, t - a, b - a, 1.05, swords=False)
     for i, (at, u, s) in enumerate(shots):
-        age = t - at
+        C.blast(fr, x + 110 * (u - 0.5), y - 20, t - at, 1.05 * s, 0.85, i)
+    for i, (at, u, s) in enumerate(shots):
+        age = (t - at + 0.09) * 0.72
         if 0 <= age < 1:
             side = (-1) ** i
-            C.muzzle(fr, x + side * 94, y + 60 * u, age, -side, 0.8)
-            C.blast(fr, x + 60 * (u - 0.5), y - 20, age, 0.58 * s, 0.85, i)
+            for flank in (-1, 1):
+                C.muzzle(
+                    fr,
+                    x + flank * 153,
+                    y - 130 + 180 * (u if flank == side else 1 - u),
+                    age,
+                    -flank,
+                    1.25,
+                )
 
 
 def advance(fr, t):
@@ -279,7 +317,7 @@ def advance(fr, t):
         t,
         [5.6, 10.35, raid, meal, clash, 26.68, close],
         [
-            4.66,
+            4.95,
             distances[2],
             distances[3] + 1,
             distances[4],
@@ -289,24 +327,33 @@ def advance(fr, t):
         ],
     )
     C.march_path(fr, cam, OUT, BLUE, (dist + 1.35) / arc[-1], 10, 62 * t)
-    column(fr, t, OUT, dist, 5, 46, 0.67, fraction=thin(t))
+    column(
+        fr,
+        t,
+        OUT,
+        dist,
+        4,
+        90,
+        0.72 if t < raid else 0.9,
+        fraction=thin(t) if t < clash else 0.85,
+    )
     if t < raid:
         title(fr, t, 5.4, WT("hundreds"), "JUNE", "1812")
         title(fr, t, WT("hundreds"), raid, "ON THE MARCH", "HUNDREDS OF THOUSANDS")
-        label(fr, *C.scr(cam, 24.7, 56.85), "Neman")
-        label(fr, 740, 644, "RUSSIA", 54)
-        art(fr, "nap_point", 510, 1315, 335, True)
+        label(fr, *C.scr(cam, 23.9, 56.85), "Neman")
+        label(fr, 795, 565, "RUSSIA", 54)
+        art(fr, "nap_point", 628, 1335, 385, True)
     elif t < meal:
         title(fr, t, raid, meal, "RUSSIA PULLS BACK", "SUPPLIES GO TOO")
         k = ramp(t, raid, meal)
         C.march_path(fr, cam, OUT[3:], RED, 0.35 + 0.53 * k, 10, 70 * t)
-        art(fr, "ru_sack", 460 + 300 * k, 1300, 285)
+        art(fr, "ru_sack", 510 + 220 * k, 1325, 347)
         art(fr, "wagon", 180 + 290 * k, 1290, 185)
         if t >= WT("burning"):
             art(fr, "haystack_fire", 155, 1290, 260 * C.eout((t - WT("burning")) / 0.3))
     elif t < clash:
         title(fr, t, meal, clash, "WHAT’S FOR", "DINNER?")
-        art(fr, "fr_hungry", 250, 1320, 325)
+        art(fr, "fr_hungry", 250, 1320, 359)
         art(fr, "table_empty", 665, 1320, 280)
         k = ramp(t, WT("cleared"), WT("table") + 0.22)
         d = ImageDraw.Draw(fr)
@@ -326,34 +373,37 @@ def advance(fr, t):
         else:
             C.march_path(fr, cam, [MOS, BOR], RED, 1, 9, 65 * t)
         borodino(fr, t)
-        art(fr, "nap_shock", 265, 1320, 315)
-        art(fr, "ru_stop" if not k else "ru_retreat", 660 + 130 * k, 1320, 295)
+        art(fr, "nap_shock", 304, 1320, 370)
+        art(fr, "ru_stop" if not k else "ru_retreat", 690 + 80 * k, 1320, 352)
 
 
 def moscow(fr, t):
     d = ImageDraw.Draw(fr)
+    cam = C.NOW["cam"]
+    x, y = C.scr(cam, *MOS)
+    for lon, lat, town in [(36.5, 56.33, "Klin"), (37.62, 54.19, "Tula")]:
+        u, v = C.scr(cam, lon, lat)
+        if close + 0.55 < t < turn - 0.4 and 145 < u < 810 and 470 < v < 1580:
+            C.dot(fr, u, v, 9)
+            label(fr, u, v + 34, town, 30)
+    C.march_path(fr, cam, [SMO, BOR, MOS], BLUE, 1, 7, arrow=False)
+    art(fr, "church", x, y, 315)
+    C.dot(fr, x, y)
+    label(fr, x, y + 42, "Moscow", 44)
+    for j, dx in enumerate((-201, 185, -358)):
+        k = ramp(t, WT("caught") + j * 0.17, WT("caught") + j * 0.17 + 0.35) * (
+            1 - ramp(t, wait, wait + 0.7)
+        )
+        if k:
+            flame = mini("campfire", max(2, round(190 * k)))
+            C.paste(fr, flame, x + dx - flame.width / 2, y - 25 - flame.height)
     if t < wait:
         title(fr, t, close, empty, "WHO WAS WAITING FOR", "NAPOLEON IN MOSCOW?")
         title(fr, t, empty, WT("Then"), "MOSCOW", "ALMOST NOBODY")
         title(fr, t, WT("Then"), wait, "THEN THE CITY", "CAUGHT FIRE")
-        for i, x in enumerate([100, 280, 800, 980]):
-            d.rectangle((x - 80, 760, x + 80, 940), "#ffd590", INK, 5)
-            d.polygon([(x - 94, 765), (x, 648), (x + 94, 765)], "#b43d32", INK, 5)
-            for u in (-45, 15):
-                for v in (785, 855):
-                    d.rectangle((x + u, v, x + u + 32, v + 48), INK)
-            k = C.eout((t - WT("caught") - 0.17 * i) / 0.35)
-            if k:
-                C.paste(
-                    fr,
-                    mini("campfire", max(4, int(185 * k))),
-                    x - 83 * k,
-                    715 - 185 * k,
-                )
-        art(fr, "church", 540, 950, 396)
         if t < empty:
-            art(fr, "nap_wait", 305, 1320, 325)
-            C.bubble(fr, 237, 995, "?", t - close, size=64)
+            art(fr, "nap_wait", 276, 1310, 400)
+            C.bubble(fr, 237, 902, "?", t - close, size=64)
         elif t < WT("Then"):
             k = (t - empty) / (WT("Then") - empty)
             x, y = 90 + 800 * k, 1070 + 160 * k + 45 * math.sin(14 * k)
@@ -370,8 +420,8 @@ def moscow(fr, t):
             )
             d.line((x - 42, y - 22, x + 20, y + 9), INK, 3)
         else:
-            art(fr, "nap_shock", 335, 1320, 320)
-            art(fr, "haystack_fire", 729, 1320, 320)
+            art(fr, "nap_shock", 275, 1320, 375)
+            art(fr, "haystack_fire", 731, 1315, 275)
     else:
         weeks, no = WT("Weeks"), WT("No")
         title(fr, t, wait, weeks, "WAITING FOR THE TSAR", "PEACE?")
@@ -379,30 +429,8 @@ def moscow(fr, t):
         if weeks <= t < no:
             C.counter(fr, 540, 310, 1, 5, t - weeks, 0.84, fmt="{}", prefix="WEEK ")
         art(fr, "nap_wait" if t < no else "nap_sad", 277, 1295, 475)
-        d.polygon(
-            [
-                (600, 695),
-                (564, 573),
-                (654, 623),
-                (700, 535),
-                (745, 623),
-                (835, 573),
-                (800, 695),
-            ],
-            C.YEL,
-            INK,
-            7,
-        )
-        d.rounded_rectangle((519, 770, 878, 1010), 22, outline=INK, width=10)
-        d.line([(528, 782), (700, 905), (870, 782)], INK, 9)
         if t < no:
-            C.bubble(fr, 275, 790, "?", t - wait, size=69)
-        if weeks <= t < no:
-            y = 1120 + 75 * ((t - weeks) * 3 % 1)
-            d.rounded_rectangle((614, y, 790, y + 115), 10, "white", INK, 5)
-            d.rectangle((619, y + 5, 785, y + 28), RED)
-            for i in range(7):
-                d.rectangle((630 + 21 * i, y + 50, 643 + 21 * i, y + 68), BLUE)
+            C.bubble(fr, 198, 809, "?", t - wait, size=60)
 
 
 def retreat(fr, t):
@@ -421,10 +449,14 @@ def retreat(fr, t):
             WT("Neman", 2),
             home,
         ],
-        [0, 0.6, 6.5, bank - 1, bank - 0.65, bank + 0.85, arc[-1] - 1, arc[-1]],
+        [0, 0.6, 6.5, bank - 1, bank - 0.65, bank + 0.85, arc[-1], arc[-1]],
     )
     C.march_path(fr, cam, BACK, BLUE, (dist + 0.87) / arc[-1], 8, 43 * t)
     only = WT("Only")
+    if turn + 0.7 <= t < crossing - 0.4:
+        u, v = C.scr(cam, *MOS)
+        C.dot(fr, u, v)
+        label(fr, min(u, 830), v - 153, "Moscow")
     if crossing - 0.4 <= t < only:
         title(fr, t, crossing - 0.4, only, "THE BEREZINA", "TWO BRIDGES")
         x, y = C.scr(cam, *BER)
@@ -448,8 +480,8 @@ def retreat(fr, t):
                     1,
                     43 + j,
                 )
-        art(fr, "eng_water", 269, 1330, 278)
-        art(fr, "eng_hammer", 701, 1330 + 6 * math.sin(19 * t), 278)
+        art(fr, "eng_water", 206, 1330, 320)
+        art(fr, "eng_hammer", 701, 1330 + 6 * math.sin(19 * t), 350)
     else:
         column(
             fr,
@@ -457,29 +489,22 @@ def retreat(fr, t):
             BACK,
             dist,
             1,
-            43,
-            0.51,
+            82,
+            0.87,
             "fr_snow" if t >= cold else "fr_march",
             0.29 - 0.21 * ramp(t, 47, home),
         )
         if t < only:
             title(fr, t, turn - 0.2, cold, "OCTOBER", "THE RETREAT")
             title(fr, t, cold, crossing - 0.4, "HUNGER AND", "BITTER COLD")
-            art(fr, "nap_sad", 275, 1325, 320)
+            art(fr, "nap_sad", 318, 1315, 395)
             art(
                 fr,
                 "fr_shiver" if t >= cold else "fr_hungry",
                 674 + 4 * math.sin(t * 29),
                 1325,
-                305,
+                375,
             )
-            if t > WT("Hungry"):
-                x = 680 + 6 * math.sin(t * 28)
-                d = ImageDraw.Draw(fr)
-                for r in (73, 52):
-                    d.ellipse(
-                        (x - r, 600 - r * 0.48, x + r, 600 + r * 0.48), "white", INK, 4
-                    )
         else:
             title(
                 fr,
@@ -497,19 +522,80 @@ def retreat(fr, t):
                 "BACK AT THE NEMAN",
                 "ONLY A SMALL PART",
             )
-            label(fr, 196, 612, "Neman")
-            art(fr, "fr_snow", 505 - 55 * (t - only), 1320, 309)
+            label(fr, 455, 584, "Neman")
+            art(fr, "fr_snow", 505 - 55 * (t - only), 1320, 383)
             art(fr, "snowdrift", 731, 1310, 133)
 
 
 def scene(fr, t):
     cam = C.NOW["cam"]
+    if WT("in") <= t < home:
+        C.river(
+            fr,
+            cam,
+            [
+                (33.7, 55.9),
+                (33.4, 55.18),
+                SMO,
+                (30.42, 54.51),
+                (30.35, 53.9),
+                (30.6, 52.8),
+                (30.55, 51.3),
+                (30.5, 50.45),
+                (32.1, 49.4),
+                (35, 48.5),
+                (35.1, 47.8),
+                (32.6, 46.6),
+            ],
+            10,
+        )
+        C.river(
+            fr,
+            cam,
+            [
+                (35.1, 55.5),
+                (36, 55.52),
+                (36.85, 55.73),
+                (36.96, 55.61),
+                (37.32, 55.8),
+                (37.46, 55.76),
+                (37.55, 55.71),
+                MOS,
+                (37.67, 55.73),
+                (37.67, 55.64),
+                (37.8, 55.63),
+                (38.1, 55.55),
+                (38.25, 55.42),
+                (38.7, 55.31),
+                (38.75, 55.09),
+            ],
+            15,
+        )
+        C.river(
+            fr,
+            cam,
+            [
+                (36, 54.45),
+                (37.4, 54.85),
+                (37.8, 54.84),
+                (38.2, 54.85),
+                (38.75, 55.09),
+                (39.3, 54.98),
+                (40, 54.6),
+            ],
+            12,
+        )
+
     if t < WT("in") or t >= home:
         wide(fr, t)
     elif close <= t < turn:
         moscow(fr, t)
     else:
-        C.river(fr, cam, NEMAN, 13, (29, 147, 219))
+        C.river(fr, cam, NEMAN, 24, (29, 147, 219))
+        if t < WT("Russians"):
+            x, y = C.scr(cam, *KOV)
+            bridge = mini("bridge", 110)
+            C.paste(fr, bridge, x - bridge.width / 2, y - 24)
         if t >= turn:
             C.river(fr, cam, BEREZINA, 22, (18, 123, 193))
             retreat(fr, t)
@@ -517,7 +603,7 @@ def scene(fr, t):
             advance(fr, t)
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=5)
 def anchor_ground(view):
     lon, lat, span = view
     return C.V.ground(C.Cam(lon, lat, span)).convert("RGBA")
@@ -537,11 +623,20 @@ def frame(t):
     )
     fr = anchor_ground(fixed).copy() if fixed else C.V.ground(cam).convert("RGBA")
     fall, ice = season(t)
-    color = np.array([124, 190, 87]) * (1 - fall) + np.array([209, 151, 64]) * fall
-    color = color * (1 - ice) + np.array([117, 198, 241]) * ice
-    C.fill(fr, cam, russia, tuple(map(int, color)), 0.82)
-    C.fill(fr, cam, west, (90, 143, 222), 0.86)
-    fr = C.grade(fr, C.LIVE["mood"](t))
+    # Separate water before applying blue owner colours or snow.
+    rgb = np.asarray(fr)
+    land_mask = (
+        Image.fromarray(np.where(rgb[:, :, 0] > rgb[:, :, 2], 255, 0).astype("uint8"))
+        if ice
+        else None
+    )
+    fr = C.grade(fr, {"saturation": 0.8})
+    C.fill(fr, cam, russia, (int(29 + 26 * fall), 143, int(87 - 12 * fall)), 0.84)
+    C.fill(fr, cam, west, (32, 103, 228), 0.87)
+    if ice:
+        snow = Image.new("RGBA", fr.size, (221, 244, 255))
+        fr = Image.composite(Image.blend(fr, snow, 0.91 * ice), fr, land_mask)
+        C._snow(fr, t, ice * ramp(t, cold, cold + 0.45))
     scene(fr, t)
     return finish(fr, t)
 
