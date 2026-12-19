@@ -9,6 +9,12 @@ A story module does:
     C.KEYS = [C.K(t, (lon, lat, span), "ease"), ...]   # camera
     def frame(t): fr = C.base(t) ... ; return C.finish(fr, t)
     C.main(S, frame, audio)
+
+Optional tools:
+    counter and headline for rolling totals and two-tier titles
+    swarm and march_path for moving columns and dashed arrows
+    grade(im, mood) or LIVE["mood"] = lambda t: dict(snow=0.5)
+    make_music(style="pad" or "none"), Sfx.add("tick" or "fire", at, d=seconds)
 """
 import os, sys, math, json, re, functools, subprocess, time
 import numpy as np, soundfile as sf
@@ -99,14 +105,38 @@ def hold(lon, lat, span):
 NOW = {"t": 0.0, "cam": None}
 # living look in Python (no moving sea); a story sets LIVE["punches"] = [WT(...), ...] for its punchline words
 LIVE = {"on": True, "punches": []}   # the channel standard since Pheasant Island; False = the old plain look
-def grade(im):
-    """the living map's colour grade: richer colour, a little more contrast, the sea bluer and the land warmer"""
+def grade(im, mood=None):
+    """Living grade with optional saturation, brightness, RGB tint, amount and snow (0..1)."""
     a = np.asarray(im.convert("RGB"), np.float32) / 255.0
     isW = np.clip((a[..., 2] - a[..., 0] - 0.02) / 0.08, 0, 1)[..., None]; isW = isW * isW * (3 - 2 * isW)
     g = (a @ np.array([0.299, 0.587, 0.114], np.float32))[..., None]
     a = g + (a - g) * 1.45; a = (a - 0.5) * 1.10 + 0.5
     a *= np.array([1.04, 1.01, 0.92], np.float32) * (1 - isW) + np.array([0.90, 1.00, 1.10], np.float32) * isW
-    return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)).convert("RGBA")
+    if mood:
+        if "saturation" in mood:
+            gray = (a @ np.array([0.299, 0.587, 0.114], np.float32))[..., None]
+            a = gray + (a - gray) * mood["saturation"]
+        a *= mood.get("brightness", 1)
+        if "tint" in mood:
+            k = cl(mood.get("amount", 0.25))
+            a = a * (1 - k) + np.asarray(mood["tint"], np.float32) * (k / 255)
+    out = Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)).convert("RGBA")
+    if mood and mood.get("snow", 0) > 0:
+        _snow(out, NOW["t"], cl(mood["snow"]))
+    return out
+
+def _snow(fr, t, strength):
+    """Stable flake positions for random-access stills and parallel rendering."""
+    layer = Image.new("RGBA", fr.size)
+    draw = ImageDraw.Draw(layer)
+    for i, (u, v, z) in enumerate(_rng(31).random((math.ceil(700 * strength), 3))):
+        r = 1 + 3 * z
+        x = (u * fr.width + 24 * t + 17 * math.sin(t + i)) % fr.width
+        y = (v * fr.height + (55 + 95 * z) * t) % fr.height
+        alpha = int((85 + 135 * z) * cl(700 * strength - i))
+        draw.ellipse((x-r, y-r, x+r, y+r), fill=(255, 255, 255, alpha))
+    fr.alpha_composite(layer)
+
 REG = []   # what was drawn this frame: (kind, label, (x0, y0, x1, y1)); used by the overlap audit (python story.py denetle)
 def reg(kind, box, label=""):
     x0, y0, x1, y1 = box
@@ -115,7 +145,9 @@ def base(t):
     """map ground for time t (sets NOW; draw everything else on top)"""
     NOW["t"] = t; cam = camera(t); NOW["cam"] = cam; REG.clear()
     g = V.ground(cam)
-    return grade(g) if LIVE["on"] else g.convert("RGBA")
+    mood = LIVE.get("mood")
+    if callable(mood): mood = mood(t)
+    return grade(g, mood) if LIVE["on"] or mood else g.convert("RGBA")
 
 # ------------------------------------------------------------------ geometry overlays
 def view_box(cam):
@@ -205,6 +237,70 @@ def smooth(P, n=3):
         for p, q in zip(A[:-1], A[1:]): Bq += [0.75 * p + 0.25 * q, 0.25 * p + 0.75 * q]
         Bq.append(A[-1]); A = np.array(Bq)
     return A
+def _route(cam, points, screen=False):
+    """Cumulative lengths in Mercator degrees or screen pixels."""
+    if len(points) < 2: return None
+    path = smooth(points)
+    if screen:
+        path = np.array([scr(cam, *p) for p in path])
+        coords = path
+    else:
+        coords = np.array([uv(*p) for p in path]) / MAP["K"]
+    lengths = np.linalg.norm(np.diff(coords, axis=0), axis=1)
+    keep = np.r_[True, lengths > 1e-9]
+    if not keep[1:].any(): return None
+    return path[keep], np.r_[0, lengths.cumsum()][keep]
+
+def _sample(path, arc, distance):
+    """Interpolate a point and return its segment index."""
+    i = min(len(path) - 2, arc.searchsorted(distance, side="right") - 1)
+    k = (distance - arc[i]) / (arc[i+1] - arc[i])
+    return path[i] + k * (path[i+1] - path[i]), i
+
+def march_path(fr, cam, P, col=YEL, prog=1.0, w=8, dash_phase=0, arrow=True):
+    """Draw a smoothed route up to prog (0..1). Advance dash_phase in pixels."""
+    route = _route(cam, P, screen=True)
+    if route is None or prog <= 0 or w <= 0: return
+    path, arc = route
+    end = arc[-1] * cl(prog)
+    draw = ImageDraw.Draw(fr)
+    start = dash_phase % (5 * w) - 5 * w
+    while start < end:
+        stop = min(end, start + 3 * w)
+        if stop > 0:
+            a, i = _sample(path, arc, max(0, start))
+            b, j = _sample(path, arc, stop)
+            draw.line([tuple(a), *map(tuple, path[i+1:j+1]), tuple(b)], fill=col, width=w, joint="curve")
+        start += 5 * w
+    if arrow:
+        tip, i = _sample(path, arc, end)
+        axis = (path[i+1] - path[i]) / (arc[i+1] - arc[i])
+        side = np.array([-axis[1], axis[0]]) * 1.7 * w
+        base = tip - 3.5 * w * axis
+        draw.polygon([tuple(tip), tuple(base + side), tuple(base - side)], fill=col)
+
+def swarm(fr, cam, path_lonlat, sprite, n, ds, speed, spacing, scale, seed, thin=None):
+    """March right-facing image/name copies. Speed is Mercator degrees/s, spacing in
+    Mercator degrees, scale multiplies image height. thin(ds) gives fraction left."""
+    if ds < 0 or n <= 0: return
+    route = _route(cam, path_lonlat)
+    if route is None: return
+    path, arc = route
+    img = spr(sprite) if isinstance(sprite, str) else sprite
+    left = img.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    remaining = n * (cl(thin(ds)) if thin is not None else 1)
+    h = img.height * scale
+    for i, phase in enumerate(_rng(seed).uniform(0, math.tau, n)):
+        distance = ds * speed - i * spacing
+        alpha = cl(remaining - i)
+        if distance < 0 or alpha <= 0: break
+        if distance > arc[-1]: continue
+        p, j = _sample(path, arc, distance)
+        x, y = scr(cam, *p)
+        facing = left if path[j+1, 0] < path[j, 0] else img
+        foot = y - h * 0.05 * abs(math.sin(10 * ds + phase))
+        sprite_at(fr, facing, x, foot, h, shadow=False, alpha=alpha, label="swarm")
+
 def river(fr, cam, P, w=5, col=(88, 158, 196)):
     k = max(0.6, min(1.1, cam.s * MAP["K"] / 110)); Q = [scr(cam, lo, la) for lo, la in smooth(P)]
     d = ImageDraw.Draw(fr); d.line(Q, fill=(70, 120, 150, 255), width=int(w * k) + 4, joint="curve"); d.line(Q, fill=col + (255,), width=int(w * k), joint="curve")
@@ -311,6 +407,54 @@ def sticker(fr, text, style, ds, slot):
     sc = max(0.05, a); im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.BICUBIC).rotate(rot, expand=True, resample=Image.BICUBIC)
     paste(fr, im, W / 2 - im.width / 2, 250 + slot * 150 - im.height / 2)
     reg("sticker", (W / 2 - im.width / 2, 250 + slot * 150 - im.height / 2, W / 2 + im.width / 2, 250 + slot * 150 + im.height / 2), text)
+def counter(fr, x, y, v0, v1, ds, dur, fmt="{:,}", size=112, col=YEL, prefix="", suffix=""):
+    """Ease between integers, rolling changing digits vertically and holding the final value."""
+    if ds < 0: return
+    k = eout(ds / dur) if dur > 0 else 1
+    steps = abs(v1 - v0) * k
+    direction = 1 if v1 >= v0 else -1
+    value = v0 + direction * int(steps)
+    text = fmt.format(value)
+    nxt = fmt.format(value + direction) if value != v1 else text
+    # Cap the apparent roll rate so large jumps cannot alias to still digits.
+    cycles = min(abs(v1 - v0), max(1, round(dur * 4)))
+    roll = direction * math.sin(math.tau * cycles * k) * size * 0.09
+    nxt = nxt.rjust(len(text))[-len(text):]
+    font = nunito(size)
+    draw = ImageDraw.Draw(fr)
+    label = prefix + text + suffix
+    x0 = x - font.getlength(label) / 2
+    stroke = max(1, size // 18)
+    for i, ch in enumerate(label):
+        j = i - len(prefix)
+        moving = 0 <= j < len(text) and ch.isdigit() and ch != nxt[j]
+        pos = (x0 + font.getlength(label[:i]), y - roll if moving else y)
+        draw.text(pos, ch, font=font, anchor="lm", fill=col, stroke_width=stroke, stroke_fill=INK)
+    reg("bigtext", draw.textbbox((x, y), label, font=font, anchor="mm", stroke_width=stroke), label)
+
+def headline(fr, kicker, main, ds, dur, y=310):
+    """Pop a centered white kicker and yellow headline in and out over a soft shadow."""
+    if not 0 < ds < dur: return
+    k = eback(ds / min(0.32, dur / 2)) * ease((dur - ds) / min(0.24, dur / 2))
+    if k < 0.03: return
+    layer = Image.new("RGBA", (W, 240))
+    draw = ImageDraw.Draw(layer)
+    for text, size, cy, color in ((kicker, 54, 72, "white"), (main, 96, 158, YEL)):
+        font = nunito(size)
+        font = nunito(int(size * min(1, (W - 140) / max(1, font.getlength(text)))))
+        draw.text((W / 2, cy), text, font=font, fill=color, anchor="mm")
+    shadow = Image.new("RGBA", layer.size, (15, 22, 36))
+    shadow.putalpha(layer.getchannel("A").filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(6)))
+    title = Image.new("RGBA", layer.size)
+    title.alpha_composite(shadow, (0, 6))
+    title.alpha_composite(layer)
+    title = title.resize((round(W*k), round(240*k)), Image.LANCZOS)
+    x0, y0 = (W-title.width)/2, y-title.height/2
+    paste(fr, title, x0, y0)
+    if title.getbbox():
+        a, b, c, d = title.getbbox()
+        reg("bigtext", (x0+a, y0+b, x0+c, y0+d), main)
+
 def bigtext(fr, text, ds, dur, y=330, size=170, col=CREAM):
     """big number/word that pops for dur seconds (years, counters, x10)"""
     if ds < 0 or ds > dur: return
@@ -463,7 +607,7 @@ class Story:
 
 # ------------------------------------------------------------------ sound
 class Sfx:
-    """sfx track: s.add(kind, at, gain); kinds: whoosh pop thud boing scratch ding wind waves;
+    """sfx track: s.add(kind, at, gain); kinds: whoosh pop thud boing scratch ding wind waves, tick (roll length d), fire (crackle bed, length d);
     war: boom blast clash whistle(d: one blast) splash (one shots), gunfire battle front siege drums rumble (beds, length d)"""
     SR = 44100
     def __init__(s, total):
@@ -472,6 +616,28 @@ class Sfx:
     def lp(s, x, k): return np.convolve(x, np.ones(k) / k, "same")
     def sig(s, kind, d=None):
         SR, r = s.SR, s.r
+        if kind == "tick":
+            # Follow the counter's cubic ease-out.
+            duration = 1.0 if d is None else d
+            x = np.zeros(int(duration * SR), np.float32)
+            t = s.T(0.016)
+            click = (0.15 * np.sin(math.tau * 1750 * t) + 0.06 * r.standard_normal(len(t))) * np.exp(-310 * t)
+            # A slow baseline keeps the last clicks close to the landing.
+            u = np.linspace(0, 1, 1025)
+            progress = 0.8 * (1 - (1-u)**3) + 0.2 * u
+            beats = np.linspace(0, 1, max(2, round(duration * 14)))
+            for at in np.interp(beats, progress, u):
+                start = int(max(0, len(x) - len(click)) * at)
+                x[start:start+len(click)] += click[:len(x)-start]
+            return x
+        if kind == "fire":
+            t = s.T(4 if d is None else d)
+            if not len(t): return np.zeros(0, np.float32)
+            x = 0.18 * s.lp(r.standard_normal(len(t)), min(75, len(t)))
+            for start in r.integers(len(t), size=int(28 * len(t) / SR)):
+                tt = t[:min(len(t)-start, int(0.04 * SR))]
+                x[start:start+len(tt)] += r.uniform(0.02, 0.14) * r.standard_normal(len(tt)) * np.exp(-tt * r.uniform(100, 550))
+            return (x * np.minimum(1, np.minimum(t, t[-1]-t) / 0.12)).astype(np.float32)
         if kind == "whoosh": m = int((d or 0.8) * SR); return (s.lp(r.standard_normal(m), 14) * np.sin(np.linspace(0, np.pi, m)) ** 2 * 0.07).astype(np.float32)
         if kind == "pop": t = s.T(0.12); return (0.2 * np.sin(2 * np.pi * (500 + 900 * t) * t) * np.exp(-t * 30)).astype(np.float32)
         if kind == "thud": t = s.T(0.3); return (0.4 * np.sin(2 * np.pi * (95 - 60 * t) * t) * np.exp(-t * 14)).astype(np.float32)
@@ -547,9 +713,17 @@ class Sfx:
             if k[4] in ("ease", "fly") and k[0] > 0.5: s.add("whoosh", k[0] - 0.8)
     def write(s, path): sf.write(path, np.clip(s.buf, -1, 1), s.SR); return path
 
-def make_music(total, path):
-    """light, neutral background loop (generated, royalty-free)"""
+def make_music(total, path, style=None):
+    """Default light loop, sustained low "pad", or silence ("none")."""
     SR = 44100; n = int(total * SR); t = np.arange(n) / SR; out = np.zeros(n, np.float32)
+    if style in ("none", "pad"):
+        if style == "pad" and n:
+            for i, freq in enumerate((73.42, 110, 146.83, 147.1)):
+                swell = 0.72 + 0.28 * np.sin(math.tau * (0.07 + i * 0.012) * t + i)
+                out += 0.025 * swell * np.sin(math.tau * freq * t)
+            out *= np.minimum(1, np.minimum(t / 2, (t[-1] - t) / 3))
+        sf.write(path, out, SR)
+        return path
     bpm = 92; beat = 60 / bpm
     prog = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59]]
     mel = [69, 72, 74, 72, 69, 67, 69, 64]
