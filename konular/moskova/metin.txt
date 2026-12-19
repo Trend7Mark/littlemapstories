@@ -1,0 +1,74 @@
+S9 - MOSKOVA: "The March to Moscow"  (Short, ~65 sn, canli Python, savas sahneli)
+====================================================
+Baslik: The March to Moscow 🗺️
+
+KAYNAKLAR VE DOGRULANAN BILGILER (dogrulandi, 19 Aralik 2026)
+- Haziran 1812'de Napolyon'un ordusu Neman'i (Niemen) gecerek Rusya'ya girdi. [1, 2]
+- Minard'in haritasindaki kol ile seferin toplam kuvveti farkli kapsamlarda sayiliyor. Baslangic ve donus tahminleri degisiyor. Tek sayac: "Hundreds of thousands" -> "Only a small part". Hat kistan once de incelir. Eksilenlerin hepsi olu sayilmaz. [1, 2]
+- Ruslar cekilirken erzak tasidi veya yakti (yakip yikma taktigi). Borodino'da savastiktan sonra tekrar cekildiler. [1]
+- Eylulde Moskova'ya girildiginde halkin cogu gitmisti. Ardindan yanginlar basladi. Yangini kimin cikardigi belirtilmiyor. [1]
+- Napolyon haftalarca Car Aleksandr'dan baris teklifi bekledi. Teklif gelmedi. Ekimde Moskova'dan cekildi. [1, 3]
+- Donuste aclik, kar ve siddetli soguk. Kasimda Berezina'da istihkamcilar iki gecici kopru kurdu. Ordunun bir bolumu nehri gecerek kurtuldu. [1, 2, 3]
+  [1] HISTORY, Napoleon enters Moscow (https://www.history.com/this-day-in-history/september-14/napoleon-enters-moscow)
+  [2] Minard, 1869 sefer haritasi (https://www.masswerk.at/minard/)
+  [3] Fondation Napoleon, The French Army crossing the Berezina (https://www.napoleon.org/en/history-of-the-two-empires/paintings/the-french-army-crossing-the-berezina-on-28-november-1812/)
+
+SESLENDIRME (ElevenReader, Alex Wright) = metin_reader.txt
+----------------------------------------------------------------
+How did an army so big it spilled off our map come back as one thin line?
+
+In June eighteen twelve, Napoleon led hundreds of thousands of troops across the Neman River into Russia.
+
+Look, they're still coming!
+
+The Russians pulled back, taking supplies with them or burning what they left behind.
+
+Napoleon's army needed dinner. Russia had cleared the table.
+
+The armies clashed at Borodino. The Russians pulled back again.
+
+Who was waiting for Napoleon in Moscow?
+
+Almost nobody. Most people had left. Then the city caught fire.
+
+Napoleon waited for the Russian tsar to offer peace.
+
+Weeks passed. No offer.
+
+In October, the army turned back. Then came the bitter cold. Hungry soldiers trudged through snow.
+
+At the Berezina River, engineers built two bridges so the army could escape.
+
+Only a small part made it back across the Neman.
+
+Remember that army we couldn't fit on the map? Now it's as thin as a pencil mark.
+
+Which war should we map next?
+----------------------------------------------------------------
+
+SAHNE PLANI
+A = Europe wide | B = Neman-Moscow line | C = Moscow close
+Her satir bir cumle. Askerler anonim karikaturler. Kan yok, kimse vurulmaz.
+01 A  Iki satirli baslik: THE MARCH / TO MOSCOW. Kalin kol kadrajdan tasar, ince donus izi belirir.
+02 B  Yaz yesili. Rota boyunca birlik surusu Neman'i doguya gecer. JUNE 1812.
+03 B  Kolun sonu hala soldan giriyor.
+04 B  Kesik taktik oklar Ruslarla doguya kayar. Erzak arabalari gider, kalan sandiklar yanar.
+05 B  Birliklerin ustunde kasik ve tabak belirir.
+06 B  Haritadaki son ekmek de tabaktan kayar.
+07 B  Borodino'da karsilikli kesik oklar durur, arada toz bulutu kabarir.
+08 B  Rus oku doguya cekilir. Napolyon'un kolu artik daha dar.
+09 C  Moskova kapisinda konusma balonu icinde soru isareti.
+10 C  Bos meydanda tek yaprak ucar.
+11 C  Evlerin cogunun penceresi karanlik.
+12 C  Catilarda sirayla karikatur alevler belirir.
+13 C  Car tacindan beklenen baris teklifi icin bos zarf cercevesi.
+14 C  Takvim yapraklari haftalari gosterir.
+15 C  Cerceve bos kalir, soru isareti soner.
+16 B  OCTOBER. Birlikler guneybatiya donup batiya ilerler.
+17 B  Mevsim renk gecisi tamamlanir. Yaz yesilinden sonbahar sarisina, sonra buz mavisine.
+18 B  Kar yagar, bos tabak simgesi titrer, birlikler yavaslar.
+19 B  Berezina'da iki kopru acilir. Birlik surusu iki koldan batiya gecer.
+20 B  Neman'da tek kayan sayac: Hundreds of thousands -> Only a small part. Kol ince cizgiye iner.
+21 A  Ilk karedeki kalin kol ayni olcekte hayalet iz olarak geri gelir.
+22 A  Kalem ince donus izini cizer, kalin iz silinir.
+23 A  Avrupa haritasinda soru belirir. Soldan ilk karedeki kol girer.
