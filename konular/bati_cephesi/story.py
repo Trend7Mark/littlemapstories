@@ -16,7 +16,11 @@ import lms.core as C
 
 C.setup_map(-12, 22, 61, 37, K=110)
 S = C.Story(HERE)
-WT, TOTAL = S.WT, S.total
+WT = S.WT
+VOICE_END = C.sf.info(S.voice).duration
+OUTRO = VOICE_END + 0.25
+TOTAL = S.total = math.ceil((OUTRO + C.OUTRO_DURATION) * C.FPS) / C.FPS
+CAST = ["fr_cheer", "lock_cheer", "taxi_man"]
 BLUE = (46, 111, 188)
 OLIVE = (91, 117, 66)
 BROWN = (72, 39, 26)
@@ -57,7 +61,8 @@ move(WT("moved", 2) + 0.12, (2.69, 49.96, 1.36), 1.05, (4, 49.44, 4.55))
 move(spring, (3.73, 49.57, 5.1), 1.32)
 move(nov, (4.05, 50.2, 2.6), 0.95)
 move(end, WIDE, 1.27)
-C.KEYS.append(C.K(TOTAL + 1, WIDE, "lin"))
+C.KEYS.append(C.K(OUTRO, WIDE, "lin"))
+C.KEYS.append(C.K(TOTAL, (*WIDE[:2], WIDE[2] * 1.065), "ease"))
 C.LIVE["punches"] = [
     WT(w)
     for w in (
@@ -240,6 +245,9 @@ def frame(t):
     for geom, col in owners(t):
         if not geom.is_empty:
             C.fill(fr, C.NOW["cam"], geom, col, 0.73)
+    if t >= OUTRO:
+        C.outro(fr, t, OUTRO, cast=CAST)
+        return fr.convert("RGB")
     scene(fr, t)
     return C.finish(fr, t)
 
@@ -248,6 +256,9 @@ def audit_frame(t):
     C.NOW.update(t=t, cam=camera(t))
     C.REG.clear()
     fr = Image.new("RGBA", (C.W, C.H), (92, 138, 150))
+    if t >= OUTRO:
+        C.outro(fr, t, OUTRO, cast=CAST)
+        return fr.convert("RGB")
     scene(fr, t)
     C.caption(fr, t)
     return fr.convert("RGB")
@@ -868,10 +879,15 @@ def audio():
         buf[pause - 440:pause] *= np.linspace(1, 0, 440)
         buf[pause:int(WT("back") * sr)] = 0
         buf[cut - 440:cut] *= np.linspace(1, 0, 440)
-        buf[cut:] = 0
+        stop = math.ceil(VOICE_END * sr) if buf is track else len(buf)
+        buf[cut:stop] = 0
+    # Re-enter gently after the silence. make_music fades the final three seconds.
+    tail = track[int(VOICE_END * rate):]
+    tail *= np.minimum(0.5, np.arange(len(tail)) / rate)
     # the officer's whistle ends the truce, in the pause after "football." (not over the words)
     s.add("whistle", WT("football", end=True) + 0.04, 0.45, d=0.42)
     sf.write(music, track, rate)
+    s.add("outro", OUTRO, 0.42)
     return s.write(os.path.join(S.out, "sfx.wav")), music
 
 

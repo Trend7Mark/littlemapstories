@@ -14,8 +14,10 @@ import lms.core as C
 C.setup_map(-12, 55, 74, 20)
 S = C.Story(HERE)
 WT = S.WT
-# The last word trails off at 64.46 s, after the alignment timestamp.
-S.total = TOTAL = math.ceil((max(S.words[-1][1], 64.46) + 0.2) * C.FPS) / C.FPS
+VOICE_END = C.sf.info(S.voice).duration
+OUTRO = VOICE_END + 0.25
+TOTAL = S.total = math.ceil((OUTRO + C.OUTRO_DURATION) * C.FPS) / C.FPS
+CAST = ["ru_cheer", "vil_wave", "fr_march"]
 WEEKS = WT("peace") + 0.26
 BEAT = (WT("No") - WEEKS) / 5
 C.CAP_Y = 1420
@@ -48,7 +50,8 @@ C.KEYS[:] = [
         (56.2, FORD),
         (home - 0.3, FORD),
         (home + 0.85, WIDE),
-        (TOTAL, WIDE),
+        (OUTRO, WIDE),
+        (TOTAL, (*WIDE[:2], WIDE[2] * 1.065)),
     ]
 ]
 C.LIVE["on"] = False  # lock camera, apply grade explicitly after owner fills
@@ -216,12 +219,7 @@ def wide(fr, t):
     else:
         pencil = WT("now")
         title(fr, t, home, WT("which"), "THE MARCH", "TO MOSCOW")
-        title(fr, t, WT("which"), TOTAL - 0.2, "WHICH WAR SHOULD", "WE MAP NEXT?")
-        entry = ramp(t, TOTAL - 0.62, TOTAL)
-        if entry:
-            with overlay(fr, ramp(t, TOTAL - 0.24, TOTAL)) as intro:
-                title(intro, 0, -0.4, WT("come"), "HOW DID THIS ARMY", "FILL THE MAP?")
-            column(fr, t, PAN, 28 * entry, 7, 68, 1.9)
+        title(fr, t, WT("which"), OUTRO, "WHICH WAR SHOULD", "WE MAP NEXT?")
         column(
             fr,
             t,
@@ -741,6 +739,9 @@ def frame(t):
         snow = Image.new("RGBA", fr.size, (221, 244, 255))
         fr = Image.composite(Image.blend(fr, snow, 0.91 * ice), fr, land_mask)
         C._snow(fr, t, ice * ramp(t, cold, cold + 0.45))
+    if t >= OUTRO:
+        C.outro(fr, t, OUTRO, cast=CAST)
+        return fr.convert("RGB")
     scene(fr, t)
     return finish(fr, t)
 
@@ -749,11 +750,6 @@ def finish(fr, t):
     # Fit even the widest caption chunks inside the Shorts controls.
     caption = Image.new("RGBA", fr.size)
     C.caption(caption, t)
-    if t > TOTAL - 0.23:
-        caption = C.fade(caption, 1 - ramp(t, TOTAL - 0.23, TOTAL - 0.12))
-        if t > TOTAL - 0.12:
-            with overlay(caption, ramp(t, TOTAL - 0.12, TOTAL)) as intro:
-                C.caption(intro, 0)
     bounds = caption.getbbox()
     if bounds:
         dx = min(0, 928 - bounds[2])
@@ -767,6 +763,9 @@ def audit_frame(t):
     C.NOW.update(t=t, cam=camera(t))
     C.REG.clear()
     fr = Image.new("RGBA", (C.W, C.H), (92, 138, 150))
+    if t >= OUTRO:
+        C.outro(fr, t, OUTRO, cast=CAST)
+        return fr.convert("RGB")
     scene(fr, t)
     return finish(fr, t)
 
@@ -796,6 +795,8 @@ def audio():
         s.add("thud", at, 0.19)
         s.add("tick", at, 0.26, d=0.08)
     s.add("scratch", WT("now"), 0.35, d=2.23)
+    s.add("wind", VOICE_END, 0.14, d=TOTAL - VOICE_END)
+    s.add("outro", OUTRO, 0.42)
     return s.write(os.path.join(S.out, "sfx.wav")), C.make_music(
         TOTAL, os.path.join(S.out, "music.wav"), style="none"
     )

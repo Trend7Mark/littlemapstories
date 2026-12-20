@@ -14,7 +14,12 @@ import lms.core as C
 
 C.setup_map(-45, 100, 81, -55, K=90, fill_holes=["Egypt"])
 S = C.Story(HERE)
-WT, TOTAL = S.WT, S.total
+WT = S.WT
+STORY_END = S.total
+VOICE_END = C.sf.info(S.voice).duration
+OUTRO = VOICE_END + 0.25
+TOTAL = S.total = math.ceil((OUTRO + C.OUTRO_DURATION) * C.FPS) / C.FPS
+CAST = ["orhan_cheer", "ata_wave", "fatih_win"]
 RED, BLUE, GREEN = (165, 37, 53), (35, 115, 177), (46, 152, 92)
 START = (30.18, 40.02)
 BURSA = (29.06, 40.19)
@@ -64,7 +69,8 @@ move(WT("but"), (32, 35, 29), 1.7, (28, 39, 8))
 move(WT("later"), (34.2, 38, 23))
 move(WT("one"), HOME, 0.55)
 move(WT("three", 2) - 0.15, WIDE, 1.26, (29, 35, 26))
-C.KEYS.append(C.K(TOTAL + 1, WIDE, "lin"))
+C.KEYS.append(C.K(OUTRO, WIDE, "lin"))
+C.KEYS.append(C.K(TOTAL, (*WIDE[:2], WIDE[2] * 1.065), "ease"))
 C.LIVE["punches"] = [
     WT("tiny"),
     WT("six"),
@@ -257,6 +263,9 @@ def frame(t):
     C.fill(
         fr, C.NOW["cam"], realm(tuple(sorted(state))), next(iter(state.values())), 0.73
     )
+    if t >= OUTRO:
+        C.outro(fr, t, OUTRO, cast=CAST)
+        return fr.convert("RGB")
     scene(fr, t)
     return C.finish(fr, t)
 
@@ -265,6 +274,9 @@ def audit_frame(t):
     C.NOW.update(t=t, cam=C.camera(t))
     C.REG.clear()
     fr = Image.new("RGBA", (C.W, C.H), (92, 138, 150))
+    if t >= OUTRO:
+        C.outro(fr, t, OUTRO, cast=CAST)
+        return fr.convert("RGB")
     scene(fr, t)
     C.caption(fr, t)
     return fr.convert("RGB")
@@ -449,7 +461,7 @@ def scene(fr, t):
         C.sticker(fr, text, style, t - start, slot)
 
     def big(text, start, size=146, y=324):
-        C.bigtext(fr, text, t - start, TOTAL, y, size, C.YEL)
+        C.bigtext(fr, text, t - start, STORY_END, y, size, C.YEL)
 
     def pin(p, text, start, color=RED, dy=-80, dx=0):
         if t <= start:
@@ -840,9 +852,17 @@ def audio():
         fade = min(guns.n, int(0.28 * guns.SR))
         guns.buf[-fade:] *= C.np.linspace(1, 0, fade)
         s.buf[offset : offset + guns.n] += 0.28 * guns.buf
-    return s.write(os.path.join(S.out, "sfx.wav")), C.make_music(
-        TOTAL, os.path.join(S.out, "music.wav")
-    )
+    # Keep the original three-second fade up to the last spoken sample.
+    music = C.make_music(STORY_END, os.path.join(S.out, "music.wav"))
+    original, rate = C.sf.read(music)
+    C.make_music(TOTAL, music)
+    track, _ = C.sf.read(music)
+    cut = round(VOICE_END * rate)
+    track[:cut] = original[:cut]
+    track[cut:] *= (STORY_END - VOICE_END) / 3
+    C.sf.write(music, track, rate)
+    s.add("outro", OUTRO, 0.42)
+    return s.write(os.path.join(S.out, "sfx.wav")), music
 
 
 if __name__ == "__main__":
