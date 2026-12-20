@@ -1,0 +1,91 @@
+VAN TREN - Little Map Stories (Why, Short, ~65 sn)
+====================================================
+Baslik: Why Does the Train Sail Across Lake Van? 🚂
+
+KAYNAKLAR VE DOGRULANAN BILGILER (20 Aralik 2026)
+- Batidan gelen hat Tatvan'da gole ulasir. Tren feribotu Tatvan ile Van iskelelerini baglar. Doguda hat Van'dan Kapikoy uzerinden Iran'a gider. Tren feribotu ve Van-sinir hatti 1971'de devreye girdi. Bu tarih goldeki ilk gemi seferi degil. [1, 2, 3, 4]
+- Van Golu buyuk, tuzlu ve sodali. Nemrut'un lavlari batiya akisi kapatti. Akarsular gole girer, golden cikan akarsu yok. [5]
+- Daglik arazide uygun gecit yoktu. Hat yapilirken feribot daha kolay ve ucuz bulundu. Yeni kiyi hatti icin kesin bir yapim takvimi dogrulanamadi. [6]
+- TCDD'ye gore Sultan Alparslan ve Idris-i Bitlisi 2018'de hizmete girdi. Her biri en fazla 50 vagon alir. Sayac kapasiteyi gosterir. Lokomotifin de bindigi varsayilmaz. [1, 7, 8]
+- Bakanlik haritasi ve deniz miliyle verilen rota yuvarlandiginda yaklasik 90 km. Yeni feribotlarda seyir yaklasik 3,5 saat. Yukleme ve bekleme haric. [1, 8]
+  [1] UAB, Demiryolu, Van Golu gecis haritasi (https://www.uab.gov.tr/uploads/pages/demiryolu/demiryolu.pdf#page=88)
+  [2] Van'da ulasim tarihi, feribot isletmesi (https://dergipark.org.tr/en/download/issue-full-file/74769#page=130)
+  [3] TDV Islam Ansiklopedisi, Van (https://cdn2.islamansiklopedisi.org.tr/dosya/42/C42023201.pdf#page=2)
+  [4] Van-Sufian railway, rota ve acilis (https://en.wikipedia.org/wiki/Van%E2%80%93Sufian_railway)
+  [5] Lake Van, Geography ve Geology (https://en.wikipedia.org/wiki/Lake_Van)
+  [6] TRACECA, Lake Van rail ferry (https://traceca-org.org/fileadmin/fm-dam/TAREP/65ta/Master_Plan/MPA3.1.pdf#page=83)
+  [7] TCDD, 2020 Faaliyet Raporu (https://static.tcdd.gov.tr/webfiles/userfiles/files/istrapor/2020faaliyet.pdf#page=128)
+  [8] Anadolu Ajansi, Bakan Uraloglu'nun seyir ve kapasite verileri (https://www.aa.com.tr/tr/ekonomi/turkiyenin-en-buyuk-feribotlari-van-golunde-ticareti-canlandirdi/3463559)
+
+SESLENDIRME (ElevenReader, Alex Wright) = metin_reader.txt
+----------------------------------------------------------------
+Why is that train on a boat in the middle of a lake?
+
+Follow the railway east across Turkey toward Iran.
+
+At Taht-VAHN, the tracks run straight onto a pier.
+
+Next stop, Lake Vahn!
+
+It's a giant, salty soda lake.
+
+Put that straw away!
+
+Long ago, lava from the Nemroot volcano blocked the way out.
+
+Rivers flow in, but none flow out.
+
+So why didn't they just build tracks around the lake?
+
+Try drawing a route along the shore.
+
+Oops, mountain.
+
+Another mountain!
+
+With no easy pass, building a railway around the lake would have cost more.
+
+So they put tracks on a ferry.
+
+Watch those freight wagons roll aboard!
+
+Two giant ferries joined the fleet in twenty eighteen.
+
+Each can carry up to fifty wagons.
+
+About ninety kilometers and around three and a half hours later, the wagons roll off at Vahn pier.
+
+Then it's on through Kah-puh-koy to Iran.
+
+All aboard!
+
+Even the train.
+
+What map mystery should we solve next?
+----------------------------------------------------------------
+
+SAHNE PLANI
+A = Turkiye-Iran genis | B = Van Golu tam | C = Tatvan iskelesi yakin
+mood: parlak turkuaz su, canli yesil kara, turuncu daglar. Soluk filtre yok.
+01 B  headline: A TRAIN ON A BOAT? Gol ortasinda vagon dolu feribot duduk calar.
+02 A  march_path kirmizi kesik demiryolu batidan Tatvan'a uzar. IRAN sagda.
+03 C  TATVAN. Raylar iskele ucunda durur, makinist asagi bakar.
+04 B  LAKE VAN etiketi suya ziplar.
+05 B  Tuz kristali ve SODA LAKE etiketi belirir.
+06 B  Dev pipet kadraja girip hemen geri kacar.
+07 B  Gecmise donus. NEMRUT lavlari batidaki cikis okunu kapatir.
+08 B  Bugun. Mavi nehir oklari golde biter.
+09 B  Soru isaretli kalem kiyiya iner.
+10 B  Kalem guney kiyisini izlemeyi dener.
+11 B  Ilk daga carpip seker.
+12 B  Ikinci dagda ucu kirilir.
+13 B  Hayali rotada para yiginlari buyur, kalem izi silinir.
+14 C  Feribot yanastiginda guverte raylari iskele raylariyla hizalanir.
+15 C  Vagonlar raylardan guverteye yuvarlanir.
+16 C  headline: 2018. Iki gemi karti: SULTAN ALPARSLAN / İDRİS-İ BİTLİSİ.
+17 C  Tek kayan counter: UP TO 0 -> 50 WAGONS EACH. Kapasite kartinda durur.
+18 B  march_path sari kesik deniz rotasi Tatvan'dan Van'a. Sabit ~90 KM / ~3.5 H. VAN PIER'da vagonlar karaya cikar.
+19 A  march_path kirmizi kesik raylar Van'dan KAPIKÖY uzerinden IRAN'a devam eder.
+20 C  Kaptan guverteye el sallar.
+21 B  Ilk karedeki feribot geri gelir, vagonun ustunde kaptan sapkasi.
+22 B  headline: WHAT MAP MYSTERY SHOULD WE SOLVE NEXT? Sapka ucar, ilk kareye baglanir.
