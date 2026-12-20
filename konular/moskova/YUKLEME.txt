@@ -1,0 +1,164 @@
+MOSKOVA SHORT (S9) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
+- Video: out/moskova_kapakli.mp4
+- Kapak: KAPAK_SECIMI (YouTube ve Reels)
+  Secenekler: kapak_studio.py
+- Altyazilar: out/altyazi/moskova_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > moskova_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: KAPAK_SECIMI.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin KAPAK_SECIMI, izgara icin KAPAK_SECIMI. Metin: INSTAGRAM REELS bolumu.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de moskova_en.srt yukle.
+
+SES: ElevenReader (Alex Wright).
+GORSEL VERI: 1812 sefer rotasi ve ordunun gidis-donus kalinliklari.
+KARAKTERLER: Anonim karikatur askerler.
+KAYNAKLAR: metin.txt (HISTORY, Minard haritasi, Fondation Napoleon).
+  Asker sayilari kaynaklara gore degisiyor. Yanginin nedeni belirtilmiyor.
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: Why Did Napoleon’s Army Shrink on the Map? 🗺️❄️
+
+Description:
+At first, Napoleon’s army spills off our map. On the way back, it’s a pencil line. Watch how it starts getting thinner even before the snow falls. ✏️
+
+In June 1812, Napoleon led hundreds of thousands of soldiers across the Neman into Russia. As the Russians pulled back, they took supplies with them or burned what they left behind. After the battle at Borodino, they pulled back again.
+
+By the time Napoleon reached Moscow in September, most people had left. Then the city caught fire. Napoleon waited weeks for the tsar to offer peace. No offer came.
+
+The army turned back in October. Hungry soldiers trudged through snow and bitter cold. In November, engineers built two bridges over the Berezina to help them escape. Only a small part of the army made it back across the Neman.
+
+Which war should we map next?
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#history #maps #napoleon #moscow #1812 #geography #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Título: ¿Por qué se encogió el ejército de Napoleón en el mapa? 🗺️❄️
+
+Descripción:
+Al principio, el ejército de Napoleón ni cabe en el mapa. A la vuelta, parece un trazo de lápiz. Fíjate en cómo la línea se estrecha antes de que empiece a nevar. ✏️
+
+En junio de 1812, Napoleón cruzó el Niemen con cientos de miles de soldados y entró en Rusia. Al retirarse, los rusos se llevaron las provisiones o quemaron lo que dejaron atrás. Tras la batalla de Borodinó, volvieron a retirarse.
+
+Cuando Napoleón llegó a Moscú en septiembre, la mayoría de los habitantes ya se había ido. Luego la ciudad se incendió. Napoleón esperó semanas a que el zar le ofreciera la paz. La oferta nunca llegó.
+
+En octubre, el ejército dio media vuelta. Los soldados avanzaban por la nieve con hambre y un frío terrible. En noviembre, los ingenieros construyeron dos puentes sobre el Berézina para ayudarlos a escapar. Solo una pequeña parte del ejército logró volver a cruzar el Niemen.
+
+¿Qué guerra te gustaría ver en el próximo mapa?
+
+Síguenos para descubrir más historias con mapas.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#historia #mapas #napoleon #moscu #1812 #geografia #shorts
+
+
+=====================================================================
+PORTUGUES (BRASIL)
+=====================================================================
+Título: Por que o exército de Napoleão encolheu no mapa? 🗺️❄️
+
+Descrição:
+No começo, o exército de Napoleão nem cabe no mapa. Na volta, parece um traço de lápis. Repare como a linha começa a afinar antes mesmo de nevar. ✏️
+
+Em junho de 1812, Napoleão cruzou o rio Neman com centenas de milhares de soldados e entrou na Rússia. Ao recuar, os russos levaram os mantimentos ou queimaram o que ficou para trás. Depois da batalha de Borodino, recuaram de novo.
+
+Quando Napoleão chegou a Moscou em setembro, a maioria dos moradores já tinha ido embora. Aí a cidade pegou fogo. Napoleão esperou semanas por uma proposta de paz do czar. Ela nunca chegou.
+
+Em outubro, o exército deu meia-volta. Com fome e muito frio, os soldados mal conseguiam andar na neve. Em novembro, os engenheiros fizeram duas pontes sobre o rio Berezina para ajudar na fuga. Só uma pequena parte do exército conseguiu cruzar o Neman na volta.
+
+Qual guerra você quer ver no próximo mapa?
+
+Siga a gente para descobrir mais histórias com mapas.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#historia #mapas #napoleao #moscou #1812 #geografia #shorts
+
+
+=====================================================================
+FRANCAIS
+=====================================================================
+Titre : Pourquoi l’armée de Napoléon rétrécit-elle sur la carte ? 🗺️❄️
+
+Description :
+Au départ, l’armée de Napoléon déborde de notre carte. Au retour, elle est fine comme un trait de crayon. Regarde bien, la ligne commence à s’amincir avant même la neige. ✏️
+
+En juin 1812, Napoléon a traversé le Niémen avec des centaines de milliers de soldats pour entrer en Russie. En reculant, les Russes ont emporté les vivres ou brûlé ce qu’ils laissaient derrière eux. Après la bataille de Borodino, ils ont encore reculé.
+
+Quand Napoléon est arrivé à Moscou en septembre, la plupart des habitants étaient déjà partis. Puis la ville a pris feu. Pendant des semaines, Napoléon a attendu une offre de paix du tsar. Elle n’est jamais venue.
+
+En octobre, l’armée a fait demi-tour. Les soldats affamés avançaient péniblement dans la neige et le froid glacial. En novembre, les ingénieurs ont construit deux ponts sur la Bérézina pour les aider à s’échapper. Seule une petite partie de l’armée a réussi à retraverser le Niémen.
+
+Quelle guerre veux-tu voir sur la prochaine carte ?
+
+Abonne-toi pour découvrir d’autres histoires en cartes.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#histoire #cartes #napoleon #moscou #1812 #geographie #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Warum schrumpft Napoleons Armee auf der Karte? 🗺️❄️
+
+Beschreibung:
+Am Anfang passt Napoleons Armee kaum auf unsere Karte. Auf dem Rückweg ist sie so dünn wie ein Bleistiftstrich. Schau genau hin! Die Linie wird schon vor dem ersten Schnee dünner. ✏️
+
+Im Juni 1812 führte Napoleon Hunderttausende Soldaten über die Memel nach Russland. Auf dem Rückzug nahmen die Russen Vorräte mit oder verbrannten, was zurückblieb. Nach der Schlacht bei Borodino zogen sie sich erneut zurück.
+
+Als Napoleon im September Moskau erreichte, waren die meisten Einwohner schon fort. Dann fing die Stadt Feuer. Napoleon wartete wochenlang auf ein Friedensangebot des Zaren. Es kam keins.
+
+Im Oktober kehrte die Armee um. Hungrig stapften die Soldaten bei eisiger Kälte durch den Schnee. Im November bauten Pioniere zwei Brücken über die Beresina, damit die Soldaten entkommen konnten. Nur ein kleiner Teil der Armee schaffte es zurück über die Memel.
+
+Welchen Krieg möchtest du auf der nächsten Karte sehen?
+
+Folge uns für mehr Geschichten auf der Landkarte.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geschichte #karten #napoleon #moskau #1812 #geografie #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+napoleon, march to moscow, russian campaign 1812, retreat from moscow, neman river, battle of borodino, berezina river, napoleon in russia, history map, map animation, geography, little map stories
+
+AYARLAR
+- Kitle: Hayir, cocuklar icin yapilmadi (genel tarih videosu).
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Napoleon’s army barely fits on the map. On the way back, it’s a pencil line. 🗺️✏️
+Watch the march to Moscow in 1812. Can you spot when the line starts to shrink? Hint — it’s before the snow! ❄️
+Follow @littlemapstories for more maps, explained!
+#history #maps #napoleon #moscow #1812 #geography #reels #didyouknow
+
+SABIT YORUM
+Did you spot the line getting thinner before the snow arrived? ❄️ Which war should we map next? 👇
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
