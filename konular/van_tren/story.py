@@ -133,7 +133,7 @@ ridges = [
 ]
 
 
-def terrain(fr, cam):
+def terrain(fr, cam, t):
     scale = (C.scr(cam, 43, 38)[0] - C.scr(cam, 42, 38)[0]) / 655
     if scale < 0.24:
         return
@@ -146,6 +146,12 @@ def terrain(fr, cam):
         w = int(h * snow.width / snow.height)
         if x < -w or x > 1080 + w or y > 1390 or y - h < 470:
             continue
+        opacity = 1
+        if size <= 54 and 45 <= t < 46.4:
+            clearance = max(abs(x - 270) - 55 - w, 1040 - y - h / 2, y - h - 1235)
+            opacity = C.ease((scale - 1.6) / 0.65) * C.ease(clearance / 100)
+            if not opacity:
+                continue
         shadow = Image.new("RGBA", (2 * w, h))
         brush = ImageDraw.Draw(shadow)
         for i in range(24):
@@ -154,8 +160,12 @@ def terrain(fr, cam):
                 (w - r, h * 0.5 - r * 0.28, w + r, h * 0.5 + r * 0.28),
                 (113, 65, 39, 3 * i),
             )
+        peak = snow.resize((w, h), Image.LANCZOS)
+        if opacity < 1:
+            for layer in (shadow, peak):
+                layer.putalpha(layer.getchannel("A").point(lambda a: a * opacity))
         C.paste(fr, shadow, x - w * 0.93, y - h * 0.55)
-        C.paste(fr, snow.resize((w, h), Image.LANCZOS), x - w / 2, y - h)
+        C.paste(fr, peak, x - w / 2, y - h)
 
 
 oops, another, drop = map(WT, ["Oops", "Another", "There"])
@@ -280,6 +290,7 @@ def frame(t, audit=False):
             cy = rail
             if track is not None:
                 (cx, cy), _ = C._sample(*track, cx)
+                cy = wheel_y(cx, cy)
             C.paste(fr, im, cx - im.width / 2, cy - im.height)
 
     def pier(x, rail, k):
@@ -290,7 +301,7 @@ def frame(t, audit=False):
             d.line((x - 28 * i * k, rail + 4, x - 28 * i * k, rail + 30 * k), C.INK, 2)
 
     if not audit:
-        terrain(fr, cam)
+        terrain(fr, cam, t)
     shore = list(map(xy, lake))
     d.polygon(shore, (35, 222, 209))
     wide = xy(E)[0] - xy(T)[0] < 240
@@ -477,8 +488,11 @@ def frame(t, audit=False):
         x, y = xy((42.95, 38.65))
         d.ellipse((x - 48, y - 39, x + 48, y + 39), outline=C.CREAM, width=3)
         art("ferry_sad", x, y + 10, 37)
-        label(394, 631, "BLACK SEA", 44)
-        label(244, 1172, "MEDITERRANEAN", 39)
+        if 36.2 < t < 37.85:
+            sea_base = fr.copy()
+            label(394, 631, "BLACK SEA", 44)
+            label(244, 1172, "MEDITERRANEAN", 39)
+            fade_from(sea_base, ramp(36.2, 36.45) * (1 - ramp(37.6, 37.85)))
         fade_from(base, ramp(35.4, 35.7) * (1 - ramp(37.85, 38.15)))
     elif t < 48.82:
         base = fr.copy() if t < 38.77 or t > 46.1 else None
@@ -624,12 +638,17 @@ def frame(t, audit=False):
             )
             arc = np.r_[0, np.linalg.norm(np.diff(line, axis=0), axis=1).cumsum()]
             dist = arc[1] * ramp(50.38, 51.4) + (arc[-1] - arc[1]) * ramp(51.4, 52.85)
+            def wheel_y(cx, cy):
+                level = vy - 66 * k
+                blend = C.ease((cx - ex - 230 * k) / (180 * k))
+                return cy + (level - cy) * (1 - blend) * (1 - ramp(51.4, 51.7))
+
             if t < 51.4:
                 wagons(dist, 0, k, (line, arc))
             else:
                 for i, n in enumerate(("wagon_box", "wagon_tank", "wagon_box")):
                     q, _ = C._sample(line, arc, dist + 83 * i * k)
-                    art(n, *q, 44 * k)
+                    art(n, q[0], wheel_y(*q), 44 * k)
             if 52.12 < t < 52.88:
                 c = fr.copy()
                 label(945, 1020, "IRAN", 54, C.YEL)
