@@ -104,7 +104,7 @@ ridges = [
     (43.51, 38.73, 93),
     (43.64, 38.65, 67),
     (43.69, 38.38, 85),
-    (43.46, 38.26, 66),
+    (43.46, 38.17, 66),
     (43.23, 38.20, 95),
     (43.05, 38.18, 73),
     (42.89, 38.23, 74),
@@ -279,7 +279,7 @@ def frame(t, audit=False):
     if t < 3.5 or 55.45 <= t:
         x = 400 + 78 * t if t < 3.5 else 350 + 90 * (t - 55.45)
         boat(x, 1010, 162)
-        art("cap_salute", 800, 1220, 196)
+        art("cap_salute", 858, 1260, 157)
         label(425, 1106, "LAKE VAN")
         C.swarm(
             fr,
@@ -310,7 +310,7 @@ def frame(t, audit=False):
                 art(n, *p, 27 if end else 44)
     elif t < 10.65:
         label(535, 1110, "TATVAN")
-        art("drv_point" if t < 9 else "drv_shock", 684, 915, 340)
+        art("drv_point" if t < 9 else "drv_shock", 485, 750, 295)
         x = 285 + 126 * ramp(7.55, 9.9)
         for i, n in enumerate(["loco", "wagon_tank", "wagon_box"]):
             art(n, x - i * 193, ty, 98)
@@ -399,7 +399,8 @@ def frame(t, audit=False):
             x, y = xy(barrier)
             art("mtn_snow", x, y + 49, 102)
         x, y = xy((42.95, 38.65))
-        boat(x + 63, y - 26, 51, sad=True)
+        d.ellipse((x - 48, y - 39, x + 48, y + 39), outline=C.CREAM, width=3)
+        art("ferry_sad", x, y + 10, 37)
         label(394, 631, "BLACK SEA", 44)
         label(244, 1172, "MEDITERRANEAN", 39)
     elif t < 46.43:
@@ -422,7 +423,7 @@ def frame(t, audit=False):
             art("cap_shrug", 324, 1225, 223)
         else:
             boat(634 - 212 * ramp(44.45, 46.4), 993, 160, sad=True)
-            art("cap_binoc", 174, 1230, 266)
+            art("cap_binoc", 270, 1220, 165)
     elif t < 50:
         if t < 49.12:
             d.rounded_rectangle((435, 994, 920, 1080), 25, "#80513d", C.INK, 5)
@@ -454,7 +455,7 @@ def frame(t, audit=False):
         C.march_path(fr, cam, route[::-1], C.YEL, 1, 7, t * 48)
         boat(760 - 484 * ramp(53.52, 55.45), 1012, 158, True)
         art("wagon_box", tx - 47, ty, 40)
-        art("cap_thumb", 763, 1230, 206)
+        art("cap_thumb", 858, 1260, 157)
     return C.finish(fr, t)
 
 
