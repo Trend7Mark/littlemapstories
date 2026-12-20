@@ -265,6 +265,8 @@ def weather(fr, t, cam):
         C.march_path(fr, cam, path, prog=ramp(t, 4.9, 6.72), w=6, dash_phase=t * 55)
     if t < 7.5:
         title(fr, t, 3.44, 7.48, "THE ALLIES", "READY TO CROSS")
+        if t > 7.35:
+            base = fr.copy()
         for j, name in enumerate(["us_wave", "uk_thumb", "ca_run", "us_point"]):
             im = icon(name, 104)
             C.swarm(
@@ -280,13 +282,17 @@ def weather(fr, t, cam):
                 j,
             )
         label(fr, 530, 944, "ENGLISH CHANNEL", 55)
+        if t > 7.35:
+            fr.paste(Image.blend(fr, base, ramp(t, 7.35, 7.50)))
         return
     if t < 9.38:
-        title(fr, t, 7.42, 9.38, "THE WEATHER", "OTHER PLANS…")
+        title(fr, t, 7.50, 9.38, "THE WEATHER", "OTHER PLANS…")
     elif t < 12.6:
         title(fr, t, 9.32, 12.6, "D-DAY DELAYED", "24 HOURS")
     else:
         title(fr, t, 12.55, 16.25, "THE FORECAST", "A SHORT BREAK")
+    if t < 7.65:
+        base = fr.copy()
     p = ramp(t, 13.63, 14.65)
     if p:
         art(fr, "sun_cloud", 535, 905, 245 * p)
@@ -305,6 +311,8 @@ def weather(fr, t, cam):
         if abs(x - 530) > p * 300 and (x > 325 or y < 961):
             d.line((x, y, x - 11, y + 29), (172, 221, 255), 4)
     pose(fr, "fc_worried", "fc_happy", 212, 1258, 285, ramp(p, 0.42, 0.62))
+    if t < 7.65:
+        fr.paste(Image.blend(base, fr, ramp(t, 7.50, 7.65)))
 
 
 def pose(fr, first, second, x, foot, h, progress, final_height=None):
@@ -362,9 +370,12 @@ def fleet(fr, t, cam, tow=False):
             if i not in (1, 3):
                 continue
             route = route[:-1] + [harbours[i // 2]]
-        C.march_path(fr, cam, route, w=6, dash_phase=t * 65)
+        if not tow or t < 45.86:
+            C.march_path(fr, cam, route, w=6, dash_phase=t * 65)
         if tow or i in (0, 2, 4):
             lanes.append((i, route))
+    if tow and 45.70 < t < 45.86:
+        fr.paste(Image.blend(fr, base, ramp(t, 45.70, 45.86)))
     for i, route in lanes:
         path, arc = C._route(cam, route, True)
 
