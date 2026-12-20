@@ -1,0 +1,85 @@
+S22 - D-DAY: "How Do You Pack a Harbour?"  (Short, ~65 sn, canli Python, karikatur)
+====================================================
+Baslik: D-Day: How Do You Pack a Harbour? 🗺️
+
+KAYNAKLAR VE DOGRULANAN BILGILER (dogrulandi, 20 Aralik 2026)
+- Muttefikler Britanya'da toplandi. Filo Mans Denizi'ni gecerek Fransa'nin Normandiya kiyisina ulasti. Gemi ve cikarma araci toplamlari kaynaklarda farkli. Seslendirmede "thousands of ships and landing craft". [1, 2, 3]
+- Kotu hava nedeniyle 5 Haziran icin planlanan cikarma 24 saat ertelendi. Tahminler 6 Haziran 1944 icin kisa bir duzelme gosterdi. [1, 4]
+- 6 Haziran'da hava aydinlanmadan parasutculer Alman hatlarinin gerisine indi. Filo zaten yoldaydi. [1, 2]
+- Batidan doguya bes sahil ve baslica cikarma kuvvetleri Utah ve Omaha (ABD), Gold (Britanya), Juno (Kanada), Sword (Britanya). Sayac harita sirasi, inis zamani degil. [1, 5]
+- Cikarmadan sonra romorkorlerin parcalar halinde cektigi iki yapay Mulberry limani Omaha ve Gold (Arromanches) aciklarinda kuruldu. Limanlar ikmal icin kullanildi. Muttefiklerin kiyi basi zamanla genisledi. [3, 6, 7]
+  [1] National Army Museum, D-Day (https://www.nam.ac.uk/explore/d-day)
+  [2] The National WWII Museum, D-Day: A Brief History (https://www.nationalww2museum.org/sites/default/files/2017-07/d-day-brief-history.pdf)
+  [3] The National WWII Museum, Research Starters: D-Day (https://www.nationalww2museum.org/students-teachers/student-resources/research-starters/research-starters-d-day)
+  [4] US Army, Report by the Supreme Commander, s. 32 (https://history.army.mil/portals/143/Images/Publications/catalog/70-58.pdf#page=32)
+  [5] Saint Louis Science Center, D-Day Educators Guide, s. 18 (https://www.slsc.org/wp-content/uploads/2023/05/D-DAY-EducatorsGuide.pdf#page=18)
+  [6] Institution of Civil Engineers, Mulberry Harbours (https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/mulberry-harbours)
+  [7] Imperial War Museums, Mulberry Harbour B (https://www.iwm.org.uk/sites/default/files/press-release/Press_release_Presentation_of_the_Whale_to_IW_%20Duxford.pdf#page=2)
+
+SESLENDIRME (ElevenReader, Alex Wright) = metin_reader.txt
+----------------------------------------------------------------
+How do you pack a whole harbour for a trip to France?
+
+In Britain, the Allies were ready to cross the English Channel.
+
+The weather had other plans.
+
+Storms delayed D-Day by twenty-four hours.
+
+Then forecasters spotted a short break in the bad weather.
+
+June sixth, nineteen forty-four.
+
+In the dark, Allied paratroopers dropped behind German lines in Normandy.
+
+Out on the Channel, thousands of ships and landing craft were on their way.
+
+Good luck finding a parking spot!
+
+So where did they land?
+
+Count the beaches from west to east.
+
+Americans landed at Utah and Omaha.
+
+British troops landed at Gold, Canadians at Juno, and British troops at Sword.
+
+Then came the Mulberry harbours.
+
+Tugboats towed them across in pieces.
+
+Engineers put them together off the beaches.
+
+Supplies rolled ashore, and the Allied foothold grew.
+
+Remember that harbour we packed?
+
+We packed two. Some assembly required!
+
+Which war should we map next?
+----------------------------------------------------------------
+
+SAHNE PLANI
+A = Britanya + Mans genis | B = Normandiya, bes sahil | C = Gold, Arromanches yakin
+Her satir bir cumle. Askerler anonim karikaturler. Kan yok, kimse vurulmaz, kimseye silah dogrultulmaz. Renkler hep doygun.
+01 A  headline D-DAY. FRANCE etiketli bavul kapanmaz, icinden minik bir iskele tasar.
+02 A  BRITAIN altinda asker swarm. ENGLISH CHANNEL boyunca kesik march_path rotalari.
+03 A  mood firtinali gri-mavi. Bulut rotalarin ustune oturur.
+04 A  Dalga simgeleri kabarir. 5 JUNE ustune headline 24 HOURS LATER.
+05 A  Tahmin seridinde iki bulut arasinda kisa bir aciklik belirir.
+06 A  headline 6 JUNE 1944. mood lacivert gece, filo denizde.
+07 B  Kiyinin iki ucunda, karada beyaz parasut swarm acilir.
+08 A  Gemi swarm Mans'i gecer. Kesik march_path rotalari kiyida ayrilir.
+09 A  Gemilerin arasinda minicik bir P tabelasi saga sola sallanir.
+10 B  mood parlak sabah, dalgalar surer. Kiyida bes soru isareti.
+11 B  Kuzey yukarida. Bati ucundan doguya vurgu seridi baslar.
+12 B  Tek kayan counter BEACHES 1 -> 2. UTAH ve OMAHA altinda US.
+13 B  Ayni counter 3 -> 4 -> 5. GOLD UK, JUNO CANADA, SWORD UK.
+14 B  headline AFTER D-DAY. Omaha ve Gold aciklarinda kesik liman taslaklari.
+15 A  Romorkorler buyuk parcalari kesik march_path boyunca ceker.
+16 C  Dalgakiran parcalari yerlesir, yuzen yol iskeleyle sahili birlestirir.
+17 B  Gold'dan sandikli kamyon swarm cikar. Kiyidaki renkli alanlar zamanla birlesip iceri genisler.
+18 A  Ilk karedeki bavul ayni yerde tekrar acilir.
+19 A  Bavuldan iki minik liman maketi firlar.
+20 A  Maketler parcalara ayrilir. Kurulum kilavuzu acilir, headline SOME ASSEMBLY REQUIRED!
+21 A  Soru haritada belirir. Bavul kapanirken ilk karedeki iskele yine disarida kalir.
