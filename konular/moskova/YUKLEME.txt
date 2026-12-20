@@ -3,18 +3,18 @@ MOSKOVA SHORT (S9) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 
 Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
 - Video: out/moskova_kapakli.mp4
-- Kapak: KAPAK_SECIMI (YouTube ve Reels)
+- Kapak: out/kapak/A.png (A_huge_army) (YouTube ve Reels)
   Secenekler: kapak_studio.py
 - Altyazilar: out/altyazi/moskova_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
 
 YUKLEME SIRASI
 1. YouTube Studio > Olustur > Video yukle > moskova_kapakli.mp4.
 2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
-3. Kucuk resim: KAPAK_SECIMI.
+3. Kucuk resim: out/kapak/A.png (A_huge_army).
 4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
 5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
 6. SABIT YORUM'u yaz ve sabitle.
-7. Instagram: Reels olarak ayni videoyu yukle; kapak icin KAPAK_SECIMI, izgara icin KAPAK_SECIMI. Metin: INSTAGRAM REELS bolumu.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin out/kapak/A.png (A_huge_army), izgara icin out/kapak/A_grid_3x4.png. Metin: INSTAGRAM REELS bolumu.
 
 YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
 1. Video dili: Ingilizce.

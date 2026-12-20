@@ -16,7 +16,7 @@ Kaynaklar farklı sayı veriyorsa metinde kesin sayı yok (ölü sayıları, ord
 | S6 | The Army That Fought Itself | 1788 Karánsebes anlatısı (kaynaklar tartışmalı, öyle anlatılır). | Banat, karanlık gece |
 | S7 ⭐ | Elephants Over the Alps | Hannibal MÖ 218'de fillerle Alpleri aştı. | İspanya → Alpler → İtalya |
 | S8 | The Pass of Thermopylae | MÖ 480: dar geçitte büyük bir orduyu tutan küçük bir kuvvet. | Yunanistan kıyısı, dar geçit |
-| S9 ⭐ | The March to Moscow | 1812 Napolyon ordusu Moskova'ya gitti, dönen çok azdı. | Ordunun eriyen şeridi |
+| S9 ⭐ ✅ | The March to Moscow | 1812 Napolyon ordusu Moskova'ya gitti, dönen çok azdı. | Ordunun eriyen şeridi |
 | S10 | The Hundred Years' War Lasted 116 Years | 1337-1453 İngiltere-Fransa. | Fransa haritası renk değiştiriyor |
 | S11 ⭐ | The Biggest Land Empire Ever | Moğollar Kore'den Macaristan'a kadar ulaştı. | Bozkırdan yayılan renk |
 | S12 | Alexander's Long March | İskender Makedonya'dan İndus'a yürüdü. | Uzun ok |
