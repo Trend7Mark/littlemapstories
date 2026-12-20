@@ -1,0 +1,157 @@
+LAKE VAN SHORT (WHY) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
+- Video: van_tren_kapakli.mp4 (kapanis sahneli)
+- Kapak: kapak_1080x1920.png (YouTube ve Reels), kapak_grid_3x4.png (Instagram izgarasi)
+  Secenekler: out/kapak/kapaklar.jpg ve out/kapak/kapaklar_grid_3x4.jpg
+  A A TRAIN ON A BOAT?, B IT WILL NEVER SEE THE SEA, C WHY NOT GO AROUND?, D UP TO 50 WAGONS, E NEXT STOP?
+  Secim A. Degistirmek icin python kapak_studio.py ilk-kare X komutunu calistir.
+  Tam kapak out/kapak/X.png, izgara out/kapak/X_grid_3x4.png.
+- Altyazilar: out/altyazi/van_tren_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+  Yeniden uretmek icin python altyazi_van.py (2018 ve 137 zamanlarini birlestirir).
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > van_tren_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: kapak_1080x1920.png.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin kapak_1080x1920.png, izgara icin kapak_grid_3x4.png. Metin: INSTAGRAM REELS bolumu.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de van_tren_en.srt yukle.
+
+SES: ElevenReader (Alex Wright).
+GORSEL VERI: story.py haritalari.
+KARAKTERLER: Anonim karikaturler.
+KAYNAKLAR: metin.txt [1-12]. 50 vagon her bir feribotun azami kapasitesi.
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: Why Does a Train Take a Ferry Across Lake Van? 🚂⛴️
+
+Description:
+At Tatvan, the rails run straight onto a pier. How do the wagons get to the other side?
+
+With no easy pass through the mountains, putting rails on a ferry was cheaper than building a line around Lake Van. At Van, the wagons roll off and continue toward Iran.
+
+Two ferries entered service here in 2018. Each can carry up to 50 freight wagons. But there’s no waterway to the sea. How did the ferries get here?
+
+What map mystery should we solve next?
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geography #maps #lakevan #trains #ferry #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Título: ¿Por qué el tren cruza el lago Van en ferri? 🚂⛴️
+
+Descripción:
+En Tatvan, las vías llegan hasta un muelle. ¿Cómo pasan los vagones a la otra orilla?
+
+Sin un paso fácil entre las montañas, salía más barato poner vías en un ferri que rodear el lago Van por tierra. En Van, los vagones bajan del ferri y siguen rumbo a Irán.
+
+En 2018 entraron en servicio dos ferris. Cada uno puede llevar hasta 50 vagones de carga. Pero el lago no tiene salida al mar. ¿Cómo llegaron hasta allí?
+
+¿Qué misterio del mapa resolvemos ahora?
+
+Síguenos para descubrir más historias con mapas.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geografía #mapas #lagovan #trenes #ferri #shorts
+
+
+=====================================================================
+PORTUGUES (BRASIL)
+=====================================================================
+Título: Por que o trem atravessa o lago Van de balsa? 🚂⛴️
+
+Descrição:
+Em Tatvan, os trilhos vão direto para um píer. Como os vagões chegam à outra margem?
+
+Sem uma passagem fácil pelas montanhas, era mais barato instalar trilhos numa balsa do que construir uma ferrovia ao redor do lago Van. Em Van, os vagões desembarcam e seguem para o Irã.
+
+Em 2018, duas balsas começaram a operar ali. Cada uma leva até 50 vagões de carga. Mas o lago não tem saída para o mar. Como as balsas chegaram lá?
+
+Que mistério do mapa vamos resolver agora?
+
+Siga a gente para ver mais histórias com mapas.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geografia #mapas #lagovan #trens #balsa #shorts
+
+
+=====================================================================
+FRANCAIS
+=====================================================================
+Titre : Pourquoi le train traverse-t-il le lac de Van en ferry ? 🚂⛴️
+
+Description :
+À Tatvan, les rails mènent tout droit sur une jetée. Comment les wagons rejoignent-ils l’autre rive ?
+
+Faute de passage facile à travers les montagnes, poser des rails sur un ferry coûtait moins cher que de construire une voie autour du lac de Van. À Van, les wagons débarquent et poursuivent leur route vers l’Iran.
+
+Deux ferries sont entrés en service ici en 2018. Chacun peut transporter jusqu’à 50 wagons de marchandises. Mais le lac n’a pas d’accès à la mer. Comment les ferries sont-ils arrivés là ?
+
+Quel mystère de la carte va-t-on résoudre ensuite ?
+
+Abonne-toi pour découvrir d’autres histoires en cartes.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#géographie #cartes #lacdevan #trains #ferry #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Warum fährt der Zug mit der Fähre über den Vansee? 🚂⛴️
+
+Beschreibung:
+In Tatvan führen die Gleise direkt auf einen Anleger. Wie kommen die Waggons ans andere Ufer?
+
+Es gab keinen einfachen Weg durch die Berge. Deshalb war es günstiger, Gleise auf einer Fähre zu verlegen als eine Bahnstrecke um den Vansee zu bauen. In Van rollen die Waggons von Bord und fahren weiter Richtung Iran.
+
+2018 nahmen hier zwei Fähren den Betrieb auf. Jede fasst bis zu 50 Güterwagen. Doch es gibt keinen Wasserweg zum Meer. Wie kamen die Fähren auf den See?
+
+Welches Kartenrätsel lösen wir als Nächstes?
+
+Folge uns für mehr Geschichten mit Karten.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geografie #karten #vansee #eisenbahn #fähre #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+Lake Van, train ferry, Turkey, Tatvan, Van, Iran, railway map, freight wagons, rail transport, geography, mountain passes, landlocked lake, little map stories
+
+AYARLAR
+- Kitle: Hayir, cocuklar icin yapilmadi (genel cografya videosu).
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Why does a train take a ferry? 🚂⛴️
+At Lake Van, putting rails on a ferry was cheaper than building a railway around the mountains. Each of the two ferries that started work here in 2018 can carry up to 50 freight wagons.
+Follow @littlemapstories for more maps, explained!
+#geography #maps #lakevan #trains #ferry #reels #didyouknow
+
+SABIT YORUM
+Lake Van has no waterway to the sea. How would you get a 137-meter ferry onto the lake? ⛴️ What map mystery should we solve next? 👇
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
