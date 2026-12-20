@@ -455,6 +455,78 @@ def headline(fr, kicker, main, ds, dur, y=310):
         a, b, c, d = title.getbbox()
         reg("bigtext", (x0+a, y0+b, x0+c, y0+d), main)
 
+OUTRO_DURATION = 3.0
+
+@functools.lru_cache(None)
+def _outro_art():
+    navy = (22, 49, 76)
+    badge = Image.new("RGBA", (200, 200))
+    d = ImageDraw.Draw(badge)
+    d.ellipse((7, 12, 193, 198), navy)
+    d.ellipse((7, 4, 193, 190), (31, 167, 199), "white", 9)
+    for inset in (28, 59):
+        d.ellipse((16 + inset, 13, 184 - inset, 181), outline=(126, 218, 220), width=4)
+    for y, half in [(55, 73), (97, 84), (139, 73)]:
+        d.line((100-half, y, 100+half, y), (126, 218, 220), 4)
+    for r, color in [(50, navy), (44, (255, 92, 68))]:
+        d.polygon([(100-r*.8, 76+r*.6), (100, 76+r*1.75), (100+r*.8, 76+r*.6)], color)
+        d.ellipse((100-r, 76-r, 100+r, 76+r), color)
+    d.ellipse((80, 56, 120, 96), CREAM)
+
+    title = Image.new("RGBA", (960, 290))
+    d = ImageDraw.Draw(title)
+    for y, line, size in [(75, "LITTLE MAP", 141), (207, "STORIES", 165)]:
+        d.text((480, y), line, YEL, nunito(size), anchor="mm")
+    shadow = Image.new("RGBA", title.size, (15, 22, 36))
+    shadow.putalpha(title.getchannel("A").filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(6)))
+    shadow.alpha_composite(title, (0, -6))
+
+    pill = Image.new("RGBA", (610, 113))
+    d = ImageDraw.Draw(pill)
+    d.rounded_rectangle((0, 7, 609, 112), 53, navy)
+    d.rounded_rectangle((0, 0, 609, 105), 53, "white")
+    d.text((305, 50), "@littlemapstories", navy, nunito(61), anchor="mm")
+    call = Image.new("RGBA", (820, 90))
+    ImageDraw.Draw(call).text((410, 45), "Follow for more map stories!", "white",
+                              nunito(53), anchor="mm", stroke_width=5, stroke_fill=navy)
+    return badge, shadow, pill, call
+
+def outro(fr, t, t0, cast=()):
+    """Draw a 3 s closing card on an RGBA map. Ease the camera span up from t0
+    in KEYS, skip captions, and pass up to three sprite names or PIL images."""
+    u = t - t0
+    if u <= 0: return
+    dim = ease(u / .65)
+    muted = Image.blend(fr, fr.convert("L").convert("RGBA"), .14)
+    fr.paste(Image.blend(fr, Image.blend(muted, Image.new("RGBA", fr.size, (9, 32, 60)), .32), dim))
+    settle = ease((u - OUTRO_DURATION + .3) / .3)
+    for i, (im, cy) in enumerate(zip(_outro_art(), (355, 615, 845, 990))):
+        p = cl((u - .16*i) / .36)
+        if not p: continue
+        scale = .76 + .24*eback(p)
+        tile = im.resize(tuple(round(v*scale) for v in im.size), Image.LANCZOS)
+        x = 510 - tile.width/2
+        y = cy + 65*(1-eout(p)) + 6*settle - tile.height/2
+        paste(fr, fade(tile, ease(p)), x, y)
+        reg("bigtext", (x, y, x+tile.width, y+tile.height), "outro " + str(i))
+
+    actors = cast[:3]
+    for i, actor in enumerate(actors):
+        age = u - .64 - .17*i
+        if age <= 0: continue
+        im = spr(actor) if isinstance(actor, str) else actor.convert("RGBA")
+        p = cl(age / .41)
+        bounce = math.sin(age*9) * (1-settle)
+        scale = .55 + .45*eback(p)
+        squash = .035*bounce - .18*(1-eout(p))
+        h = min(350, 218*im.height/im.width)
+        size = (round(h*im.width/im.height*scale*(1-squash)), round(h*scale*(1+squash)))
+        tile = im.resize(tuple(max(1, v) for v in size), Image.LANCZOS)
+        tile = tile.rotate(4*bounce, Image.BICUBIC, expand=True)
+        x = 510 + (i-(len(actors)-1)/2)*270
+        foot = 1440 + 30*(1-eout(p)) - 9*bounce
+        sprite_at(fr, tile, x, foot, tile.height, shadow=False, alpha=ease(p), label=str(actor))
+
 def bigtext(fr, text, ds, dur, y=330, size=170, col=CREAM):
     """big number/word that pops for dur seconds (years, counters, x10)"""
     if ds < 0 or ds > dur: return
@@ -607,7 +679,7 @@ class Story:
 
 # ------------------------------------------------------------------ sound
 class Sfx:
-    """sfx track: s.add(kind, at, gain); kinds: whoosh pop thud boing scratch ding wind waves, tick (roll length d), fire (crackle bed, length d);
+    """sfx track: s.add(kind, at, gain); kinds: outro whoosh pop thud boing scratch ding wind waves, tick (roll length d), fire (crackle bed, length d);
     war: boom blast clash whistle(d: one blast) splash (one shots), gunfire battle front siege drums rumble (beds, length d)"""
     SR = 44100
     def __init__(s, total):
@@ -616,6 +688,12 @@ class Sfx:
     def lp(s, x, k): return np.convolve(x, np.ones(k) / k, "same")
     def sig(s, kind, d=None):
         SR, r = s.SR, s.r
+        if kind == "outro":
+            t = s.T(1.85)
+            tone = sum(np.sin(math.tau*f*t) * np.exp(-k*t)
+                       for f, k in ((523.25, 3), (784, 4), (1046.5, 6)))
+            air = s.lp(r.standard_normal(len(t)), 23) * np.sin(np.pi*np.minimum(t/.48, 1))**2
+            return (.09*tone*(1-np.exp(-85*t)) + .10*air).astype(np.float32)
         if kind == "tick":
             # Follow the counter's cubic ease-out.
             duration = 1.0 if d is None else d

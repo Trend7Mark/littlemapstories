@@ -13,7 +13,9 @@ import lms.core as C
 
 S = C.Story(HERE)
 WT = S.WT
-TOTAL = S.total = math.ceil(C.sf.info(S.voice).duration * C.FPS) / C.FPS
+VOICE_END = C.sf.info(S.voice).duration
+OUTRO = VOICE_END + 0.25
+TOTAL = S.total = math.ceil((OUTRO + C.OUTRO_DURATION) * C.FPS) / C.FPS
 C.CAP_Y = 1420
 # Compensate for the measured loudness offset of this narration in both exports.
 C.MIX = C.MIX.replace("48000[a]", "48000,volume=0.6dB[a]")
@@ -53,7 +55,9 @@ views = [
     (49.66, B),
     (52.23, B),
     (53.2, A),
-    (TOTAL, A),
+    (OUTRO, A),
+    (OUTRO + 0.9, (*A[:2], A[2] * 1.065)),
+    (TOTAL, (*A[:2], A[2] * 1.065)),
 ]
 C.KEYS[:] = [(t, *v, "ease") for t, v in views]
 C.LIVE["on"] = False
@@ -156,7 +160,6 @@ def packed_title(fr, t):
 
 def packed(fr, t):
     end = t > 50
-    # Match the opening pose before blending, so there is only one silhouette.
     settle = 1 - ramp(t, 58.36, 58.83)
     x = 502 + 25 * math.sin(t * 4) * settle
     h = (
@@ -730,18 +733,15 @@ def frame(t, audit=False):
         fr = Image.new("RGBA", (1080, 1920))
     else:
         fr = C.grade(ground(fixed) if fixed else V.ground(cam), C.LIVE["mood"](t))
+    if t >= OUTRO:
+        C.outro(fr, t, OUTRO, cast=["us_wave", "uk_thumb", "ca_cheer"])
+        return fr.convert("RGB")
     opacity = 1 - ramp(t, 58.81, 59.0)
     if t < 3.48 or t >= 52.83:
         case_alpha = 1 - ramp(t, 3.29, 3.48) + ramp(t, 52.83, 53.02)
+        case_alpha *= 1 - ramp(t, VOICE_END, OUTRO)
         base = fr.copy() if case_alpha < 1 else None
-        if t >= 58.83:
-            opening = fr.copy()  # Both endpoints use the same graded map.
-            packed(opening, 0)
-            C.REG.clear()  # Register the shared suitcase only once.
-            packed(fr, t)
-            fr = Image.blend(fr, opening, ramp(t, 58.83, 59.1))
-        else:
-            packed(fr, t)
+        packed(fr, t)
         label(fr, 510, 1290, "NORMANDY", 54)
         if base is not None:
             fr = Image.blend(base, fr, case_alpha)
@@ -804,16 +804,18 @@ def audio():
     s.add("ding", 14.58, 0.16)
     s.add("pop", 28.79, 0.29)
     s.add("scratch", 55.95, 0.17, d=0.91)
-    # Split a single continuous swell at the loop seam, with overlapping
-    # shoulders under the existing waves at either end of the middle scene.
+    # Keep the opening swell intact and let the closing swell run under the card.
     u = s.T(11.2)
     bed = s.lp(s.lp(s.r.standard_normal(len(u)), 51), 31)
     bed *= 1 + 0.14 * np.sin(2.4 * u)
     bed *= 10 ** (-39 / 20) / np.sqrt(np.mean(bed**2))
     bed *= np.minimum(1, np.minimum(u, 11.2 - u) / 0.72)
-    cut = s.n - round(51.98 * s.SR)
-    s.buf[-cut:] += bed[:cut]
+    start = round(51.98 * s.SR)
+    cut = round(math.ceil(VOICE_END * C.FPS) * s.SR / C.FPS) - start
     s.buf[: len(bed) - cut] += bed[cut:]
+    tail = bed[:s.n - start]
+    s.buf[start:] += tail * np.minimum(1, (len(tail) - np.arange(len(tail))) / (0.55 * s.SR))
+    s.add("outro", OUTRO, 0.42)
     return s.write(os.path.join(S.out, "sfx.wav")), C.make_music(
         TOTAL, os.path.join(S.out, "music.wav"), style="none"
     )
