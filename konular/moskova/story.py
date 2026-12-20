@@ -562,9 +562,9 @@ def retreat(fr, t):
         with overlay(fr, window(t, turn + 0.7, crossing - 0.4)) as city:
             C.dot(city, u, v)
             label(city, min(u, 830), v - 153, "Moscow")
-    if WT("built") <= t < 55.12:
+    if WT("built") <= t < 54.65:
         x, y = C.scr(cam, *BER)
-        with overlay(fr, 1 - ramp(t, 54.76, 55.12)) as bridges:
+        with overlay(fr, 1 - ramp(t, 54.35, 54.65)) as bridges:
             for j in range(2):
                 k = C.eout((t - WT("built") - 0.22 * j) / 0.38)
                 if k:
@@ -734,7 +734,7 @@ def frame(t):
     )
     fr = C.grade(fr, {"saturation": 0.8})
     ground = fr.copy()
-    C.fill(fr, cam, russia, (int(29 + 19 * fall), 143, int(87 - 7 * fall)), 0.84)
+    C.fill(fr, cam, russia, (round(29 + 176 * fall), round(143 + 5 * fall), round(87 - 42 * fall)), 0.84)
     C.fill(fr, cam, west, (80, 76, 224), 0.94)
     fr = Image.composite(fr, ground, land_mask)
     if ice:
