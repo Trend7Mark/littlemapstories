@@ -2,19 +2,19 @@ OSMANLI SHORT (S1) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 =====================================================================
 
 Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
-- Video: out/osmanli_kapakli.mp4 (dikey 1080x1920, ilk karelerde kapak)
-- Kapak: D_three_continents (YouTube ve Reels), D_three_continents (Instagram izgarasi)
+- Video: osmanli_kapakli.mp4 (kapanis sahneli)
+- Kapak: kapak_1080x1920.png (YouTube ve Reels), kapak_grid_3x4.png (Instagram izgarasi)
   Secenekler: out/kapak_studio/kapak_secenekleri.jpg (kapak_studio.py): A tiny_to_huge, B very_small, C giant_cannons, D three_continents, E gates_of_vienna
 - Altyazilar: out/altyazi/osmanli_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
 
 YUKLEME SIRASI
 1. YouTube Studio > Olustur > Video yukle > osmanli_kapakli.mp4.
 2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
-3. Kucuk resim: D_three_continents.
+3. Kucuk resim: kapak_1080x1920.png.
 4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
 5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
 6. SABIT YORUM'u yaz ve sabitle.
-7. Instagram: Reels olarak ayni videoyu yukle; kapak icin D_three_continents, izgara icin D_three_continents. Metin: INSTAGRAM REELS bolumu.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin kapak_1080x1920.png, izgara icin kapak_grid_3x4.png. Metin: INSTAGRAM REELS bolumu.
 
 YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
 1. Video dili: Ingilizce.

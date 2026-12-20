@@ -29,7 +29,7 @@ Kaynaklar farklı sayı veriyorsa metinde kesin sayı yok (ölü sayıları, ord
 | S19 | The Battle That Turned the Pacific | 1942 Midway: uçak gemileri birbirini hiç görmeden savaştı. | Pasifik, uçan oklar |
 | S20 ⭐ | Island Hopping to Japan | 1942-45 Pasifik'te adadan adaya ilerleyiş. | Adalar arasında zıplayan ok |
 | S21 ⭐ | Gallipoli | 1915 Çanakkale çıkarması başarısız oldu. | Boğaz, çıkarma kıyıları |
-| S22 ⭐ | D-Day | 6 Haziran 1944 Normandiya çıkarması. | Manş'ı geçen filo, beş plaj |
+| S22 ⭐ ✅ | D-Day | 6 Haziran 1944 Normandiya çıkarması. | Manş'ı geçen filo, beş plaj |
 | S23 | The Front Line That Swung Like a Door | Kore Savaşı'nda cephe Pusan'dan Yalu'ya gidip geri geldi. | Yarımadada inip çıkan çizgi |
 | S24 | The Long War in Vietnam | Vietnam Savaşı: kuzey-güney, Ho Chi Minh Yolu. | Komşu ülkelerden geçen yol |
 | S25 | The Deadliest Civil War You Never Heard Of | Taiping İsyanı (1850-64), kayıp sayıları tartışmalı. | Güney Çin, Nanjing |
