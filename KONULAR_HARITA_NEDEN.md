@@ -41,6 +41,7 @@ Rakamlar senaryo yazılırken kaynaklardan doğrulanır; kaynaklar farklıysa ke
 | N18 ⭐ | The Giant Eye in the Sahara | Moritanya'da uzaydan görülen dev "göz": Richat Yapısı, aşınmış bir kubbe. | Sahra → halkalı göz |
 | N19 | The River With No Bridges | Amazon dünyanın en büyük nehirlerinden ama ana kolunun üstünde neredeyse köprü yok. | Amazon boyunca ilerleyen kamera |
 | N20 | Why Africa's Borders Are Straight | Afrika'da cetvelle çizilmiş gibi düz sınırlar: çölde haritayla çizilen çizgiler. | Düz çizgiler kırmızıyla parlıyor |
+| N21 ⭐ ✅ | Why Does the Train Sail Across Lake Van? | Tatvan-Van arasında trenler feribotla gölü geçiyor; kıyıda dağlar var, gölün denize çıkışı yok, dev feribotlar gölde yapıldı. | Raylar iskelede biter, vagonlar feribota biner |
 
 ## İlk sıra önerisi
 1. N5 Panama: kısa, şaşırtıcı, haritada tek bakışta görülüyor.

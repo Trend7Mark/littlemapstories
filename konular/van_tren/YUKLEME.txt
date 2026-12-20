@@ -7,7 +7,6 @@ Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
   Secenekler: out/kapak/kapaklar.jpg ve out/kapak/kapaklar_grid_3x4.jpg
   A A TRAIN ON A BOAT?, B IT WILL NEVER SEE THE SEA, C WHY NOT GO AROUND?, D UP TO 50 WAGONS, E NEXT STOP?
   Secim A. Degistirmek icin python kapak_studio.py ilk-kare X komutunu calistir.
-  Tam kapak out/kapak/X.png, izgara out/kapak/X_grid_3x4.png.
 - Altyazilar: out/altyazi/van_tren_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
   Yeniden uretmek icin python altyazi_van.py (2018 ve 137 zamanlarini birlestirir).
 
