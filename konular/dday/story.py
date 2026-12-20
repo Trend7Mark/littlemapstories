@@ -25,8 +25,8 @@ C.WORDS = (
 ALLIED = (78, 180, 102)
 V = C.V
 V.STORY = {"United Kingdom": ALLIED}
-V.PAL = [(97, 90, 102)]
-V.GREEN[:] = (122, 118, 125)
+V.PAL = [(209, 132, 123)]
+V.GREEN[:] = (217, 153, 137)
 V.DEEP[:] = (32, 129, 183)
 V.SHAL[:] = (52, 179, 202)
 V.FOAM[:] = (172, 237, 240)
@@ -96,12 +96,12 @@ def ramp(t, a, b):
 
 def mood(t):
     storm = ramp(t, 7, 8.4) - ramp(t, 13.7, 15)
-    night = ramp(t, 15.8, 17.7) - ramp(t, 27.6, 30.7)
+    night = ramp(t, 15.8, 17.7) - ramp(t, 22.8, 25.4)
     return dict(
-        saturation=0.76,
-        brightness=1 - 0.24 * storm - 0.35 * night,
+        saturation=0.94,
+        brightness=1 - 0.14 * storm - 0.16 * night,
         tint=(22, 43, 108),
-        amount=0.19 * storm + 0.31 * night,
+        amount=0.12 * storm + 0.19 * night,
     )
 
 
@@ -143,7 +143,7 @@ def packed(fr, t):
     if not end:
         title(fr, t, -0.4, 3.45, "D-DAY", "HOW DO YOU PACK A HARBOUR?")
     elif t < 54.9:
-        title(fr, t, 52.64, 54.9, "REMEMBER", "THAT HARBOUR?")
+        title(fr, t, 52.59, 54.9, "REMEMBER", "THAT HARBOUR?")
     elif t < 55.72:
         title(fr, t, 54.86, 55.72, "WE PACKED", "TWO!")
     elif t < 57.35:
@@ -174,15 +174,6 @@ def packed(fr, t):
         case = Image.new("RGBA", (w, H))
         case.alpha_composite(top, (0, round(0.183 * H * squeeze)))
         case.alpha_composite(front, (0, cut))
-    d = ImageDraw.Draw(case)
-    d.rounded_rectangle((h * 0.31, h * 0.76, h * 0.65, h * 0.89), 9, C.CREAM, C.INK, 4)
-    d.text(
-        (h * 0.48, h * 0.825),
-        "FRANCE",
-        font=C.nunito(round(h * 0.073)),
-        anchor="mm",
-        fill=C.INK,
-    )
     C.sprite_at(fr, case, x, foot, h, shadow=False, label="France")
     label(fr, 510, 1290, "NORMANDY", 54)
     if end:
@@ -278,7 +269,7 @@ def weather(fr, t, cam):
     if t < 9.38:
         title(fr, t, 7.42, 9.38, "THE WEATHER", "OTHER PLANS…")
     elif t < 12.6:
-        title(fr, t, 9.32, 12.6, "5 JUNE", "24 HOURS LATER")
+        title(fr, t, 9.32, 12.6, "D-DAY DELAYED", "24 HOURS")
     else:
         title(fr, t, 12.55, 16.25, "THE FORECAST", "A SHORT BREAK")
     p = ramp(t, 13.63, 14.65)
@@ -312,12 +303,16 @@ def fleet(fr, t, cam, tow=False):
     if t < 18.25 or 24.15 < t < 29.32 or 44.55 < t < 45.86:
         label(fr, 540, 515, "BRITAIN", 60)
         label(fr, 478, 1320, "NORMANDY", 51)
+    lanes = []
     for i, route in enumerate(routes):
         if tow:
             if i not in (1, 3):
                 continue
             route = route[:-1] + [harbours[i // 2]]
         C.march_path(fr, cam, route, w=6, dash_phase=t * 65)
+        if tow or i in (0, 2, 4):
+            lanes.append((i, route))
+    for i, route in lanes:
         path, arc = C._route(cam, route, True)
 
         def pos(k):
@@ -331,36 +326,33 @@ def fleet(fr, t, cam, tow=False):
             art(fr, "caisson", a, b + 27, 54)
             art(fr, "tugboat", x, y + 46, 112, x < a)
         else:
-            # Stagger adjacent lanes and steer the bow along the projected tangent.
-            for j in range(5):
-                k = (
-                    (0.26 + 0.05 * (t - 16) if t < 20 else 0.55 + 0.06 * (t - 23.56))
-                    - 0.142 * j
-                    - 0.06 * (i % 2)
-                )
-                if k < 0.105:
+            lead = 0.36 + 0.055 * (t - 16) if t < 20 else 0.57 + 0.052 * (t - 23)
+            for j in range(2):
+                k = lead - 0.32 * j - (0.125 if i != 2 else 0)
+                if k < 0.19:
                     continue
                 x, y = pos(k)
                 dx, dy = pos(k + 0.012) - pos(k - 0.012)
-                ship = (
-                    icon("cargo_ship", 49)
-                    if (i + j) % 3 == 0
-                    else icon("landing_craft", 37)
+                # Side views pitch toward the destination without turning upside down.
+                west = dx < 0
+                cargo = (i // 2 + j) % 2 == 0
+                name = "cargo_ship" if cargo else "landing_craft"
+                pitch = 0.36 * math.degrees(math.atan2(dy, abs(dx)))
+                ship = icon(name, 90 if cargo else 74, west).rotate(
+                    pitch if west else -pitch, Image.Resampling.BICUBIC, expand=True
                 )
-                ship = ship.rotate(
-                    -math.degrees(math.atan2(dy, dx)),
-                    Image.Resampling.BICUBIC,
-                    expand=True,
-                )
-                d.line([tuple(pos(k - 0.066)), (x, y)], (180, 230, 244), 6)
-                C.paste(fr, ship, x - ship.width / 2, y - ship.height / 2)
+                y += 5 * math.sin(4 * t + i + j)
+                left, top = x - ship.width / 2, y - ship.height / 2
+                C.paste(fr, ship, left, top)
+                a, b, c, e = ship.getbbox()
+                C.reg("ship", (left + a, top + b, left + c, top + e), name)
     if 27.82 < t < 29.46:
         sign = Image.new("RGBA", (124, 177))
         d = ImageDraw.Draw(sign)
         d.line((62, 95, 62, 176), C.INK, 10)
         d.rounded_rectangle((4, 4, 119, 119), 16, (27, 83, 193), "white", 7)
         d.text((62, 58), "P", font=C.nunito(91), anchor="mm", fill="white")
-        C.paste(fr, sign.rotate(13 * math.sin(10 * t), expand=True), 442, 682)
+        C.paste(fr, sign.rotate(13 * math.sin(10 * t), expand=True), 187, 682)
 
 
 def airborne(fr, t, cam):
@@ -388,10 +380,17 @@ def airborne(fr, t, cam):
 
 
 def flag(fr, x, y, kind):
-    # US 48-star flag and Canadian Red Ensign, reduced to beach-marker scale.
     if kind == "UK":
-        C.flag(fr, x, y, "uk", 0.86)
+        C.flag(fr, x, y, "uk", 1.45)
         return
+    tile = Image.new("RGBA", (69, 100))
+    draw_ensign(tile, 3, 96, kind)
+    C.paste(fr, tile.resize((108, 156), Image.Resampling.LANCZOS), x, y - 156)
+    C.reg("flag", (x, y - 156, x + 108, y), kind)
+
+
+def draw_ensign(fr, x, y, kind):
+    # US 48-star flag and Canadian Red Ensign, reduced to beach-marker scale.
     d = ImageDraw.Draw(fr)
     red = (201, 36, 51)
     navy = (21, 47, 108)
@@ -423,7 +422,7 @@ def flag(fr, x, y, kind):
         )
         d.rectangle((x + 41, y + 17, x + 53, y + 23), navy)
         d.ellipse((x + 44, y + 25, x + 50, y + 30), red)
-    C.reg("flag", (x, y, x + 65, y + 95), kind)
+
 
 
 def landings(fr, t, cam):
@@ -444,7 +443,7 @@ def landings(fr, t, cam):
             0.14,
             prefix="BEACHES  ",
         )
-    label(fr, 496, 1296, "NORMANDY", 53)
+    label(fr, 496, 1328, "NORMANDY", 53)
     if 32.45 <= t < 34.49:
         x = 89 + 800 * ramp(t, 32.45, 33.63)
         d.line((89, 452, x, 452), C.YEL, 8)
@@ -458,31 +457,29 @@ def landings(fr, t, cam):
             (129, 219, 244),
             4,
         )
-    for j, (at, x) in enumerate(booms):
-        C.blast(fr, x, 593, t - at, 0.38, seed=j)
-        C.smoke(fr, x, 592, t - at, 1.05, 0.43)
     for i, pt in enumerate(beaches):
         x, y = C.scr(cam, *pt)
-        u = 112 + 178 * i
+        u = [103, 308, 513, 698, 903][i]
         if t < 30.43:
             continue
-        d.line((u, 814, x, y), C.CREAM, 5)
+        d.line((u, 829, x, y), C.CREAM, 5)
         C.dot(fr, x, y, 13)
         if i >= count:
             label(fr, u, 737 + 10 * math.sin(t * 5 + i), "?", 98, C.YEL)
             continue
         ds = t - hits[i]
         kind = ["US", "US", "UK", "CANADA", "UK"][i]
-        label(fr, u, 715, names[i], 43, C.YEL)
-        label(fr, u, 772, kind, 34)
-        art(
-            fr,
-            ["us_wade", "us_wave", "uk_thumb", "ca_cheer", "uk_tea"][i],
-            u - 23,
-            1196,
-            151 * C.eback(ds / 0.32),
-        )
-        flag(fr, u + 35, 1126, kind)
+        label(fr, u, 711, names[i], 51, C.YEL)
+        label(fr, u, 779, kind, 43)
+        flag(fr, u - 50, 656, kind)
+        if i != 1:
+            soldier, center, foot = {
+                0: ("us_wade", 217, 1234),
+                2: ("uk_thumb", 480, 1262),
+                3: ("ca_cheer", 668, 1268),
+                4: ("uk_tea", 866, 1282),
+            }[i]
+            art(fr, soldier, center, foot, 228 * ramp(ds, 0, 0.28))
         for a in range(8):
             r = C.cl(ds / 0.59)
             if r < 1:
@@ -497,17 +494,18 @@ def harbour(fr, t, cam):
         x, y = C.scr(cam, *pt)
         if t > 43.7:
             continue
-        for j in range(17):
-            a = math.pi * j / 17
-            ImageDraw.Draw(fr).arc(
-                (x - 86, y - 118, x + 86, y + 45),
-                180 + math.degrees(a),
-                187 + math.degrees(a),
-                C.YEL,
-                8,
-            )
-        label(fr, x, y + 88, ["OMAHA", "GOLD"][i], 43)
-        label(fr, x, y - 203, ["A", "B"][i], 76, C.YEL)
+        u = 290 + 468 * i
+        label(fr, u, 587, "HARBOUR", 61, C.YEL)
+        ImageDraw.Draw(fr).line((u, 641, x, y - 157), C.CREAM, 5)
+        for j in range(5):
+            angle = (j - 2) * math.pi / 5
+            progress = ramp(t, 42 + j * 0.11, 42.42 + j * 0.11)
+            block = icon("caisson", 25).rotate(-math.degrees(angle), expand=True)
+            cx = x + 78 * math.sin(angle)
+            cy = y - 63 - 83 * math.cos(angle) - 104 * (1 - progress)
+            left, top = cx - block.width / 2, cy - block.height / 2
+            C.paste(fr, block, left, top)
+        C.reg("harbour", (x - 94, y - 270, x + 94, y - 52), names[i + 1])
     label(fr, 503, 1272, "NORMANDY", 55)
 
 
@@ -543,7 +541,7 @@ def assemble(fr, t, cam):
 
 
 def supplies(fr, t, cam):
-    title(fr, t, 49.12, 52.64, "SUPPLIES ASHORE", "THE FOOTHOLD GROWS")
+    title(fr, t, 49.12, 52.96, "SUPPLIES ASHORE", "THE FOOTHOLD GROWS")
     p = ramp(t, 49.35, 52.3)
     if p:
         # Clip the spreading beachheads to Natural Earth's actual French coastline.
@@ -593,7 +591,7 @@ def frame(t, audit=False):
         fr = Image.new("RGBA", (1080, 1920))
     else:
         fr = C.grade(ground(fixed) if fixed else V.ground(cam), C.LIVE["mood"](t))
-    if t < 3.48 or t >= 52.63:
+    if t < 3.48 or t >= 52.83:
         packed(fr, t)
     elif t < 16.24:
         weather(fr, t, cam)
