@@ -1,6 +1,6 @@
 """Why Does the Train Sail Across Lake Van? Coordinates in longitude, latitude."""
 
-import math, os, sys
+import json, math, os, sys
 from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
@@ -16,7 +16,7 @@ TOTAL = S.total = math.ceil((OUTRO + C.OUTRO_DURATION) * C.FPS) / C.FPS
 C.CAP_Y = 1420
 V = C.V
 V.STORY = {
-    "Turkey": (239, 177, 92),
+    "Turkey": (218, 185, 125),
     "Iran": (184, 121, 179),
     "Iraq": (144, 187, 113),
     "Syria": (205, 150, 124),
@@ -28,7 +28,7 @@ V.DEEP[:] = (49, 111, 179)
 V.SHAL[:] = (68, 146, 193)
 C.setup_map(15, 66, 60, 13)
 C.LIVE.update(on=False, mood=lambda t: dict(saturation=0.91 if 35.4 < t < 43.8 else 1))
-A, B, D = (39.8, 38.1, 19), (42.86, 38.61, 1.65), (42.28, 38.47, 0.42)
+A, B, D = (39.8, 38.1, 19), (42.97, 38.63, 1.65), (42.30, 38.48, 0.42)
 views = [
     (0, B),
     (3, B),
@@ -52,7 +52,7 @@ views = [
     (51.4, B),
     (52.38, A),
     (52.98, A),
-    (54, B),
+    (53.4, B),
     (TOTAL, B),
 ]
 # Interpolate centres with span to keep the lake in frame through large zooms.
@@ -66,8 +66,10 @@ for (a, v), (b, w) in zip(views, views[1:]):
             (a + u * (b - a), *(x + (y - x) * k for x, y in zip(v, w)), "lin")
         )
 C.KEYS.append((TOTAL, *B, "lin"))
-T = (42.28, 38.5)
-E = (43.38, 38.5)
+with open(os.path.join(HERE, "veri", "van_golu.geojson")) as src:
+    lake = json.load(src)["geometry"]["coordinates"][0]
+T, E = lake[88], lake[257]
+south = lake[88:49:-1]
 west = [
     (32.86, 39.93),
     (35.5, 38.73),
@@ -90,56 +92,60 @@ east = [
     (46.3, 38.08),
 ]
 route = [T, (42.63, 38.63), (43, 38.58), E]
-# Generalised shoreline for the local countries10 dataset which omits inland lakes.
-south = [
-    T,
-    (42.32, 38.48),
-    (42.36, 38.41),
-    (42.45, 38.37),
-    (42.48, 38.32),
-    (42.55, 38.36),
-    (42.61, 38.35),
-    (42.65, 38.39),
-    (42.74, 38.36),
-    (42.8, 38.4),
-    (42.9, 38.38),
-    (42.97, 38.32),
-    (43.08, 38.31),
-    (43.13, 38.37),
-    (43.22, 38.38),
-    (43.26, 38.45),
-    (43.35, 38.46),
-    E,
+# Geographic relief, painted behind the water and foreground action.
+ridges = [
+    (42.26, 38.61, 100),
+    (42.19, 38.72, 68),
+    (42.32, 38.76, 72),
+    (42.49, 38.84, 64),
+    (42.68, 38.87, 94),
+    (42.84, 38.89, 63),
+    (43.01, 38.99, 104),
+    (43.51, 38.73, 93),
+    (43.64, 38.65, 67),
+    (43.69, 38.38, 85),
+    (43.46, 38.26, 66),
+    (43.23, 38.20, 95),
+    (43.05, 38.18, 73),
+    (42.89, 38.23, 74),
+    (42.73, 38.21, 76),
+    (42.57, 38.21, 94),
+    (42.40, 38.23, 72),
+    (42.25, 38.27, 86),
+    (42.15, 38.32, 70),
+    (42.20, 38.54, 40),
+    (42.14, 38.56, 49),
+    (42.41, 38.41, 40),
+    (42.46, 38.40, 49),
+    (42.38, 38.36, 45),
 ]
-lake = south + [
-    (43.33, 38.56),
-    (43.28, 38.59),
-    (43.24, 38.57),
-    (43.2, 38.64),
-    (43.3, 38.68),
-    (43.26, 38.74),
-    (43.19, 38.75),
-    (43.18, 38.84),
-    (43.35, 38.88),
-    (43.42, 38.96),
-    (43.34, 38.99),
-    (43.23, 38.98),
-    (43.16, 39.02),
-    (43.04, 39),
-    (42.97, 38.94),
-    (42.91, 38.91),
-    (42.94, 38.85),
-    (42.85, 38.8),
-    (42.8, 38.74),
-    (42.72, 38.77),
-    (42.61, 38.74),
-    (42.51, 38.7),
-    (42.49, 38.64),
-    (42.43, 38.61),
-    (42.36, 38.57),
-    (42.3, 38.56),
-    T,
-]
+
+
+def terrain(fr, cam):
+    scale = (C.scr(cam, 43, 38)[0] - C.scr(cam, 42, 38)[0]) / 655
+    if scale < 0.24:
+        return
+    snow = C.spr("mtn_snow")
+    for lon, lat, size in ridges:
+        x, y = C.scr(cam, lon, lat)
+        if size <= 54 and scale < 1.6:
+            continue
+        h = min(132, int(size * scale**0.72))
+        w = int(h * snow.width / snow.height)
+        if x < -w or x > 1080 + w or y > 1390 or y - h < 470:
+            continue
+        shadow = Image.new("RGBA", (2 * w, h))
+        brush = ImageDraw.Draw(shadow)
+        for i in range(24):
+            r = w * (0.94 - i * 0.025)
+            brush.ellipse(
+                (w - r, h * 0.5 - r * 0.28, w + r, h * 0.5 + r * 0.28),
+                (113, 65, 39, 3 * i),
+            )
+        C.paste(fr, shadow, x - w * 0.93, y - h * 0.55)
+        C.paste(fr, snow.resize((w, h), Image.LANCZOS), x - w / 2, y - h)
+
+
 oops, another, drop = map(WT, ["Oops", "Another", "There"])
 count = WT("fifty") - 0.96
 titles = [
@@ -240,10 +246,14 @@ def frame(t, audit=False):
                 label="ferry",
             )
 
-    shore = list(map(xy, C.smooth(lake, 2)))
+    if not audit:
+        terrain(fr, cam)
+    shore = list(map(xy, lake))
     d.polygon(shore, (35, 222, 209))
-    d.line(shore, (23, 88, 103), 6, joint="curve")
-    d.line(shore, (176, 255, 231), 2)
+    wide = xy(E)[0] - xy(T)[0] < 240
+    d.line(shore, (23, 88, 103), 1 if wide else 6, joint="curve")
+    if not wide:
+        d.line(shore, (176, 255, 231), 2)
     if t >= OUTRO:
         C.outro(fr, t, OUTRO, cast=["drv_wave", "cap_salute", "wrk_proud"])
         return fr.convert("RGB")
@@ -265,12 +275,12 @@ def frame(t, audit=False):
             fr, cam, east, C.RED, ramp(51.3, 52.78) if 50 < t < 53 else 1, 8, 0, False
         )
         for x, y in [(tx, ty), (ex, ey)]:
-            C.dot(fr, x, y, 10)
+            C.dot(fr, x, y, 3 if wide else 10)
     if t < 3.5 or 55.45 <= t:
         x = 400 + 78 * t if t < 3.5 else 350 + 90 * (t - 55.45)
-        boat(x, 1060, 352)
-        art("cap_salute", 800, 1300, 218)
-        label(425, 1195, "LAKE VAN")
+        boat(x, 1010, 162)
+        art("cap_salute", 800, 1220, 196)
+        label(425, 1106, "LAKE VAN")
         C.swarm(
             fr,
             cam,
@@ -306,21 +316,26 @@ def frame(t, audit=False):
             art(n, x - i * 193, ty, 98)
     elif t < 22.95:
         if t < 16.95:
-            C.tag(fr, 562, 897, "LAKE VAN", C.YEL, t - WT("Lake", 2), 56)
+            C.tag(fr, 632, 897, "LAKE VAN", C.YEL, t - WT("Lake", 2), 56)
             art("van_cat", 795, 1200, 163)
             art("drv_shock", 218, 813, 282)
         if t >= WT("Grab"):
-            p, arc = C._route(cam, south, screen=True)
-            length = arc[-1] * (0.35 * ramp(15.65, oops) + 0.32 * ramp(17.62, another))
+            p = np.array(list(map(xy, south)))
+            arc = np.r_[0, np.linalg.norm(np.diff(p, axis=0), axis=1).cumsum()]
+            length = arc[18] * ramp(15.9, oops) + (arc[-1] - arc[18]) * ramp(
+                17.62, another
+            )
             tip, j = C._sample(p, arc, length)
             if t < 22.5:
-                d.line([tuple(q) for q in p[: j + 1]] + [tuple(tip)], C.INK, 8)
+                trace = [tuple(q) for q in p[: j + 1]] + [tuple(tip)]
+                d.line(trace, "#fff1bc", 20, joint="curve")
+                d.line(trace, "#393541", 12, joint="curve")
             x, y = tip
             if t < drop:
                 art(
                     "pencil",
-                    x + 97,
-                    y - 85 * math.sin(math.pi * ramp(oops, 17.62)),
+                    x + 100,
+                    y + 2 - 85 * math.sin(math.pi * ramp(oops, 17.62)),
                     195,
                 )
             elif t < 21.25:
@@ -330,23 +345,23 @@ def frame(t, audit=False):
                     fr,
                     im,
                     x + 100 - 1000 * u,
-                    y - 420 * math.sin(math.pi * u),
+                    y - 96 + im.height / 2 - 370 * math.sin(math.pi * u) + 640 * u**2,
                     im.height,
                     False,
                     label="pencil",
                 )
-            for a, n, x in [(oops, "mtn_face", 365), (another, "mtn_snow", 577)]:
+            for a, n, x in [(oops, "mtn_face", 237), (another, "mtn_snow", 441)]:
                 if t >= a:
-                    art(n, x, 1288, 188 * C.eback(min(1, (t - a) / 0.35)))
+                    art(n, x, 1268, 171 * C.eback(min(1, (t - a) / 0.35)))
             if t > 21.3:
                 for j in range(3):
                     for i in range(round((4 + j * 3) * ramp(21.3, 22.35))):
-                        x = 753 + j * 63
+                        x = 725 + j * 63
                         y = 1265 - i * 14
                         d.ellipse((x, y, x + 62, y + 22), C.YEL, C.INK, 3)
     elif t < 25.6:
-        boat(762, 1025, 296)
-        art("drv_point", 274, 772, 298)
+        boat(727, 1025, 245)
+        art("drv_point", 477, 798, 248)
         art("loco", 126, ty, 94)
         for i, n in enumerate(["wagon_box", "wagon_tank"]):
             if t < 24.33 + i * 0.91:
@@ -354,36 +369,39 @@ def frame(t, audit=False):
         label(467, 1185, "TATVAN")
     elif t < 35.4:
         for i, (x, n) in enumerate(
-            [(305, "SULTAN ALPARSLAN"), (757, "İDRİS-İ BİTLİSİ")]
+            [(272, "SULTAN ALPARSLAN"), (675, "İDRİS-İ BİTLİSİ")]
         ):
             if i and t < WT("two"):
                 continue
-            boat(x, 1047, 250)
+            boat(x, 1047, 156)
             label(x, 1112, n, 34)
         if 29.55 < t < 32.4:
             for i in range(round(21 * ramp(29.55, 30.85))):
                 x = 110 + i * 19.5
-                d.line((x, 728, x, 728 - (40 if i % 5 == 0 else 20)), C.INK, 5)
+                d.line((x, 573, x, 573 - (40 if i % 5 == 0 else 20)), C.INK, 5)
                 if i:
-                    d.line((x - 20, 728, x, 728), C.INK, 5)
+                    d.line((x - 20, 573, x, 573), C.INK, 5)
         if t >= 32.4:
             label(540, 230, "UP TO")
             C.counter(fr, 540, 355, 0, 50, t - count, 0.96, size=144)
             label(540, 493, "WAGONS EACH", 59)
     elif t < 38.47:
-        C.march_path(
-            fr,
-            cam,
-            [T, (40, 38), (38, 37.5), (35, 36)],
-            (255, 248, 195),
-            ramp(35.7, 37) * 0.66,
-            10,
-            t * 45,
-            True,
-        )
-        art("mtn_snow", 401, 1110, 185)
-        boat(737, 900, 253, sad=True)
-        label(232, 1160, "MEDITERRANEAN", 35)
+        for target, barrier in [
+            ((38, 41.65), (40.65, 40.22)),
+            ((34.5, 36.15), (38.2, 37.36)),
+        ]:
+            start = np.array(xy((42.95, 38.65)))
+            end = np.array(xy(target))
+            for u in np.linspace(0.09, 1, 20):
+                if u <= ramp(35.55, 36.96):
+                    x, y = start + (end - start) * u
+                    d.ellipse((x - 6, y - 6, x + 6, y + 6), C.CREAM, C.INK, 2)
+            x, y = xy(barrier)
+            art("mtn_snow", x, y + 49, 102)
+        x, y = xy((42.95, 38.65))
+        boat(x + 63, y - 26, 51, sad=True)
+        label(394, 631, "BLACK SEA", 44)
+        label(244, 1172, "MEDITERRANEAN", 39)
     elif t < 46.43:
         if t < 43.8:
             for path in [
@@ -397,20 +415,20 @@ def frame(t, audit=False):
             boat(
                 534 + 58 * math.sin(t * 3),
                 976 + 27 * math.cos(t * 3),
-                192,
+                160,
                 math.cos(t * 3) < 0,
                 True,
             )
-            art("cap_shrug", 333, 1289, 253)
+            art("cap_shrug", 324, 1225, 223)
         else:
-            boat(634 - 212 * ramp(44.45, 46.4), 993, 302, sad=True)
-            art("cap_binoc", 178, 1250, 315)
+            boat(634 - 212 * ramp(44.45, 46.4), 993, 160, sad=True)
+            art("cap_binoc", 174, 1230, 266)
     elif t < 50:
         if t < 49.12:
             d.rounded_rectangle((435, 994, 920, 1080), 25, "#80513d", C.INK, 5)
             d.rectangle((446, 1066 - 60 * ramp(48.45, 49.12), 908, 1070), "#23ded1")
-            art("ferry_build", 680, 1052, 334)
-            art("wrk_weld" if t < 47.97 else "wrk_hammer", 275, 1100, 352)
+            art("ferry_build", 680, 1052, 285)
+            art("wrk_weld" if t < 47.97 else "wrk_hammer", 161, 1150, 261)
             if t < 47.65:
                 y = 594 + 206 * ramp(46.46, 47.65)
                 d.line((749, 740, 749, y), C.INK, 4)
@@ -418,25 +436,25 @@ def frame(t, audit=False):
             for i in range(15):
                 a = i * 2.4
                 r = 88 * ((t * 3 + i * 0.23) % 1)
-                x = 412 + math.cos(a) * r
+                x = 427 + math.cos(a) * r
                 y = 963 + math.sin(a) * r
                 d.ellipse((x - 6, y - 6, x + 6, y + 6), C.YEL if i % 2 else "white")
         else:
-            art("wrk_proud", 275, 1100, 352)
-            boat(636 + 153 * ramp(49.12, 50), 1000, 291)
-            label(475, 1203, "TATVAN")
+            art("wrk_proud", 161, 1150, 261)
+            boat(636 + 153 * ramp(49.12, 50), 1000, 240)
+            label(417, 1240, "TATVAN")
     elif t < 51.8:
         C.march_path(fr, cam, route, C.YEL, ramp(50, 51), 7, t * 38)
-        boat(ex - 159, ey + 60, 187)
-        label(793, 1173, "VAN PIER", 42)
+        boat(ex - 159, ey + 26, 158)
+        label(823, 1130, "VAN PIER", 42)
         for i, n in enumerate(["wagon_box", "wagon_tank"]):
             if t >= 50.52 + i * 0.39:
                 art(n, ex + 32 - i * 52 + 178 * ramp(50.52, 51.78), ey - 12, 26)
     else:
         C.march_path(fr, cam, route[::-1], C.YEL, 1, 7, t * 48)
-        boat(834 - 484 * ramp(53.52, 55.45), 996, 204, True)
-        art("wagon_box", tx - 56, ty, 55)
-        art("cap_thumb", 692, 1290, 264)
+        boat(760 - 484 * ramp(53.52, 55.45), 1012, 158, True)
+        art("wagon_box", tx - 47, ty, 40)
+        art("cap_thumb", 763, 1230, 206)
     return C.finish(fr, t)
 
 
