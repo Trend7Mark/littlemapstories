@@ -30,18 +30,18 @@ Amaç: daha çok video değil, karşılaştırılabilir sonuç. Ana kategori: **
 ## Tek değişken: süre
 - **K (kısa): 45-65 sn** — çelişki, tek sebep, sonuç.
 - **U (uzun): 80-100 sn** — aynı yapı + bir ikinci sürpriz ve bir karakter sahnesi (Güney Afrika modeli, 93 sn).
-Benzer konular eşleştirildi; yayın sırası K/U değişimli, böylece gün ve sıra etkisi dengelenir.
+[25 adayın puanları ve kaynakları](KONU_PUANLARI.md) üzerinden dört çift seçildi. A kıyı sınırları, B nüfus dağılımı, C Hint Okyanusu göçleri, D ABD güneyindeki diller. Çiftlerin başlangıç süresi K/U/K/U şeklinde değişir. Her grup iki kez ilk sırada yer alır. Sabit haftalık takvimde gün etkisi süreden ayrılamaz.
 
 | Sıra | Çift | Grup | Konu | Çelişki (ilk 3 sn) |
 |---|---|---|---|---|
-| 1 | A | K | Why Does Belize Speak English? | Central America... English? |
-| 2 | A | U | Why Do Some Louisianans Speak French? | Deep in the USA... French? |
-| 3 | B | U | Why Does Finland Speak Swedish Too? | Finland... signs in Swedish? |
-| 4 | B | K | Why Does Malta Speak a Kind of Arabic? | Europe... Arabic words, Latin letters? |
-| 5 | C | K | Why Is Brunei Split in Two? | One tiny country... two pieces? |
-| 6 | C | U | Why Are These Greek Islands Next to Turkey? | You can see Turkey... from Greece? |
-| 7 | D | U | Why Are Some Argentinians Welsh? | Patagonia... Welsh tea houses? |
-| 8 | D | K | Why Do So Many Japanese Live in Brazil? | Japanese festival... in São Paulo? |
+| 1 | A | K | Why Is This Strip of Coast Part of Alaska? | Canada inland, America on the coast? |
+| 2 | A | U | Why Are These Greek Islands So Close to Turkey? | Greek island, Turkish mainland? |
+| 3 | B | U | Why Do Most Canadians Live Near the US Border? | Most Canadians live near one border? |
+| 4 | B | K | Why Do Most Australians Live Near the Coast? | A continent with crowded edges? |
+| 5 | C | K | Why Are So Many Durban Residents of Indian Descent? | An Indian neighborhood in South Africa? |
+| 6 | C | U | Why Do India’s Siddis Have African Roots? | African roots on India’s west coast? |
+| 7 | D | U | Why Do Some Texans Speak German? | German in the Texas Hill Country? |
+| 8 | D | K | Why Do Some Louisianans Speak French? | French in the Deep South? |
 
 Bilgiler metin yazılırken kaynaklardan doğrulanır; kaynaklar farklıysa kesin sayı verilmez.
 Yunan adaları konusu tarafsız anlatılır (antlaşmalar ve tarihler, taraf tutmadan).
