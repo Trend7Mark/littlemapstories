@@ -8,9 +8,9 @@ Dayanak: KANAL_ANALIZ.md ve sahibinin Studio özeti (ANALIZ_NOTLARI.md, 21.12).
   tek şehirli ülke Moğolistan, Rusya nasıl en büyük oldu, Britanya'nın elektrik şebekesi devre arasında.
 
 ## Kural (bundan sonraki her video)
-1. Süre test ediliyor (TEST_PLANI.md: K 45-65 sn ve U 80-100 sn). İlk 3 sn'de sonuç değil çelişki; harita/ülke tanıtımıyla açılmaz.
-2. Seri başlık kalıbı + sabit açılış cümlesi ("Look at this map...").
-3. Kapanış kartı 1-2 sn: "Follow for a new map story" (her gün yayın başlarsa "every day").
+1. Süre test ediliyor (TEST_PLANI.md: K 45-65 sn ve U 80-110 sn). İlk 3 sn'de sonuç değil çelişki; harita/ülke tanıtımıyla açılmaz.
+2. Seri başlık kalıbı; açılış cümlesi yok, ilk kelimeden çelişki (TEST_PLANI.md kural tablosu).
+3. Kapanış: kısa, tatmin edici son cümle; kart en fazla ~1,5 sn (kanal adı + @littlemapstories), sesli takip çağrısı yok.
 4. Sabitlenmiş yorum: tek soru + sonraki videonun adı.
 5. Yayın: TR 18:00-20:00 (zirve Paz/Çar/Per 19-20).
 6. Altyazı: EN + ES + PT-BR (ve sırayla FR/DE); Hintçe denenebilir.

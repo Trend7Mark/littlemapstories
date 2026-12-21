@@ -17,19 +17,26 @@ Amaç: daha çok video değil, karşılaştırılabilir sonuç. Ana kategori: **
 - **Haritada görünürlük:** çelişki ilk karede haritada gösterilebiliyor mu.
 - **Kategori:** dil, göç, insan toplulukları veya sınır değişikliği mi.
 
-## Sabit kurallar (8 videonun hepsinde aynı)
-- **İlk 3 sn çelişki:** harita/ülke tanıtımı yok. İlk karede şaşırtıcı durum ekranda: "Central America... but they speak English?"
-  Ülke ilk karede zaten renkli ve parlıyor; ses ilk kelimeden çelişkiyi söylüyor.
+## Sabit kurallar (8 videonun hepsinde aynı; sahibinin 21.12 tablosu)
+| Alan | Kural |
+|---|---|
+| İlk kare | Soruya konu olan çelişki görsel olarak hemen anlaşılır (ülke zaten renkli/parlıyor, çelişkinin nesnesi ekranda). İlk kare aynı zamanda kapaktır. |
+| İlk 3 sn | Giriş cümlesi, logo, "Look at this map" veya uzun coğrafi tanıtım yok. İlk kelimeden çelişki. |
+| İlk 15 sn | Her 2-4 sn'de yeni bilgi, görsel tepki (karakter yüzü, pop) veya anlamlı hareket (renk yayılması, rota, sayaç). |
+| Uzunluk | İki ayrı format: K 45-65 sn, U 80-110 sn. |
+| Orta bölüm | Gereksiz tarih ve yer adları yok; en fazla 2-3 tarih ve gerçekten gereken yer adları. Her cümle hikâyeyi ilerletir. |
+| Kapanış | Uzun abonelik çağrısı yok. Son cümle kısa, tatmin edici sonuç (açılış sorusunun cevabı / açılış görüntüsüne dönüş). Kapanış kartı en fazla ~1,5 sn: kanal adı + @littlemapstories, sesli "follow/abone ol" yok, sonda "Which ... next?" sorusu yok (soru sabitlenmiş yoruma). |
+| Kapak | En fazla 2-4 kelime, tek ana fikir. Shorts akışında ilk kare öncelikli; ayrı kapak kartı yok. |
+
 - Başlık kalıbı: "Why Does ___ Speak ___?" / "Why Are Some ___ ___?" / "Why Is ___ Split in Two?" (soru, 1-2 emoji).
-- Kapak = videonun ilk hareketli karesi (ayrı kapak kartı 0,2 sn'de kaybolmasın; ilk kare zaten kapak).
-- Ses ElevenLabs Alex Wright, aynı ton. Kapanış kartı ~2 sn (kanal adı + takip çağrısı).
+- Ses ElevenLabs Alex Wright, aynı ton.
 - Altyazı EN + ES + PT-BR + FR + DE, çevrilmiş başlıklar. Sabitlenmiş yorum: tek soru + sonraki videonun adı.
 - Yayın: TR 19:00, Pazartesi / Çarşamba / Cuma / Pazar. Instagram Reels aynı gün aynı dosya.
 - Kitle: "Çocuklar için yapılmadı".
 
 ## Tek değişken: süre
 - **K (kısa): 45-65 sn** — çelişki, tek sebep, sonuç.
-- **U (uzun): 80-100 sn** — aynı yapı + bir ikinci sürpriz ve bir karakter sahnesi (Güney Afrika modeli, 93 sn).
+- **U (uzun): 80-110 sn** — aynı yapı + bir ikinci sürpriz ve bir karakter sahnesi (Güney Afrika modeli, 93 sn).
 [25 adayın puanları ve kaynakları](KONU_PUANLARI.md) üzerinden dört çift seçildi. A kıyı sınırları, B nüfus dağılımı, C Hint Okyanusu göçleri, D ABD güneyindeki diller. Çiftlerin başlangıç süresi K/U/K/U şeklinde değişir. Her grup iki kez ilk sırada yer alır. Sabit haftalık takvimde gün etkisi süreden ayrılamaz.
 
 | Sıra | Çift | Grup | Konu | Çelişki (ilk 3 sn) |
@@ -53,3 +60,7 @@ Her video için `TEST_OLCUM.csv` satırı, Studio'dan aynı anlarda:
 - Hesaplanan: 1.000 izlenme başına abone; 7. gün - 48 saat (sonraki katkı).
 Karar (8. videonun 7. günü dolunca): K ve U grubunun medyanları karşılaştırılır; ölçüt sırası 1) ortalama izlenen %,
 2) 7. gün izlenme, 3) 1.000 izlenme başına abone. Çiftler birbiriyle çelişirse test 4 videoyla tekrarlanır.
+
+## Motor işi (ilk test videosunda yapılacak)
+- `lms/core.py` outro: kısa mod (`short=True`): ~1,5 sn, yalnız kanal adı + @littlemapstories, "Follow..." yazısı ve karakterler yok, sesli çağrı yok. Eski 4 video değişmez.
+- Metin şablonu: son cümle tatmin edici sonuç; "Which ... next?" sorusu metinden çıkar, sabitlenmiş yoruma gider.
