@@ -491,11 +491,21 @@ def _outro_art():
                               nunito(53), anchor="mm", stroke_width=5, stroke_fill=navy)
     return badge, shadow, pill, call
 
-def outro(fr, t, t0, cast=()):
+def outro(fr, t, t0, cast=(), short=False):
     """Draw a 3 s closing card on an RGBA map. Ease the camera span up from t0
     in KEYS, skip captions, and pass up to three sprite names or PIL images."""
     u = t - t0
     if u <= 0: return
+    if short:
+        fr.paste(Image.blend(fr, Image.new("RGBA", fr.size, (9, 32, 60)), .68 * ease(u / .25)))
+        d = ImageDraw.Draw(fr)
+        for line, y, size, color in [("Little Map Stories", 880, 102, YEL),
+                                     ("@littlemapstories", 1010, 65, CREAM)]:
+            pos = (W/2, y + 45*(1-eout(u/.28)))
+            opts = dict(font=nunito(size), anchor="mm", stroke_width=6)
+            d.text(pos, line, fill=color, stroke_fill=INK, **opts)
+            reg("bigtext", d.textbbox(pos, line, **opts), line)
+        return
     dim = ease(u / .65)
     muted = Image.blend(fr, fr.convert("L").convert("RGBA"), .14)
     fr.paste(Image.blend(fr, Image.blend(muted, Image.new("RGBA", fr.size, (9, 32, 60)), .32), dim))
