@@ -5,6 +5,7 @@ Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
 - Video: vennbahn_kapakli.mp4 (kapanis sahneli)
 - Kapak: kapak_1080x1920.png (YouTube ve Reels), kapak_grid_3x4.png (Instagram izgarasi)
   Secenekler: out/kapak/kapaklar.jpg ve out/kapak/kapaklar_grid_3x4.jpg
+  Secilen kapak: A (ilk kare, GERMANY TWICE?)
   A GERMANY TWICE? (ilk kare), B 5 PIECES / OF GERMANY, C ONE HOUSE / GERMANY, D BORDER TWICE, E WHICH COUNTRY? / BELGIUM
   Secilen harfle python kapak_studio.py ilk-kare X komutunu calistir. Dosyalar out/ altinda.
 - Altyazilar: out/altyazi/vennbahn_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
