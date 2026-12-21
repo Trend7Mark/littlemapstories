@@ -18,7 +18,7 @@ T = []
 for _, _, word in S.words:
     counts[C.norm(word)] += 1
     T.append(WT(word, counts[C.norm(word)]))
-OUTRO = max(C.sf.info(S.voice).duration, S.words[-1][1] + 0.45)
+OUTRO = max(C.sf.info(S.voice).duration, T[-1] + 1.65)
 TOTAL = S.total = math.ceil((OUTRO + 1.4) * C.FPS) / C.FPS
 T.extend([OUTRO, OUTRO + 0.67, TOTAL])
 C.CAP_Y = 1420
@@ -28,6 +28,7 @@ C.FLAGS.update(
     BE=dict(vstripes=["#141421", "#ffcd13", "#ed2834"]),
 )
 I, W, Y = C.INK, C.CREAM, (255, 195, 22)
+BLUE = (36, 119, 248)
 B = (232, 107, 79)
 points = json.load(open(os.path.join(HERE, "veri/points.geojson")))["features"]
 
@@ -116,6 +117,25 @@ tracks = [
 ]
 
 
+# Area transferred to Belgium in 1920 (Eupen-Malmedy, incl. the Vennbahn strip):
+# OSM German-speaking Community + Malmedy + Waimes (veri/osm_eupen_malmedy.geojson).
+_em = read_map("eupen_malmedy")[0]
+districts = np.array(max(getattr(_em, "geoms", [_em]), key=lambda g: g.area).exterior.coords)
+links = [
+    np.array(pair)
+    for pair in [
+        [P[8], axes[0].coords[0]],
+        [axes[0].coords[-1], axes[2].coords[0]],
+        [axes[2].coords[-1], axes[4].coords[-1]],
+        [axes[4].coords[0], axes[1].coords[-1]],
+        [axes[1].coords[0], axes[3].coords[0]],
+    ]
+]
+route = LineString(
+    np.vstack([P[8], tracks[0], tracks[2], tracks[4][::-1], tracks[1][::-1], tracks[3]])
+)
+
+
 def mix(a, b, u):
     return tuple(round(x + (y - x) * u) for x, y in zip(a, b))
 
@@ -144,35 +164,33 @@ def frame(t, audit=False):
             fr.paste(Image.blend(old, fr, a))
 
     # Interpolate centre and scale on a local north-up grid in km.
-    region = np.array([-3.6, 4.1])
-    history = np.array([0.35, -1.5])
+    region = np.array([-3.3, 4.1])
+    history = np.array([1.4, -1.5])
     five = np.array([1.5, 0])
     cam = [
         (0, close, 6800),
-        (30, close, 6800),
-        (33, history, 46),
+        (34, close, 6800),
+        (38, history, 46),
         (59, history, 46),
-        (64, region, 33),
-        (81, region, 33),
+        (64, region, 27),
+        (71, region, 27),
+        (75, np.array([-2.0, -7.0]), 153),
+        (81, np.array([-2.0, -7.0]), 153),
         (86, five, 54),
-        (101, five, 54),
+        (100, five, 54),
         (105, bike, 10000),
-        (129, bike, 10000),
-        (135, five, 54),
+        (128, bike, 10000),
+        (132, five, 54),
         (155, five, 54),
         (159, P[2], 3800),
-        (165, P[2], 3800),
-        (168, (P[2] + station) / 2, 150),
+        (163, P[2], 3800),
+        (166, (P[2] + station) / 2, 150),
         (170, station, 2800),
         (188, station, 2800),
-        (191, (station + bike) / 2, 650),
+        (190, (station + bike) / 2, 650),
         (194, bike, 8600),
-        (214, bike, 10000),
+        (212, bike, 10000),
         (216, bike, 13500),
-        (217, bike, 13500),
-        (218, bike, 13500),
-        (219, (bike + close) / 2, 125),
-        (220, close, 6800),
     ]
     c, s = cam[-1][1:]
     for (i, a, m), (j, b, n) in zip(cam, cam[1:]):
@@ -185,8 +203,11 @@ def frame(t, audit=False):
     def xy(k):
         return tuple((P[k] - c) * s + [540, 865])
 
-    wide = move(59, 64) - move(101, 105) + move(129, 135) - move(165, 170)
-    past = move(30, 33) - move(68, 70)
+    past = move(38, 43) - move(68, 70)
+    blue = up(131, 0.26) - move(144, 145)
+    pocket = mix(B, BLUE, blue)
+    grant = move(95, 100)
+    historical = move(38, 43) - int(t >= T[100])
     gold = mix(Y, (255, 245, 109), max(pulse(k) for k in [1, 19, 105, 175, 216, 217]))
     fr = Image.new("RGBA", (1080, 1920), "#90b756")
     d = ImageDraw.Draw(fr)
@@ -196,17 +217,24 @@ def frame(t, audit=False):
 
     for idx, (arr, col) in enumerate(fills):
         if col == Y:
-            col = mix(gold, B, past)
+            col = gold
         elif col == B:
             flash = max(
                 pulse(5),
-                pulse(144),
                 pulse(0 if idx == len(fills) - 6 else 2),
-                pulse(205 if idx == len(fills) - 6 else 210),
+                pulse(210 if idx == len(fills) - 6 else 205),
             )
             col = mix(B, (255, 145, 85), flash)
+            if idx > len(fills) - 6 and blue:
+                col = pocket
         d.polygon(screen(arr), col)
-    if a := show(33, 59):
+        if arr is belgium_outline and past:
+            mask = Image.new("L", fr.size)
+            ImageDraw.Draw(mask).polygon(screen(arr), 255)
+            layer = fr.copy()
+            ImageDraw.Draw(layer).polygon(screen(districts), mix(gold, B, past))
+            fr.paste(layer, mask=mask)
+    if a := show(38, 59):
         with fade(a):
             for km in range(-25, 26, 5):
                 for dim in range(2):
@@ -228,40 +256,34 @@ def frame(t, audit=False):
             for v in range(-1920, 1080, 38):
                 hd.line((v, 1920, v + 1920, 0), "#c77a15", 9)
             fr.paste(hatch, mask=mask)
-    # Link the measured sections across gaps between exclaves at regional scale.
-    if s < 120:
-        links = [
-            [P[8], axes[0].coords[0]],
-            [axes[2].coords[-1], axes[4].coords[-1]],
-            [axes[4].coords[0], axes[1].coords[-1]],
-            [axes[1].coords[0], axes[3].coords[0]],
-        ]
-        for link in links:
-            pts = screen(np.asarray(link))
-            d.line(pts, I if past else gold, 13 if past else 11)
-            d.line(pts, W if past else I, 5 if past else 3)
-    rail = 1 - move(155, 159) + move(165, 170) - move(188, 194)
+    # Fade the regional line into sleepers. The commission colours the
+    # corridor north to south, following distance along the railway.
+    detail = C.ease((s - 600) / 600)
+    rail = 1 - move(155, 159) + move(163, 170) - move(187, 194)
+    if detail < 1 and rail:
+        with fade((1 - detail) * rail):
+            for arr in tracks + links:
+                pts = screen(arr)
+                d.line(pts, mix(gold, I, historical), 14, joint="curve")
+                if rail:
+                    d.line(pts, mix(I, W, historical), 4)
+            if 0 < grant < 1:
+                from shapely.ops import substring
+
+                pts = screen(
+                    np.array(substring(route, 0, grant, normalized=True).coords)
+                )
+                d.line(pts, Y, 16, joint="curve")
+                d.line(pts, I, 4)
     for arr in tracks:
-        if np.any((arr.min(axis=0) - c) * s > 1200) or np.any(
-            (arr.max(axis=0) - c) * s < -1200
+        if (
+            not detail
+            or not rail
+            or np.any((arr.min(axis=0) - c) * s > 1200)
+            or np.any((arr.max(axis=0) - c) * s < -1200)
         ):
             continue
-        pts = screen(arr)
-        if s < 1500:
-            d.line(
-                pts,
-                mix(gold, B, past),
-                max(3, round(11 * (1 - s / 1500))),
-                joint="curve",
-            )
-        if not rail:
-            continue
-        with fade(rail):
-            if s < 900:
-                d.line(pts, I, 13 if past else 3)
-                if past:
-                    d.line(pts, W, 5)
-                continue
+        with fade(detail * rail):
             # Ties and paired rails follow the local tangent of the medial axis.
             z = min(1, s / 6800)
             dist = np.r_[0, np.cumsum(np.linalg.norm(np.diff(arr, axis=0), axis=1))]
@@ -295,17 +317,33 @@ def frame(t, audit=False):
             with fade(a):
                 label(540, y, txt, size, col)
 
-    def actor(i, j, name, x, y, h):
+    def actor(i, j, name, x, y, h, poses=()):
         if a := show(i, j):
             with fade(a):
-                C.sprite_at(
-                    fr,
-                    C.spr(name),
-                    x,
-                    y + 4 * math.sin(6 * t),
-                    h * (0.94 + 0.06 * a),
-                    label=name,
-                )
+                img = C.spr(name)
+                for when, pose in poses:
+                    blend = up(when, 0.15)
+                    if blend:
+                        nxt = C.spr(pose)
+                        if blend < 1:
+                            # Blend poses on one transparent canvas, aligned at the feet.
+                            w = max(round(p.width * h / p.height) for p in (img, nxt))
+
+                            def fitted(p):
+                                layer = Image.new("RGBA", (w, round(h)))
+                                scaled = p.resize(
+                                    (round(p.width * h / p.height), round(h))
+                                )
+                                layer.paste(scaled, ((w - scaled.width) // 2, 0))
+                                return layer.convert("RGBa")
+
+                            img = Image.blend(fitted(img), fitted(nxt), blend).convert(
+                                "RGBA"
+                            )
+                        else:
+                            img = nxt
+                        name = pose
+                C.sprite_at(fr, img, x, y + 4 * math.sin(6 * t), h, label=name)
 
     def ring(x, y, r, col=W, width=8, fill=None):
         d.ellipse((x - r, y - r, x + r, y + r), fill, col, width)
@@ -329,9 +367,15 @@ def frame(t, audit=False):
             for x, k in [(153, "DE"), (665, "BE"), (862, "DE")]:
                 C.flag(fr, x, 680, k, 1.55 if k == "BE" else 1.8)
     title(0, 7, "GERMANY TWICE?", 94 + 7 * pulse(5), 322)
-    actor(0, 1, "vil_step", 870 - 310 * move(0, 1), 1040, 335)
-    actor(1, 2, "vil_peek", 540, 1040, 320)
-    actor(2, 7, "vil_shock", 395 - 157 * move(2, 4), 1040, 322)
+    actor(
+        0,
+        7,
+        "vil_step",
+        870 - 330 * move(0, 1) - 302 * move(2, 4),
+        1040,
+        335 - 13 * up(1),
+        [(1, "vil_peek"), (2, "vil_shock")],
+    )
     actor(15, 30, "vil_wave", 220, 1040, 304)
     if a := show(13, 30):
         with fade(a):
@@ -340,7 +384,8 @@ def frame(t, audit=False):
         with fade(a):
             label(221, 1148, "Ruitzhof", 51)
     title(19, 30, "BELGIUM?", 101, col=Y)
-    title(33, 38, "A RAILWAY?", 92)
+    title(32, 34, "A RAILWAY?", 92)
+    title(34, 38, "IT WAS ONE!", 92, col=Y)
     if a := show(7, 19):
         with fade(a):
             inset = Image.new("RGBA", (880, 255), "#88b857")
@@ -355,49 +400,34 @@ def frame(t, audit=False):
             label(306, 373, "BELGIUM", 45)
             label(787, 334, "GERMANY", 49)
 
-    if a := show(33, 59):
+    if a := show(38, 71):
         with fade(a):
-            for k, dx in [(8, -100), (9, 151), (10, 168), (11, 210), (12, -175)]:
+            for k, dx in [(8, -104), (9, 157), (10, 163), (11, 184), (12, 212)]:
                 x, y = xy(k)
                 ring(x, y, 15, I, 5, W)
                 label(
                     x + dx,
                     y,
                     points[k]["properties"]["name"].replace(" station", ""),
-                    40,
+                    38,
                 )
-        route = axes[1]
-        u = move(34, 56)
-
-        def train_pos(f):
-            point = route.interpolate(1 - f, normalized=True)
-            return (np.array(point.coords[0]) - c) * s + [540, 865]
-
-        x, y = train_pos(u)
-        actor(34, 59, "loco_roll", x, y + 36, 205)
-        cx, cy = train_pos(max(0, u - 0.56))
-        actor(47, 56, "coal_cart", cx, min(cy, y - 180), 108)
-    if a := show(33, 59):
+    if a := show(43, 59):
         with fade(a):
-            label(830, 476, "GERMANY", 62)
+            label(832, 460, "GERMANY", 62)
+    if T[44] <= t < T[59]:
+        pos = route.interpolate(0.64 + 0.34 * move(44, 59), normalized=True)
+        x, y = (np.array(pos.coords[0]) - c) * s + [540, 865]
+        actor(44, 59, "loco_roll", x, y + 36, 168)
+        actor(47, 59, "coal_cart", x - 105, y + 36, 105)
     title(53, 56, "VENNBAHN", 98, col=Y)
     title(56, 61, "1914–18", 98)
-    if wide:
-        with fade(wide):
-            for k in range(8, 13) if t < T[129] else ():
-                x, y = xy(k)
-                if -10 < x < 1090 and -10 < y < 1930:
-                    glow = max(pulse(86 + k - 8), pulse(95 + k - 8), pulse(136))
-                    ring(x, y, 14 + 12 * glow, I, 3, mix(W, Y, up(95 + (k - 8))))
-                    if a := show(64, 73):
-                        with fade(a):
-                            label(
-                                x,
-                                y - 44 if k == 8 else y + 46,
-                                points[k]["properties"]["name"].replace(" station", ""),
-                                38,
-                            )
-            if a := show(64, 81):
+    if a := show(90, 100):
+        with fade(a):
+            for k in range(8, 13):
+                ring(*xy(k), 12, I, 3, mix(W, Y, up(95 + k - 8)))
+    if T[64] <= t < T[155]:
+        if t < T[71]:
+            if a := show(64, 71):
                 with fade(a):
                     for k in (6, 7):
                         x, y = xy(k)
@@ -407,53 +437,65 @@ def frame(t, audit=False):
                             22 + 10 * pulse(76 if k == 7 else 64),
                             I,
                             5,
-                            mix(B, Y, up(70)),
+                            mix(B, Y, move(68, 70)),
                         )
                         label(x + 146, y, points[k]["properties"]["name"], 49)
-            if a := (show(86, 101) + show(131, 155)):
-                with fade(a):
-                    for k in range(5):
-                        x, y = xy(k)
-                        if not -60 < y < 1980:
-                            continue
-                        r = 31 + 10 * max(
-                            pulse(89),
-                            pulse(132),
-                            pulse(144),
-                            pulse(159) if k == 2 else 0,
-                        )
-                        ring(x, y, r, W, 5, B)
-                        if b := show(135, 155):
-                            with fade(b):
-                                label(
-                                    x + (251 if k in (0, 3, 4) else -276),
-                                    y,
-                                    points[k]["properties"]["name"],
-                                    38,
-                                )
-                        if t >= T[148]:
-                            with fade(C.ease((t - T[148] - 0.18 * k) / 0.26)):
-                                ring(x, y, r + 16 + 7 * pulse(152), Y, 6)
-                                label(x, y, str(k + 1), 36)
-    if a := show(70, 101) + show(131, 155):
+        if a := show(86, 90) + up(131, 0.28) * C.ease((T[155] - t) / 0.18):
+            with fade(a):
+                for k in range(5):
+                    x, y = xy(k)
+                    if not (-60 < y < 1980 and -60 < x < 1140):
+                        continue
+                    r = 31 + 10 * max(
+                        pulse(89),
+                        pulse(132),
+                        pulse(144),
+                        pulse(159) if k == 2 else 0,
+                    )
+                    if blue:
+                        halo = Image.new("RGBA", (120, 120))
+                        hd = ImageDraw.Draw(halo)
+                        for radius in range(59, round(r), -1):
+                            hd.ellipse(
+                                (60 - radius, 60 - radius, 60 + radius, 60 + radius),
+                                BLUE + (int(blue * (60 - radius) * 5),),
+                            )
+                        fr.alpha_composite(halo, (round(x) - 60, round(y) - 60))
+                        ring(x, y, r + 10, mix(B, BLUE, blue), 5)
+                    ring(x, y, r, W, 5, pocket)
+                    if b := show(135, 155):
+                        with fade(b):
+                            label(
+                                x + (251 if k in (0, 3, 4) else -276),
+                                y,
+                                points[k]["properties"]["name"],
+                                38,
+                            )
+                    if t >= T[148]:
+                        with fade(C.ease((t - T[148] - 0.18 * k) / 0.26)):
+                            ring(x, y, r + 16 + 7 * pulse(152), Y, 6)
+                            label(x, y, str(k + 1), 36)
+    if a := show(64, 71) + show(86, 100) + show(132, 155):
         with fade(a):
             label(188, 1120, "BELGIUM", 60)
             label(878, 465 - 75 * move(78, 81), "GERMANY", 59)
     title(61, 71, "VERSAILLES • 1919", 79, 270)
 
     if T[73] <= t < T[81]:
-        route = axes[1]
-        u = move(73, 79)
-        if route.coords[0][1] > route.coords[-1][1]:
-            u = 1 - u
-        pos = np.array(route.interpolate(u, normalized=True).coords[0])
+        # Reach the first bank on "leaving", then stop beyond the frontier.
+        distance = 2.51 * move(73, 79) + 0.98 * move(79, 80)
+        pos = np.array(route.interpolate(distance).coords[0])
+        x, y = xy(8)
+        with fade(show(73, 81)):
+            ring(x, y, 14, I, 4, W)
+            label(x, y + 60, "Raeren", 44)
         actor(73, 81, "loco_roll", *((pos - c) * s + [540, 865]), 170)
     actor(81, 93, "rail_point", 247, 1040, 364)
     title(81, 93, "VENNBAHN", 86, 275)
     title(93, 101, "1920", 94, 275, col=Y)
     title(105, 109, "THE GROUND", 83)
     for k, i, j in [(1, 111, 120), (2, 124, 127)]:
-        if a := show(i, 129):
+        if a := show(i, 128):
             with fade(a):
                 ys = np.linspace(560, 560 + 600 * move(i, j), 90)
                 bank = main if k == 1 else islands[1]
@@ -468,46 +510,62 @@ def frame(t, audit=False):
                     px, py = path[-1]
                     side = 1 if k == 1 else -1
 
-                    def pencil(coords, color):
-                        pts = [
-                            (px + side * (u - v) * 0.707, py + (u + v) * 0.707)
-                            for u, v in coords
-                        ]
-                        d.polygon(pts, color, I, width=5)
+                    def hand(u, v):
+                        return px + side * u, py + v
 
-                    pencil([(0, 0), (58, -25), (58, 25)], "#ffe1ad")
-                    pencil([(0, 0), (21, -9), (21, 9)], I)
-                    pencil([(56, -25), (211, -25), (211, 25), (56, 25)], "#ffb311")
-                    pencil([(210, -25), (250, -25), (250, 25), (210, 25)], "#f77d93")
+                    # Rounded index finger, palm, folded fingers and thumb.
+                    skin = "#ffd29e"
+                    for color, pad in [(I, 6), (skin, 0)]:
+                        for u, v, end, w in [
+                            (12, 12, 75, 31),
+                            (63, 83, 122, 75),
+                            (38, 97, 68, 29),
+                            (82, 58, 109, 29),
+                            (110, 77, 135, 29),
+                        ]:
+                            start = hand(u, v)
+                            stop = hand(end, v + end - u)
+                            radius = w // 2 + pad
+                            d.line([start, stop], color, 2 * radius)
+                            for q in (start, stop):
+                                ring(*q, radius, color, 1, color)
+                    for u, v in [(76, 74), (99, 91), (53, 101)]:
+                        d.line([hand(u, v), hand(u + 18, v + 18)], I, 5)
+                    d.polygon(
+                        [
+                            hand(u, v)
+                            for u, v in [(77, 151), (133, 95), (162, 124), (106, 180)]
+                        ],
+                        W,
+                        I,
+                        6,
+                    )
                     C.reg(
                         "prop",
                         (
-                            min(px, px + side * 200),
+                            min(px, px + side * 162),
                             py,
-                            max(px, px + side * 200),
-                            py + 200,
+                            max(px, px + side * 162),
+                            py + 180,
                         ),
-                        "pencil",
+                        "hand",
                     )
                 label(path[0][0] + (139 if k == 1 else -139), 540, "BORDER", 52)
-    actor(128, 131, "vil_shock", 836, 1060, 300)
-    title(131, 139, "GERMANY", 82, 275)
-    title(139, 144, "BELGIUM", 85, 275, col=Y)
-    title(144, 148, "GERMAN", 85, 275)
+    actor(126, 128, "vil_shock", 836, 1060, 300)
     title(148, 155, "5 PIECES", 88, 275, col=Y)
-    title(155, 165, "Rückschlag", 88, 275)
-    if a := show(159, 165):
+    title(159, 163, "Rückschlag", 88, 275)
+    if a := show(159, 163):
         with fade(a):
             ring(540, 865, 24, I, 5, Y)
-    actor(160, 165, "home_small", 540, 806, 328)
-    title(165, 188, "MONSCHAU • 1922", 76)
-    actor(170, 186, "rail_ticket", 355, 1110, 465)
+    actor(160, 163, "home_small", 540, 806, 328)
+    title(165, 170, "1922", 76)
+    title(170, 187, "MONSCHAU • 1922", 76)
+    actor(170, 188, "rail_ticket", 355, 1110, 465, [(186, "rail_coin")])
     title(181, 186, "?", 150, 574, Y)
     actor(184, 188, "vil_peek", 780, 1110, 368)
-    actor(186, 188, "rail_coin", 355, 1110, 461)
     title(187, 188, "MARK", 99, 551, Y)
-    title(189, 199, "Mützenich", 86)
-    for x, i in [(825, 205), (247, 210)]:
+    title(194, 199, "Mützenich", 86)
+    for x, i in [(247, 205), (825, 210)]:
         if a := show(i, 214):
             with fade(a):
                 C.flag(fr, x, 804, "DE", 1.7)
@@ -518,22 +576,23 @@ def frame(t, audit=False):
     if a := show(217, 218):
         with fade(a):
             label(540, 266, "BELGIUM", 64)
-    h = 395 + 124 * move(214, 216) - 124 * move(217, 218)
-    actor(194, 217, "bike_ride", 540, 919 + 231 * move(198, 210), h)
-    actor(217, 218, "bike_wave", 540, 1150, h)
+    h = 395 + 124 * move(214, 216)
+    actor(
+        194, 218, "bike_ride", 540, 919 + 231 * move(198, 210), h, [(217, "bike_wave")]
+    )
     if a := show(217, 218):
         with fade(a):
             C.flag(fr, 468, 595, "BE", 1.95)
     if t >= OUTRO:
         C.outro(fr, t, OUTRO, short=True)
     else:
-        C.caption(fr, t)
+        C.caption(fr, min(t, T[217] + 0.22))
     return fr.convert("RGB")
 
 
 def audio():
     s = C.Sfx(TOTAL)
-    for i in [1, 2, 5, 15, 34, 47, 64, 95, 120, 127, 148, 160, 187, 217]:
+    for i in [1, 2, 5, 15, 44, 47, 64, 95, 120, 127, 148, 160, 187, 217]:
         s.add("pop", T[i], 0.27)
     s.add("outro", OUTRO, 0.4)
     return s.write(os.path.join(S.out, "sfx.wav")), C.make_music(
