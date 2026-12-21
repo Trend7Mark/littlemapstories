@@ -1,0 +1,53 @@
+DETROIT — Little Map Stories / K
+Is Detroit West of All of South America? 🌎
+
+Editör ön puanı 6/10 • Talep 0 (performans verisi yok), çelişki 2, kitle 2, harita 2, kategori 0. Neon merak listesinden özel taslak. Sekiz videoluk testin yayın sırasını değiştirmez.
+
+İLK 3 SANİYE / KAPAK
+“Detroit, west of ALL of South America?”
+9:16, kuzey yukarı, eşit aralıklı meridyenler. Detroit üst solda, Güney Amerika'nın tamamı sağ altta mercan rengi. Lacivert deniz, diğer karalar açık kum. İlk karede Detroit'in sarı noktasından güneye inen ince sarı çizgi Peru'yu soldan ıskalıyor. Galápagos solda gerçek konumunda küçük mercan noktalar. Kapak yazısı DETROIT / WEST OF ALL? Şehir etiketi aynı zamanda başlığın ilk kelimesi. Güney Amerika'nın tanınır silueti açıkta. Yüzler ve yazı kıyıyı örtmesin.
+0,00–0,55 “Detroit” • Noktanın solundaki wrk_point aşağıyı işaret eder, nokta bir kez atar.
+0,55–1,15 “west” • Çizginin soluna kısa bir batı oku açılır. Çizgi ilk kareden beri tam boy.
+1,15–1,70 “ALL” • ALL sarıya döner, Peru tarafındaki llama_peek çizgiye doğru boynunu uzatır.
+1,70–3,00 “South America” • Kıta çevresinde ince ışık dolaşır. “America”da lama kaşını kaldırır. Yanıt yazısı yok.
+
+DOĞRULANAN BİLGİLER / 21.12.2026
+• Detroit şehir noktası yaklaşık 83° B. Meridyen boyunca güneye giderken boylam sabit kalır. [1,2]
+• Peru'daki Punta Pariñas (Punta Balcones) Güney Amerika ana karasının en batı noktası, yaklaşık 81,3° B. Batı boylamında büyük değer daha batıda. Dolayısıyla Detroit meridyeni ana karanın tamamının batısından geçer. [1–4]
+• Ekvador'un Galápagos Adaları yaklaşık 90° B civarında, Detroit'ten daha batıda. “All” adaları da içerirse yanıt hayır. [1,2,5]
+• Panama Kanalı Atlantik tarafından Pasifik'e doğru genel olarak kuzeybatıdan güneydoğuya uzanır. Pasifik girişi daha doğuda. Tam kuzey–güney çizme. Kanal yönü bir ipucu, kıtaların konumunun sebebi değil. [6]
+
+[1] UNGEGN / US Board on Geographic Names, Detroit https://ungegn.un.org/dashboard/cities/details?id=427
+[2] NOAA, What is longitude? https://oceanservice.noaa.gov/facts/longitude.html
+[3] Municipalidad Distrital de La Brea, Plan de Desarrollo Urbano, s. 26 https://mail.munilabrea.gob.pe/pdu/doc/08.%20PDU%20DISTRITO%20DE%20LA%20BREA%20-%20EJE%206.pdf#page=26
+[4] Punta Pariñas, konum https://en.wikipedia.org/wiki/Punta_Pari%C3%B1as
+[5] NOAA, Galapagos Marine Reserve, Ecuador https://repository.library.noaa.gov/view/noaa/430/noaa_430_DS1.pdf#page=5
+[6] NASA Earth Observatory, Panama Canal https://science.nasa.gov/earth/earth-observatory/panama-canal-2932/
+
+SAHNE PLANI / K • Alex Wright • ~58 sn
+Tek harita, kesme ve kart yok. Süreler kılavuz. Animasyonları ses dosyasındaki tırnaklı kelimelere kilitle. Yakınlaşırken coğrafi noktaları sabit tut. 83° ve 81,3° etiketleri yuvarlak, çizgiler kaynak koordinatlarında. Geniş planda boşluğu kalın konturla kapatma. Lama ve kaplumbağa mizah amaçlı harita maskotları, ölçekli hayvanlar değil.
+
+01 00–03 “Detroit” → “west” → “ALL” → “South America” yukarıdaki kapak hareketleri.
+02 03–06 “pencil” pen_dive Detroit noktasına oturur. “south” uç çizgiyi güneye doğru parlatır, kamera peşine takılır.
+03 06–07 “Keep” kalem Orta Amerika'yı geçer. “going” Pasifik'te hızlanır.
+04 07–10 “llama” llama_peek büyür. “Peru” ülke konturu parlar, kamera buruna yaklaşır.
+05 10–14 “tiptoe” llama_reach şahlanır. “reach” toynak havada kalır. “pencil” pen_stop aynı boylamda fren yapar, llama_miss boş toynağına bakar.
+06 14–18 “best” kıyıdaki uç noktaya altın halka düşer. “continent” kamera açılır, batı kıyısı boydan boya görünür.
+07 18–22 “Punta Pariñas” buruna ince kılavuzla adını bağla. “westernmost” kıyıya teğet beyaz kesik meridyeni uzat. “mainland” yalnız ana karayı aydınlat.
+08 22–24 “miss” iki çizgi arasındaki deniz şeridi parlar, Detroit'te wrk_shock.
+09 24–28 “stacked” Kuzey Amerika'nın ortasından aşağı hayali gri kesik bir ok iner. “other” ok kıtanın batısında denize saplanır. Kara parçalarını oynatma.
+10 28–31 “bend” gri ok söner, kamera kıstağın kıvrımını izler. “Panama” kanal yakın planına ulaşır.
+11 31–36 “ships” ship_se belirir. “Atlantic” kuzeybatı girişini işaretle. “southeast” gemi gerçek kanal izini takip eder, iki giriş arasında ince yön oku açılır. “Pacific” sağ alttaki çıkış parlar.
+12 36–39 “South America” kamera iki kıtaya açılır. “east” doğuya ok, kıta tekrar mercan. Detroit çizgisi hâlâ solda.
+13 39–42 “Detroit’s” wrk_squint aşağı bakar. “eighty-three” sarı çizgiye ≈83°W yaz.
+14 42–44 “tip” Peru burnuna yaklaş. “Peru” llama_grin belirir.
+15 44–47 “eighty-one” beyaz çizginin etiketi açılır, “three” ≈81.3°W tamamlanır. “west” sola bakan ok daha büyük batı değerini işaret eder.
+16 47–49 “beats” Detroit çizgisi parlar. “mainland” kamera açılır, bütün ana kara çizginin sağında.
+17 49–51 “remember” derece etiketleri söner. “all” kapaktaki ALL? geri gelir, soldaki mercan noktalar bir kez atar.
+18 51–55 “Ecuador’s” Ekvador kıyısı parlar. “Galápagos” adalara yaklaş, tort_wave orada belirir. “farther west” adalardan sağdaki Detroit çizgisine yatay kılavuz uzat. “Detroit” çizgiye şehir etiketi tak.
+19 55–56 “Sorry” llama_miss kulaklarını indirir. “llama” kamera açılır, iki maskot birbirine bakar.
+20 56–58 “tortoise” tort_wave selam verir. “wins” Detroit'te wrk_laugh başparmağını kaldırır. Aynı hareket içinde açılış ölçeğine dön, son kareyi kapağa bağla.
+
+SABİTLENMİŞ YORUM
+Would you have bet on the llama or the tortoise? 🦙🐢
+Next up — [Yayın sırası kesinleşince sonraki başlığı ekle.]

@@ -1,0 +1,26 @@
+You are the art department for Little Map Stories, “Is Detroit West of All of South America?”
+I attached a STYLE REFERENCE image. Match its exact cartoon style, proportions, outline weight, shading and palette. Invent original characters. Do not copy the reference cast.
+
+Generate all THREE separate 1920 × 1080 PNG sprite sheets in this reply. Deliver sheet1.png, sheet2.png, sheet3.png individually and in detroit_sheets.zip under sayfalar/. Each sheet has exactly FOUR isolated full-body sprites in ONE horizontal row. Center one in each equal quarter at x = 240, 720, 1200, 1680. Leave generous clear gutters, including around ears, tools and hands. Transparent background, or pure plain white if transparency is unavailable. No ground, shadows, panels, borders, scenery, maps, lettering, numbers, logos, flags or flag motifs anywhere. Names are export metadata only.
+
+Warm sticker cartoons, huge heads as tall as the stubby bodies, dark oval eyes with white highlights, rosy cheeks, heavy even dark brown outlines, clean two-tone cel shading, soft diagonal sheen. Match size, colors, costume and feet baseline across poses. Keep each silhouette legible at phone size. Left to right in the exact order below.
+
+SHEET 1 — sheet1.png
+Generic Detroit auto worker, brown skin, curly hair, teal cap, blue coveralls, yellow gloves, small wrench tucked into pocket.
+wrk_point | grinning, pointing straight down with right hand
+wrk_shock | eyes wide, both hands on cap, looking down
+wrk_squint | leaning forward, shading eyes with one hand, peering down
+wrk_laugh | laughing warmly with a thumb up
+
+SHEET 2 — sheet2.png
+Fluffy cream Peruvian llama with caramel fringe, long curved ears and a plain teal scarf, facing left.
+llama_peek | stretching neck left with one eyebrow up
+llama_reach | standing on tiptoe extending one front hoof left
+llama_miss | staring cross-eyed at raised empty hoof, surprised
+llama_grin | knowing grin, one ear cocked
+
+SHEET 3 — sheet3.png
+pen_dive | chunky golden wooden pencil with pink eraser and eager face, graphite tip straight down
+pen_stop | identical vertical pencil, startled face, tiny gloved hands raised
+ship_se | small friendly cargo ship, three-quarter view, bow toward lower right, teal hull and orange containers
+tort_wave | smiling Galápagos giant tortoise, domed brown shell, long neck, facing right, one front foot lifted in greeting
