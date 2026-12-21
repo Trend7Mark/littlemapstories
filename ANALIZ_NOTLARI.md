@@ -35,3 +35,14 @@
   - Cocuk tarzi 4 video 3.890 izlenme, +1 abone. Diger 19 Short 20.117, +26. Guney Afrika tek basina +13.
   - 67-79 sn ortanca 1.205, 92-112 sn 1.187. Her videoyu 90 sn ustune uzatma. Ilk saniyede farki goster.
   - Yeni raporda kaydirma ve trafik kaynaklari yok. Video bazinda 24 saat, 48 saat ve 7 gun verisi iste. Ayrintilar KANAL_ANALIZ.md dosyasinda.
+
+## 21.12.2026 sahibinin Studio ozeti (son 28 gun, 22 Kas - 19 Ara)
+- 24,0 B goruntuleme, 222,1 saat, +30 abone, aylik kitle 13,3 B. Son 48 saat 661.
+- Shorts: izlemeye devam %69,2 / kaydiran %30,8; aktif izlenme 14,6 B; begeni 442.
+- Trafik (Shorts): akis %90,4, arama %6,1, goz atma %1,6.
+- Kitle: yeni %99,2, duzenli %0, abonelerden %0,8. Erkek %81. Yas 25-44 %57. ABD %18,5, Hindistan %7,8, Filipinler %6,2, Turkiye %6,1, UK %5,7. Mobil %71,6, TV %13,5.
+- Altyazi kullanimi: yok %81,9, EN %17,5.
+- Aktif saat (TR): 17-23, zirve Paz/Car/Per 19-20.
+- Arastirma sekmesi: Yunan adalari/Turkiye 36x, Finlandiya iki imparatorluk 95x, Mogolistan tek sehir 40x, Rusya en buyuk 37x, Britanya sebekesi devre arasi 78x. Rakipler: MapLore, Iffy Atlas, Geoberry; TR: Koray Kupe, Harita Hikayeleri, Haritalogy.
+- Uyari: WWI siper videosu ilk 12 saatte 0 goruntuleme (kisitlama/telif/gorunurluk kontrol edilecek).
+- Karar: KONULAR_ONCELIK.md (50-65 sn, ilk karede sasirtici ayrinti, kimlik serisi once, TR 18-20 yayin).
