@@ -15,7 +15,7 @@ Dayanak: KANAL_ANALIZ.md ve sahibinin Studio özeti (ANALIZ_NOTLARI.md, 21.12).
 5. Yayın: TR 18:00-20:00 (zirve Paz/Çar/Per 19-20).
 6. Altyazı: EN + ES + PT-BR (ve sırayla FR/DE); Hintçe denenebilir.
 
-## Sıra (ilk 12)
+## Sıra (ilk 12) — 8 video testi için TEST_PLANI.md geçerli
 | # | Başlık | Neden | Not |
 |---|---|---|---|
 | P1 ⭐ | Why Are These Greek Islands Next to Turkey? | Araştırma sekmesinde 36x; TR kitlesi %6 | 1912-1923, Lozan, 1947 Onikiadalar; tarafsız anlat |
