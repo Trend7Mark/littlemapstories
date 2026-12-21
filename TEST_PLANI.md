@@ -3,6 +3,20 @@
 Amaç: daha çok video değil, karşılaştırılabilir sonuç. Ana kategori: **dil, göç, insan toplulukları, sınır değişiklikleri**
 (Güney Afrika, Brezilya, Ekvator Ginesi en iyileri). Bu 8 video bitmeden başka seri üretilmez.
 
+## Öncelik sırası (sahibinin kararı, 21.12)
+1. **Daha güçlü konu seçimi** — konu puanlanmadan metin yazılmaz (aşağıdaki puan tablosu).
+2. **İlk 3 saniye** — metinden önce ilk 3 sn'nin storyboard'u (ilk kare + ilk cümle) yazılır, onaylanır.
+3. **Hikâye temposu** — her ~3 sn'de yeni bilgi veya görüntü; boş geçiş, uzun tanıtım yok.
+4. **İzleyici tutma analizi** — her videoda 1/3/10 sn ve düşüş noktaları TEST_OLCUM.csv'ye; bir sonraki video buna göre.
+5. **Kapak ve teknik ayrıntılar** — en son.
+
+### Konu puanı (her ölçüt 0-2, en az 8/10 olan konu üretilir)
+- **Kanıtlı talep:** nişte benzer video patlamış mı (Araştırma sekmesi çarpanı, rakip izlenmesi).
+- **Çelişki gücü:** tek cümlede "bu olamaz" hissi veriyor mu ("Central America... English?").
+- **Kitle:** ABD, Hindistan, Filipinler, Türkiye, UK izleyicisini ilgilendiriyor mu.
+- **Haritada görünürlük:** çelişki ilk karede haritada gösterilebiliyor mu.
+- **Kategori:** dil, göç, insan toplulukları veya sınır değişikliği mi.
+
 ## Sabit kurallar (8 videonun hepsinde aynı)
 - **İlk 3 sn çelişki:** harita/ülke tanıtımı yok. İlk karede şaşırtıcı durum ekranda: "Central America... but they speak English?"
   Ülke ilk karede zaten renkli ve parlıyor; ses ilk kelimeden çelişkiyi söylüyor.
