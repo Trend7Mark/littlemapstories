@@ -1,0 +1,145 @@
+VENNBAHN SHORT (U) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
+- Video: vennbahn_kapakli.mp4 (kapanis sahneli)
+- Kapak: kapak_1080x1920.png (YouTube ve Reels), kapak_grid_3x4.png (Instagram izgarasi)
+  Secenekler: out/kapak/kapaklar.jpg ve out/kapak/kapaklar_grid_3x4.jpg
+  A GERMANY TWICE? (ilk kare), B 5 PIECES / OF GERMANY, C ONE HOUSE / GERMANY, D BORDER TWICE, E WHICH COUNTRY? / BELGIUM
+  Secilen harfle python kapak_studio.py ilk-kare X komutunu calistir. Dosyalar out/ altinda.
+- Altyazilar: out/altyazi/vennbahn_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > vennbahn_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: kapak_1080x1920.png.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin kapak_1080x1920.png, izgara icin kapak_grid_3x4.png. Metin: INSTAGRAM REELS bolumu.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de vennbahn_en.srt yukle.
+
+SES: ElevenReader (ikinci kayit, muziksiz).
+GORSEL VERI: OpenStreetMap sinirlari (ODbL) - veri/osm_*.geojson.
+KARAKTERLER: Anonim karikaturler.
+KAYNAKLAR: metin.txt [1-9].
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: How Did a Railway Cut Germany Into Pieces? 🚂🇧🇪
+
+Description:
+Walk down one road and you go from Germany to Belgium and back to Germany. Why?
+
+After World War One, the Treaty of Versailles gave two nearby German districts to Belgium. A border commission also gave Belgium the Vennbahn railway that connected them, ground and all. The line kept winding back into Germany, so a thin Belgian strip now runs through German land.
+
+Today five little pieces of Germany are cut off on the other side of that strip. One of them has just a single house. The old railway is now a cycle path.
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geography #maps #germany #belgium #borders #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Título: ¿Cómo partió un tren a Alemania en pedazos? 🚂🇧🇪
+
+Descripción:
+Recorres una sola carretera y pasas de Alemania a Bélgica y otra vez a Alemania. ¿Por qué?
+
+Tras la Primera Guerra Mundial, el Tratado de Versalles dio a Bélgica dos distritos alemanes cercanos. Una comisión de fronteras también le dio la línea de tren Vennbahn que los unía, con el terreno incluido. La vía volvía a entrar en Alemania, así que una franja belga muy fina cruza hoy territorio alemán.
+
+Hoy cinco pedacitos de Alemania quedan al otro lado de esa franja. Uno tiene una sola casa. La antigua vía es ahora un carril bici.
+
+Síguenos para más mapas explicados.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geografia #mapas #alemania #belgica #fronteras #shorts
+
+
+=====================================================================
+PORTUGUÊS (BRASIL)
+=====================================================================
+Título: Como uma ferrovia cortou a Alemanha em pedaços? 🚂🇧🇪
+
+Descrição:
+Você segue uma única estrada e passa da Alemanha para a Bélgica e de volta para a Alemanha. Por quê?
+
+Depois da Primeira Guerra Mundial, o Tratado de Versalhes deu à Bélgica dois distritos alemães vizinhos. Uma comissão de fronteiras também deu à Bélgica a ferrovia Vennbahn que ligava os dois, com o chão e tudo. A linha voltava a entrar na Alemanha, então hoje uma faixa belga fininha atravessa terra alemã.
+
+Hoje cinco pedacinhos da Alemanha ficaram do outro lado dessa faixa. Um deles tem uma casa só. A antiga ferrovia virou ciclovia.
+
+Siga para mais mapas explicados.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geografia #mapas #alemanha #belgica #fronteiras #shorts
+
+
+=====================================================================
+FRANÇAIS
+=====================================================================
+Titre : Comment une voie ferrée a coupé l’Allemagne en morceaux ? 🚂🇧🇪
+
+Description :
+Une seule route, et l’on passe de l’Allemagne à la Belgique, puis de nouveau en Allemagne. Pourquoi ?
+
+Après la Première Guerre mondiale, le traité de Versailles a donné à la Belgique deux districts allemands voisins. Une commission des frontières lui a aussi donné la ligne de la Vennbahn qui les reliait, terrain compris. La voie repassait sans cesse en Allemagne : une fine bande belge traverse donc aujourd’hui le territoire allemand.
+
+Aujourd’hui, cinq petits morceaux d’Allemagne se retrouvent de l’autre côté de cette bande. L’un d’eux ne compte qu’une seule maison. L’ancienne voie est devenue une piste cyclable.
+
+Abonne-toi pour plus de cartes expliquées.
+Instagram : https://www.instagram.com/littlemapstories/
+
+#geographie #cartes #allemagne #belgique #frontieres #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Wie hat eine Bahnstrecke Deutschland zerteilt? 🚂🇧🇪
+
+Beschreibung:
+Eine einzige Straße, und du kommst von Deutschland nach Belgien und wieder nach Deutschland. Warum?
+
+Nach dem Ersten Weltkrieg bekam Belgien mit dem Versailler Vertrag zwei deutsche Kreise in der Nähe. Eine Grenzkommission gab Belgien auch die Vennbahn, die sie verband, samt Boden. Die Strecke schlängelte sich immer wieder nach Deutschland, deshalb zieht sich heute ein schmaler belgischer Streifen durch deutsches Land.
+
+Heute liegen fünf kleine Stücke Deutschland auf der anderen Seite dieses Streifens. Auf einem steht nur ein einziges Haus. Die alte Bahntrasse ist heute ein Radweg.
+
+Folge uns für mehr erklärte Karten.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geografie #karten #deutschland #belgien #grenzen #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+Vennbahn, Germany, Belgium, exclaves, enclaves, borders, Treaty of Versailles, Eupen-Malmedy, Monschau, Mützenich, Ruitzhof, railway, cycle path, geography, map facts, Little Map Stories
+
+AYARLAR
+- Kitle: Hayir, cocuklar icin yapilmadi (genel cografya videosu).
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+How did a railway cut Germany into pieces? 🚂🇧🇪
+One road: Germany, Belgium, Germany. A thin Belgian railway strip left five little pieces of Germany on the other side. One has just a single house!
+Follow @littlemapstories for more maps, explained!
+#geography #maps #germany #belgium #borders #reels
+
+SABIT YORUM
+If you lived in that one house, what would you tell the pizza delivery driver? 🍕
+
+PAYLASIM ZAMANI
+Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
