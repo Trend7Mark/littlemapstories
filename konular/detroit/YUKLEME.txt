@@ -5,6 +5,7 @@ Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
 - Video: detroit_kapakli.mp4 (kapanis sahneli)
 - Kapak: kapak_1080x1920.png (YouTube ve Reels), kapak_grid_3x4.png (Instagram izgarasi)
   Secenekler: out/kapak/kapaklar.jpg ve out/kapak/kapaklar_grid_3x4.jpg
+  Secilen kapak: A (ilk kare, WEST OF ALL?)
   A DETROIT WEST OF ALL?, B SO CLOSE! / PERU, C NOT STACKED, D THE TORTOISE WINS, E WHO WINS?
   Secilen harfle python kapak_studio.py ilk-kare X komutunu calistir. Dosyalar out/ altinda.
 - Altyazilar: out/altyazi/detroit_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
