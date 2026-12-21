@@ -28,7 +28,7 @@ C.FLAGS.update(
     BE=dict(vstripes=["#141421", "#ffcd13", "#ed2834"]),
 )
 I, W, Y = C.INK, C.CREAM, (255, 195, 22)
-B = (16, 121, 231)
+B = (232, 107, 79)
 points = json.load(open(os.path.join(HERE, "veri/points.geojson")))["features"]
 
 
@@ -101,12 +101,13 @@ P[2] = np.array(islands[4].centroid.coords[0])
 countries = []
 for name, col in [
     ("belgium", Y),
-    ("netherlands", "#ff9063"),
-    ("luxembourg", "#49cda4"),
+    ("netherlands", "#91bf59"),
+    ("luxembourg", "#4bb575"),
 ]:
     countries.extend((p, col) for p in get_parts(read_map(name)[0]))
 countries.extend((p, B) for p in [main, *islands])
 fills = [(np.array(p.exterior.coords), col) for p, col in countries]
+belgium_outline = max((a for a, col in fills if col == Y), key=len)
 tracks = [
     np.array(l.simplify(0.00025).coords)
     for a in axes
@@ -144,17 +145,18 @@ def frame(t, audit=False):
 
     # Interpolate centre and scale on a local north-up grid in km.
     region = np.array([-3.6, 4.1])
+    history = np.array([0.35, -1.5])
     five = np.array([1.5, 0])
     cam = [
         (0, close, 6800),
         (30, close, 6800),
-        (38, at_y(3, 7.46), 4600),
-        (59, at_y(3, 7.46), 4600),
+        (33, history, 46),
+        (59, history, 46),
         (64, region, 33),
         (81, region, 33),
         (86, five, 54),
         (101, five, 54),
-        (111, bike, 10000),
+        (105, bike, 10000),
         (129, bike, 10000),
         (135, five, 54),
         (155, five, 54),
@@ -183,10 +185,10 @@ def frame(t, audit=False):
     def xy(k):
         return tuple((P[k] - c) * s + [540, 865])
 
-    wide = move(59, 64) - move(101, 106) + move(129, 135) - move(165, 170)
-    past = move(42, 44) - move(68, 70)
+    wide = move(59, 64) - move(101, 105) + move(129, 135) - move(165, 170)
+    past = move(30, 33) - move(68, 70)
     gold = mix(Y, (255, 245, 109), max(pulse(k) for k in [1, 19, 105, 175, 216, 217]))
-    fr = Image.new("RGBA", (1080, 1920), "#65c9c4")
+    fr = Image.new("RGBA", (1080, 1920), "#90b756")
     d = ImageDraw.Draw(fr)
 
     def screen(arr):
@@ -202,9 +204,43 @@ def frame(t, audit=False):
                 pulse(0 if idx == len(fills) - 6 else 2),
                 pulse(205 if idx == len(fills) - 6 else 210),
             )
-            col = mix(B, (55, 178, 255), flash)
+            col = mix(B, (255, 145, 85), flash)
         d.polygon(screen(arr), col)
-    rail = 1 - move(103, 106) + move(165, 170) - move(188, 194)
+    if a := show(33, 59):
+        with fade(a):
+            for km in range(-25, 26, 5):
+                for dim in range(2):
+                    v = round((km - c[dim]) * s + (540, 865)[dim])
+                    d.line(
+                        (v, 0, v, 1920) if not dim else (0, v, 1080, v), "#db6046", 2
+                    )
+    if a := show(104, 111):
+        with fade(a):
+            mask = Image.new("L", fr.size)
+            md = ImageDraw.Draw(mask)
+            md.polygon(screen(belgium_outline), 255)
+            for poly in (main, islands[1]):
+                edge = screen(np.asarray(poly.exterior.coords))
+                md.polygon(edge, 0)
+                d.line(edge, I, 10)
+            hatch = fr.copy()
+            hd = ImageDraw.Draw(hatch)
+            for v in range(-1920, 1080, 38):
+                hd.line((v, 1920, v + 1920, 0), "#c77a15", 9)
+            fr.paste(hatch, mask=mask)
+    # Link the measured sections across gaps between exclaves at regional scale.
+    if s < 120:
+        links = [
+            [P[8], axes[0].coords[0]],
+            [axes[2].coords[-1], axes[4].coords[-1]],
+            [axes[4].coords[0], axes[1].coords[-1]],
+            [axes[1].coords[0], axes[3].coords[0]],
+        ]
+        for link in links:
+            pts = screen(np.asarray(link))
+            d.line(pts, I if past else gold, 13 if past else 11)
+            d.line(pts, W if past else I, 5 if past else 3)
+    rail = 1 - move(155, 159) + move(165, 170) - move(188, 194)
     for arr in tracks:
         if np.any((arr.min(axis=0) - c) * s > 1200) or np.any(
             (arr.max(axis=0) - c) * s < -1200
@@ -222,7 +258,9 @@ def frame(t, audit=False):
             continue
         with fade(rail):
             if s < 900:
-                d.line(pts, I, 3)
+                d.line(pts, I, 13 if past else 3)
+                if past:
+                    d.line(pts, W, 5)
                 continue
             # Ties and paired rails follow the local tangent of the medial axis.
             z = min(1, s / 6800)
@@ -243,7 +281,7 @@ def frame(t, audit=False):
             for sign in (-1, 1):
                 line = screen(p + sign * normal * 0.004)
                 d.line(line, I, max(2, int(15 * z)), joint="curve")
-                d.line(line, "#e0ebef", max(1, int(7 * z)), joint="curve")
+                d.line(line, "#fff5db", max(1, int(7 * z)), joint="curve")
 
     def label(x, y, txt, size, col=W):
         opt = dict(
@@ -286,10 +324,10 @@ def frame(t, audit=False):
             if t >= T[22]:
                 with fade(show(22, 30)):
                     d.line([(410, 1090), (408, 1125), (604, 1125), (618, 1090)], I, 12)
-    if a := show(0, 34):
+    if a := show(0, 30):
         with fade(a):
-            for x, k in [(153, "DE"), (477, "BE"), (807, "DE")]:
-                C.flag(fr, x, 680, k, 1.8)
+            for x, k in [(153, "DE"), (665, "BE"), (862, "DE")]:
+                C.flag(fr, x, 680, k, 1.55 if k == "BE" else 1.8)
     title(0, 7, "GERMANY TWICE?", 94 + 7 * pulse(5), 322)
     actor(0, 1, "vil_step", 870 - 310 * move(0, 1), 1040, 335)
     actor(1, 2, "vil_peek", 540, 1040, 320)
@@ -303,24 +341,45 @@ def frame(t, audit=False):
             label(221, 1148, "Ruitzhof", 51)
     title(19, 30, "BELGIUM?", 101, col=Y)
     title(33, 38, "A RAILWAY?", 92)
-    train = 925 + 240 * move(44, 54)
-    actor(
-        34,
-        59,
-        "loco_roll",
-        (
-            540 + (at_y(3, c[1] + (train - 865) / s)[0] - c[0]) * s
-            if T[34] <= t < T[59]
-            else 540
-        ),
-        train,
-        340 - 128 * move(56, 59),
-    )
-    actor(47, 56, "coal_cart", 540, train - 352, 181)
-    if a := show(37, 38):
+    if a := show(7, 19):
         with fade(a):
-            ring(572, 567 - 90 * up(37), 22 + 38 * up(37))
-    title(43, 53, "GERMANY")
+            inset = Image.new("RGBA", (880, 255), "#88b857")
+            pen = ImageDraw.Draw(inset)
+            for arr, col in fills:
+                pen.polygon(
+                    np.rint(arr * 8.3 + [440, 128]).astype(int).ravel().tolist(), col
+                )
+            pen.rectangle((405, 54, 492, 203), outline=I, width=6)
+            pen.rectangle((0, 0, 879, 254), outline=I, width=7)
+            fr.paste(inset, (100, 204))
+            label(306, 373, "BELGIUM", 45)
+            label(787, 334, "GERMANY", 49)
+
+    if a := show(33, 59):
+        with fade(a):
+            for k, dx in [(8, -100), (9, 151), (10, 168), (11, 210), (12, -175)]:
+                x, y = xy(k)
+                ring(x, y, 15, I, 5, W)
+                label(
+                    x + dx,
+                    y,
+                    points[k]["properties"]["name"].replace(" station", ""),
+                    40,
+                )
+        route = axes[1]
+        u = move(34, 56)
+
+        def train_pos(f):
+            point = route.interpolate(1 - f, normalized=True)
+            return (np.array(point.coords[0]) - c) * s + [540, 865]
+
+        x, y = train_pos(u)
+        actor(34, 59, "loco_roll", x, y + 36, 205)
+        cx, cy = train_pos(max(0, u - 0.56))
+        actor(47, 56, "coal_cart", cx, min(cy, y - 180), 108)
+    if a := show(33, 59):
+        with fade(a):
+            label(830, 476, "GERMANY", 62)
     title(53, 56, "VENNBAHN", 98, col=Y)
     title(56, 61, "1914–18", 98)
     if wide:
@@ -376,8 +435,12 @@ def frame(t, audit=False):
                             with fade(C.ease((t - T[148] - 0.18 * k) / 0.26)):
                                 ring(x, y, r + 16 + 7 * pulse(152), Y, 6)
                                 label(x, y, str(k + 1), 36)
+    if a := show(70, 101) + show(131, 155):
+        with fade(a):
+            label(188, 1120, "BELGIUM", 60)
+            label(878, 465 - 75 * move(78, 81), "GERMANY", 59)
     title(61, 71, "VERSAILLES • 1919", 79, 270)
-    title(71, 81, "BELGIUM", 85, 285, col=Y)
+
     if T[73] <= t < T[81]:
         route = axes[1]
         u = move(73, 79)
@@ -389,7 +452,7 @@ def frame(t, audit=False):
     title(81, 93, "VENNBAHN", 86, 275)
     title(93, 101, "1920", 94, 275, col=Y)
     title(105, 109, "THE GROUND", 83)
-    for k, x, i, j in [(1, 677, 111, 120), (2, 403, 124, 127)]:
+    for k, i, j in [(1, 111, 120), (2, 124, 127)]:
         if a := show(i, 129):
             with fade(a):
                 ys = np.linspace(560, 560 + 600 * move(i, j), 90)
@@ -401,6 +464,31 @@ def frame(t, audit=False):
                     path.append(tuple((np.array(edge.coords[0]) - c) * s + [540, 865]))
                 d.line(path, W, 13)
                 ring(*path[-1], 19, I, 4, W)
+                if k == 2 or t < T[124]:
+                    px, py = path[-1]
+                    side = 1 if k == 1 else -1
+
+                    def pencil(coords, color):
+                        pts = [
+                            (px + side * (u - v) * 0.707, py + (u + v) * 0.707)
+                            for u, v in coords
+                        ]
+                        d.polygon(pts, color, I, width=5)
+
+                    pencil([(0, 0), (58, -25), (58, 25)], "#ffe1ad")
+                    pencil([(0, 0), (21, -9), (21, 9)], I)
+                    pencil([(56, -25), (211, -25), (211, 25), (56, 25)], "#ffb311")
+                    pencil([(210, -25), (250, -25), (250, 25), (210, 25)], "#f77d93")
+                    C.reg(
+                        "prop",
+                        (
+                            min(px, px + side * 200),
+                            py,
+                            max(px, px + side * 200),
+                            py + 200,
+                        ),
+                        "pencil",
+                    )
                 label(path[0][0] + (139 if k == 1 else -139), 540, "BORDER", 52)
     actor(128, 131, "vil_shock", 836, 1060, 300)
     title(131, 139, "GERMANY", 82, 275)
@@ -423,12 +511,19 @@ def frame(t, audit=False):
         if a := show(i, 214):
             with fade(a):
                 C.flag(fr, x, 804, "DE", 1.7)
+    if a := show(194, 218):
+        with fade(a):
+            for x in (168, 912):
+                label(x, 502, "GERMANY", 55)
+    if a := show(217, 218):
+        with fade(a):
+            label(540, 266, "BELGIUM", 64)
     h = 395 + 124 * move(214, 216) - 124 * move(217, 218)
     actor(194, 217, "bike_ride", 540, 919 + 231 * move(198, 210), h)
     actor(217, 218, "bike_wave", 540, 1150, h)
     if a := show(217, 218):
         with fade(a):
-            C.flag(fr, 453, 546, "BE", 2.3)
+            C.flag(fr, 468, 595, "BE", 1.95)
     if t >= OUTRO:
         C.outro(fr, t, OUTRO, short=True)
     else:
