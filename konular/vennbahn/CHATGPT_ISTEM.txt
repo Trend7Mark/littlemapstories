@@ -1,0 +1,27 @@
+You are the art department for Little Map Stories, “How Did a Railway Cut Germany Into Pieces?”
+I attached a STYLE REFERENCE image. Match its exact cartoon style, proportions, outline weight, shading and palette. Invent original characters. Do not copy the reference cast.
+
+Generate all THREE separate 1920 × 1080 transparent RGBA PNG sprite sheets in this reply. Deliver sheet1.png, sheet2.png, sheet3.png individually and in vennbahn_sheets.zip under sayfalar/. Each sheet has exactly FOUR isolated full-body sprites in ONE horizontal row. Center one in each equal quarter at x = 240, 720, 1200, 1680. Leave generous clear gutters around hats, hands, wheels and chimneys. Real alpha transparency. No ground, cast shadows, checkerboard, panels, borders, scenery, tracks, maps, lettering, numbers, logos, flags or flag motifs anywhere. Names are export metadata only.
+
+Warm sticker cartoons, huge heads as tall as the stubby bodies, dark oval eyes with white highlights, rosy cheeks, heavy even dark brown outlines, clean two-tone cel shading, soft diagonal sheen. Match size, colors, costume and feet baseline across poses of each character. Keep each silhouette legible at phone size. Left to right in the exact order below.
+
+SHEET 1 — sheet1.png
+Generic German villager, chestnut curls, plum knit hat, turquoise jacket, tan trousers, russet boots, walking left.
+vil_step | happy stride left, leading boot just above ground
+vil_peek | paused mid-step, eyes looking straight down at leading boot
+vil_shock | both boots down, holding hat with both hands, round surprised mouth
+vil_wave | turned right, broad smile, raised hand waving goodbye
+
+SHEET 2 — sheet2.png
+Generic Belgian railway clerk in a plain navy peaked cap and matching vintage jacket, brown skin, round glasses, brass buttons.
+rail_point | proudly pointing down with one finger
+rail_ticket | offering a tiny blank cream ticket to the left
+rail_coin | delighted, examining a single plain silver coin held beside cheek
+loco_roll | friendly short teal steam locomotive, round face on boiler, copper trim, three red wheels, facing down in three-quarter view, no smoke
+
+SHEET 3 — sheet3.png
+First two sprites show the same cyclist with black curls, mint helmet, coral jersey and compact violet bicycle, both wheels fully visible, three-quarter view riding toward lower right.
+bike_ride | hands on handlebars, concentrating, right pedal up
+bike_wave | right pedal down, grinning, one hand waving
+home_small | tiny white plaster farmhouse, steep terracotta roof, mint door, two warm windows, no garden
+coal_cart | one short open wooden railway wagon heaped with chunky black coal, matching loco_roll angle and wheel style

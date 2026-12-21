@@ -1,0 +1,120 @@
+VENNBAHN — Little Map Stories / U
+How Did a Railway Cut Germany Into Pieces? 🚂
+----------------------------------------------------------------
+Germany, Belgium, Germany… in one crossing?
+
+This road takes you from one German village to another.
+
+So why does Belgium get the bit in the middle?
+
+And why does it bend like a railway?
+
+Because it was one!
+
+Back when this was all Germany, steam trains hauled coal along a line called the Vennbahn.
+
+Then came World War One.
+
+Under the Treaty of Versailles, two nearby German districts went to Belgium.
+
+Belgium wanted trains to run between them without leaving Belgium.
+
+Trouble was, the railway kept winding back into Germany.
+
+So a border commission gave Belgium this stretch of the line.
+
+And that included the ground underneath it.
+
+Now trace one edge of the railway with your finger.
+
+That’s a border.
+
+Trace the other edge.
+
+That’s a border too!
+
+See those blue patches caught between the railway and the rest of Belgium?
+
+They stayed German.
+
+Today, that leaves five pieces of Germany surrounded by Belgium.
+
+One has just a single house.
+
+Under the new border rules, even buying a train ticket got weird.
+
+At a Belgian station on this stretch, what currency did you pay in?
+
+German marks!
+
+These days, you can ride a bike along the old railway.
+
+Right here, there’s Germany on your left and Germany on your right.
+
+And the country under your wheels?
+
+Belgium.
+----------------------------------------------------------------
+
+ASTRA / MERAK 2 • U • Editör puanı 8/10 (KONULAR_MILLET_50.md, 40. satır). Talep 1, çelişki 2, kitle 1, harita 2, kategori 2.
+
+İLK 3 SANİYE / KAPAK
+“Germany, Belgium, Germany… in one crossing?”
+9:16, kuzey yukarı. Ruitzhof'un tamamı solda mavi bir cep, sağda aynı mavi Almanya. Belçika altın sarısı, cebi çevreleyip ortada ince bir şerit halinde uzanıyor. Şeridin üzerinde traversler geçmişe ait grafik ipucu. Kalterherberg'den gelen yol şeridi kesiyor. Motor iki mavi alana birer Alman bayrağı, aralarına kılavuzla Belçika bayrağı koyar. Üstte GERMANY TWICE? İlk karede hepsi hazır. Köylünün ayak izi rotası sağdan sola. Şeridi yalnız okunurluk için genişlet.
+0,00–0,55 “Germany” • Sağ mavi alan parlar, vil_step sağdan yaklaşır.
+0,55–1,10 “Belgium” • Ayak sarıya basar, vil_peek aşağı bakar. Şerit boydan boya parlar.
+1,10–1,75 ikinci “Germany” • Sol cep parlar, vil_shock iki eliyle şapkasını tutar.
+1,75–3,00 “one” • Yolun geçiş noktasına tek halka çiz. “crossing” • TWICE? bir kez büyür, iki mavi alan birlikte atar.
+
+DOĞRULANAN BİLGİLER / 21.12.2026
+• Kalterherberg'den Ruitzhof'a giden yol Belçika toprağındaki demiryolu koridorunu kesiyor. Köylü temsili. Şeridin genişliği veya geçiş süresi için sayı verme. [1]
+• Prusya'nın kurduğu Vennbahn savaş öncesinde kömür taşıyordu. “All Germany” yalnız bu yakın plandaki araziyi anlatıyor. [2,3]
+• Versay sonrasında Eupen ve Malmedy Belçika'ya geçti. Aradaki trenlerin yabancı toprağa girmemesi karardaki gerekçelerden biriydi. Sınır komisyonu 1920'de karar verdi. Raeren–Kalterherberg demiryolu arazisinin devri 1922 Aachen anlaşmasında düzenlendi. Versay'ın doğrudan bütün hattı devrettiğini söyleme. [1,4,5]
+• Bugün Vennbahn'ın batısında kuzeyden güneye BEŞ Alman eksklavı var. BKG adlarıyla Münsterbildchen, Roetgen-Lammersdorf, Rückschlag, Mützenich ve Ruitzhof. Atlas ikinci alanı Rotgener Wald diye gösteriyor. Roetgen-Fringshaus adını güncel resmî ad olarak doğrulayamadım. Fringshaus'taki tarihî sınır düzenini ayrı bir altıncı parça olarak çizme. [1,2,6,7]
+• Rückschlag'da tek konut var. Dönemin hat anlaşmasında tarifeler ve ödemeler Alman parasıyla. Bilet sahnesi o döneme ait. [1]
+• Bugün eski güzergâh boyunca bisiklet yolu var. İki yanda Almanya görüntüsü için Mützenich'in doğu kenarındaki kesimi kullan. Bisiklet rotasının tamamını Belçika toprağı olarak boyama. [6,8,9]
+
+[1] Vennbahn Stories 8, Kalterherberg, s. 1–2 https://www.vennbahn.eu/wp-content/uploads/2019/09/Vennbahn-Stories_8_Kalterherberg_EN.pdf
+[2] Jonglez, Atlas, Vennbahn haritası https://jonglezpublishing.com/wp-content/uploads/2024/12/Preview-ATLAS-geo_MAJ_ALL.pdf#page=12
+[3] Vennbahn Stories 1, Aachen https://www.vennbahn.eu/wp-content/uploads/2019/09/Vennbahn-Stories_1_Aachen_EN.pdf#page=4
+[4] Ostbelgien, Reuland https://www.ostbelgien.eu/en/fiche/virtualtour/former-station-building
+[5] ZVS, Klaus-Dieter Klauser, sınır kararının gerekçesi https://www.zvs.be/wp-content/uploads/2020/04/ZVS-2020-02-31-33-Klauser-Volksbefragung.pdf#page=2
+[6] Bundesamt für Kartographie und Geodäsie, Vennbahn haritası https://de.linkedin.com/posts/bkg-bund_mapmonday-belgien-deutschland-activity-7251505876103049216-zJ5K
+[7] Geschichtsverein des Monschauer Landes, Fringshaus https://www.gv-mon.de/fringshaus/
+[8] Ostbelgien, Vennbahn bisiklet yolu https://www.ostbelgien.eu/en/vennbahn
+[9] StädteRegion Aachen, Monschau–Mützenich rotası https://www.freizeitportal.staedteregion-aachen.de/touren/zwischen-vennbahn-und-rur
+
+SAHNE PLANI / U • ElevenLabs Alex Wright • ~93 sn
+Tek harita, kuzey yukarı. Kesme, kart, logo yok. Süreler taslak, her hareketi tırnak içindeki sözcüğün ses başlangıcına bağla. Bayrakları motor ekler, geçmişe geçince güncel bayrakları kaldır. Bütün yerler [6] üzerindeki gerçek konumlarında sabit. Küçük parçaları halkayla belirt, sınırları büyütme.
+
+01 00–03 “Germany” → “Belgium” → “Germany” → “one” → “crossing” kapak planı.
+02 03–07 “road” başlık çekilir, yol sağdan parlar. “village” Kalterherberg noktasını yak. “another” Ruitzhof'ta vil_wave.
+03 07–11 “Belgium” şeridin sarısını güçlendir. “middle” yolun yalnız sarıda kalan kısmına ayraç koy.
+04 11–14 “bend” kamera şeridin kıvrımını kuzeye izler. “railway” traverslerin iki yanına çelik ray çiz.
+05 14–16 “Because” loco_roll girer. “one” bacadan tek buhar halkası çıkar.
+06 16–23 “Back” bugünkü işaretler söner. “Germany” yerel alan maviye döner. “steam” tren güneye ilerler. “coal” arkasına coal_cart ekle. “Vennbahn” hat adı kıvrıma oturur.
+07 23–25 “World War One” tren küçülür, haritanın kenarında 1914–18 görünür.
+08 25–30 “Treaty” tarih söner, kamera açılır. “Versailles” yeni sınır taslağı belirir. “two” Eupen ve Malmedy bölgelerine iki nokta düşer. “Belgium” bölgeler sarıya döner.
+09 30–35 “trains” loco_roll kuzeydeki bağlantıdan ilerler. “between” güneydeki hedef yanar. “leaving” tren maviye girince durur.
+10 35–39 “Trouble” rail_point rayı gösterir. “winding” trenin önündeki kıvrımları izle. “Germany” mavi kesimler sırayla parlar.
+11 39–44 “commission” hat boyunca kesik kontur açılır. “Belgium” sarı iz başlar. “stretch” iz Raeren'den Kalterherberg'e tamamlanır.
+12 44–47 “ground” traversler saydamlaşır. “underneath” sarı zemin iki kenara kadar dolar.
+13 47–51 “trace” Mützenich'e yaklaş. “edge” doğu kenarına beyaz çizgi düşer. “finger” küçük parmak imleci çizgiyi izler.
+14 51–52 “border” doğu çizgisi sabitlenir.
+15 52–54 “other” imleç batıya geçer. “edge” ikinci çizgiyi izler.
+16 54–56 “border” batı çizgisi sabitlenir. “too” vil_shock araya bakar.
+17 56–61 “blue” kamera açılır. “patches” mavi cepler parlar. “railway” sarı şerit, “rest” soldaki Belçika vurgulanır.
+18 61–62 “German” ceplerle doğudaki mavi alan aynı anda atar.
+19 62–67 “Today” güncel sınırları [6] ile eşleştir. “five” beş halka kuzeyden güneye yayılır. “surrounded” sarı çevreler belirginleşir.
+20 67–70 “One” Rückschlag'a yaklaş. “single” tek nokta yanar. “house” home_small o noktadan yükselir.
+21 70–75 “rules” eski Monschau istasyonuna kay, 1922 etiketi ve raylar belirir. “ticket” rail_ticket bileti uzatır. “weird” bilet havada durur.
+22 75–80 “Belgian” istasyonun altı sarı parlar. “currency” biletin yanına soru işareti düşer. “pay” vil_peek cebine bakar.
+23 80–81 “German” rail_coin parayı kaldırır. “marks” motor paranın yanına MARK yazar.
+24 81–86 “These days” tarih ve gişe simgeleri çekilir. “bike” Mützenich hizasında bike_ride belirir. “railway” eski ray izi boyunca güneye pedallar.
+25 86–90 “here” bisikletliyi ortala. “left” sürücünün solundaki doğu, “right” sağındaki batı mavi parlar. Ekranda sağ ve sol sürücüye göre ters.
+26 90–92 “under” kamera tekerlere yaklaşır. “wheels” iki lastiğin altında sarı iz parlar.
+27 92–93 “Belgium” bike_wave el sallar, kamera aynı sarı şeridi izleyerek açılıştaki Ruitzhof kadrajına döner.
+
+SABİTLENMİŞ YORUM
+If you lived in that one house, what would you tell the pizza delivery driver? 🍕
+Next up — [Yayın sırası kesinleşince sonraki başlığı ekle.]
