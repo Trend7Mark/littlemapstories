@@ -5,7 +5,7 @@ from collections import Counter
 import numpy as np
 from PIL import Image, ImageDraw
 from shapely.geometry import LineString, Polygon, box
-from shapely.ops import unary_union
+from shapely.ops import substring, unary_union
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "../.."))
@@ -65,11 +65,11 @@ P = (-81.328, -4.681)
 G = (-90.55, -0.55)
 wide = (-66, -8, 76)
 tip = (-82.18, -4.35, 4.9)
-channel = (-79.73, 9.10, 0.82)
+channel = (-79.73, 9.10, 1.65)
 isle = (-86.3, -1.9, 15)
 views = [
-    (0, wide),
-    (7, wide),
+    (0, (-66, 2, 76)),
+    (7, (-66, 2, 76)),
     (9, (-69, 6, 68)),
     (11, (-69, 6, 68)),
     (14, (-79, 12, 35)),
@@ -80,10 +80,8 @@ views = [
     (41, wide),
     (57, wide),
     (58, (-82, -4, 12)),
-    (59, (-82, -4, 12)),
-    (61, (-74, 6, 92)),
-    (69, (-74, 6, 92)),
-    (71, (-82, 9, 13)),
+    (59, (-74, 6, 92)),
+    (71, (-74, 6, 92)),
     (73, (-80, 9, 4)),
     (74, channel),
     (88, channel),
@@ -172,7 +170,7 @@ def frame(t, audit=False):
                 continue
             if n != "Lago Gatun" and dy < 0:
                 continue
-            d.polygon([xy(p) for p in ring], (33, 96, 151))
+            d.polygon([xy(p) for p in ring], (99, 188, 210) if n == "Lago Gatun" else (33, 96, 151))
         C.fill(fr, cam, guiana, (224, 133, 115), 0.8)
         if during(5, 7):
             for u in np.linspace(max(0, move(5, 7) - 0.12), move(5, 7), 230):
@@ -206,15 +204,15 @@ def frame(t, audit=False):
         dot(dx, dy, 21 + 13 * pulse(0))
     for p in islands:
         x, y = xy(p.centroid.coords[0])
-        if 0 < x < 1080 and 0 < y < 1920 and px - dx < 40:
-            dot(x, y, 5 + 9 * pulse(123), (255, 110, 80))
+        if 0 < x < 1080 and 0 < y < 1920 and px - dx < 150:
+            dot(x, y, 9 + 5 * pulse(123), V.STORY["Ecuador"])
     if t < T[7]:
-        actor("wrk_point", dx - 123, dy + 161, 275)
-        label(652, 177, "DETROIT", 137, Y)
-        label(524, 469, "WEST OF", 128)
-        label(524, 611, "ALL?", 156, Y if t >= T[3] else W)
+        actor("wrk_point", dx - 123, dy + 165, 265)
+        label(652, 289, "DETROIT", 137, Y)
+        label(600, 525, "WEST OF", 128)
+        label(600, 667, "ALL?", 156, Y if t >= T[3] else W)
         if t >= T[1]:
-            arrow(dx - 23, dx - 23 - 186 * ramp(1), 621)
+            arrow(dx - 23, dx - 23 - 186 * ramp(1), 677)
         if t >= T[3]:
             actor("llama_peek", px + 99, py + 90, 225 * ramp(3) + 30 * pulse(6))
     if during(9, 35):
@@ -240,36 +238,35 @@ def frame(t, audit=False):
         label(282, 1205, "Punta Pariñas", 62)
     if during(53, 57):
         actor("wrk_shock", dx - 118, dy + 180, 274)
-    if during(61, 71):
-        x, y = xy((-100, 47))
-        bottom = y + (xy((-100, -22))[1] - y) * move(61, 67)
-        for v in range(int(y), int(bottom), 42):
-            d.line((x, v, x, v + 24), (190, 199, 208), 12)
-        d.line([(x - 38, bottom - 35), (x, bottom), (x + 38, bottom - 35)], W, 13)
+    if during(59, 71) and not audit:
+        offset = (D[0] - mainland.centroid.x) * (1 - move(68, 71))
+        ghost = LineString([xy((lon + offset, lat)) for lon, lat in coast.coords])
+        for start in range(0, int(ghost.length), 43):
+            dash = list(substring(ghost, start, start + 28).coords)
+            d.line(dash, I, 15)
+            d.line(dash, W, 8)
     if during(73, 88):
         route = [xy(p) for p in canal.coords]
         d.line(route, I, 21, joint="curve")
         d.line(route, Y, 11, joint="curve")
         if t >= T[74]:
             label(539, 321, "PANAMA CANAL", 84, Y)
-            label(226, 478, "Colón", 63)
-            label(840, 800, "Panama City", 55)
-        if t >= T[81]:
-            label(675, 520, "ATLANTIC", 63)
-            dot(*route[0], 18 + 10 * pulse(81))
-        if t >= T[83]:
             x0, y0 = route[0]
             x1, y1 = route[-1]
-            a, b = x0 - 116, y0 + 81
-            u, v = a + (x1 - x0) * ramp(83), b + (y1 - y0) * ramp(83)
-            d.line((a, b, u, v), W, 7)
-            d.line([(u - 42, v - 5), (u, v), (u - 5, v - 42)], W, 8)
-        if t >= T[87]:
-            dot(*route[-1], 18 + 10 * pulse(87))
-            label(252, 1248, "PACIFIC", 65)
-        if t >= T[75]:
-            x, y = xy(canal.interpolate(move(83, 87), normalized=True).coords[0])
-            actor("ship_se", x, y + 76, 196 * ramp(75), False)
+            label(x0 - 157, y0 - 20, "Colón", 60)
+            label(x1 + 132, y1 + 86, "Panama City", 49)
+            label(480, 548, "ATLANTIC", 63)
+            label(733, 1300, "PACIFIC", 65)
+            if t >= T[75]:
+                x, y = xy(canal.interpolate(move(79, 87), normalized=True).coords[0])
+                h = 113 * ramp(75)
+                actor("ship_se", x, y + h * 0.5, h, False)
+                if t >= T[83]:
+                    a, b = x - 135, y + 32
+                    d.line((a, b, a + 55, b + 55), W, 8)
+                    d.line([(a + 23, b + 55), (a + 55, b + 55), (a + 55, b + 23)], W, 8)
+            dot(x0, y0, 15 + 6 * pulse(81))
+            dot(x1, y1, 15 + 6 * pulse(87))
     if during(93, 96):
         arrow(391, 391 + 470 * ramp(95), 697)
     if during(96, 104):
@@ -282,23 +279,21 @@ def frame(t, audit=False):
         label(max(582, px + 65), 550, "81°W" if t < T[110] else "81.3°W", 85)
     if during(112, 118):
         arrow(px - 30, px - 30 - (px - dx - 60) * ramp(112), 725)
-    if during(123, 125):
-        label(557, 492, "ALL?", 170, Y)
+    if during(122, 125):
+        label(600, 667, "ALL?", 156 + int(24 * pulse(123)), Y)
     if t >= T[126]:
         if during(129, 135):
             d.line((gx, gy, gx + (dx - gx) * ramp(129), gy), W, 6)
-        if during(132, 135):
-            label(dx, 444, "DETROIT", 70, Y)
         if t < T[135]:
             label(325, 1186, "Galápagos", 78)
         actor(
             "tort_wave",
-            max(145, gx),
-            gy - 52 - 55 * pulse(137),
-            min(303, 207 + max(0, dx - gx) * 0.19) * ramp(126),
+            gx,
+            gy - 6,
+            min(303, (dx - gx) * 1.22) * ramp(126),
         )
         if t >= T[133]:
-            actor("llama_miss", min(901, px + 148), py + 97 + 32 * ramp(133), 290)
+            actor("llama_miss", px + 4, py - 3, min(290, (dx - gx) * 0.98))
         if t >= T[138]:
             actor("wrk_laugh", dx - 113, dy + 183, 289)
     if not audit:
