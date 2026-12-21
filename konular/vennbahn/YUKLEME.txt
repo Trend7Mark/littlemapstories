@@ -143,4 +143,4 @@ SABIT YORUM
 If you lived in that one house, what would you tell the pizza delivery driver? 🍕
 
 PAYLASIM ZAMANI
-Turkiye saatiyle 21:00 (ABD izleyicisi icin ogleden sonra).
+Turkiye saatiyle 19:00; Pazartesi, Carsamba, Cuma veya Pazar (TEST_PLANI). Instagram Reels ayni gun.
