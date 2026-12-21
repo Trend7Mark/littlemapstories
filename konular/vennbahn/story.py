@@ -1,4 +1,4 @@
-"""Vennbahn timing preview. Survey points and a schematic crossing, no inferred boundaries."""
+"""Vennbahn • OSM borders and derived corridor axes."""
 
 import json, math, os, sys
 from collections import Counter
@@ -20,7 +20,7 @@ for _, _, word in S.words:
     T.append(WT(word, counts[C.norm(word)]))
 OUTRO = max(C.sf.info(S.voice).duration, S.words[-1][1] + 0.45)
 TOTAL = S.total = math.ceil((OUTRO + 1.4) * C.FPS) / C.FPS
-T.append(OUTRO)
+T.extend([OUTRO, OUTRO + 0.67, TOTAL])
 C.CAP_Y = 1420
 C.LIVE.update(on=True)
 C.FLAGS.update(
@@ -38,6 +38,81 @@ def coord(p):
 
 
 P = list(map(coord, points))
+
+
+from shapely.geometry import shape, LineString
+from shapely.affinity import affine_transform
+from shapely import line_merge, MultiLineString, contains_xy
+from scipy.spatial import Voronoi
+
+
+def read_map(name):
+    with open(os.path.join(HERE, "veri", "osm_" + name + ".geojson")) as f:
+        data = json.load(f)
+    return [
+        affine_transform(
+            shape(feature["geometry"]), [70.65, 0, 0, -111.2, -438.03, 5625.608]
+        )
+        for feature in data.get("features", [data])
+    ]
+
+
+main = max(read_map("germany")[0].geoms, key=lambda p: p.area)
+islands = read_map("exclaves")
+from shapely.geometry import box, Point
+
+
+def axis(island):
+    # Voronoi edges between opposite banks, sampled at <= 3 m.
+    edge = main.exterior.intersection(box(*island.buffer(0.4).bounds))
+    from shapely import get_coordinates
+
+    a = get_coordinates(island.exterior.segmentize(0.003))
+    b = get_coordinates(edge.segmentize(0.003))
+    v = Voronoi(np.vstack([a, b]))
+    ridges = [
+        r
+        for (i, j), r in zip(v.ridge_points, v.ridge_vertices)
+        if (i < len(a)) != (j < len(a))
+        and -1 not in r
+        and max(np.linalg.norm(v.vertices[k] - v.points[i]) for k in r) < 0.085
+    ]
+    return (
+        line_merge(MultiLineString(list(v.vertices[ridges])))
+        .difference(main)
+        .difference(island)
+    )
+
+
+axes = [axis(p) for p in islands]
+from shapely import get_parts
+from shapely.ops import nearest_points
+
+
+def at_y(i, y):
+    p = axes[i].intersection(LineString([(-4, y), (6, y)]))
+    return np.array(p.coords[0])
+
+
+close = at_y(3, 7.54)
+bike = at_y(1, 2.2)
+station = np.array(nearest_points(axes[1], Point(P[11]))[0].coords[0])
+P[2] = np.array(islands[4].centroid.coords[0])
+countries = []
+for name, col in [
+    ("belgium", Y),
+    ("netherlands", "#ff9063"),
+    ("luxembourg", "#49cda4"),
+]:
+    countries.extend((p, col) for p in get_parts(read_map(name)[0]))
+countries.extend((p, B) for p in [main, *islands])
+fills = [(np.array(p.exterior.coords), col) for p, col in countries]
+tracks = [
+    np.array(l.simplify(0.00025).coords)
+    for a in axes
+    for l in get_parts(a)
+    if l.length > 0.01
+]
 
 
 def mix(a, b, u):
@@ -68,31 +143,34 @@ def frame(t, audit=False):
             fr.paste(Image.blend(old, fr, a))
 
     # Interpolate centre and scale on a local north-up grid in km.
-    close = (P[4] + P[5]) / 2
     region = np.array([-3.6, 4.1])
     five = np.array([1.5, 0])
     cam = [
-        (0, close, 320),
-        (30, close, 320),
-        (38, P[4], 440),
-        (59, P[4], 330),
+        (0, close, 6800),
+        (30, close, 6800),
+        (38, at_y(3, 7.46), 4600),
+        (59, at_y(3, 7.46), 4600),
         (64, region, 33),
         (81, region, 33),
         (86, five, 54),
         (101, five, 54),
-        (111, P[3], 370),
-        (129, P[3], 370),
+        (111, bike, 10000),
+        (129, bike, 10000),
         (135, five, 54),
         (155, five, 54),
-        (159, P[2], 525),
-        (165, P[2], 525),
-        (170, P[11], 330),
-        (188, P[11], 330),
-        (194, P[3], 380),
-        (214, P[3], 420),
-        (216, P[3], 540),
-        (217, P[3], 540),
-        (218, close, 320),
+        (159, P[2], 3800),
+        (165, P[2], 3800),
+        (168, (P[2] + station) / 2, 150),
+        (170, station, 2800),
+        (188, station, 2800),
+        (191, (station + bike) / 2, 650),
+        (194, bike, 8600),
+        (214, bike, 10000),
+        (216, bike, 13500),
+        (217, bike, 13500),
+        (218, bike, 13500),
+        (219, (bike + close) / 2, 125),
+        (220, close, 6800),
     ]
     c, s = cam[-1][1:]
     for (i, a, m), (j, b, n) in zip(cam, cam[1:]):
@@ -107,8 +185,65 @@ def frame(t, audit=False):
 
     wide = move(59, 64) - move(101, 106) + move(129, 135) - move(165, 170)
     past = move(42, 44) - move(68, 70)
-    fr = Image.new("RGBA", (1080, 1920), mix(B, (13, 58, 103), wide))
+    gold = mix(Y, (255, 245, 109), max(pulse(k) for k in [1, 19, 105, 175, 216, 217]))
+    fr = Image.new("RGBA", (1080, 1920), "#65c9c4")
     d = ImageDraw.Draw(fr)
+
+    def screen(arr):
+        return np.rint((arr - c) * s + [540, 865]).astype(int).ravel().tolist()
+
+    for idx, (arr, col) in enumerate(fills):
+        if col == Y:
+            col = mix(gold, B, past)
+        elif col == B:
+            flash = max(
+                pulse(5),
+                pulse(144),
+                pulse(0 if idx == len(fills) - 6 else 2),
+                pulse(205 if idx == len(fills) - 6 else 210),
+            )
+            col = mix(B, (55, 178, 255), flash)
+        d.polygon(screen(arr), col)
+    rail = 1 - move(103, 106) + move(165, 170) - move(188, 194)
+    for arr in tracks:
+        if np.any((arr.min(axis=0) - c) * s > 1200) or np.any(
+            (arr.max(axis=0) - c) * s < -1200
+        ):
+            continue
+        pts = screen(arr)
+        if s < 1500:
+            d.line(
+                pts,
+                mix(gold, B, past),
+                max(3, round(11 * (1 - s / 1500))),
+                joint="curve",
+            )
+        if not rail:
+            continue
+        with fade(rail):
+            if s < 900:
+                d.line(pts, I, 3)
+                continue
+            # Ties and paired rails follow the local tangent of the medial axis.
+            z = min(1, s / 6800)
+            dist = np.r_[0, np.cumsum(np.linalg.norm(np.diff(arr, axis=0), axis=1))]
+
+            def sample(u):
+                return np.column_stack([np.interp(u, dist, v) for v in arr.T])
+
+            u = np.arange(0, dist[-1], 0.009)
+            p = sample(u)
+            tangent = sample(u + 0.006) - sample(u - 0.006)
+            normal = (
+                tangent[:, ::-1] * [-1, 1] / np.linalg.norm(tangent, axis=1)[:, None]
+            )
+            for a, b in zip(p - normal * 0.007, p + normal * 0.007):
+                if np.max(np.abs((a - c) * s)) < 1250:
+                    d.line(screen(np.array([a, b])), "#743d26", max(2, int(17 * z)))
+            for sign in (-1, 1):
+                line = screen(p + sign * normal * 0.004)
+                d.line(line, I, max(2, int(15 * z)), joint="curve")
+                d.line(line, "#e0ebef", max(1, int(7 * z)), joint="curve")
 
     def label(x, y, txt, size, col=W):
         opt = dict(
@@ -137,56 +272,6 @@ def frame(t, audit=False):
     def ring(x, y, r, col=W, width=8, fill=None):
         d.ellipse((x - r, y - r, x + r, y + r), fill, col, width)
 
-    # Graphic key for the spoken cross-section. Never converted to geographic coordinates.
-    local = 1 - wide
-    span = 80 + move(109, 111) * 57 + move(214, 216) * 43 - move(217, 218) * 100
-    if local:
-        with fade(local):
-            for side, flash in [
-                (0, pulse(2) + pulse(5) + pulse(210)),
-                (1, pulse(0) + pulse(5) + pulse(205)),
-            ]:
-                d.rectangle(
-                    (540 * side, 0, 540 * (1 + side), 1920),
-                    mix(B, (64, 195, 255), flash),
-                )
-            gold = mix(
-                mix(
-                    Y,
-                    (255, 246, 126),
-                    max(pulse(k) for k in [1, 19, 105, 175, 216, 217]),
-                ),
-                B,
-                past,
-            )
-            d.rectangle((540 - span, 0, 540 + span, 1920), gold)
-            for x in [540 - span, 540 + span]:
-                d.line((x, 0, x, 1920), mix(I, B, past), 6)
-    # Map graticule moves continuously even behind the diagram.
-    step = s * 2
-
-    layer = Image.new("RGBA", fr.size)
-    g = ImageDraw.Draw(layer)
-    for offset, limit, vert in [
-        (540 - c[0] * s, 1080, True),
-        (865 - c[1] * s, 1920, False),
-    ]:
-        for p in np.arange(offset % step, limit, step):
-            g.line((p, 0, p, 1920) if vert else (0, p, 1080, p), (235, 255, 255, 28), 2)
-    fr.alpha_composite(layer)
-    rail = 1 - move(103, 106) + move(165, 170) - move(188, 194)
-    if rail * local:
-        with fade(rail * local):
-            offset = round(98 * move(30, 33) + 260 * move(44, 54))
-            for y in range(offset % 62 - 62, 1960, 62):
-                d.rounded_rectangle((480, y, 600, y + 19), 6, "#954825", I, 4)
-            with fade(0.24 + 0.76 * up(33)):
-                for x in [502, 578]:
-                    d.line((x, 0, x, 1920), I, 17)
-                    d.line((x, 0, x, 1920), "#e0ebef", 8)
-    if local and t < OUTRO:
-        with fade(local * C.ease((OUTRO - t) / 0.2)):
-            label(540, 1270, "SCHEMATIC", 34)
     if a := show(0, 30):
         with fade(a):
             for col, w in [(I, 122), ("#ffdfad", 105)]:
@@ -200,7 +285,7 @@ def frame(t, audit=False):
                     ring(540, 1020, 80 + 30 * up(4))
             if t >= T[22]:
                 with fade(show(22, 30)):
-                    d.line([(460, 1090), (460, 1125), (620, 1125), (620, 1090)], I, 12)
+                    d.line([(410, 1090), (408, 1125), (604, 1125), (618, 1090)], I, 12)
     if a := show(0, 34):
         with fade(a):
             for x, k in [(153, "DE"), (477, "BE"), (807, "DE")]:
@@ -219,7 +304,18 @@ def frame(t, audit=False):
     title(19, 30, "BELGIUM?", 101, col=Y)
     title(33, 38, "A RAILWAY?", 92)
     train = 925 + 240 * move(44, 54)
-    actor(34, 59, "loco_roll", 540, train, 340 - 128 * move(56, 59))
+    actor(
+        34,
+        59,
+        "loco_roll",
+        (
+            540 + (at_y(3, c[1] + (train - 865) / s)[0] - c[0]) * s
+            if T[34] <= t < T[59]
+            else 540
+        ),
+        train,
+        340 - 128 * move(56, 59),
+    )
     actor(47, 56, "coal_cart", 540, train - 352, 181)
     if a := show(37, 38):
         with fade(a):
@@ -234,7 +330,7 @@ def frame(t, audit=False):
                 if -10 < x < 1090 and -10 < y < 1930:
                     glow = max(pulse(86 + k - 8), pulse(95 + k - 8), pulse(136))
                     ring(x, y, 14 + 12 * glow, I, 3, mix(W, Y, up(95 + (k - 8))))
-                    if a := show(64, 81):
+                    if a := show(64, 73):
                         with fade(a):
                             label(
                                 x,
@@ -255,7 +351,7 @@ def frame(t, audit=False):
                             mix(B, Y, up(70)),
                         )
                         label(x + 146, y, points[k]["properties"]["name"], 49)
-            if a := (show(86, 101) + show(131, 165)):
+            if a := (show(86, 101) + show(131, 155)):
                 with fade(a):
                     for k in range(5):
                         x, y = xy(k)
@@ -282,14 +378,13 @@ def frame(t, audit=False):
                                 label(x, y, str(k + 1), 36)
     title(61, 71, "VERSAILLES • 1919", 79, 270)
     title(71, 81, "BELGIUM", 85, 285, col=Y)
-    actor(
-        73,
-        81,
-        "loco_roll",
-        xy(8)[0] + 124 - 218 * move(76, 79),
-        xy(8)[1] + 195 + 310 * move(73, 79),
-        196,
-    )
+    if T[73] <= t < T[81]:
+        route = axes[1]
+        u = move(73, 79)
+        if route.coords[0][1] > route.coords[-1][1]:
+            u = 1 - u
+        pos = np.array(route.interpolate(u, normalized=True).coords[0])
+        actor(73, 81, "loco_roll", *((pos - c) * s + [540, 865]), 170)
     actor(81, 93, "rail_point", 247, 1040, 364)
     title(81, 93, "VENNBAHN", 86, 275)
     title(93, 101, "1920", 94, 275, col=Y)
@@ -297,16 +392,25 @@ def frame(t, audit=False):
     for k, x, i, j in [(1, 677, 111, 120), (2, 403, 124, 127)]:
         if a := show(i, 129):
             with fade(a):
-                y = 560 + 600 * move(i, j)
-                d.line((x, 560, x, y), W, 13)
-                ring(x, y, 19, I, 4, W)
-                label(x + (139 if k == 1 else -139), 540, "BORDER", 52)
+                ys = np.linspace(560, 560 + 600 * move(i, j), 90)
+                bank = main if k == 1 else islands[1]
+                path = []
+                for yy in ys:
+                    lat = c[1] + (yy - 865) / s
+                    edge = nearest_points(Point(at_y(1, lat)), bank.exterior)[1]
+                    path.append(tuple((np.array(edge.coords[0]) - c) * s + [540, 865]))
+                d.line(path, W, 13)
+                ring(*path[-1], 19, I, 4, W)
+                label(path[0][0] + (139 if k == 1 else -139), 540, "BORDER", 52)
     actor(128, 131, "vil_shock", 836, 1060, 300)
     title(131, 139, "GERMANY", 82, 275)
     title(139, 144, "BELGIUM", 85, 275, col=Y)
     title(144, 148, "GERMAN", 85, 275)
     title(148, 155, "5 PIECES", 88, 275, col=Y)
     title(155, 165, "Rückschlag", 88, 275)
+    if a := show(159, 165):
+        with fade(a):
+            ring(540, 865, 24, I, 5, Y)
     actor(160, 165, "home_small", 540, 806, 328)
     title(165, 188, "MONSCHAU • 1922", 76)
     actor(170, 186, "rail_ticket", 355, 1110, 465)

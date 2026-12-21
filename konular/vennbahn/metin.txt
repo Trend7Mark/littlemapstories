@@ -119,8 +119,8 @@ SABİTLENMİŞ YORUM
 If you lived in that one house, what would you tell the pizza delivery driver? 🍕
 Next up — [Yayın sırası kesinleşince sonraki başlığı ekle.]
 
-ÖNİZLEME • veri/points.geojson • WGS84 • source alanı aşağıdaki kayıt numarasıdır.
-Yalnız referans noktaları. Yakın geçiş şeması ölçekli değildir. Sınır, yol, hat geometrisi ve ev parseli doğrulanmadı. İstasyon işaretleri yaklaşık konumdur.
+REFERANS NOKTALARI • veri/points.geojson • WGS84 • source alanı aşağıdaki kayıt numarasıdır.
+İstasyon işaretleri yaklaşık konumdur. Yol geçişi anlatım amaçlıdır. Ev simgesi Rückschlag merkezini gösterir, parsel konumu doğrulanmadı.
 [10] Beş eksklav, Vennbahn tablosu (Wikipedia katkıcıları, CC BY-SA) https://en.wikipedia.org/wiki/Vennbahn
 [11] https://mapcarta.com/18132694
 [12] https://mapcarta.com/17942824
@@ -131,3 +131,8 @@ Yalnız referans noktaları. Yakın geçiş şeması ölçekli değildir. Sını
 [17] Monschau fotoğraf konumu https://commons.wikimedia.org/wiki/File:Bahnhof-monschau.JPG
 [18] OSM düğümü 2408039778 https://be.geoview.info/kalterherberg%2C2408039778n
 Mapcarta/Geoview üzerinden OSM içeren veriler © OpenStreetMap contributors, ODbL https://www.openstreetmap.org/copyright
+
+[19] Güncel ülke ve eksklav sınırları © OpenStreetMap contributors, ODbL 1.0
+https://polygons.openstreetmap.fr/ üzerinden alınan veri/osm_{belgium,germany,netherlands,luxembourg,exclaves}.geojson
+https://www.openstreetmap.org/copyright
+Belçika şeridinin orta çizgisi, her eksklav ile Almanya ana karasının karşılıklı sınırlarından Voronoi yöntemiyle hesaplandı. Yalnız bu kesimler çizildi. Raylar tarihî hat ölçümü değildir. Geniş planlarda şerit görünürlük için kalınlaştırıldı. Tarih sahneleri güncel sınır geometrisini kullanır.
