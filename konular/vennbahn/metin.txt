@@ -118,3 +118,16 @@ Tek harita, kuzey yukarı. Kesme, kart, logo yok. Süreler taslak, her hareketi 
 SABİTLENMİŞ YORUM
 If you lived in that one house, what would you tell the pizza delivery driver? 🍕
 Next up — [Yayın sırası kesinleşince sonraki başlığı ekle.]
+
+ÖNİZLEME • veri/points.geojson • WGS84 • source alanı aşağıdaki kayıt numarasıdır.
+Yalnız referans noktaları. Yakın geçiş şeması ölçekli değildir. Sınır, yol, hat geometrisi ve ev parseli doğrulanmadı. İstasyon işaretleri yaklaşık konumdur.
+[10] Beş eksklav, Vennbahn tablosu (Wikipedia katkıcıları, CC BY-SA) https://en.wikipedia.org/wiki/Vennbahn
+[11] https://mapcarta.com/18132694
+[12] https://mapcarta.com/17942824
+[13] https://mapcarta.com/17929348
+[14] Raeren fotoğraf konumu https://www.shothotspot.com/hotspot/raeren/raeren-railway-station
+[15] Lammersdorf eski istasyon https://mapcarta.com/W507212090
+[16] Konzen durak kulübesi https://mapcarta.com/W1218773503
+[17] Monschau fotoğraf konumu https://commons.wikimedia.org/wiki/File:Bahnhof-monschau.JPG
+[18] OSM düğümü 2408039778 https://be.geoview.info/kalterherberg%2C2408039778n
+Mapcarta/Geoview üzerinden OSM içeren veriler © OpenStreetMap contributors, ODbL https://www.openstreetmap.org/copyright

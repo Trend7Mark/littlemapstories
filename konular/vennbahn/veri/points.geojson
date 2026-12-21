@@ -1,0 +1,187 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Münsterbildchen",
+        "source": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.19,
+          50.66
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Roetgen-Lammersdorf",
+        "source": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.24222,
+          50.63667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Rückschlag",
+        "source": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.24806,
+          50.59778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mützenich",
+        "source": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.21806,
+          50.565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ruitzhof",
+        "source": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.19417,
+          50.52472
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kalterherberg",
+        "source": 11
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.22039,
+          50.52106
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Eupen",
+        "source": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.03647,
+          50.6279
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Malmedy",
+        "source": 13
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.0303,
+          50.4261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Raeren",
+        "source": 14
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.13085,
+          50.66603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lammersdorf",
+        "source": 15
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.27194,
+          50.63317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Konzen",
+        "source": 16
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.24896,
+          50.59894
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Monschau",
+        "source": 17
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.23364,
+          50.5647
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kalterherberg station",
+        "source": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.20592,
+          50.52009
+        ]
+      }
+    }
+  ]
+}
