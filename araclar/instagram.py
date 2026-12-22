@@ -4,6 +4,8 @@
     python3 araclar/instagram.py hikaye <video.mp4>            upload a story (60 s at most, no caption), nothing is posted
     python3 araclar/instagram.py durum  <container id>
     python3 araclar/instagram.py yayinla <container id>              POSTS the Reel: only after the user's approval
+    python3 araclar/instagram.py sayilar [n]                  views, reach, watch time, skip rate, saves, shares of the last n posts
+    python3 araclar/instagram.py yorumlar [n]                 comments and replies under the last n posts (read only)
 
 An unpublished container expires after 24 h, so upload on the day of publishing.
 Keys are never read here: the environment's network secrets add them (graph.facebook.com: "Bearer", rupload.facebook.com: "OAuth").
@@ -91,8 +93,37 @@ def publish(cid):
     print("posted:", ok(curl(f"{API}/{m}?fields=permalink"))["permalink"])
 
 
+def posts(n):
+    return ok(curl(f"{API}/{account()}/media?fields=id,timestamp,caption,like_count,comments_count&limit={int(n)}"))["data"]
+
+
+def title(m):
+    return (m.get("caption") or "").split("\n")[0][:60]
+
+
+def numbers(n=24):
+    print("time (UTC) | views reach avg_s skip% likes saves shares comments | title")
+    for m in posts(n):
+        v = {}
+        for q in ("views,reach,saved,shares,ig_reels_avg_watch_time", "reels_skip_rate"):   # a missing metric only blanks its own group
+            for x in curl(f"{API}/{m['id']}/insights?metric={q}").get("data", []):
+                v[x["name"]] = x["values"][0]["value"]
+        print(m["timestamp"][:16], "|", v.get("views"), v.get("reach"), round((v.get("ig_reels_avg_watch_time") or 0) / 1000, 1),
+              v.get("reels_skip_rate"), m.get("like_count"), v.get("saved"), v.get("shares"), m.get("comments_count"), "|", title(m), flush=True)
+
+
+def comments(n=24):
+    for m in posts(n):
+        if m.get("comments_count"):
+            print("##", title(m))
+            for c in ok(curl(f"{API}/{m['id']}/comments?fields=id,text,username,timestamp,like_count,replies%7Btext,username%7D"))["data"]:
+                print(" ", c["id"], c["timestamp"][:16], "@" + c.get("username", "?"), ":", c["text"])
+                for a in c.get("replies", {}).get("data", []):
+                    print("      -> @" + a.get("username", "?"), ":", a["text"])
+
+
 if __name__ == "__main__":
-    jobs = {"yukle": upload, "hikaye": story, "durum": lambda c: print(status(c)), "yayinla": publish}
-    if len(sys.argv) < 3 or sys.argv[1] not in jobs:
+    jobs = {"yukle": upload, "hikaye": story, "durum": lambda c: print(status(c)), "yayinla": publish, "sayilar": numbers, "yorumlar": comments}
+    if len(sys.argv) < 2 or sys.argv[1] not in jobs or (len(sys.argv) < 3 and sys.argv[1] not in ("sayilar", "yorumlar")):
         sys.exit(__doc__)
     jobs[sys.argv[1]](*sys.argv[2:])
