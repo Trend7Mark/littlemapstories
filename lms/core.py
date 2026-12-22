@@ -33,6 +33,10 @@ YEL, RED, GRN, BLU, CREAM = (255, 214, 72), (226, 46, 40), (96, 170, 90), (70, 1
 def nunito(sz, wt=1000):
     f = ImageFont.truetype(os.path.join(FD, "Nunito.ttf"), max(1, int(sz))); f.set_variation_by_axes([wt]); return f
 @functools.lru_cache(None)
+def devanagari(sz):
+    """Baloo 2 (OFL), for Hindi words on screen; needs Pillow with raqm for the joined letters"""
+    f = ImageFont.truetype(os.path.join(FD, "BalooDevanagari.ttf"), max(1, int(sz))); f.set_variation_by_axes([800]); return f
+@functools.lru_cache(None)
 def caveat(sz):
     f = ImageFont.truetype(os.path.join(FD, "Caveat.ttf"), max(1, int(sz))); f.set_variation_by_axes([700]); return f
 def cl(x): return max(0.0, min(1.0, x))
@@ -361,12 +365,12 @@ def put(fr, name, anc, dx, dy, h, t0, t1=1e9, flip=False, bob=False, shadow=True
 
 # ------------------------------------------------------------------ jokes: bubbles, tags, stickers, numbers, stamps
 BUBBLE_ABOVE = True   # y is the speaker's head top: the whole bubble sits ABOVE it, never on the face
-def bubble(fr, x, y, text, ds, burst=False, size=44):
+def bubble(fr, x, y, text, ds, burst=False, size=44, font=None):
     """speech bubble (or yellow burst for shouts) appearing ds seconds ago.
     (x, y) = the speaker's head top (what put() returns); the bubble is drawn entirely above that point."""
     k = eback(ds / 0.3)
     if k < 0.05: return
-    f = nunito(int(size * k)); d = ImageDraw.Draw(fr); tw = d.textlength(text, font=f); x = min(max(x, tw / 2 + 60), W - tw / 2 - 60)
+    f = (font or nunito)(int(size * k)); d = ImageDraw.Draw(fr); tw = d.textlength(text, font=f); x = min(max(x, tw / 2 + 60), W - tw / 2 - 60)
     if BUBBLE_ABOVE:
         lift = ((tw / 2 + 44) * 0.6 if burst else size * 0.85 + 34) * k + 18
         y = max(170 + lift * 0.5, y - lift)
@@ -572,20 +576,36 @@ FLAGS = {
     "es": dict(stripes=[(198, 11, 30), (255, 196, 0), (255, 196, 0), (198, 11, 30)]),
     "fr": dict(vstripes=[(0, 35, 149), (255, 255, 255), (237, 41, 57)]),
 }
+FLAGS["in"] = dict(stripes=[(255, 153, 51), (255, 255, 255), (19, 136, 8)], wheel=(0, 0, 128))
+FLAGS["fj"] = "fj"
+def _jack(d, x, y, w, h, s):
+    """Union Jack in a box; s scales the crosses (1 = a 70 x 46 flag)"""
+    d.rectangle((x, y, x + w, y + h), fill=(1, 33, 105))
+    for a, b in (((x, y), (x + w, y + h)), ((x, y + h), (x + w, y))): d.line((a, b), fill=(255, 255, 255), width=int(9 * s)); d.line((a, b), fill=(200, 16, 46), width=max(1, int(3 * s)))
+    for q, c in ((7, (255, 255, 255)), (4, (200, 16, 46))):
+        d.rectangle((x, y + h / 2 - q * s, x + w, y + h / 2 + q * s), fill=c); d.rectangle((x + w / 2 - q * s, y, x + w / 2 + q * s, y + h), fill=c)
 def flag(fr, x, y, kind, s=1.0):
     """flag on a pole, pole foot at (x, y)"""
     w, h = int(70 * s), int(46 * s); im = Image.new("RGBA", (w + 8, h + 8), (0, 0, 0, 0)); d = ImageDraw.Draw(im); spec = FLAGS[kind]
     if spec == "uk":
-        d.rectangle((4, 4, 4 + w, 4 + h), fill=(1, 33, 105))
-        for a, b in (((4, 4), (4 + w, 4 + h)), ((4, 4 + h), (4 + w, 4))): d.line((a, b), fill=(255, 255, 255), width=int(9 * s)); d.line((a, b), fill=(200, 16, 46), width=int(3 * s))
-        d.rectangle((4, 4 + h / 2 - 7 * s, 4 + w, 4 + h / 2 + 7 * s), fill=(255, 255, 255)); d.rectangle((4 + w / 2 - 7 * s, 4, 4 + w / 2 + 7 * s, 4 + h), fill=(255, 255, 255))
-        d.rectangle((4, 4 + h / 2 - 4 * s, 4 + w, 4 + h / 2 + 4 * s), fill=(200, 16, 46)); d.rectangle((4 + w / 2 - 4 * s, 4, 4 + w / 2 + 4 * s, 4 + h), fill=(200, 16, 46))
+        _jack(d, 4, 4, w, h, s)
+    elif spec == "fj":   # Fiji: light blue, Union Jack canton, the shield (red chief, white field with a red cross)
+        d.rectangle((4, 4, 4 + w, 4 + h), fill=(98, 181, 229)); _jack(d, 4, 4, w // 2, h // 2, s * 0.5)
+        cx, cy, a, b = 4 + w * 0.75, 4 + h * 0.5, w * 0.115, h * 0.27
+        P = [(cx - a, cy - b), (cx + a, cy - b), (cx + a, cy + b * 0.25), (cx + a * 0.6, cy + b * 0.75), (cx, cy + b), (cx - a * 0.6, cy + b * 0.75), (cx - a, cy + b * 0.25)]
+        d.polygon(P, fill=(255, 255, 255)); d.rectangle((cx - a, cy - b, cx + a, cy - b * 0.5), fill=(206, 17, 38))
+        d.rectangle((cx - 1.4 * s, cy - b * 0.5, cx + 1.4 * s, cy + b * 0.9), fill=(206, 17, 38)); d.rectangle((cx - a, cy + b * 0.06 - 1.4 * s, cx + a, cy + b * 0.06 + 1.4 * s), fill=(206, 17, 38))
+        d.line(P + [P[0]], fill=(70, 50, 40), width=max(1, int(0.8 * s)))
     elif "vstripes" in spec:
         n = len(spec["vstripes"])
         for i, c in enumerate(spec["vstripes"]): d.rectangle((4 + i * w / n, 4, 4 + (i + 1) * w / n, 4 + h), fill=c)
     else:
         n = len(spec["stripes"])
         for i, c in enumerate(spec["stripes"]): d.rectangle((4, 4 + i * h / n, 4 + w, 4 + (i + 1) * h / n), fill=c)
+        if "wheel" in spec:   # India: the 24-spoke navy wheel
+            cx, cy, q = 4 + w / 2, 4 + h / 2, h * 0.145
+            for i in range(12): d.line((cx - q * math.cos(i * math.pi / 12), cy - q * math.sin(i * math.pi / 12), cx + q * math.cos(i * math.pi / 12), cy + q * math.sin(i * math.pi / 12)), fill=spec["wheel"], width=1)
+            d.ellipse((cx - q, cy - q, cx + q, cy + q), outline=spec["wheel"], width=max(1, int(1.2 * s)))
         if "disc" in spec: d.ellipse((4 + w / 2 - 6 * s, 4 + h / 2 - 6 * s, 4 + w / 2 + 6 * s, 4 + h / 2 + 6 * s), fill=spec["disc"])
         if "tri" in spec: d.polygon([(4, 4), (4 + w * 0.42, 4 + h / 2), (4, 4 + h)], fill=spec["tri"])
         if "sun" in spec:   # Philippines: a sun in the hoist triangle, a star in each corner
