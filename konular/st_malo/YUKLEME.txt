@@ -1,0 +1,146 @@
+ST. MALO SHORT (U) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
+- Video: st_malo_kapakli.mp4 (kapanis sahneli)
+- Kapak: kapak_1080x1920.png (YouTube ve Reels), kapak_grid_3x4.png (Instagram izgarasi)
+  Secenekler: out/kapak/kapaklar.jpg ve out/kapak/kapaklar_grid_3x4.jpg
+  Secilen kapak: (secim bekliyor)
+  A FILIPINOS IN LOUISIANA? (ilk kare), B WHO LIVED HERE? / LOUISIANA, 1883, C SHRIMP DANCE? / LOUISIANA, D HE WALKED OFF / NEW ORLEANS, E MANILA MEN / IN LOUISIANA
+  Secilen harfle python kapak_studio.py ilk-kare X komutunu calistir. Dosyalar out/ altinda.
+- Altyazilar: out/altyazi/st_malo_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > st_malo_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: kapak_1080x1920.png.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin kapak_1080x1920.png, izgara icin kapak_grid_3x4.png. Metin: INSTAGRAM REELS bolumu.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de st_malo_en.srt yukle.
+
+SES: ElevenLabs, Alex Wright (1. kayit; muzik yok).
+GORSEL VERI: Natural Earth; Louisiana kiyisi US Census 1:500k; goller OpenStreetMap (ODbL).
+KARAKTERLER: Anonim karikaturler.
+KAYNAKLAR: metin.txt [1-7].
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: Why Was There a Filipino Village in Louisiana? 🇵🇭
+
+Description:
+In 1883, a reporter sailed out from New Orleans and found a whole Filipino fishing village standing on stilts in the marsh. How did it get there?
+
+Filipino sailors worked on Spanish ships. In American ports, some of them left and never went back. They fished in Louisiana, sold their catch in New Orleans and sent money home so friends could join them. That village was Saint Malo. At another one, Manila Village, workers danced on dried shrimp to get the shells off!
+
+Hurricanes swept both villages away, but descendants of those fishermen still live in Louisiana today. (Sources disagree on when Saint Malo began and which storm ended it, so we left the exact years out. The ship route on the map is illustrative.)
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geography #maps #philippines #louisiana #filipino #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Título: ¿Por qué había un pueblo filipino en Luisiana? 🇵🇭
+
+Descripción:
+En 1883, un periodista zarpó de Nueva Orleans y encontró un pueblo pesquero filipino entero, levantado sobre pilotes en la marisma. ¿Cómo llegó hasta allí?
+
+Marineros filipinos trabajaban en barcos españoles. En los puertos estadounidenses, algunos se bajaban y no volvían. Pescaban en Luisiana, vendían la captura en Nueva Orleans y enviaban dinero a casa para que vinieran sus amigos. Ese pueblo era Saint Malo. En otro, Manila Village, ¡bailaban sobre los camarones secos para quitarles la cáscara!
+
+Los huracanes arrasaron los dos pueblos, pero descendientes de aquellos pescadores aún viven en Luisiana. (La ruta del barco en el mapa es ilustrativa.)
+
+Síguenos para más mapas explicados.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geografia #mapas #filipinas #luisiana #historia #shorts
+
+
+=====================================================================
+PORTUGUÊS (BRASIL)
+=====================================================================
+Título: Por que havia uma vila filipina na Louisiana? 🇵🇭
+
+Descrição:
+Em 1883, um repórter saiu de barco de Nova Orleans e encontrou uma vila inteira de pescadores filipinos sobre palafitas, no meio do brejo. Como ela foi parar ali?
+
+Marinheiros filipinos trabalhavam em navios espanhóis. Nos portos americanos, alguns desciam e nunca mais voltavam. Pescavam na Louisiana, vendiam o pescado em Nova Orleans e mandavam dinheiro para casa, para os amigos virem também. Essa vila era Saint Malo. Em outra, Manila Village, eles dançavam em cima do camarão seco para tirar as cascas!
+
+Furacões varreram as duas vilas, mas descendentes daqueles pescadores ainda vivem na Louisiana. (A rota do navio no mapa é ilustrativa.)
+
+Siga para mais mapas explicados.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geografia #mapas #filipinas #louisiana #historia #shorts
+
+
+=====================================================================
+FRANÇAIS
+=====================================================================
+Titre : Pourquoi y avait-il un village philippin en Louisiane ? 🇵🇭
+
+Description :
+En 1883, un journaliste part en bateau de La Nouvelle-Orléans et découvre tout un village de pêcheurs philippins, sur pilotis au milieu du marais. Comment est-il arrivé là ?
+
+Des marins philippins travaillaient sur des navires espagnols. Dans les ports américains, certains descendaient et ne remontaient jamais. Ils pêchaient en Louisiane, vendaient leurs prises à La Nouvelle-Orléans et envoyaient de l’argent au pays pour que leurs amis les rejoignent. Ce village, c’était Saint Malo. Dans un autre, Manila Village, on dansait sur les crevettes séchées pour enlever les carapaces !
+
+Les ouragans ont emporté les deux villages, mais des descendants de ces pêcheurs vivent encore en Louisiane. (Le trajet du navire sur la carte est illustratif.)
+
+Abonne-toi pour plus de cartes expliquées.
+Instagram : https://www.instagram.com/littlemapstories/
+
+#geographie #cartes #philippines #louisiane #histoire #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Warum gab es ein philippinisches Dorf in Louisiana? 🇵🇭
+
+Beschreibung:
+1883 segelte ein Reporter von New Orleans los und fand ein ganzes philippinisches Fischerdorf auf Stelzen im Marschland. Wie kam es dorthin?
+
+Philippinische Seeleute arbeiteten auf spanischen Schiffen. In amerikanischen Häfen gingen manche von Bord und kamen nie zurück. Sie fischten in Louisiana, verkauften ihren Fang in New Orleans und schickten Geld nach Hause, damit Freunde nachkommen konnten. Dieses Dorf war Saint Malo. In einem anderen, Manila Village, tanzte man auf getrockneten Garnelen, um die Schalen zu lösen!
+
+Hurrikans rissen beide Dörfer weg, aber Nachkommen dieser Fischer leben noch heute in Louisiana. (Die Schiffsroute auf der Karte ist nur eine Veranschaulichung.)
+
+Folge uns für mehr erklärte Karten.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geografie #karten #philippinen #louisiana #geschichte #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+Saint Malo Louisiana, Manila Village, Manilamen, Filipino American history, Filipinos in Louisiana, Philippines, Louisiana, New Orleans, stilt houses, shrimp dance, Lake Borgne, Barataria Bay, migration, geography, map facts, Little Map Stories
+
+AYARLAR
+- Kitle: Hayir, cocuklar icin yapilmadi (genel cografya videosu).
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Why was there a Filipino village in Louisiana? 🇵🇭
+Sailors walked off Spanish ships and built a fishing village on stilts in the marsh. At another one, they danced on shrimp to get the shells off!
+Follow @littlemapstories for more maps, explained!
+#geography #maps #philippines #louisiana #filipino #reels
+
+SABIT YORUM
+Would you rather live in a house on stilts, or dance on shrimp for a living? 🦐
+
+PAYLASIM ZAMANI
+Oneri: 3 Ocak 2027 Pazar, Turkiye saatiyle 19:00. Instagram Reels ayni gun.
