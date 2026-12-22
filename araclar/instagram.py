@@ -55,12 +55,16 @@ def upload(konu, video=None):
     size, text = os.path.getsize(video), caption(konu)
     print(f"{video}  {size / 1e6:.1f} MB\n---\n{text}\n---")
     c = ok(curl("-X", "POST", f"{API}/{account()}/media", "--form-string", "media_type=REELS", "--form-string", "upload_type=resumable",
-                "--form-string", "caption=" + text, "--form-string", "thumb_offset=0", "--form-string", "share_to_feed=true"))["id"]
+                "--form-string", "caption=" + text))["id"]
     print("container", c, flush=True)
-    r = curl("-X", "POST", f"https://rupload.facebook.com/ig-api-upload/{V}/{c}", "-H", "offset: 0", "-H", f"file_size: {size}",
-             "-H", "Content-Type: application/octet-stream", "--data-binary", "@" + video, limit=300)
-    print("upload:", json.dumps(r)[:200], flush=True)   # it can say ProcessingFailedError and still finish: the container status decides
-    for _ in range(60):
+    for attempt in range(1, 6):   # the first send is usually refused (ProcessingFailedError); sending the file again to the same container works
+        r = curl("-X", "POST", f"https://rupload.facebook.com/ig-api-upload/{V}/{c}", "-H", "offset: 0", "-H", f"file_size: {size}",
+                 "-H", "Content-Type: application/octet-stream", "--data-binary", "@" + video, limit=300)
+        print(f"send {attempt}:", json.dumps(r)[:160], flush=True)
+        if r.get("success"):
+            break
+        time.sleep(8)
+    for _ in range(50):
         s = status(c)
         if s["status_code"] != "IN_PROGRESS":
             break
