@@ -48,7 +48,7 @@ voy = (128, -8, 150)
 cane = (177.98, -17.80, 1.0)
 vill = (178.02, -17.80, 1.12)
 bay = (86.5, 18.5, 22)
-india = (83.2, 21.7, 13)
+india = (82.9, 21.7, 13)
 VIEWS = [
     (0, hook), (T[10] - 0.15, hook), (T[12] + 0.25, world), (T[36] - 0.1, world), (T[38] + 0.1, cane), (T[42] - 0.15, cane), (T[43] + 0.35, vill),
     (T[55] - 0.1, vill), (T[57] + 0.1, bay), (T[63] - 0.05, bay), (T[65] + 0.25, voy), (T[78] - 0.2, voy), (T[79] + 0.4, cane),
@@ -73,7 +73,8 @@ def at(view, x, y):
 
 
 # sailing ships: down the Bay of Bengal, east on the southern westerlies, up past Tasmania (schematic)
-VOYAGE = [(88.6, 20.5), (89, 8), (87, -8), (90, -26), (104, -38), (124, -43), (143, -45.5), (158, -42), (171, -32), (176.5, -22), (177.6, -18.6)]
+VOYAGE = [(88.6, 20.8), (88, 8), (84, -8), (86, -26), (98, -42), (120, -51), (143, -54), (158, -48), (168, -36), (175.5, -24), (177.6, -18.6)]
+START = 0.13   # the ship first appears in open water, south of the Bengal coast
 HOME = [(177.5, -16), (165, -4), (146, 6), (125, 13), (108, 16), (95, 18), (88.8, 20)]
 CANES = [(150, 890, 290, 38), (930, 880, 290, 38.25), (340, 800, 260, 38.5), (740, 790, 260, 38.75), (540, 830, 275, 39), (80, 1110, 330, 39.3), (1000, 1110, 330, 39.6)]
 
@@ -183,7 +184,7 @@ def frame(t, audit=False):
 
     # ---------------------------------------------------------------- ground
     if not audit:
-        british = ramp(T[31] - 0.1, 0.4) * out(T[36] + 0.5, 0.5)
+        british = ramp(T[31] - 0.1, 0.4) * out(T[36], 0.4)
         C.fill(fr, cam, FJ, GREEN, 0.84)
         if span > 8:
             C.fill(fr, cam, IND if t < T[31] else RAJ, SAFFRON, 0.8 * (1 - british) if t >= T[10] - 0.2 else 0)
@@ -205,7 +206,7 @@ def frame(t, audit=False):
                 label(540, 455, "IN THE PACIFIC?", 122)
                 label(760, 740, "FIJI", 84)
             else:
-                label(540, 330, "FIJI", 250, Y, T[9] - 0.05)
+                label(540, 330, "FIJI", 250, Y, T[7] - 0.05)
             hop = 15 * abs(math.sin(5 * t)) * (t < T[3])
             C.sprite_at(fr, C.spr("now_woman"), 250, 1350, 540, label="now_woman")
             C.sprite_at(fr, C.spr("now_boy"), 640, 1350 - hop, 430, label="now_boy")
@@ -252,20 +253,20 @@ def frame(t, audit=False):
     if during(36, 43, 0.5, 0.2):
         canes(None, T[42] - 0.1)
         p = C.put(fr, "merchant", at(cane, 540, 1345), 0, 0, 500, T[37], T[42] - 0.1)
-        if p and t >= T[38]:
+        if p and T[38] <= t < T[42] - 0.1:
             C.bubble(fr, p[0], p[1] + 5, "More sugar!", t - T[38], size=66)
     # ---------------------------------------------------------------- 4 the governor: Fijians stay in their villages
-    if during(43, 56, 0, 0.1):
+    if during(42, 56, 0.1, 0.1):
         end = T[55] - 0.05
         for x, y, h, w in ((640, 690, 205, 43.6), (820, 720, 215, 43.9), (960, 830, 240, 44.3)):
             C.put(fr, "bure", at(vill, x, y), 0, 0, h, tw(w), end)
-        C.put(fr, "governor", at(vill, 260, 1350), 0, 0, 540, T[44] - 0.1, end)
+        C.put(fr, "governor", at(vill, 260, 1350), 0, 0, 540, T[42] + 0.15, end)
         C.put(fr, "fijian", at(vill, 770, 1350), 0, 0, 470, T[47] - 0.05, end)
         if during(48, 55, 0, -0.1):
             with opacity(out(T[55] - 0.1, 0.25)):
                 C.bubble(fr, 260, 812, "Stay in your villages.", t - T[48], size=48)
     # ---------------------------------------------------------------- 5 workers from India
-    if during(56, 64, 0.3, 0.2):
+    if during(56, 65, 0.3, 0.3):
         end = T[63] - 0.05
         with opacity(ramp(T[56] + 0.4, 0.25) * out(T[63] + 0.15)):
             label(330, 420, "INDIA", 150, Y)
@@ -275,25 +276,24 @@ def frame(t, audit=False):
         if t >= T[61]:
             with opacity(ramp(T[61], 0.25)):
                 h = 420 - 260 * C.ease((t - T[63]) / (T[65] - T[63]))
-                a, b = at(bay, 800, 1130), VOYAGE[0]
+                a, b = at(bay, 800, 1130), C._sample(*C._route(cam, VOYAGE), C._route(cam, VOYAGE)[1][-1] * START)[0]
                 z = C.ease((t - T[63]) / (T[65] - T[63]))
-                if t < T[65] + 0.25:
+                if t < T[65] + 0.27:
                     ship(xy((a[0] + (b[0] - a[0]) * z, a[1] + (b[1] - a[1]) * z)), h)
     # ---------------------------------------------------------------- 6 1879: more than two months at sea
     if during(65, 79, 0.25, 0):
-        with opacity(ramp(T[65] + 0.25, 0.1) * out(T[78] + 0.05)):
-            u = C.ease((t - T[66]) / (T[77] - T[66]))
+        with opacity(out(T[78] + 0.05)):
+            u = START + (1 - START) * C.cl((t - T[66]) / (T[77] - T[66]))
             if not audit:
                 C.march_path(fr, cam, VOYAGE, W, max(0.02, u), 7, dash_phase=-t * 40, arrow=False)
             i, f = xy(CALC), xy(SUVA)
+            ship(xy(along(VOYAGE, u)), 160)
             d.ellipse((i[0] - 11, i[1] - 11, i[0] + 11, i[1] + 11), Y, I, 5)
             label(i[0] + 150, i[1] - 55, "CALCUTTA", 54)
-            ship(xy(along(VOYAGE, u)), 160 + 60 * ramp(T[66], 0.6))
             label(f[0] - 15, f[1] - 75 - 130 * C.ease((u - 0.72) / 0.12), "FIJI", 66)
-            if t < T[71]:
-                label(540, 330, "1879", 220, Y, T[69] - 0.1)
-            else:
-                label(540, 330, f"DAY {max(1, int(round(72 * C.cl((t - T[71]) / (T[76] - T[71])))))}", 190, Y)
+            label(540, 300, f"DAY {1 + int(round(71 * (u - START) / (1 - START)))}", 190, Y)   # the count follows the ship
+            if t >= T[69] - 0.1:
+                label(540, 460, "1879", 120, W, T[69] - 0.1)
     # ---------------------------------------------------------------- 7 the agreement
     if during(79, 98, 0, 0.1):
         end = T[97] - 0.15
@@ -331,9 +331,9 @@ def frame(t, audit=False):
         end = T[110] + 0.05
         for n, x, h, w in (("w_paper", 190, 450, 107), ("w_bundle", 440, 440, 107.4), ("w_cane", 730, 460, 108)):
             C.put(fr, n, at(hook, x, 1350), 0, 0, h, tw(w) - 0.15, end)
-        with opacity(ramp(T[107], 0.25) * out(end + 0.25)):
+        with opacity(ramp(T[107], 0.25) * out(end + 0.05)):
             u = C.ease((t - T[107]) / (T[110] + 0.3 - T[107]))
-            ship((430 - 330 * u, 560 - 40 * u), 300 - 60 * u, flip=True)
+            ship(xy(at(hook, 430 - 330 * u, 560 - 40 * u)), 300 - 60 * u, flip=True)
     # ---------------------------------------------------------------- 10 many places, many ways of speaking
     if during(111, 123, 0.3, 0):
         end = T[121] - 0.05
@@ -345,14 +345,14 @@ def frame(t, audit=False):
                     d.ellipse((x - 17, y - 17, x + 17, y + 17), c, I, 6)
                     C.tag(fr, x + dx, y + dy, s, c, t - T[w], size=56)
         C.put(fr, "talk_m", at(india, 170, 1345), 0, 0, 440, T[117] - 0.1, end)
-        C.put(fr, "talk_w", at(india, 900, 1345), 0, 0, 430, T[118], end)
+        C.put(fr, "talk_w", at(india, 470, 1345), 0, 0, 430, T[118], end)
     # ---------------------------------------------------------------- 11 mixed into Fiji Hindi
     if during(122, 133, 0.3, 0.1):
         end = T[132] - 0.1
         canes(T[122] + 0.35, T[154] + 0.2)
         for j, ((_, s, c, _), (x0, y0)) in enumerate(zip(TONGUES, ((250, 420), (830, 420), (250, 640), (830, 640)))):
             if t < T[130] - 0.05:
-                u = C.ease((t - T[126]) / (T[129] - T[126]))
+                u = C.ease((t - T[126]) / (T[130] - 0.02 - T[126]))
                 ang = 5.5 * u
                 x, y = (x0 - 540) * (1 - u), (y0 - 530) * (1 - u)
                 x, y = x * math.cos(ang) - y * math.sin(ang), x * math.sin(ang) + y * math.cos(ang)
@@ -397,9 +397,9 @@ def frame(t, audit=False):
             label(540, 330, "GIRMITIYAS", 158, Y, T[151])
             label(540, 480, "THE AGREEMENT PEOPLE", 76, W, T[153])
     # ---------------------------------------------------------------- 14 still spoken today
-    if t >= T[155] + 0.3 and t < OUTRO + 0.25:
+    if T[155] + 0.3 <= t < OUTRO:
         paper(540, 760 - 260 * C.ease((t - T[157]) / 1.2), 480, T[155] + 0.35, T[159] + 0.35, -4 + 14 * C.ease((t - T[157]) / 1.2))
-        with opacity(out(OUTRO + 0.25, 0.25)):
+        with opacity(out(OUTRO, 0.25)):
             C.put(fr, "now_grandpa", at(hook, 165, 1350), 0, 0, 480, T[160] - 0.1)
             C.put(fr, "now_woman", at(hook, 415, 1350), 0, 0, 520, T[161] - 0.05)
             C.put(fr, "now_boy", at(hook, 665, 1350), 0, 0, 430, T[163] - 0.1)
