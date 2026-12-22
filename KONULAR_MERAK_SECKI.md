@@ -8,7 +8,7 @@ yeniden doğrulanır; kaynaklar farklıysa kesin sayı verilmez.
 ## A. Harita illüzyonları (kısa, K 45-65 sn)
 | # | Başlık | İlk 3 sn | Kaynak liste |
 |---|---|---|---|
-| 1 | Is Detroit West of All of South America? | "South America... east of Detroit?" | Neon |
+| 1 | Is Detroit West of All of South America? ✅ | "South America... east of Detroit?" | Neon |
 | 2 | Is Reno Farther West Than Los Angeles? | "Nevada west of LA?" | Neon |
 | 3 | Is Norway Farther East Than Istanbul? | "Norway, east of Istanbul?" | Neon |
 | 4 | Why Is Rome Farther North Than New York? | "Rome... north of New York?" | Neon |
@@ -19,7 +19,7 @@ yeniden doğrulanır; kaynaklar farklıysa kesin sayı verilmez.
 | # | Başlık | İlk 3 sn | Kaynak liste |
 |---|---|---|---|
 | 7 | Why Is Puducherry in Four Pieces? | "One Indian territory, four dots?" | Millet 50 |
-| 8 | How Did a Railway Cut Germany Into Pieces? (Vennbahn) | "Belgium... inside Germany?" | Astra |
+| 8 | How Did a Railway Cut Germany Into Pieces? (Vennbahn) ✅ | "Belgium... inside Germany?" | Astra |
 | 9 | Why Is Lesotho Inside South Africa? | "A country with one neighbour?" | Millet 50 |
 | 10 | Why Is Gambia Shaped Like a River? | "A country inside a river?" | Millet 50 |
 | 11 | Why Is Jersey British, Not French? | "Next to France... but British?" | Millet 50 |
@@ -29,7 +29,7 @@ yeniden doğrulanır; kaynaklar farklıysa kesin sayı verilmez.
 ## C. Beklenmedik milletler ve diller (çoğu U 80-110 sn)
 | # | Başlık | İlk 3 sn | Kaynak liste |
 |---|---|---|---|
-| 14 | Why Is There a Filipino Village in Louisiana? (St. Malo) | "Filipinos... in 1700s Louisiana?" | Millet 50 |
+| 14 | Why Is There a Filipino Village in Louisiana? (St. Malo) ✅ | "Filipinos... in 1700s Louisiana?" | Millet 50 |
 | 15 | Why Is There a Polish Village in Istanbul? (Polonezköy) | "Poland... in Istanbul?" | Millet 50 |
 | 16 | Why Do People in Fiji Speak Hindi? | "Hindi... in the Pacific?" | Millet 50 |
 | 17 | Why Is Europe's Only Buddhist Region in Russia? (Kalmykia) | "Buddhists... in Europe?" | Neon |
