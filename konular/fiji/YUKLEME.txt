@@ -1,0 +1,146 @@
+FIJI HINDI SHORT (K) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
+- Video: fiji_kapakli.mp4 (kapanis sahneli)
+- Kapak: kapak_1080x1920.png (YouTube ve Reels), kapak_grid_3x4.png (Instagram izgarasi)
+  Secenekler: out/kapak/kapaklar.jpg ve out/kapak/kapaklar_grid_3x4.jpg
+  Secilen kapak: (secilecek)
+  A HINDI IN THE PACIFIC? (ilk kare), B SUGAR DID THIS? / HINDI IN FIJI, C 72 DAYS AT SEA / INDIA TO FIJI, D WHO WERE THEY? / FIJI, 1879, E A NEW LANGUAGE / BORN IN FIJI
+  Secilen harfle python kapak_studio.py ilk-kare X komutunu calistir. Dosyalar out/ altinda.
+- Altyazilar: out/altyazi/fiji_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > fiji_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: kapak_1080x1920.png.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya PAYLASIM ZAMANI'na planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: Reels olarak ayni videoyu yukle; kapak icin kapak_1080x1920.png, izgara icin kapak_grid_3x4.png. Metin: INSTAGRAM REELS bolumu.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de fiji_en.srt yukle.
+
+SES: ElevenLabs, Alex Wright (2. kayit; muzik yok).
+GORSEL VERI: Natural Earth.
+KARAKTERLER: Anonim karikaturler.
+KAYNAKLAR: metin.txt [1-5].
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: Why Do People in Fiji Speak Hindi? 🇫🇯
+
+Description:
+Fiji is in the middle of the Pacific, more than 10,000 km from India. So why do so many people there speak Hindi?
+
+The answer starts with sugar. Britain ruled both places, and from 1879 it shipped workers from India to Fiji's cane fields. They were bound by an agreement of five years, and a free trip home came only after ten. Their different ways of speaking mixed into something new: Fiji Hindi. They even turned the English word "agreement" into their own: girmit. That is why they are remembered as the girmitiyas.
+
+(Fiji Hindi grew mostly out of Awadhi, Bhojpuri and related languages, and it differs from the standard Hindi of India. The ship route on the map is illustrative.)
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geography #maps #fiji #hindi #language #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Título: ¿Por qué se habla hindi en Fiyi? 🇫🇯
+
+Descripción:
+Fiyi está en medio del Pacífico, a más de 10.000 km de la India. ¿Por qué tanta gente habla hindi allí?
+
+La respuesta empieza con el azúcar. Gran Bretaña gobernaba ambos lugares y, desde 1879, llevó en barco a trabajadores de la India a los cañaverales de Fiyi. Estaban atados a un acuerdo de cinco años, y el viaje gratis a casa solo llegaba después de diez. Sus distintas formas de hablar se mezclaron en algo nuevo: el hindi de Fiyi. Hasta convirtieron la palabra inglesa «agreement» en una propia: girmit. Por eso se los recuerda como los girmitiyas.
+
+(La ruta del barco en el mapa es ilustrativa.)
+
+Síguenos para más mapas explicados.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geografia #mapas #fiyi #hindi #idiomas #shorts
+
+
+=====================================================================
+PORTUGUÊS (BR)
+=====================================================================
+Título: Por que se fala hindi em Fiji? 🇫🇯
+
+Descrição:
+Fiji fica no meio do Pacífico, a mais de 10.000 km da Índia. Por que tanta gente lá fala hindi?
+
+A resposta começa com o açúcar. A Grã-Bretanha governava os dois lugares e, a partir de 1879, levou trabalhadores da Índia de navio para os canaviais de Fiji. Eles estavam presos a um acordo de cinco anos, e a viagem grátis para casa só vinha depois de dez. Seus jeitos diferentes de falar se misturaram em algo novo: o hindi de Fiji. Eles até transformaram a palavra inglesa “agreement” numa só deles: girmit. Por isso são lembrados como os girmitiyas.
+
+(A rota do navio no mapa é ilustrativa.)
+
+Siga para mais mapas explicados.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geografia #mapas #fiji #hindi #idiomas #shorts
+
+
+=====================================================================
+FRANÇAIS
+=====================================================================
+Titre: Pourquoi parle-t-on hindi aux Fidji ? 🇫🇯
+
+Description:
+Les Fidji sont au milieu du Pacifique, à plus de 10 000 km de l’Inde. Pourquoi tant de gens y parlent-ils hindi ?
+
+La réponse commence par le sucre. La Grande-Bretagne dirigeait les deux et, à partir de 1879, elle a envoyé par bateau des travailleurs d’Inde vers les champs de canne des Fidji. Ils étaient liés par un accord de cinq ans, et le retour gratuit ne venait qu’après dix ans. Leurs façons de parler se sont mélangées en quelque chose de nouveau : le hindi des Fidji. Ils ont même fait du mot anglais « agreement » un mot à eux : girmit. C’est pourquoi on se souvient d’eux comme des girmitiyas.
+
+(La route du navire sur la carte est illustrative.)
+
+Abonnez-vous pour d’autres cartes expliquées.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geographie #cartes #fidji #hindi #langues #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Warum spricht man auf Fidschi Hindi? 🇫🇯
+
+Beschreibung:
+Fidschi liegt mitten im Pazifik, mehr als 10.000 km von Indien entfernt. Warum sprechen dort so viele Menschen Hindi?
+
+Die Antwort beginnt mit Zucker. Großbritannien herrschte über beide Orte und brachte ab 1879 Arbeiter aus Indien per Schiff auf die Zuckerrohrfelder Fidschis. Sie waren für fünf Jahre an eine Vereinbarung gebunden, und eine kostenlose Heimreise gab es erst nach zehn. Ihre verschiedenen Sprechweisen mischten sich zu etwas Neuem: Fidschi-Hindi. Sogar aus dem englischen Wort „agreement“ machten sie ein eigenes: Girmit. Deshalb erinnert man sich an sie als Girmitiyas.
+
+(Die Schiffsroute auf der Karte ist nur eine Veranschaulichung.)
+
+Folge uns für mehr erklärte Karten.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#geografie #karten #fidschi #hindi #sprachen #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+Fiji, Fiji Hindi, Hindi, Indo-Fijians, girmit, girmitiyas, Indian indenture, sugar plantations, Leonidas ship, British Empire, India, Pacific Ocean, languages, migration, geography, map facts, Little Map Stories
+
+AYARLAR
+- Kitle: Hayir, cocuklar icin yapilmadi (genel cografya videosu).
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Why do people in Fiji speak Hindi? 🇫🇯
+It started with sugar, a ship from Calcutta and a five-year agreement. The workers even turned the word "agreement" into their own: girmit.
+Follow @littlemapstories for more maps, explained!
+#geography #maps #fiji #hindi #language #reels
+
+SABIT YORUM
+"Agreement" became "girmit". Which borrowed word in your language changed the most? 👇
+
+PAYLASIM ZAMANI
+Oneri: 6 Ocak 2027 Carsamba, Turkiye saatiyle 19:00. Instagram Reels ayni gun.
