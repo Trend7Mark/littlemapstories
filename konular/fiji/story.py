@@ -185,11 +185,13 @@ def frame(t, audit=False):
     # ---------------------------------------------------------------- ground
     if not audit:
         british = ramp(T[31] - 0.1, 0.4) * out(T[36], 0.4)
+        raj = ramp(T[31] - 0.1, 0.4) * out(T[36] + 0.65, 0.35)
         C.fill(fr, cam, FJ, GREEN, 0.84)
         if span > 8:
-            C.fill(fr, cam, IND if t < T[31] else RAJ, SAFFRON, 0.8 * (1 - british) if t >= T[10] - 0.2 else 0)
+            C.fill(fr, cam, IND if t < T[31] else RAJ, SAFFRON, 0.8 * (1 - raj) if t >= T[10] - 0.2 else 0)
+            if raj > 0:
+                C.fill(fr, cam, RAJ, PINK, 0.85 * raj)   # India keeps its colour until it has left the screen
             if british > 0:
-                C.fill(fr, cam, RAJ, PINK, 0.85 * british)
                 C.fill(fr, cam, FJ, PINK, 0.85 * british)
         d = ImageDraw.Draw(fr)
 
@@ -296,10 +298,10 @@ def frame(t, audit=False):
                 label(540, 460, "1879", 120, W, T[69] - 0.1)
     # ---------------------------------------------------------------- 7 the agreement
     if during(79, 98, 0, 0.1):
-        end = T[97] - 0.15
-        canes(T[79] + 0.05, end)
+        end = T[97] - 0.35
+        canes(T[79] + 0.3, end)
         paper(730, 860, 560, T[83] - 0.05, T[89] - 0.1, 5, five=True)
-        C.put(fr, "w_paper", at(cane, 270, 1350), 0, 0, 520, T[79] + 0.1, T[89] - 0.15)
+        C.put(fr, "w_paper", at(cane, 270, 1350), 0, 0, 520, T[79] + 0.4, T[89] - 0.15)
         # -------------------------------------------------------- 8 long days, brutal work
         if t >= T[88]:
             u = C.cl((t - T[89]) / (T[96] + 0.4 - T[89]))
@@ -328,15 +330,15 @@ def frame(t, audit=False):
                 years(10, 370, T[102] + 0.1, T[105], 76)
             C.sprite_at(fr, C.spr("w_bundle"), f[0] + 95, f[1] + 230, 230 * C.eback((t - T[100]) / 0.35), label="w_bundle")
     if during(106, 111, 0.4, 0.4):
-        end = T[110] + 0.05
+        end = T[110] - 0.15
         for n, x, h, w in (("w_paper", 190, 450, 107), ("w_bundle", 440, 440, 107.4), ("w_cane", 730, 460, 108)):
-            C.put(fr, n, at(hook, x, 1350), 0, 0, h, tw(w) - 0.15, end)
-        with opacity(ramp(T[107], 0.25) * out(end + 0.05)):
+            C.put(fr, n, at(hook, x, 1350), 0, 0, h, max(tw(w) - 0.15, T[107] + 0.35), end - 0.2)
+        with opacity(ramp(T[107] + 0.35, 0.25) * out(end + 0.05)):
             u = C.ease((t - T[107]) / (T[110] + 0.3 - T[107]))
             ship(xy(at(hook, 430 - 330 * u, 560 - 40 * u)), 300 - 60 * u, flip=True)
     # ---------------------------------------------------------------- 10 many places, many ways of speaking
     if during(111, 123, 0.3, 0):
-        end = T[121] - 0.05
+        end = T[121] - 0.2
         with opacity(ramp(T[111] + 0.4, 0.2) * out(end + 0.1)):
             for (p, s, c, (dx, dy)), w in zip(TONGUES, (113, 114, 115, 116)):
                 x, y = xy(p)
@@ -344,8 +346,8 @@ def frame(t, audit=False):
                     d.line((x, y, x + dx, y + dy), I, 9)
                     d.ellipse((x - 17, y - 17, x + 17, y + 17), c, I, 6)
                     C.tag(fr, x + dx, y + dy, s, c, t - T[w], size=56)
-        C.put(fr, "talk_m", at(india, 170, 1345), 0, 0, 440, T[117] - 0.1, end)
-        C.put(fr, "talk_w", at(india, 470, 1345), 0, 0, 430, T[118], end)
+        C.put(fr, "talk_m", at(india, 170, 1345), 0, 0, 440, T[117] - 0.1, end - 0.2)
+        C.put(fr, "talk_w", at(india, 470, 1345), 0, 0, 430, T[118], end - 0.2)
     # ---------------------------------------------------------------- 11 mixed into Fiji Hindi
     if during(122, 133, 0.3, 0.1):
         end = T[132] - 0.1

@@ -31,7 +31,7 @@ yeniden doğrulanır; kaynaklar farklıysa kesin sayı verilmez.
 |---|---|---|---|
 | 14 | Why Is There a Filipino Village in Louisiana? (St. Malo) ✅ | "Filipinos... in 1700s Louisiana?" | Millet 50 |
 | 15 | Why Is There a Polish Village in Istanbul? (Polonezköy) | "Poland... in Istanbul?" | Millet 50 |
-| 16 | Why Do People in Fiji Speak Hindi? | "Hindi... in the Pacific?" | Millet 50 |
+| 16 | Why Do People in Fiji Speak Hindi? ✅ | "Hindi... in the Pacific?" | Millet 50 |
 | 17 | Why Is Europe's Only Buddhist Region in Russia? (Kalmykia) | "Buddhists... in Europe?" | Neon |
 | 18 | How Did a Turkic Language Reach Lithuania? (Karaim) | "A Turkic language... in Lithuania?" | Astra |
 | 19 | Why Do Some Istanbul Families Speak Old Spanish? (Ladino) | "Spanish... in old Istanbul?" | Millet 50 |
