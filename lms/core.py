@@ -588,6 +588,12 @@ def flag(fr, x, y, kind, s=1.0):
         for i, c in enumerate(spec["stripes"]): d.rectangle((4, 4 + i * h / n, 4 + w, 4 + (i + 1) * h / n), fill=c)
         if "disc" in spec: d.ellipse((4 + w / 2 - 6 * s, 4 + h / 2 - 6 * s, 4 + w / 2 + 6 * s, 4 + h / 2 + 6 * s), fill=spec["disc"])
         if "tri" in spec: d.polygon([(4, 4), (4 + w * 0.42, 4 + h / 2), (4, 4 + h)], fill=spec["tri"])
+        if "sun" in spec:   # Philippines: a sun in the hoist triangle, a star in each corner
+            cx, cy, r = 4 + w * 0.145, 4 + h / 2, h * 0.13
+            for i in range(8): d.line((cx, cy, cx + 1.75 * r * math.cos(i * math.pi / 4), cy + 1.75 * r * math.sin(i * math.pi / 4)), fill=spec["sun"], width=max(2, int(r * 0.4)))
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=spec["sun"])
+            for sx, sy in ((0.05, 0.14), (0.05, 0.86), (0.345, 0.5)):
+                q = h * 0.045; d.ellipse((4 + w * sx - q, 4 + h * sy - q, 4 + w * sx + q, 4 + h * sy + q), fill=spec["sun"])
     d.rectangle((3, 3, 5 + w, 5 + h), outline=INK, width=3); off = 0
     if LIVE["on"]:   # the cloth waves: columns shift up and down (still at the pole), with a soft light/dark ripple
         a = np.asarray(im).copy(); pd = int(6 * s) + 2; out = np.zeros((a.shape[0] + 2 * pd, a.shape[1], 4), np.uint8); t = NOW["t"]
