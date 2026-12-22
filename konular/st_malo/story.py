@@ -53,16 +53,17 @@ delta = (-89.82, 29.93, 1.15)
 malo = (-89.6, 29.875, 0.34)
 world = (24, 12, 262)
 phil = (122, 12, 24)
+lost = (-89.74, 29.66, 0.34)
 gulf = (-89.9, 29.4, 1.9)
 manv = (-89.976, 29.43, 0.34)
 both = (-89.80, 29.62, 1.15)
 VIEWS = [
     (0, hook), (T[5] - 0.25, hook), (T[7] - 0.1, delta), (T[17] - 0.1, delta), (T[20] + 0.35, malo),
-    (T[59], malo), (T[62] + 0.1, world), (T[63] - 0.1, world), (T[65] + 0.25, phil),
+    (T[38] + 0.15, malo), (T[41], lost), (T[46], lost), (T[50], malo), (T[59], malo), (T[62] + 0.1, world), (T[63] - 0.1, world), (T[65] + 0.25, phil),
     (T[71] + 0.45, phil), (T[74] - 0.1, world), (T[88] + 0.2, world), (T[91] + 0.1, gulf),
     (T[100] + 0.35, gulf), (T[101] + 0.1, delta), (T[111] + 0.35, delta), (T[114], world),
     (T[119] + 0.3, world), (T[122] + 0.6, malo), (T[134] + 0.2, malo), (T[138], both), (T[139] + 0.35, both), (T[142], manv),
-    (T[175] + 0.35, manv), (T[177] + 0.1, both), (T[192] + 0.5, both), (T[197], hook), (TOTAL, hook),
+    (T[175] + 0.35, manv), (T[177] + 0.1, both), (T[192] + 0.7, both), (T[197], hook), (TOTAL, hook),
 ]
 C.KEYS = []
 for (t0, a), (t1, b) in zip(VIEWS, VIEWS[1:]):
@@ -119,7 +120,7 @@ def land_with_lakes(fr, cam, col, a):
 
 
 C._GEOMS[id(LA)] = LA
-REEDS = tufts(MALO, 90, 0.22, 0.32) + tufts(MANV, 60, 0.22, 0.32)
+REEDS = tufts(MALO, 90, 0.22, 0.32) + tufts(MANV, 60, 0.22, 0.32) + tufts(lost[:2], 60, 0.2, 0.3)
 
 
 def frame(t, audit=False):
@@ -242,12 +243,13 @@ def frame(t, audit=False):
     if during(33, 36):
         C.put(fr, "crane", at(malo, 800, 1345), 0, 0, 370, T[33], T[35] - 0.1)
     if during(35, 46):
-        for i, s, x, y in ((35, "NO POLICE", 540, 205), (37, "NO MAIL", 540, 325)):
-            if t >= T[i] and t < T[45] - 0.1:
-                label(x, y, s, 106, Y if i == 35 else W, T[i])
-        p = C.put(fr, "tax_lost", at(malo, 270, 1345), 60 * C.ease((t - T[41]) / 1.2), 0, 340, T[40], T[45] - 0.2)
+        with opacity(C.ease((T[39] + 0.3 - t) / 0.3)):
+            for i, s, x, y in ((35, "NO POLICE", 540, 205), (37, "NO MAIL", 540, 325)):
+                if T[i] <= t < T[39] + 0.3:
+                    label(x, y, s, 106, Y if i == 35 else W, T[i])
+        p = C.put(fr, "tax_lost", at(lost, 420, 1130), 90 * C.ease((t - T[41]) / 1.2), 0, 430, T[40] - 0.2, T[45] - 0.1)
         if p:
-            C.bubble(fr, p[0] + 285, p[1] + 165, "Hello…?", t - T[42], size=52)
+            C.bubble(fr, p[0] + 40, p[1] + 5, "Hello…?", t - T[42], size=66)
     # window with a screen, mosquitoes outside
     if during(45, 55, -0.05, 0.1):
         k = C.eback((t - T[45]) / 0.35) * C.ease((T[55] + 0.1 - t) / 0.25)
@@ -281,7 +283,8 @@ def frame(t, audit=False):
     if during(56, 60, 0, 0.3):
         p = C.put(fr, "fis_net", at(malo, 430, 1345), 0, 0, 340, T[56], T[59])
         if T[58] <= t < T[59]:
-            label(540, 300, "FULL NET!", 140, Y, T[58])
+            with opacity(C.ease((T[59] - t) / 0.2)):
+                label(540, 300, "FULL NET!", 140, Y, T[58])
     # ---------------------------------------------------------------- 3 from the Philippines?
     if during(62, 65, 0, 0.1):
         with opacity(ramp(T[62] + 0.1, 0.2) * C.ease((T[65] + 0.1 - t) / 0.3)):
@@ -299,21 +302,21 @@ def frame(t, audit=False):
     # ---------------------------------------------------------------- 4 Spain's ships and their crews (whole route, one view)
     if during(73, 90, 0.4, 0):
         with opacity(ramp(T[73] + 0.4, 0.3) * C.ease((T[90] - t) / 0.3)):
-            x, y = xy((-4, 40))
-            if t < T[81]:
-                label(x + 10, y - 62, "SPAIN", 62, Y)
-            x, y = xy((122, 13))
-            if t < T[78]:
-                label(x - 120, y + 95, "PHILIPPINES", 50, W)
+            with opacity(C.ease((T[81] - t) / 0.3)):
+                if t < T[81]:
+                    x, y = xy((-4, 40))
+                    label(x - 125, y - 10, "SPAIN", 62, Y)
+                    C.flag(fr, x, y + 4, "es", 1.4)
+            with opacity(C.ease((T[79] - t) / 0.3)):
+                if t < T[79]:
+                    x, y = xy((122, 13))
+                    label(x - 95, y - 190, "PHILIPPINES", 54, W)
             u = C.ease((t - T[76]) / (T[90] - 0.15 - T[76]))
             if t >= T[75] and not audit:
                 C.march_path(fr, cam, OCEAN, W, 1, 6, dash_phase=-t * 40, arrow=False)
             if t >= T[74]:
-                h = 235 + 75 * C.eback((t - T[79]) / 0.35) * (t >= T[79])
-                x, y = boat("ship_crew" if t >= T[79] else "ship_spain", along(OCEAN, u), h * (1 - 0.45 * C.ease((u - 0.72) / 0.28)))
-            if during(74, 78):
-                x, y = xy((-4, 40))
-                C.flag(fr, x - 235, y + 25, "es", 1.5)
+                h = 150 + 150 * C.ease((t - T[77]) / 1.0)
+                x, y = boat("ship_crew", along(OCEAN, u), h * (1 - 0.45 * C.ease((u - 0.72) / 0.28)))
             if t >= T[88]:
                 x, y = xy(MALO)
                 r = 26 + 9 * math.sin(t * 9)
@@ -353,9 +356,7 @@ def frame(t, audit=False):
             pts = [arc(v) for v in np.linspace(0, max(0.01, out), 60)]
             for j in range(0, len(pts) - 1, 4):
                 d.line(pts[j:j + 3], W, 9, joint="curve")
-            if t < T[119] + 0.3:
-                C.sprite_at(fr, C.spr("sail_letter"), 235, 1290, 400 * C.eback((t - T[113]) / 0.35), True, C.ease((T[119] + 0.3 - t) / 0.3), label="sail_letter")
-            label(b[0] - 60, b[1] + 78, "HOME", 66, Y)
+            label(b[0] - 60, b[1] + 118, "HOME", 66, Y)
             if t < T[118]:
                 x, y = arc(out)
                 e = Image.new("RGBA", (130, 92))
@@ -368,7 +369,9 @@ def frame(t, audit=False):
             else:
                 if not audit:
                     C.march_path(fr, cam, OCEAN, Y, 1, 6, dash_phase=-t * 40, arrow=False)
-                boat("ship_crew", along(OCEAN, home), 235)
+                boat("ship_crew", along(OCEAN, home), 150 + 85 * C.ease(home * 4))
+            if t < T[119] + 0.3:
+                C.sprite_at(fr, C.spr("sail_letter"), 235, 1290, 400 * C.eback((t - T[113]) / 0.35), True, C.ease((T[119] + 0.3 - t) / 0.3), label="sail_letter")
     # ---------------------------------------------------------------- 8 one friend, another, a village
     if during(122, 136, 0, 0.2):
         for i, (n, x, y, h, fl, w) in enumerate(HOUSES):
@@ -440,12 +443,12 @@ def frame(t, audit=False):
                     C.put(fr, name, [x, y - bounce], 0, 0, 400, T[w0], end, flip=n == "dance_c" and beat % 2 == 1)
                 if during(166, 172):
                     label(540, 265, "CLOTH ON FEET", 104, Y, T[169])
-                elif during(173, 175):
+                elif t >= T[173]:
                     label(540, 265, "SHRIMP DANCE!", 108, Y, T[173])
     # ---------------------------------------------------------------- 10 the storms
-    if during(176, 197, 0.3, 0.2):
-        with opacity(ramp(T[176] + 0.3, 0.3) * C.ease((T[196] - t) / 0.4)):
-            swept = C.cl((t - T[191]) / 1.1)
+    if during(176, 194, 0.3, 0):
+        with opacity(ramp(T[176] + 0.3, 0.3) * C.ease((T[192] + 0.8 - t) / 0.3)):
+            swept = C.cl((t - T[191]) / 0.85)
             for p, n, s, h, lx, ly in ((MALO, "house_big", "SAINT MALO", 330, 0, -300), (MANV, "house_porch", "MANILA VILLAGE", 280, 0, 95)):
                 x, y = xy(p)
                 y += 60
