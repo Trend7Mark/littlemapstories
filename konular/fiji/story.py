@@ -40,7 +40,7 @@ IND = geo["India"]
 RAJ = unary_union([IND.buffer(0.02), geo["Pakistan"].buffer(0.02), geo["Bangladesh"].buffer(0.02)])   # British-ruled India, 1870s (outline simplified)
 GREEN, CORAL, SAFFRON, PINK = (118, 182, 72), (232, 104, 78), (240, 160, 62), (222, 96, 110)
 Y, W, I = C.YEL, C.CREAM, C.INK
-SUVA, CALC, DELHI = (178.3, -17.8), (88.3, 21.9), (79, 22)
+SUVA, CALC, DELHI = (178.3, -17.8), (88.36, 22.57), (79, 22)
 
 hook = (178.35, -18.2, 5.4)
 world = (128, 0, 150)
@@ -48,7 +48,7 @@ voy = (128, -8, 150)
 cane = (177.98, -17.80, 1.0)
 vill = (178.02, -17.80, 1.12)
 bay = (86.5, 18.5, 22)
-india = (81, 17.5, 34)
+india = (83.2, 21.7, 13)
 VIEWS = [
     (0, hook), (T[10] - 0.15, hook), (T[12] + 0.25, world), (T[36] - 0.1, world), (T[38] + 0.1, cane), (T[42] - 0.15, cane), (T[43] + 0.35, vill),
     (T[55] - 0.1, vill), (T[57] + 0.1, bay), (T[63] - 0.05, bay), (T[65] + 0.25, voy), (T[78] - 0.2, voy), (T[79] + 0.4, cane),
@@ -186,7 +186,7 @@ def frame(t, audit=False):
         british = ramp(T[31] - 0.1, 0.4) * out(T[36] + 0.5, 0.5)
         C.fill(fr, cam, FJ, GREEN, 0.84)
         if span > 8:
-            C.fill(fr, cam, IND, SAFFRON, 0.8 * (1 - british) if t >= T[10] - 0.2 else 0)
+            C.fill(fr, cam, IND if t < T[31] else RAJ, SAFFRON, 0.8 * (1 - british) if t >= T[10] - 0.2 else 0)
             if british > 0:
                 C.fill(fr, cam, RAJ, PINK, 0.85 * british)
                 C.fill(fr, cam, FJ, PINK, 0.85 * british)
@@ -203,13 +203,14 @@ def frame(t, audit=False):
             if t < T[7]:
                 label(540, 275, "HINDI", 210, Y)
                 label(540, 455, "IN THE PACIFIC?", 122)
+                label(760, 740, "FIJI", 84)
             else:
                 label(540, 330, "FIJI", 250, Y, T[9] - 0.05)
             hop = 15 * abs(math.sin(5 * t)) * (t < T[3])
             C.sprite_at(fr, C.spr("now_woman"), 250, 1350, 540, label="now_woman")
-            C.sprite_at(fr, C.spr("now_boy"), 735, 1350 - hop, 430, label="now_boy")
+            C.sprite_at(fr, C.spr("now_boy"), 640, 1350 - hop, 430, label="now_boy")
             C.bubble(fr, 250, 812, "नमस्ते!", 1, size=92, font=C.devanagari)
-            C.flag(fr, 880, 1350, "fj", 2.0)
+            C.flag(fr, 780, 1350, "fj", 2.0)
     # ---------------------------------------------------------------- 1 India is all the way over there
     if during(10, 24, 0.5, 0.1):
         with opacity(ramp(T[10] + 0.5, 0.2) * out(T[24] + 0.1)):
@@ -220,7 +221,7 @@ def frame(t, audit=False):
                 C.flag(fr, i[0] - 25, i[1] + 20, "in", 1.5)
             u = C.ease((t - T[12]) / (T[17] - T[12]))
             if t >= T[12]:
-                arc = [(f[0] + (i[0] - f[0]) * v, f[1] + (i[1] - f[1]) * v - 330 * math.sin(math.pi * v)) for v in np.linspace(0, max(0.02, u), 70)]
+                arc = [(f[0] + (i[0] - f[0]) * v, f[1] + (i[1] - f[1]) * v - 70 * math.sin(math.pi * v)) for v in np.linspace(0, max(0.02, u), 70)]
                 for j in range(0, len(arc) - 1, 4):
                     d.line(arc[j:j + 3], W, 10, joint="curve")
             if t >= T[17]:
@@ -232,9 +233,10 @@ def frame(t, audit=False):
             f, i = xy(SUVA), xy(CALC)
             if t < T[30]:
                 u = C.ease((t - T[25]) / (T[29] - T[25] + 0.2))
-                x, y = i[0] + (f[0] - i[0]) * u, i[1] + (f[1] - i[1]) * u - 130 * math.sin(math.pi * u)
-                C.bubble(fr, x, y, "हिन्दी", t - T[24], size=84, font=C.devanagari)
-                label(540, 1200, "?", 230, Y, T[24])
+                x, y = i[0] + (f[0] - i[0]) * u, i[1] + (f[1] - i[1]) * u + 60 * math.sin(math.pi * u)
+                label(300, 1200, "?", 230, Y, T[24])
+                f = C.devanagari(int(100 * C.eback((t - T[24]) / 0.3)) + 1)
+                d.text((x, y), "हिन्दी", W, font=f, anchor="mm", stroke_width=9, stroke_fill=I)
             else:
                 label(540, 330, "SUGAR", 230, Y, T[30])
                 C.put(fr, "sugar", [540, 1230], 0, 0, 560, T[30] - 0.05, T[31] - 0.1)
@@ -243,7 +245,7 @@ def frame(t, audit=False):
         with opacity(ramp(T[31], 0.2) * out(T[36] + 0.2)):
             f, i = xy(SUVA), xy(DELHI)
             C.flag(fr, i[0] - 25, i[1] + 15, "uk", 1.9 * C.eback((t - T[32]) / 0.3))
-            C.flag(fr, f[0] - 70, f[1] - 15, "uk", 1.9 * C.eback((t - T[33]) / 0.3))
+            C.flag(fr, f[0], f[1], "uk", 1.9 * C.eback((t - T[33]) / 0.3))
             label(i[0] + 10, i[1] + 130, "INDIA", 72)
             label(f[0] - 10, f[1] + 85, "FIJI", 74)
             label(540, 330, "BRITISH RULE", 126, Y, T[32])
@@ -255,13 +257,13 @@ def frame(t, audit=False):
     # ---------------------------------------------------------------- 4 the governor: Fijians stay in their villages
     if during(43, 56, 0, 0.1):
         end = T[55] - 0.05
-        for x, y, h, w in ((560, 700, 215, 43.6), (780, 720, 225, 43.9), (960, 830, 240, 44.3)):
+        for x, y, h, w in ((640, 690, 205, 43.6), (820, 720, 215, 43.9), (960, 830, 240, 44.3)):
             C.put(fr, "bure", at(vill, x, y), 0, 0, h, tw(w), end)
         C.put(fr, "governor", at(vill, 260, 1350), 0, 0, 540, T[44] - 0.1, end)
         C.put(fr, "fijian", at(vill, 770, 1350), 0, 0, 470, T[47] - 0.05, end)
         if during(48, 55, 0, -0.1):
             with opacity(out(T[55] - 0.1, 0.25)):
-                C.bubble(fr, 260, 812, "Stay home.", t - T[48], size=62)
+                C.bubble(fr, 260, 812, "Stay in your villages.", t - T[48], size=48)
     # ---------------------------------------------------------------- 5 workers from India
     if during(56, 64, 0.3, 0.2):
         end = T[63] - 0.05
@@ -284,7 +286,8 @@ def frame(t, audit=False):
             if not audit:
                 C.march_path(fr, cam, VOYAGE, W, max(0.02, u), 7, dash_phase=-t * 40, arrow=False)
             i, f = xy(CALC), xy(SUVA)
-            label(i[0] + 30, i[1] - 75, "CALCUTTA", 54)
+            d.ellipse((i[0] - 11, i[1] - 11, i[0] + 11, i[1] + 11), Y, I, 5)
+            label(i[0] + 150, i[1] - 55, "CALCUTTA", 54)
             ship(xy(along(VOYAGE, u)), 160 + 60 * ramp(T[66], 0.6))
             label(f[0] - 15, f[1] - 75 - 130 * C.ease((u - 0.72) / 0.12), "FIJI", 66)
             if t < T[71]:
@@ -315,15 +318,15 @@ def frame(t, audit=False):
         with opacity(ramp(T[98] + 0.4, 0.2) * out(T[106] + 0.15)):
             i, f = xy(CALC), xy(SUVA)
             label(i[0] - 25, i[1] - 95, "INDIA", 72)
-            label(f[0] - 15, f[1] - 75, "FIJI", 74)
+            label(f[0] + 55, f[1] - 70, "FIJI", 74)
             if not audit:
                 C.march_path(fr, cam, HOME, W, ramp(T[99], 0.9), 7, dash_phase=-t * 40, arrow=False)
             if t < T[102]:
                 label(540, 330, "FREE TRIP HOME?", 104, W, T[99])
             else:
-                label(540, 280, "ONLY AFTER 10 YEARS", 82, Y, T[102])
-                years(10, 370, T[102] + 0.1, T[105], 84)
-            C.sprite_at(fr, C.spr("w_bundle"), f[0], f[1] + 285, 280 * C.eback((t - T[100]) / 0.35), label="w_bundle")
+                label(540, 280, "ONLY AFTER 10 YEARS", 76, Y, T[102])
+                years(10, 370, T[102] + 0.1, T[105], 76)
+            C.sprite_at(fr, C.spr("w_bundle"), f[0] + 95, f[1] + 230, 230 * C.eback((t - T[100]) / 0.35), label="w_bundle")
     if during(106, 111, 0.4, 0.4):
         end = T[110] + 0.05
         for n, x, h, w in (("w_paper", 190, 450, 107), ("w_bundle", 440, 440, 107.4), ("w_cane", 730, 460, 108)):
@@ -335,18 +338,19 @@ def frame(t, audit=False):
     if during(111, 123, 0.3, 0):
         end = T[121] - 0.05
         with opacity(ramp(T[111] + 0.4, 0.2) * out(end + 0.1)):
-            for (p, s, c), w in zip(TONGUES, (113, 114, 115, 116)):
+            for (p, s, c, (dx, dy)), w in zip(TONGUES, (113, 114, 115, 116)):
                 x, y = xy(p)
                 if t >= T[w]:
-                    d.ellipse((x - 13, y - 13, x + 13, y + 13), c, I, 5)
-                    C.tag(fr, x, y - 62, s, c, t - T[w], size=54)
+                    d.line((x, y, x + dx, y + dy), I, 9)
+                    d.ellipse((x - 17, y - 17, x + 17, y + 17), c, I, 6)
+                    C.tag(fr, x + dx, y + dy, s, c, t - T[w], size=56)
         C.put(fr, "talk_m", at(india, 170, 1345), 0, 0, 440, T[117] - 0.1, end)
         C.put(fr, "talk_w", at(india, 900, 1345), 0, 0, 430, T[118], end)
     # ---------------------------------------------------------------- 11 mixed into Fiji Hindi
     if during(122, 133, 0.3, 0.1):
         end = T[132] - 0.1
         canes(T[122] + 0.35, T[154] + 0.2)
-        for j, ((p, s, c), (x0, y0)) in enumerate(zip(TONGUES, ((250, 420), (830, 420), (250, 640), (830, 640)))):
+        for j, ((_, s, c, _), (x0, y0)) in enumerate(zip(TONGUES, ((250, 420), (830, 420), (250, 640), (830, 640)))):
             if t < T[130] - 0.05:
                 u = C.ease((t - T[126]) / (T[129] - T[126]))
                 ang = 5.5 * u
@@ -382,13 +386,13 @@ def frame(t, audit=False):
                     for k in (1, 4):
                         d.text((b[k], 620), "I", Y, font=C.nunito(int(250 * z)), anchor="mm", stroke_width=14, stroke_fill=I)
                 C.reg("bigtext", (110, 500, 970, 740), "word")
-        C.put(fr, "talk_m", at(cane, 290, 1350), 0, 0, 500, T[137], T[147] - 0.1)
-        C.put(fr, "talk_w", at(cane, 790, 1350), 0, 0, 480, T[137] + 0.25, T[147] - 0.1)
+    if during(136, 156, 0, 0.3):
+        C.put(fr, "talk_m", at(cane, 215, 1350), 0, 0, 500, T[137], T[155] - 0.05)
+        C.put(fr, "talk_w", at(cane, 850, 1350), 0, 0, 480, T[137] + 0.25, T[155] - 0.05)
     # ---------------------------------------------------------------- 13 the girmitiyas
     if during(147, 156, 0, 0.3):
         end = T[155] - 0.05
-        for n, x, h, w in (("w_bundle", 170, 440, 147), ("talk_m", 410, 480, 148), ("talk_w", 660, 460, 149), ("w_paper", 890, 460, 150)):
-            C.put(fr, n, at(cane, x, 1350), 0, 0, h, T[w], end)
+        C.put(fr, "w_cane", at(cane, 545, 1350), 0, 0, 500, T[147] + 0.1, end)
         with opacity(out(end + 0.2)):
             label(540, 330, "GIRMITIYAS", 158, Y, T[151])
             label(540, 480, "THE AGREEMENT PEOPLE", 76, W, T[153])
@@ -396,13 +400,13 @@ def frame(t, audit=False):
     if t >= T[155] + 0.3 and t < OUTRO + 0.25:
         paper(540, 760 - 260 * C.ease((t - T[157]) / 1.2), 480, T[155] + 0.35, T[159] + 0.35, -4 + 14 * C.ease((t - T[157]) / 1.2))
         with opacity(out(OUTRO + 0.25, 0.25)):
-            C.put(fr, "now_grandpa", at(hook, 180, 1350), 0, 0, 480, T[160] - 0.1)
-            C.put(fr, "now_woman", at(hook, 450, 1350), 0, 0, 520, T[161] - 0.05)
-            C.put(fr, "now_boy", at(hook, 730, 1350), 0, 0, 430, T[163] - 0.1)
+            C.put(fr, "now_grandpa", at(hook, 165, 1350), 0, 0, 480, T[160] - 0.1)
+            C.put(fr, "now_woman", at(hook, 415, 1350), 0, 0, 520, T[161] - 0.05)
+            C.put(fr, "now_boy", at(hook, 665, 1350), 0, 0, 430, T[163] - 0.1)
             if t >= T[163]:
-                C.flag(fr, 890, 1350, "fj", 2.0 * C.eback((t - T[163]) / 0.35))
+                C.flag(fr, 790, 1350, "fj", 2.0 * C.eback((t - T[163]) / 0.35))
             if t >= T[164]:
-                C.bubble(fr, 450, 830, "नमस्ते!", t - T[164], size=92, font=C.devanagari)
+                C.bubble(fr, 415, 830, "नमस्ते!", t - T[164], size=92, font=C.devanagari)
             label(540, 275, "HINDI", 210, Y, T[163])
             label(540, 455, "IN THE PACIFIC!", 122, W, T[164])
 
@@ -415,7 +419,9 @@ def frame(t, audit=False):
     return fr.convert("RGB")
 
 
-TONGUES = [((80.9, 27.6), "AWADHI", (196, 78, 60)), ((85.3, 24.6), "BHOJPURI", (52, 118, 160)), ((80.5, 16.6), "TELUGU", (120, 84, 150)), ((78.7, 11.0), "TAMIL", (58, 128, 84))]
+# the North Indian varieties behind Fiji Hindi: place, name, colour, label offset in the India close-up
+TONGUES = [((80.9, 26.8), "AWADHI", (196, 78, 60), (-90, -100)), ((84.3, 25.8), "BHOJPURI", (52, 118, 160), (40, 105)),
+           ((86.2, 26.3), "MAITHILI", (120, 84, 150), (40, -105)), ((81.4, 24.4), "BAGHELI", (58, 128, 84), (-70, 100))]
 
 
 def audio():
