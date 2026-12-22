@@ -5,7 +5,7 @@ Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
 - Video: st_malo_kapakli.mp4 (kapanis sahneli)
 - Kapak: kapak_1080x1920.png (YouTube ve Reels), kapak_grid_3x4.png (Instagram izgarasi)
   Secenekler: out/kapak/kapaklar.jpg ve out/kapak/kapaklar_grid_3x4.jpg
-  Secilen kapak: (secim bekliyor)
+  Secilen kapak: A (ilk kare, FILIPINOS IN LOUISIANA?)
   A FILIPINOS IN LOUISIANA? (ilk kare), B WHO LIVED HERE? / LOUISIANA, 1883, C SHRIMP DANCE? / LOUISIANA, D HE WALKED OFF / NEW ORLEANS, E MANILA MEN / IN LOUISIANA
   Secilen harfle python kapak_studio.py ilk-kare X komutunu calistir. Dosyalar out/ altinda.
 - Altyazilar: out/altyazi/st_malo_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt

@@ -61,7 +61,7 @@ VIEWS = [
     (T[59], malo), (T[62] + 0.1, world), (T[63] - 0.1, world), (T[65] + 0.25, phil),
     (T[71] + 0.45, phil), (T[74] - 0.1, world), (T[88] + 0.2, world), (T[91] + 0.1, gulf),
     (T[100] + 0.35, gulf), (T[101] + 0.1, delta), (T[111] + 0.35, delta), (T[114], world),
-    (T[120] + 0.1, world), (T[123] - 0.1, malo), (T[134] + 0.2, malo), (T[138], both), (T[139] + 0.35, both), (T[142], manv),
+    (T[119] + 0.3, world), (T[122] + 0.6, malo), (T[134] + 0.2, malo), (T[138], both), (T[139] + 0.35, both), (T[142], manv),
     (T[175] + 0.35, manv), (T[177] + 0.1, both), (T[192] + 0.5, both), (T[197], hook), (TOTAL, hook),
 ]
 C.KEYS = []
@@ -280,7 +280,7 @@ def frame(t, audit=False):
                 C.put(fr, "mosquito", [x + sx * bonk, y + 16 * math.sin(9 * t + i)], 0, 0, h, T[w], T[55] - 0.15, flip=x < 510, shadow=False)
     if during(56, 60, 0, 0.3):
         p = C.put(fr, "fis_net", at(malo, 430, 1345), 0, 0, 340, T[56], T[59])
-        if t >= T[58]:
+        if T[58] <= t < T[59]:
             label(540, 300, "FULL NET!", 140, Y, T[58])
     # ---------------------------------------------------------------- 3 from the Philippines?
     if during(62, 65, 0, 0.1):
@@ -320,7 +320,7 @@ def frame(t, audit=False):
                 d.ellipse((x - r, y - r, x + r, y + r), None, Y, 9)
     # ---------------------------------------------------------------- 5 they walk off
     if during(90, 101, 0, 0.2):
-        with opacity(ramp(T[90] + 0.2, 0.3) * C.ease((T[101] + 0.1 - t) / 0.3)):
+        with opacity(ramp(T[90] + 0.45, 0.3) * C.ease((T[101] + 0.1 - t) / 0.3)):
             place(NOLA, "NEW ORLEANS", 54, -10, -62)
             away = C.ease((t - T[97]) / 1.3)
             boat("ship_spain", (-89.62 + 1.6 * away, 28.98 - 0.1 * away), 400, flip=t >= T[97])
@@ -332,8 +332,8 @@ def frame(t, audit=False):
                 if t >= T[97]:
                     C.bubble(fr, x + 20, y - 325, "Bye!", t - T[97], size=62)
     # ---------------------------------------------------------------- 6 fishing, selling in New Orleans
-    if during(101, 113, 0, 0.1):
-        with opacity(ramp(T[101], 0.25) * C.ease((T[113] - t) / 0.3)):
+    if during(101, 112, 0, 0):
+        with opacity(ramp(T[101], 0.25) * C.ease((T[112] - t) / 0.3)):
             place(NOLA, "NEW ORLEANS", 54, 30, 62, Y if t >= T[110] else W)
             place(MALO, "", 10)
             u = C.ease((t - T[105]) / (T[111] - T[105]))
@@ -484,7 +484,7 @@ def frame(t, audit=False):
         x, y = xy(MALO)
         if during(208, 212):
             C.sprite_at(fr, C.spr("house_big"), x - 60, y - 235, 330, False, 0.62 * ramp(T[208] - 0.1, 0.2) * C.ease((T[211] + 0.5 - t) / 0.5), label="ghost")
-        show = [("now_grandpa", -235, 200, 420, 199), ("now_woman", 70, 200, 410, 202)]
+        show = [("now_grandpa", -235, 200, 420, 197), ("now_woman", 70, 200, 410, 199)]
         for n, dx, dy, h, w in show:
             hop = 14 * abs(math.sin(5 * t)) if t >= T[212] else 0
             C.put(fr, n, MALO, dx, dy - hop, h, T[w] - 0.05)
