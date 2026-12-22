@@ -6,6 +6,7 @@
     python3 araclar/instagram.py yayinla <container id>              POSTS the Reel: only after the user's approval
     python3 araclar/instagram.py sayilar [n]                  views, reach, watch time, skip rate, saves, shares of the last n posts
     python3 araclar/instagram.py yorumlar [n]                 comments and replies under the last n posts (read only)
+    python3 araclar/instagram.py cevapla <comment id> "text"  POSTS a reply: only after the user's approval
 
 An unpublished container expires after 24 h, so upload on the day of publishing.
 Keys are never read here: the environment's network secrets add them (graph.facebook.com: "Bearer", rupload.facebook.com: "OAuth").
@@ -122,8 +123,12 @@ def comments(n=24):
                     print("      -> @" + a.get("username", "?"), ":", a["text"])
 
 
+def reply(cid, text):
+    print("replied:", ok(curl("-X", "POST", f"{API}/{cid}/replies", "--form-string", "message=" + text))["id"])
+
+
 if __name__ == "__main__":
-    jobs = {"yukle": upload, "hikaye": story, "durum": lambda c: print(status(c)), "yayinla": publish, "sayilar": numbers, "yorumlar": comments}
+    jobs = {"yukle": upload, "hikaye": story, "durum": lambda c: print(status(c)), "yayinla": publish, "sayilar": numbers, "yorumlar": comments, "cevapla": reply}
     if len(sys.argv) < 2 or sys.argv[1] not in jobs or (len(sys.argv) < 3 and sys.argv[1] not in ("sayilar", "yorumlar")):
         sys.exit(__doc__)
     jobs[sys.argv[1]](*sys.argv[2:])
