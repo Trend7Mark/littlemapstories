@@ -56,10 +56,11 @@ def upload(konu, video=None):
     print(f"{video}  {size / 1e6:.1f} MB\n---\n{text}\n---")
     c = ok(curl("-X", "POST", f"{API}/{account()}/media", "--form-string", "media_type=REELS", "--form-string", "upload_type=resumable",
                 "--form-string", "caption=" + text, "--form-string", "thumb_offset=0", "--form-string", "share_to_feed=true"))["id"]
+    print("container", c, flush=True)
     r = curl("-X", "POST", f"https://rupload.facebook.com/ig-api-upload/{V}/{c}", "-H", "offset: 0", "-H", f"file_size: {size}",
              "-H", "Content-Type: application/octet-stream", "--data-binary", "@" + video, limit=300)
-    print("upload:", json.dumps(r)[:200])   # it can say ProcessingFailedError and still finish: the container status decides
-    for _ in range(30):
+    print("upload:", json.dumps(r)[:200], flush=True)   # it can say ProcessingFailedError and still finish: the container status decides
+    for _ in range(60):
         s = status(c)
         if s["status_code"] != "IN_PROGRESS":
             break
