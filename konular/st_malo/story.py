@@ -5,7 +5,7 @@ from collections import Counter
 from contextlib import contextmanager
 import numpy as np
 from PIL import Image, ImageDraw
-from shapely.geometry import shape, Point, box
+from shapely.geometry import shape, Point, box, LineString
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "../.."))
@@ -41,6 +41,10 @@ def load(name):
 
 patch = load("kiyi.geojson")
 LA = load("louisiana.geojson")
+# New Orleans -> Lake Pontchartrain -> the Rigolets strait -> Lake Borgne -> Saint Malo
+SAIL = [(-90.07, 30.04), (-89.97, 30.14), (-89.88, 30.175), (-89.80, 30.18), (-89.72, 30.165), (-89.62, 30.13), (-89.56, 30.07), (-89.565, 30.002)]
+RIGOLETS = LineString(SAIL[3:6]).buffer(0.008)   # a real strait, about 1 km wide; the state outline counts it as land
+patch, LA = patch.difference(RIGOLETS), LA.difference(RIGOLETS)
 C.setup_map(-125, 160, 84, -72, exclude=[(-400, 400, -84, -60)], patches=[(-92.6, -87.4, 28.4, 31.4, patch, "United States of America")])
 geo = V.countries(["Philippines", "Spain"])
 PH, ES = geo["Philippines"], geo["Spain"].intersection(box(-10, 35.5, 5, 44))
@@ -82,8 +86,6 @@ def at(view, x, y):
     return view[0] + (x - 540) / p, float(V.imerc(my))
 
 
-# New Orleans -> Lake Pontchartrain -> the Rigolets -> Lake Borgne -> Saint Malo
-SAIL = [(-90.07, 30.04), (-89.95, 30.13), (-89.80, 30.155), (-89.70, 30.165), (-89.62, 30.13), (-89.56, 30.05), (-89.57, 29.95)]
 # Manila -> Sunda Strait -> Cape of Good Hope -> Atlantic -> Gulf of Mexico
 OCEAN = [(119.5, 13.5), (110, 4), (104, -8), (80, -20), (50, -32), (20, -39), (0, -25), (-25, 0), (-55, 17), (-74, 23), (-83, 24.5), (-89, 28.3)]
 HOUSES = [  # name, screen spot in the malo view, height, flip, word that pops it
@@ -193,8 +195,8 @@ def frame(t, audit=False):
                 C.fill(fr, cam, ES, GOLD, 0.8)
                 if t >= T[75]:
                     C.fill(fr, cam, PH, GOLD, 0.85 * ramp(T[75], 0.4))
-        if span < 0.75:
-            a = C.ease((0.75 - span) / 0.3)
+        if span < 1.1:
+            a = C.ease((1.1 - span) / 0.7)
             lay = Image.new("RGBA", fr.size)
             dl = ImageDraw.Draw(lay)
             for lon, lat, s, ph in REEDS:
@@ -298,7 +300,8 @@ def frame(t, audit=False):
             label(540, 300, "PHILIPPINES", 134, Y, T[65])
         C.put(fr, "fis_shock", at(phil, 255, 1060), 0, 0, 380, T[66], T[69] - 0.1)
         if during(69, 72, 0, 0.3):
-            boat("ship_spain", along([(121, 9.5), (112, 6)], C.ease((t - T[69]) / 1.8)), 330 * C.eback((t - T[69]) / 0.35))
+            with opacity(C.ease((T[72] + 0.3 - t) / 0.35)):
+                boat("ship_spain", along([(121, 9.5), (112, 6)], C.ease((t - T[69]) / 1.8)), 330 * C.eback((t - T[69]) / 0.35))
     # ---------------------------------------------------------------- 4 Spain's ships and their crews (whole route, one view)
     if during(73, 90, 0.4, 0):
         with opacity(ramp(T[73] + 0.4, 0.3) * C.ease((T[90] - t) / 0.3)):
@@ -314,9 +317,8 @@ def frame(t, audit=False):
             u = C.ease((t - T[76]) / (T[90] - 0.15 - T[76]))
             if t >= T[75] and not audit:
                 C.march_path(fr, cam, OCEAN, W, 1, 6, dash_phase=-t * 40, arrow=False)
-            if t >= T[74]:
-                h = 150 + 150 * C.ease((t - T[77]) / 1.0)
-                x, y = boat("ship_crew", along(OCEAN, u), h * (1 - 0.45 * C.ease((u - 0.72) / 0.28)))
+            h = 150 + 150 * C.ease((t - T[77]) / 1.0)
+            x, y = boat("ship_crew", along(OCEAN, u), h * (1 - 0.45 * C.ease((u - 0.72) / 0.28)))
             if t >= T[88]:
                 x, y = xy(MALO)
                 r = 26 + 9 * math.sin(t * 9)
@@ -375,7 +377,7 @@ def frame(t, audit=False):
     # ---------------------------------------------------------------- 8 one friend, another, a village
     if during(122, 136, 0, 0.2):
         for i, (n, x, y, h, fl, w) in enumerate(HOUSES):
-            t0 = T[122] + 0.35 if i == 0 else T[126] + 0.16 * i
+            t0 = T[122] + 0.15 if i == 0 else T[126] + 0.16 * i
             C.put(fr, n, at(malo, x, y), 0, 0, h, t0, T[134] + 0.2, flip=fl)
         C.put(fr, "sail_welcome", at(malo, 235, 1340), 0, 0, 300, T[122] + 0.35, T[134] + 0.2)
         C.put(fr, "sail_trunk", at(malo, 530, 1340), 130 * (1 - C.ease((t - T[123] + 0.2) / 0.6)), 0, 295, T[123] - 0.1, T[134] + 0.2)
@@ -483,21 +485,22 @@ def frame(t, audit=False):
                     C.sprite_at(fr, C.spr("storm"), x0 + (x1 - x0) * k - 900 * leave + 14 * math.sin(t * 5 + i0),
                                 y0 + (y1 - y0) * k + 230 - 260 * leave, 430 + 25 * math.sin(t * 7), False, label="storm")
     # ---------------------------------------------------------------- 11 descendants, the ending
-    if t >= T[196]:
-        x, y = xy(MALO)
-        if during(208, 212):
-            C.sprite_at(fr, C.spr("house_big"), x - 60, y - 235, 330, False, 0.62 * ramp(T[208] - 0.1, 0.2) * C.ease((T[211] + 0.5 - t) / 0.5), label="ghost")
-        show = [("now_grandpa", -235, 200, 420, 197), ("now_woman", 70, 200, 410, 199)]
-        for n, dx, dy, h, w in show:
-            hop = 14 * abs(math.sin(5 * t)) if t >= T[212] else 0
-            C.put(fr, n, MALO, dx, dy - hop, h, T[w] - 0.05)
-        if t >= T[203]:
-            C.flag(fr, x - 480, y + 180, "ph", 2.0 * C.eback((t - T[203]) / 0.35))
-        if during(203, 208):
-            label(540, 285, "STILL HERE", 150, Y, T[203])
-        if t >= T[213]:
-            label(540, 285, "FILIPINOS", 158, Y, T[213])
-            label(540, 445, "IN LOUISIANA!", 124, W, T[214])
+    if T[196] <= t < OUTRO + 0.25:
+        with opacity(C.ease((OUTRO + 0.25 - t) / 0.25)):
+            x, y = xy(MALO)
+            if during(208, 212):
+                C.sprite_at(fr, C.spr("house_big"), x - 60, y - 235, 330, False, 0.62 * ramp(T[208] - 0.1, 0.2) * C.ease((T[211] + 0.5 - t) / 0.5), label="ghost")
+            show = [("now_grandpa", -235, 200, 420, 197), ("now_woman", 70, 200, 410, 199)]
+            for n, dx, dy, h, w in show:
+                hop = 14 * abs(math.sin(5 * t)) if t >= T[212] else 0
+                C.put(fr, n, MALO, dx, dy - hop, h, T[w] - 0.05)
+            if t >= T[203]:
+                C.flag(fr, x - 480, y + 180, "ph", 2.0 * C.eback((t - T[203]) / 0.35))
+            if during(203, 208):
+                label(540, 285, "STILL HERE", 150, Y, T[203])
+            if t >= T[213]:
+                label(540, 285, "FILIPINOS", 158, Y, T[213])
+                label(540, 445, "IN LOUISIANA!", 124, W, T[214])
 
     if not audit:
         fr = C.atmos(fr, t)
