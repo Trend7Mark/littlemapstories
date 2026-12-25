@@ -64,17 +64,17 @@ def cam(loc, aim, lens=50, f=None):
     if f: c.dof.use_dof = True; c.dof.focus_distance = (Vector(aim) - Vector(loc)).length; c.dof.aperture_fstop = f
 def world(c, e): w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; b = w.node_tree.nodes['Background']; b.inputs[0].default_value = (*c, 1); b.inputs[1].default_value = e
 
-def lock(pins, key=None, state=None, lift=None):
-    """Lock cut open along its length. key: list of heights of the key's top edge; lift: extra height of every lower pin."""
-    n = len(pins); L = n + .6; cx = L / 2 - .1
+def lock(pins, key=None, xs=None, L=None):
+    """Lock cut open along its length. key: list of heights of the key's top edge."""
+    n = len(pins); L = L or n + .6; cx = L / 2 - .1; xs = xs or [i + .7 for i in range(n)]
     sh = cyl((cx, 0, 0), R2, L, 'shell', 'x', v=96); boo(sh, box((cx, 0, 1.6), (L, 1.5, 3.4), 'shell'), 'UNION'); boo(sh, cyl((cx, 0, 0), R1 + .015, L + 1, 'shell', 'x', v=96))
     pl = cyl((cx, 0, 0), R1 - .015, L + .16, 'plug', 'x', v=96); boo(pl, box((cx, 0, -.12), (L + 1, .34, 1.32), 'plug'))
     for i in range(n):
-        x = i + .7; boo(sh, cyl((x, 0, 1.95), RP + .03, 2.4, 'shell')); boo(pl, cyl((x, 0, .5), RP + .03, 1.3, 'plug'))
+        x = xs[i]; boo(sh, cyl((x, 0, 1.95), RP + .03, 2.4, 'shell')); boo(pl, cyl((x, 0, .5), RP + .03, 1.3, 'plug'))
     for o in (sh, pl): boo(o, box((cx, -5, 0), (30, 10, 30), 'shell'))
     fin(sh, 'shell', .03); fin(pl, 'plug', .02); sh.name, pl.name = 'shell', 'plug'
     for i, l in enumerate(pins):
-        x = i + .7; z = REST if key is None else key[i]; wrong = abs(z + l - 1) > .02
+        x = xs[i]; z = REST if key is None else key[i]; wrong = abs(z + l - 1) > .02
         cyl((x, 0, z + .06), RP * .45, .12, 'low', r2=RP).name = f'low{i}_a'; cyl((x, 0, z + .12 + (l - .13) / 2), RP, l - .13, 'low', bev=.02).name = f'low{i}_b'
         t = z + l + .012; cyl((x, 0, t + .35), RP, .7, 'top', bev=.03).name = f'top{i}'
         a, b = t + .72, 3.1; N = 150; wire([(x + .19 * math.cos(k / N * 14 * math.pi), .19 * math.sin(k / N * 14 * math.pi), a + (b - a) * k / N) for k in range(N + 1)], .035, 'spring').name = f'spring{i}'
@@ -97,6 +97,7 @@ S = sys.argv[1]
 if S == 'dogru':
     studio(); h = [1 - l for l in PINS]; cx, L = lock(PINS, h); keyshape(h)
     box((cx, -.30, 1), (L + .1, .02, .035), 'line'); cam((1.2, -18.6, 4.2), (2.0, 0, .55), 46, 8)
+elif S == 'tek': lock([.7], None, [1.5], 3.2)          # one-pin lock, geometry only
 elif S == 'yuksek':
     studio(); l = [.7]; h = [.62]; cx, L = lock(l, h); keyshape(h)
     box((cx, -.30, 1), (L + .1, .02, .03), 'bad'); cam((-1.0, -9.2, 2.3), (.55, 0, 1.0), 50, 4)

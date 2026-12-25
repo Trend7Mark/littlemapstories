@@ -1,0 +1,4 @@
+// node film.mjs <served dir> <out.mp4> <width> <fps> <crf> [from] [to]   one segment; run a few side by side and concat
+import {ac} from './sunucu.mjs'; import {spawn} from 'child_process'; const [dir,out,w,fps,crf,a,b]=process.argv.slice(2); const {p,al,kapat}=await ac(dir,w); const D=await p.evaluate(()=>DUR), f0=Math.round((a??0)*fps), f1=Math.min(Math.round((b??D)*fps),Math.floor(D*fps));
+const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-r',fps,'-c:v','mjpeg','-i','-','-c:v','libx264','-crf',crf,'-preset','medium','-pix_fmt','yuv420p','-r',fps,out],{stdio:['pipe','inherit','inherit']}); const t0=Date.now();
+for(let i=f0;i<f1;i++){const d=await al(i/fps); if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r))} ff.stdin.end(); await new Promise(r=>ff.on('close',r)); console.log(out,f1-f0,'kare',Math.round((Date.now()-t0)/(f1-f0)),'ms/kare'); await kapat();
