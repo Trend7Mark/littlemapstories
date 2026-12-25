@@ -72,12 +72,12 @@ def lock(pins, key=None, state=None, lift=None):
     for i in range(n):
         x = i + .7; boo(sh, cyl((x, 0, 1.95), RP + .03, 2.4, 'shell')); boo(pl, cyl((x, 0, .5), RP + .03, 1.3, 'plug'))
     for o in (sh, pl): boo(o, box((cx, -5, 0), (30, 10, 30), 'shell'))
-    fin(sh, 'shell', .03); fin(pl, 'plug', .02)
+    fin(sh, 'shell', .03); fin(pl, 'plug', .02); sh.name, pl.name = 'shell', 'plug'
     for i, l in enumerate(pins):
         x = i + .7; z = REST if key is None else key[i]; wrong = abs(z + l - 1) > .02
-        cyl((x, 0, z + .06), RP * .45, .12, 'low', r2=RP); cyl((x, 0, z + .12 + (l - .13) / 2), RP, l - .13, 'low', bev=.02)
-        t = z + l + .012; cyl((x, 0, t + .35), RP, .7, 'top', bev=.03)
-        a, b = t + .72, 3.1; N = 150; wire([(x + .19 * math.cos(k / N * 14 * math.pi), .19 * math.sin(k / N * 14 * math.pi), a + (b - a) * k / N) for k in range(N + 1)], .035, 'spring')
+        cyl((x, 0, z + .06), RP * .45, .12, 'low', r2=RP).name = f'low{i}_a'; cyl((x, 0, z + .12 + (l - .13) / 2), RP, l - .13, 'low', bev=.02).name = f'low{i}_b'
+        t = z + l + .012; cyl((x, 0, t + .35), RP, .7, 'top', bev=.03).name = f'top{i}'
+        a, b = t + .72, 3.1; N = 150; wire([(x + .19 * math.cos(k / N * 14 * math.pi), .19 * math.sin(k / N * 14 * math.pi), a + (b - a) * k / N) for k in range(N + 1)], .035, 'spring').name = f'spring{i}'
     return cx, L
 def keyshape(h, x0=-.35):
     p = [(x0, -.70), (x0, .52), (.25, .52)]
@@ -85,9 +85,9 @@ def keyshape(h, x0=-.35):
         x = i + .7; p += [(x - .16, z), (x + .16, z)]
         if i < len(h) - 1: p.append((x + .5, max(z, h[i + 1]) + .16))
     e = len(h) + .2; p += [(e, h[-1] + .1), (e + .28, -.28), (e + .1, -.70)]
-    prism(p, -.13, .13, 'key', .025)
-    prism([(x0 - .28, -.95), (x0 - .28, .78), (x0, .78), (x0, -.95)], -.17, .17, 'key', .04)
-    b = cyl((x0 - 1.45, 0, -.08), 1.3, .3, 'key', 'y', v=96); boo(b, cyl((x0 - 1.95, 0, -.08), .33, 1, 'key', 'y')); fin(b, 'key', .05)
+    prism(p, -.13, .13, 'key', .025).name = 'key_a'
+    prism([(x0 - .28, -.95), (x0 - .28, .78), (x0, .78), (x0, -.95)], -.17, .17, 'key', .04).name = 'key_b'
+    b = cyl((x0 - 1.45, 0, -.08), 1.3, .3, 'key', 'y', v=96); boo(b, cyl((x0 - 1.95, 0, -.08), .33, 1, 'key', 'y')); fin(b, 'key', .05); b.name = 'key_c'
 def studio():
     for i in range(9): box((-5 + i * 1.9, 3.4, 1), (1.84, .3, 24), 'door', .05)
     world((.16, .26, .45), .55)
@@ -131,6 +131,8 @@ elif S == 'kapi':
     for k in range(5): wire([(1.2, .95, .9), (1.2 + .1 * (k - 2), .95, 1.35 + .05 * (k % 2)), (1.2 + .2 * (k - 2), .95, 1.55)], .045, 'leaf')
     world((.03, .06, .16), 1.0); light('AREA', (6, -4, 8), 800, (.35, .55, 1), 4, (1, 1, 1)); light('AREA', (3, 8, 5), 200, (.3, .5, 1), 4, (0, 1, 2))
     cam((-2.7, -8.6, 3.5), (.2, 1.2, 2.2), 42, 5.6)
+if sys.argv[2].endswith('.glb'):          # geometry for the three.js version (three/)
+    bpy.ops.export_scene.gltf(filepath=sys.argv[2], export_apply=True, export_cameras=False, export_lights=False); sys.exit()
 r = sc.render; r.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(sys.argv[3]) if len(sys.argv) > 3 else 48; sc.cycles.use_denoising = True
 sc.cycles.max_bounces = 5; r.threads_mode = 'FIXED'; r.threads = 2; r.resolution_x, r.resolution_y = 1080, 1920; r.resolution_percentage = int(sys.argv[4]) if len(sys.argv) > 4 else 100
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; r.filepath = sys.argv[2]

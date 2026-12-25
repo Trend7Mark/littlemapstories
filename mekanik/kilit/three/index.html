@@ -1,0 +1,31 @@
+<!doctype html><style>body{margin:0;background:#000}</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const Q=new URLSearchParams(location.search), W=+Q.get('w')||1080, H=W*16/9;
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.setSize(W,H); document.body.append(R.domElement);
+R.shadowMap.enabled=true; R.shadowMap.type=T.VSMShadowMap; R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=.92;
+const sc=new T.Scene(), P=new T.PMREMGenerator(R); sc.environment=P.fromScene(new RoomEnvironment(),.04).texture; sc.environmentIntensity=.34;
+// blender (x,y,z) -> three (x,z,-y)
+const V=(x,y,z)=>new T.Vector3(x,z,-y);
+function spot(p,c,e,sh){const l=new T.SpotLight(c,e,0,sh?.42:.6,1,1.2); l.position.copy(p); l.target.position.copy(V(2.4,0,.6)); if(sh){l.castShadow=true; l.shadow.mapSize.set(2048,2048); l.shadow.radius=9; l.shadow.blurSamples=16; l.shadow.bias=-.0006; l.shadow.normalBias=.02; l.shadow.camera.near=2; l.shadow.camera.far=40;} sc.add(l,l.target)}
+spot(V(-3.5,-9,8.5),0xffd9ae,95,true); spot(V(10,-7,1),0x78b0ff,38,false);
+const cam=new T.PerspectiveCamera(42.7,9/16,.1,100);
+function wood(){const c=document.createElement('canvas'); c.width=512;c.height=1024; const g=c.getContext('2d'); g.fillStyle='#5b2f17'; g.fillRect(0,0,512,1024); let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<900;i++){const x=r()*512,y=r()*1024,h=120+r()*420,a=.03+r()*.09; g.strokeStyle=r()<.6?`rgba(45,18,6,${a*1.6})`:`rgba(205,130,72,${a*.8})`; g.lineWidth=1+r()*5; for(const o of[0,-1024]){g.beginPath(); g.moveTo(x,y+o); g.bezierCurveTo(x+r()*8-4,y+o+h/3,x+r()*8-4,y+o+h*.7,x,y+o+h); g.stroke()}}
+ const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace; t.wrapS=t.wrapT=T.RepeatWrapping; t.anisotropy=8; return t}
+const tex=wood();
+for(let i=0;i<9;i++){const t=tex.clone(); t.offset.set(i*.37,i*.23); t.repeat.set(1,3); const m=new T.Mesh(new T.BoxGeometry(1.84,24,.3),new T.MeshStandardMaterial({map:t,roughness:.62,envMapIntensity:.6})); m.position.copy(V(-5+i*1.9,3.4,1)); m.receiveShadow=true; sc.add(m)}
+const COL={shell:[0x24436e,.42,.55],plug:[0x9aa6bd,.38,.6],key:[0xf0a52c,.3,.65],low:[0xf2641c,.35,.1],top:[0x17b5b8,.35,.1],spring:[0xd5dae2,.25,1]};
+const g=await new GLTFLoader().loadAsync('/kilit.glb'), N={}; const turn=new T.Group(), key=new T.Group(); sc.add(turn); turn.add(key);
+for(const o of [...g.scene.children]){const k=o.name.replace(/\d.*|_.*/g,''); if(!COL[k])continue; o.traverse(m=>{if(m.isMesh){const c=COL[k]; m.material=new T.MeshStandardMaterial({color:c[0],roughness:c[1],metalness:c[2]}); m.castShadow=m.receiveShadow=true}}); N[o.name]=o; o.userData.p=o.position.clone(); (k==='key'?key:k==='plug'||k==='low'?turn:sc).add(o)}
+const line=new T.Mesh(new T.BoxGeometry(5.7,.05,.02),new T.MeshBasicMaterial({color:0x4df0d8,transparent:true})); line.position.copy(V(2.7,-.31,1)); sc.add(line);
+const PIN=[.62,.98,.50,.84,.70], h=PIN.map(l=>1-l), REST=-.15, prof=[[-9,.52],[.25,.52]];
+h.forEach((z,i)=>{const x=i+.7; prof.push([x-.16,z],[x+.16,z]); if(i<4)prof.push([x+.5,Math.max(z,h[i+1])+.16])}); prof.push([5.2,h[4]+.1],[5.48,-.28],[99,-.28]);
+const top=x=>{for(let i=1;i<prof.length;i++)if(x<=prof[i][0]){const[a,b]=[prof[i-1],prof[i]];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]||1)}return REST};
+const ss=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
+window.kare=t=>{const dx=-6.6*(1-ss(.2,2.4,t)), a=ss(3.2,4.3,t)*1.25; key.position.x=dx; turn.rotation.x=a;
+ for(let i=0;i<5;i++){const z=Math.max(REST,top(i+.7-dx)), d=z-h[i]; for(const n of[`low${i}_a`,`low${i}_b`])N[n].position.y=N[n].userData.p.y+d; N['top'+i].position.y=N['top'+i].userData.p.y+d; const s=N['spring'+i], b=3.1, z0=1.732, k=(b-(z0+d))/(b-z0); s.scale.y=k; s.position.y=s.userData.p.y*k+b*(1-k)}
+ line.material.opacity=ss(2.4,2.6,t)*(.75+.25*Math.sin(t*9))*(1-ss(3.3,3.6,t)); line.visible=line.material.opacity>.01;
+ const u=ss(0,5,t), z=ss(1.9,3.1,t)*2.2; cam.position.copy(V(-.6+u*2.6,-18.8+z,4.6-u*1.1)); cam.lookAt(V(1.55+z*.32,0,.45)); R.render(sc,cam); };
+kare(0); window.hazir=true;
+</script>
