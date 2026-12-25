@@ -8,10 +8,10 @@ B={}
 for k,(h,a,b) in FX.items():
     x=rd(f"sfx/{k.rstrip('2')}.mp3"); i=max(0,int((h-a)*SR)); y=x[i:int((h+b)*SR)]; y=y/np.abs(y).max(); f=int(.03*SR); y[:f//6]*=np.linspace(0,1,f//6); y[-f*3:]*=np.linspace(1,0,f*3); B[k]=(y,min(a,h))
 L=[('bolt',W('bolt')-.15,.75),('itme',W('gets'),.5),('itme',W('you')+.1,.6),('delme',W('cut')+.15,.5),
- ('eskianahtar',W('slide')+.35,.55),('tel',W('do')+.1,.35),('eskianahtar',W('gets',2)+.35,.5),('giris',W('inside')-.15,.35),('takilma2',W('inside')+.12,.6),('takilma2',W('inside')+.57,.4),('ege',W('away')+.25,.35),('eskianahtar',W('useless')-.25,.5),('bolt',W('turning')+.05,.4),
+ ('eskianahtar',W('slide')+.35,.55),('tel',W('do')+.1,.35),('eskianahtar',W('gets',2)+.35,.5),('giris',W('inside')-.15,.35),('takilma2',W('inside')+.12,.35),('takilma2',W('inside')+.57,.25),('ege',W('away')+.25,.35),('eskianahtar',W('useless')-.25,.5),('bolt',W('turning')+.05,.4),
  ('pim',W('spring')+.1,.4),('bolt',W('cylinder')+.35,.35),('pim',W('into')+.15,.7),('ac',W('into')+.15,.35),('takilma2',W("can't")+.15,.5),('giris',W('lifts')+.1,.4),('ac',W('clear')+.15,.55),('tel',W('lifts',2)+.1,.3),('ac',W('enough')+.15,.5),
  ('takilma2',W('two'),.4),('giris',W('low')-.05,.35),('takilma2',W('blocks')+.05,.5),('giris',W('high',2)-.05,.35),('takilma2',W('blocks',2)+.05,.5),('giris',W('sits')+.05,.35),('ac',W('turn',2)+.05,.7),
- ('ac',W('guess')+.1,.45)]+[(e,W('five')-.05+i*.2,g) for i in range(5) for e,g in(('pim',.6),('ac',.28))]+[('pim',W('measures')-.1+i*.13,.4) for i in range(5)]+[('giris',W('right')+.1,.5),('ac',W('once')+.25,.8),('giris',W('wrong')+.5,.45),('takilma',W('nothing')+.1,.65),('ac',W('every')-.45,.6),('kapi',W('every')+.2,.6),('bolt',W('every')+.1,.3)]
+ ('ac',W('guess')+.1,.45)]+[(e,W('five')-.05+i*.2,g) for i in range(5) for e,g in(('pim',.6),('ac',.28))]+[('pim',W('measures')-.1+i*.13,.4) for i in range(5)]+[('giris',W('right')+.1,.5),('ac',W('once')+.25,.8),('giris',W('wrong')+.5,.45),('takilma',W('nothing')+.1,.65),('ac',W('every')-.45,.6),('kapi',W('every')+.12,.6),('bolt',W('every')+.1,.3)]
 v=rd('voice.flac'); v=np.pad(v,(0,max(0,N-len(v))))[:N]; fx=np.zeros(N)
 for k,t,g in L:
     y,a=B[k]; i=int((t-a)*SR); y=y[max(0,-i):]; i=max(0,i); y=y[:N-i]; fx[i:i+len(y)]+=y*g
