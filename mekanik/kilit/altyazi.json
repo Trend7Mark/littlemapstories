@@ -1,0 +1,184 @@
+[
+ {
+  "en": "Put a bolt on your door, and nobody gets in.",
+  "es": "Ponle un cerrojo a tu puerta y nadie entra.",
+  "pt-BR": "Ponha um ferrolho na porta e ninguém entra.",
+  "fr": "Mets un verrou à ta porte et personne n’entre.",
+  "de": "Ein Riegel an der Tür, und niemand kommt rein."
+ },
+ {
+  "en": "Including you.",
+  "es": "Ni siquiera tú.",
+  "pt-BR": "Nem você.",
+  "fr": "Même pas toi.",
+  "de": "Auch du nicht."
+ },
+ {
+  "en": "So you cut a hole, and use a key to slide the bolt back.",
+  "es": "Así que abres un agujero y usas una llave para correr el cerrojo.",
+  "pt-BR": "Então você abre um buraco e usa uma chave para puxar o ferrolho.",
+  "fr": "Alors tu perces un trou, et une clé fait reculer le verrou.",
+  "de": "Also machst du ein Loch und schiebst den Riegel mit einem Schlüssel zurück."
+ },
+ {
+  "en": "But a bent wire can do that too.",
+  "es": "Pero un alambre doblado también puede.",
+  "pt-BR": "Mas um arame torto também consegue.",
+  "fr": "Mais un fil tordu peut le faire aussi.",
+  "de": "Aber das schafft auch ein gebogener Draht."
+ },
+ {
+  "en": "So you build little walls inside.",
+  "es": "Así que pones pequeñas paredes dentro.",
+  "pt-BR": "Então você coloca paredinhas lá dentro.",
+  "fr": "Alors tu ajoutes de petites parois à l’intérieur.",
+  "de": "Also baust du innen kleine Wände ein."
+ },
+ {
+  "en": "Only a key with matching gaps gets past.",
+  "es": "Solo pasa una llave con los huecos adecuados.",
+  "pt-BR": "Só passa uma chave com os vãos certos.",
+  "fr": "Seule une clé aux bonnes encoches passe.",
+  "de": "Nur ein Schlüssel mit passenden Lücken kommt vorbei."
+ },
+ {
+  "en": "But file away everything except the tip that moves the bolt...",
+  "es": "Pero lima todo menos la punta que mueve el cerrojo...",
+  "pt-BR": "Mas lime tudo, menos a ponta que move o ferrolho...",
+  "fr": "Mais lime tout, sauf le bout qui pousse le verrou...",
+  "de": "Aber feile alles weg, bis auf die Spitze, die den Riegel bewegt..."
+ },
+ {
+  "en": "and those walls are useless.",
+  "es": "y esas paredes no sirven de nada.",
+  "pt-BR": "e essas paredes não servem para nada.",
+  "fr": "et ces parois ne servent plus à rien.",
+  "de": "und die Wände sind nutzlos."
+ },
+ {
+  "en": "So stop blocking the key. Block the turning.",
+  "es": "Deja de bloquear la llave. Bloquea el giro.",
+  "pt-BR": "Então pare de bloquear a chave. Bloqueie o giro.",
+  "fr": "Alors ne bloque plus la clé. Bloque la rotation.",
+  "de": "Also blockiere nicht den Schlüssel. Blockiere das Drehen."
+ },
+ {
+  "en": "Put a cylinder inside the lock, and let a spring push a metal pin into it.",
+  "es": "Pon un cilindro en la cerradura y que un muelle empuje dentro un perno.",
+  "pt-BR": "Ponha um cilindro na fechadura e deixe uma mola empurrar um pino para dentro.",
+  "fr": "Mets un cylindre dans la serrure, et laisse un ressort y pousser une goupille.",
+  "de": "Setz einen Zylinder ins Schloss, und eine Feder drückt einen Metallstift hinein."
+ },
+ {
+  "en": "Now it can't turn.",
+  "es": "Ahora no puede girar.",
+  "pt-BR": "Agora ele não gira.",
+  "fr": "Maintenant, il ne tourne plus.",
+  "de": "Jetzt kann er sich nicht drehen."
+ },
+ {
+  "en": "A key lifts the pin clear.",
+  "es": "Una llave levanta el perno y lo libera.",
+  "pt-BR": "Uma chave levanta o pino e libera.",
+  "fr": "Une clé soulève la goupille et le libère.",
+  "de": "Ein Schlüssel hebt den Stift heraus."
+ },
+ {
+  "en": "But so does anything that lifts it high enough.",
+  "es": "Pero también cualquier cosa que lo levante lo suficiente.",
+  "pt-BR": "Mas qualquer coisa que o levante bastante também.",
+  "fr": "Mais tout ce qui la soulève assez haut aussi.",
+  "de": "Aber das schafft alles, was ihn hoch genug hebt."
+ },
+ {
+  "en": "So you cut the pin in two.",
+  "es": "Así que cortas el perno en dos.",
+  "pt-BR": "Então você corta o pino em dois.",
+  "fr": "Alors tu coupes la goupille en deux.",
+  "de": "Also schneidest du den Stift entzwei."
+ },
+ {
+  "en": "Too low, the top half blocks.",
+  "es": "Muy bajo: bloquea la mitad de arriba.",
+  "pt-BR": "Baixo demais: a metade de cima trava.",
+  "fr": "Trop bas : la moitié du haut bloque.",
+  "de": "Zu tief: Die obere Hälfte blockiert."
+ },
+ {
+  "en": "Too high, the bottom half blocks.",
+  "es": "Muy alto: bloquea la mitad de abajo.",
+  "pt-BR": "Alto demais: a metade de baixo trava.",
+  "fr": "Trop haut : la moitié du bas bloque.",
+  "de": "Zu hoch: Die untere Hälfte blockiert."
+ },
+ {
+  "en": "Only when the cut sits exactly at the edge of the cylinder can it turn.",
+  "es": "Solo gira cuando el corte queda justo en el borde del cilindro.",
+  "pt-BR": "Ele só gira quando o corte fica exatamente na borda do cilindro.",
+  "fr": "Il ne tourne que si la coupe est pile au bord du cylindre.",
+  "de": "Nur wenn der Schnitt genau am Zylinderrand liegt, dreht er sich."
+ },
+ {
+  "en": "But one height is easy to guess.",
+  "es": "Pero una sola altura es fácil de adivinar.",
+  "pt-BR": "Mas uma altura só é fácil de adivinhar.",
+  "fr": "Mais une seule hauteur, c’est facile à deviner.",
+  "de": "Aber eine einzige Höhe ist leicht zu erraten."
+ },
+ {
+  "en": "So you line up five pins, each with its own height.",
+  "es": "Así que pones cinco pernos, cada uno con su altura.",
+  "pt-BR": "Então você alinha cinco pinos, cada um com sua altura.",
+  "fr": "Alors tu alignes cinq goupilles, chacune à sa hauteur.",
+  "de": "Also nimmst du fünf Stifte, jeder mit eigener Höhe."
+ },
+ {
+  "en": "Now look at your key.",
+  "es": "Ahora mira tu llave.",
+  "pt-BR": "Agora olhe para a sua chave.",
+  "fr": "Maintenant, regarde ta clé.",
+  "de": "Jetzt schau dir deinen Schlüssel an."
+ },
+ {
+  "en": "Those teeth aren't random.",
+  "es": "Esos dientes no son casualidad.",
+  "pt-BR": "Esses dentes não são por acaso.",
+  "fr": "Ces dents ne sont pas là par hasard.",
+  "de": "Diese Zacken sind kein Zufall."
+ },
+ {
+  "en": "Each valley lifts one pin just the right amount.",
+  "es": "Cada valle levanta un perno justo lo necesario.",
+  "pt-BR": "Cada vale levanta um pino na medida certa.",
+  "fr": "Chaque creux soulève une goupille juste ce qu’il faut.",
+  "de": "Jede Kerbe hebt einen Stift genau richtig an."
+ },
+ {
+  "en": "The right key lines up all five cuts at once.",
+  "es": "La llave correcta alinea los cinco cortes a la vez.",
+  "pt-BR": "A chave certa alinha os cinco cortes de uma vez.",
+  "fr": "La bonne clé aligne les cinq coupes d’un coup.",
+  "de": "Der richtige Schlüssel bringt alle fünf Schnitte auf eine Linie."
+ },
+ {
+  "en": "One wrong tooth, and nothing moves.",
+  "es": "Un diente mal, y nada se mueve.",
+  "pt-BR": "Um dente errado, e nada se mexe.",
+  "fr": "Une seule mauvaise dent, et rien ne bouge.",
+  "de": "Ein falscher Zacken, und nichts bewegt sich."
+ },
+ {
+  "en": "So your lock doesn't know you.",
+  "es": "Tu cerradura no te conoce.",
+  "pt-BR": "Então sua fechadura não conhece você.",
+  "fr": "Ta serrure ne te connaît donc pas.",
+  "de": "Dein Schloss kennt dich also nicht."
+ },
+ {
+  "en": "It just measures your key... every time you come home.",
+  "es": "Solo mide tu llave... cada vez que llegas a casa.",
+  "pt-BR": "Ela só mede a sua chave... toda vez que você chega em casa.",
+  "fr": "Elle mesure juste ta clé... chaque fois que tu rentres.",
+  "de": "Es misst nur deinen Schlüssel... jedes Mal, wenn du heimkommst."
+ }
+]
