@@ -1,0 +1,47 @@
+You are the art department for Little Map Stories, "Why Is a Turkey Called Turkey?" (a funny true word-origin story told on a map: every country says the bird comes from somebody else).
+I attached a STYLE REFERENCE image. Match its exact cartoon style, proportions, outline weight, shading and palette. Invent original characters. Do not copy the reference cast. Nobody may resemble a real person.
+
+Generate all SIX separate 1920 × 1080 transparent RGBA PNG sprite sheets in this reply. Deliver sheet1.png to sheet6.png individually and in hindi_sheets.zip under sayfalar/. Each sheet has exactly FOUR isolated sprites in ONE horizontal row. Center one in each equal quarter at x = 240, 720, 1200, 1680. Leave generous clear gutters around hats, hands, tails and props: nothing may touch the next sprite or the edge. Real alpha transparency. No ground, cast shadows, checkerboard, panels, borders, scenery, maps, lettering, numbers, logos or flags anywhere. Names are export metadata only.
+
+Warm sticker cartoons, huge heads as tall as the stubby bodies, dark oval eyes with white highlights, rosy cheeks, heavy even dark brown outlines, clean two-tone cel shading, soft diagonal sheen. Match size, colors, costume and feet baseline across poses of each character. Keep each silhouette legible at phone size. People are friendly and dignified, never a caricature of a nation. Left to right in the exact order below.
+
+SHEET 1 — sheet1.png
+The star: one turkey bird. Round dark bronze-brown body, fan tail with cream and rust bands, pale blue head, red wattle, small orange beak, orange feet, big expressive eyes. The same bird in every pose on sheets 1 and 2.
+turkey_proud | standing front view, tail fully fanned, chest out, very proud smile
+turkey_shrug | both wings raised in a "no idea" shrug, tail folded, puzzled sideways look
+turkey_shock | beak wide open, eyes huge, a few loose feathers flying off
+turkey_walk | walking to the right, small brown suitcase in one wing, tired traveler face
+
+SHEET 2 — sheet2.png
+First three: the same turkey as sheet 1.
+turkey_crate | peeking out of an open wooden shipping crate, worried
+turkey_sulk | wings crossed, annoyed, looking away
+turkey_happy | wings spread for a hug, eyes closed with joy, home at last
+guinea_fowl | a different, smaller bird: helmeted guinea fowl, round dark grey body with many white dots, bare blue-white face, small bony crest, no fan tail, surprised innocent look
+
+SHEET 3 — sheet3.png
+Four different present-day people. Each stands facing right and points far to the right with a straight arm, eyebrows up, cheeky "not mine, theirs!" smile.
+tr_point | man from Turkey, dark hair, neat moustache, burgundy knit sweater, small tulip-shaped glass of tea in the other hand
+in_point | woman from India, long black braid, teal and orange sari, gold bangles
+my_point | man from Malaysia, black songkok cap, sky-blue baju melayu shirt and trousers with a patterned sampin cloth around the waist
+nl_point | woman from the Netherlands, short blond hair, orange raincoat, navy jeans
+
+SHEET 4 — sheet4.png
+First two: the same man from Turkey and the same woman from India as sheet 3.
+tr_shrug | both palms up, puzzled, tea glass gone
+in_laugh | laughing, one hand near her mouth
+mx_farmer | Nahua farmer woman in central Mexico, about the year 1500: two dark braids wrapped around her head, white cotton blouse with a red woven border, long wrapped skirt, holding out a handful of corn kernels, warm smile
+mx_proud | present-day woman from Mexico, dark wavy hair, green blouse with embroidered flowers, both arms open to one side as if presenting a star
+
+SHEET 5 — sheet5.png
+First two: one English merchant, 1500s: plain brown doublet, small white ruff, flat dark green cap, short ginger beard.
+en_puzzled | looking from side to side, scratching his head, one eyebrow up
+en_idea | one finger up, proud of his (wrong) idea, big confident grin
+settler_push | English settler, early 1600s, plain tan jacket, brown brimmed hat without a buckle, pushing something heavy to the left with both hands (draw only him)
+pt_point | present-day man from Portugal, curly dark hair, striped navy and white shirt, straw hat, facing left and pointing far to the left, confident smile
+
+SHEET 6 — sheet6.png
+es_ship | 1500s Spanish sailing ship, side view facing right, three masts, full plain cream sails, no cross, no flag
+en_ship | smaller early 1600s English sailing ship, side view facing left, two masts, plain cream sails, no flag
+crate | empty closed wooden shipping crate with rope handles, small air holes
+name_tag | large blank cream luggage tag with a red string, seen from the front
