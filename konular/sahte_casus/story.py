@@ -19,6 +19,8 @@ T = []   # T[i] = start of the i-th narrated word
 for _, _, word in S.words:
     counts[C.norm(word)] += 1
     T.append(S.WT(word, counts[C.norm(word)]))
+assert [S.words[i][2] for i in (83, 84, 85, 86, 87)] == ["He'd", 'been', 'inventing', 'helpers,', 'too.']
+del T[87], T[84]   # 'been' and 'too.' came with a later re-take; the scene numbers below skip them
 OUTRO = max(C.sf.info(S.voice).duration, S.words[-1][1] + 0.55)
 TOTAL = S.total = math.ceil((OUTRO + 1.4) * C.FPS) / C.FPS
 C.CAP_Y = 1420
@@ -316,7 +318,7 @@ def frame(t, audit=False):
     # ---------------------------------------------------------------- 5 London, for real
     if during(64, 83, 0.3, 0.1):
         with opacity(ramp(T[64] + 0.3, 0.3) * out(T[83])):
-            if t < T[79]:
+            if t < T[78] - 0.05:
                 pin(LON, "LONDON", 100, 92, W if t < T[74] else Y)
             p = C.put(fr, "brit_letter" if t < T[67] - 0.1 else "brit_shake", [790, 1090], 0, 0, 520, T[64] + 0.3, T[78] - 0.3)
             if p and t < T[67] - 0.1:
