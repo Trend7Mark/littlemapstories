@@ -1,0 +1,153 @@
+SAHTE CASUS SHORT (U) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
+- Video: sahte_casus_kapakli.mp4 (kapanis sahneli)
+- Kapak: kapak_1080x1920.png (YouTube ve Reels), kapak_grid_3x4.png (Instagram izgarasi)
+  A SPY IN LONDON? (ilk kare), B ALL MADE UP / WW2 SPY, C 0 REAL AGENTS / 20+ FAKE SPIES, D WHERE'S THE ARMY? / 1944, E WHOSE SPY? / 2 SIDES, 2 MEDALS
+- Altyazilar: sahte_casus_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > sahte_casus_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: kapak_1080x1920.png.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: onaydan sonra Claude yayinlar.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de sahte_casus_en.srt yukle.
+
+SES: ElevenLabs, Alex Wright (muzik yok).
+GORSEL VERI: Natural Earth; Almanya 1937 sinirlari elle cizildi.
+KARAKTERLER: Anonim karikaturler (ChatGPT).
+KAYNAKLAR: metin.txt.
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: The WW2 Spy Who Lied to Germany 🕵️
+
+Description:
+Germany sent him to spy on Britain. He went to Lisbon instead, got a guidebook, and made everything up.
+
+He invented a convoy, and the German navy went looking for it. He invented more than twenty helpers, and Germany paid them. British intelligence was so impressed that it hired him. In 1944 he told his biggest lie: that the landing in Normandy was only a trick, and that the real attack was coming to Calais.
+
+Both sides gave him a medal.
+
+(The map is simplified: Germany is shown in its 1937 borders, and the ship route is illustrative.)
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#ww2 #history #maps #spy #dday #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Título: El espía que engañó a Alemania 🕵️
+
+Descripción:
+Alemania lo envió a espiar a Gran Bretaña. Él se fue a Lisboa, consiguió una guía de viaje y se lo inventó todo.
+
+Inventó un convoy, y la marina alemana salió a buscarlo. Inventó más de veinte ayudantes, y Alemania les pagó. La inteligencia británica quedó tan impresionada que lo contrató. En 1944 contó su mayor mentira: que el desembarco de Normandía era solo un truco y que el verdadero ataque sería en Calais.
+
+Los dos bandos le dieron una medalla.
+
+(El mapa está simplificado: Alemania aparece con sus fronteras de 1937 y la ruta de los barcos es ilustrativa.)
+
+Síguenos para más mapas explicados.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#segundaguerramundial #historia #mapas #espia #normandia #shorts
+
+
+=====================================================================
+PORTUGUÊS (BR)
+=====================================================================
+Título: O espião que enganou a Alemanha 🕵️
+
+Descrição:
+A Alemanha o mandou espionar a Grã-Bretanha. Ele foi para Lisboa, arranjou um guia de viagem e inventou tudo.
+
+Inventou um comboio, e a marinha alemã saiu à procura dele. Inventou mais de vinte ajudantes, e a Alemanha pagou a eles. A inteligência britânica ficou tão impressionada que o contratou. Em 1944, ele contou sua maior mentira: que o desembarque na Normandia era só um truque e que o verdadeiro ataque seria em Calais.
+
+Os dois lados lhe deram uma medalha.
+
+(O mapa é simplificado: a Alemanha aparece com as fronteiras de 1937, e a rota dos navios é ilustrativa.)
+
+Siga para mais mapas explicados.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#segundaguerramundial #historia #mapas #espiao #normandia #shorts
+
+
+=====================================================================
+FRANÇAIS
+=====================================================================
+Titre: L’espion qui a trompé l’Allemagne 🕵️
+
+Description:
+L’Allemagne l’a envoyé espionner la Grande-Bretagne. Il est allé à Lisbonne, a pris un guide touristique et a tout inventé.
+
+Il a inventé un convoi, et la marine allemande est partie à sa recherche. Il a inventé plus de vingt assistants, et l’Allemagne les a payés. Les services secrets britanniques ont été si impressionnés qu’ils l’ont engagé. En 1944, il a raconté son plus gros mensonge : le débarquement en Normandie n’était qu’une ruse, et la vraie attaque viendrait à Calais.
+
+Les deux camps lui ont donné une médaille.
+
+(La carte est simplifiée : l’Allemagne est montrée dans ses frontières de 1937 et la route des navires est illustrative.)
+
+Abonnez-vous pour d’autres cartes expliquées.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#secondeguerremondiale #histoire #cartes #espion #normandie #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Der Spion, der Deutschland belog 🕵️
+
+Beschreibung:
+Deutschland schickte ihn als Spion nach Großbritannien. Er ging stattdessen nach Lissabon, besorgte sich einen Reiseführer und dachte sich alles aus.
+
+Er erfand einen Geleitzug, und die deutsche Marine suchte danach. Er erfand mehr als zwanzig Helfer, und Deutschland bezahlte sie. Der britische Geheimdienst war so beeindruckt, dass er ihn anheuerte. 1944 erzählte er seine größte Lüge: Die Landung in der Normandie sei nur ein Trick, der echte Angriff komme in Calais.
+
+Beide Seiten gaben ihm einen Orden.
+
+(Die Karte ist vereinfacht: Deutschland ist in den Grenzen von 1937 dargestellt, die Schiffsroute ist nur eine Veranschaulichung.)
+
+Folge uns für mehr erklärte Karten.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#zweiterweltkrieg #geschichte #karten #spion #normandie #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+WW2, World War 2, spy, double agent, D-Day, Normandy, Calais, Operation Fortitude, fake army, British intelligence, Lisbon, Malta convoy, military deception, history, map facts, Little Map Stories
+
+AYARLAR
+- Kitle: Hayir, cocuklar icin yapilmadi (genel tarih videosu).
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+Germany's best spy in London was sitting in Lisbon, making it all up. 🕵️
+He invented a convoy, more than twenty helpers and, in the end, helped sell a whole fake army. Both sides gave him a medal.
+Follow @littlemapstories for more maps, explained!
+#ww2 #history #maps #spy #dday #reels
+
+SABIT YORUM
+A guidebook, a café table and a lot of imagination. Which of his lies would you have believed? 👇
+
+PAYLASIM ZAMANI
+Kullanici belirleyecek.
