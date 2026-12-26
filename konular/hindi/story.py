@@ -215,7 +215,7 @@ def frame(t, audit=False):
             label(540, 300, "WHY “TURKEY”?", 150, Y)
             C.put(fr, "en_idea", [e[0] + 15, e[1] + 40], 0, 0, 430, -1)
             C.put(fr, "turkey_shock" if t < T[4] else "turkey_shrug", [u[0] - 25, u[1] + 60], 0, 0, 470 if t < T[4] else 385, -1)
-            dashed((e[0] + 170, e[1] - 60), (u[0] - 210, u[1] - 175), 1 if t < 0.6 else 0.35 + 0.65 * C.cl((t * 1.6) % 1.6), ARROW, 60)
+            dashed((e[0] + 170, e[1] - 60), (u[0] - 210, u[1] - 175), 1, ARROW, 60)
             label(u[0] - 25, u[1] + 125, "TURKEY", 92, W)
             label(max(e[0] + 15, 190), e[1] + 95, "ENGLAND", 66, W)
     # ---------------------------------------------------------------- 2 in Turkey: hindi, from India; 3 in India: turkey
@@ -228,7 +228,7 @@ def frame(t, audit=False):
             if t < T[14]:
                 label(540, 260, "“HINDI”", 180, Y, T[11])
                 label(540, 405, "= FROM INDIA", 92, W, T[12])
-            dashed((u[0] + 185, u[1] - 190), (n[0] - 40, n[1] - 325 if t >= T[17] else n[1] - 60), (t - T[11]) / 0.6, ARROW, 70) if t < T[19] else None
+            dashed((u[0] + 185, u[1] - 190), (n[0] - 40, n[1] - 60), (t - T[11]) / 0.6, ARROW, 70) if t < T[18] else None
             if t >= T[13] - 0.1:
                 label(n[0], n[1] + 105 + 60 * ramp(T[18] - 0.2, 0.3), "INDIA", 84, W, T[13])
             walk((u[0] + 190, u[1] + 60), (n[0] - 10, n[1] + 40), T[14], T[17] + 0.25, 300)
