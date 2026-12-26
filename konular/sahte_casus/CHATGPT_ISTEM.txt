@@ -1,0 +1,47 @@
+You are the art department for Little Map Stories, "The Spy Who Wasn't There" (a true World War Two double agent story, told as a gentle cartoon on a map).
+I attached a STYLE REFERENCE image. Match its exact cartoon style, proportions, outline weight, shading and palette. Invent original characters. Do not copy the reference cast. Nobody may resemble a real person.
+
+Generate all SIX separate 1920 × 1080 transparent RGBA PNG sprite sheets in this reply. Deliver sheet1.png to sheet6.png individually and in casus_sheets.zip under sayfalar/. Each sheet has exactly FOUR isolated sprites in ONE horizontal row. Center one in each equal quarter at x = 240, 720, 1200, 1680. Leave generous clear gutters around hats, hands, antennas and props. Real alpha transparency. No ground, cast shadows, checkerboard, panels, borders, scenery, maps, lettering, numbers, logos or flags anywhere. Uniforms, caps, vehicles and medals are completely plain: no emblems, badges, insignia, armbands or symbols of any kind. Names are export metadata only.
+
+Warm sticker cartoons, huge heads as tall as the stubby bodies, dark oval eyes with white highlights, rosy cheeks, heavy even dark brown outlines, clean two-tone cel shading, soft diagonal sheen. Match size, colors, costume and feet baseline across poses of each character. Keep each silhouette legible at phone size. Left to right in the exact order below.
+
+SHEET 1 — sheet1.png
+The spy: generic fictional 1940s man, beige trench coat, brown fedora with dark red band, dark wavy hair, thin friendly face, no beard, dark red tie.
+spy_write | sitting at a small round café table, writing a letter, sly smug grin, tiny espresso cup and small closed blue guidebook on the table
+spy_book | standing, reading an open small blue guidebook, raised eyebrows, delighted idea face, one finger up
+spy_radio | sitting at a small wooden desk with an open suitcase radio, headphones over the fedora, tapping a telegraph key, sneaky grin
+spy_medals | standing, shrugging innocently with both palms up, cheeky smile, two plain round gold medals on the coat, one on a black and white ribbon, one on a pink ribbon
+
+SHEET 2 — sheet2.png
+First two: the same spy as sheet 1. Last two: a generic fictional 1940s British intelligence gentleman, grey three-piece suit, black bowler hat, neat ginger moustache.
+spy_walk | walking to the right with a small brown suitcase, whistling happily
+spy_hush | finger on his lips, winking
+brit_letter | holding a letter and a magnifying glass, very surprised, eyebrows high, small open mouth
+brit_shake | offering a handshake to the left, impressed smile
+
+SHEET 3 — sheet3.png
+The German officer: generic fictional 1940s army officer, plain grey-green coat with plain buttons, plain grey-green peaked cap, round face, small round glasses, grey side hair, no moustache.
+ger_read | reading a letter with delight, proud trusting smile, other hand on his chest
+ger_pay | holding out a bag of coins to the left, generous smile
+ger_look | looking through big binoculars to the left, serious, one boot forward
+ger_shock | shocked, both hands on his cheeks, mouth open, cap popping up
+
+SHEET 4 — sheet4.png
+Four different generic fictional 1940s people, each pretending to be a spy.
+fake_waiter | plump young waiter, white jacket, black bow tie, tray in one hand, peeking sideways
+fake_docker | Welsh dock worker, flat cap, thick teal sweater, dungarees, hand cupped behind his ear, listening
+fake_lady | woman with rolled brown hair, mustard coat, green headscarf, peeking over the top of a folded blank newspaper
+fake_sailor | chubby bearded sailor, navy pea coat, knitted cap, whispering behind his hand
+
+SHEET 5 — sheet5.png
+Objects only, no people.
+fake_boat | obviously FAKE landing boat seen from the side: painted olive canvas stretched over a wooden frame, sewn patches, visible poles, floating on a row of oil drums
+tent_empty | olive canvas army tent, open flap showing it is completely empty inside
+radio_set | 1940s field radio on a small folding table, tall antenna, headphones, small lightning-shaped radio waves
+ger_tank | chunky grey 1940s tank, side view facing left, plain and unmarked
+
+SHEET 6 — sheet6.png
+navy_ship | small grey 1940s patrol ship, side view facing right, confused sailor in a plain grey cap on the bow looking through a telescope
+wine | green wine bottle with a blank cream label beside a full glass of red wine
+guidebook | small blue travel guidebook, closed, standing upright, simple bridge drawing on the cover, no letters
+ger_sleep | generic 1940s soldier, plain grey-green uniform, plain round steel helmet, sitting against sandbags, asleep, arms crossed
