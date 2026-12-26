@@ -1,0 +1,163 @@
+[
+ {
+  "en": "Hang a room on a rope, and you've got an elevator.",
+  "es": "Cuelga una habitación de un cable y ya tienes un ascensor.",
+  "pt-BR": "Pendure um quarto num cabo e você tem um elevador.",
+  "fr": "Accroche une pièce à un câble, et voilà un ascenseur.",
+  "de": "Häng ein Zimmer an ein Seil, und du hast einen Aufzug."
+ },
+ {
+  "en": "Until the rope snaps.",
+  "es": "Hasta que el cable se rompe.",
+  "pt-BR": "Até o cabo arrebentar.",
+  "fr": "Jusqu'à ce que le câble casse.",
+  "de": "Bis das Seil reißt."
+ },
+ {
+  "en": "So you use several ropes, far stronger than you need.",
+  "es": "Así que usas varios cables, mucho más fuertes de lo necesario.",
+  "pt-BR": "Então você usa vários cabos, bem mais fortes do que precisa.",
+  "fr": "Alors tu mets plusieurs câbles, bien plus solides que nécessaire.",
+  "de": "Also nimmst du mehrere Seile, viel stärker als nötig."
+ },
+ {
+  "en": "But the motor still has to lift all that weight.",
+  "es": "Pero el motor aún tiene que levantar todo ese peso.",
+  "pt-BR": "Mas o motor ainda precisa erguer todo esse peso.",
+  "fr": "Mais le moteur doit encore soulever tout ce poids.",
+  "de": "Aber der Motor muss immer noch das ganze Gewicht heben."
+ },
+ {
+  "en": "So you run them over a wheel, to a counterweight on the other side.",
+  "es": "Así que los pasas por una rueda hasta un contrapeso al otro lado.",
+  "pt-BR": "Então você passa os cabos por uma roda, até um contrapeso do outro lado.",
+  "fr": "Alors tu les fais passer sur une roue, vers un contrepoids de l'autre côté.",
+  "de": "Also führst du sie über ein Rad zu einem Gegengewicht auf der anderen Seite."
+ },
+ {
+  "en": "With a half-full car, the two sides almost balance.",
+  "es": "Con la cabina medio llena, los dos lados casi se equilibran.",
+  "pt-BR": "Com a cabine meio cheia, os dois lados quase se equilibram.",
+  "fr": "Avec une cabine à moitié pleine, les deux côtés s'équilibrent presque.",
+  "de": "Bei halb voller Kabine sind beide Seiten fast im Gleichgewicht."
+ },
+ {
+  "en": "But if you're riding alone, the counterweight is heavier.",
+  "es": "Pero si vas solo, el contrapeso pesa más.",
+  "pt-BR": "Mas, se você está sozinho, o contrapeso é mais pesado.",
+  "fr": "Mais si tu es seul, le contrepoids est plus lourd.",
+  "de": "Aber wenn du allein fährst, ist das Gegengewicht schwerer."
+ },
+ {
+  "en": "Let go, and you'd fall... up!",
+  "es": "Si lo sueltas, caerías... ¡hacia arriba!",
+  "pt-BR": "Solte tudo e você cairia... para cima!",
+  "fr": "Lâche tout, et tu tomberais... vers le haut !",
+  "de": "Lass los, und du würdest fallen ... nach oben!"
+ },
+ {
+  "en": "So you add a brake that springs shut.",
+  "es": "Así que añades un freno que se cierra con muelles.",
+  "pt-BR": "Então você põe um freio que se fecha com molas.",
+  "fr": "Alors tu ajoutes un frein que des ressorts referment.",
+  "de": "Also baust du eine Bremse ein, die Federn zudrücken."
+ },
+ {
+  "en": "Only electricity holds it open.",
+  "es": "Solo la electricidad lo mantiene abierto.",
+  "pt-BR": "Só a eletricidade o mantém aberto.",
+  "fr": "Seule l'électricité le garde ouvert.",
+  "de": "Nur Strom hält sie offen."
+ },
+ {
+  "en": "Power cut? It locks the wheel.",
+  "es": "¿Se va la luz? Bloquea la rueda.",
+  "pt-BR": "Faltou luz? Ele trava a roda.",
+  "fr": "Coupure de courant ? Il bloque la roue.",
+  "de": "Stromausfall? Sie blockiert das Rad."
+ },
+ {
+  "en": "But what if every lifting rope breaks?",
+  "es": "Pero ¿y si se rompen todos los cables?",
+  "pt-BR": "Mas e se todos os cabos arrebentarem?",
+  "fr": "Mais si tous les câbles cassent ?",
+  "de": "Aber was, wenn alle Tragseile reißen?"
+ },
+ {
+  "en": "Now that brake can't hold the car.",
+  "es": "Ahora ese freno no puede sujetar la cabina.",
+  "pt-BR": "Agora esse freio não segura a cabine.",
+  "fr": "Là, ce frein ne peut plus retenir la cabine.",
+  "de": "Dann kann diese Bremse die Kabine nicht halten."
+ },
+ {
+  "en": "So you put brakes on the car itself.",
+  "es": "Así que pones frenos en la propia cabina.",
+  "pt-BR": "Então você põe freios na própria cabine.",
+  "fr": "Alors tu mets des freins sur la cabine elle-même.",
+  "de": "Also kommen Bremsen direkt an die Kabine."
+ },
+ {
+  "en": "Steel wedges, right next to the guide rails.",
+  "es": "Cuñas de acero, justo al lado de las guías.",
+  "pt-BR": "Cunhas de aço, bem ao lado dos trilhos-guia.",
+  "fr": "Des coins en acier, juste à côté des rails de guidage.",
+  "de": "Stahlkeile, direkt neben den Führungsschienen."
+ },
+ {
+  "en": "But what tells them to grab? Speed does.",
+  "es": "Pero ¿qué les dice que se agarren? La velocidad.",
+  "pt-BR": "Mas o que manda elas agarrarem? A velocidade.",
+  "fr": "Mais qu'est-ce qui leur dit de serrer ? La vitesse.",
+  "de": "Aber was sagt ihnen, dass sie zupacken sollen? Das Tempo."
+ },
+ {
+  "en": "A thin extra rope, tied to the car, spins a little wheel as you ride.",
+  "es": "Un cable fino extra, atado a la cabina, hace girar una ruedita mientras viajas.",
+  "pt-BR": "Um cabo fino extra, preso à cabine, gira uma rodinha enquanto você anda.",
+  "fr": "Un fin câble en plus, attaché à la cabine, fait tourner une petite roue pendant le trajet.",
+  "de": "Ein dünnes Extraseil an der Kabine dreht beim Fahren ein kleines Rad."
+ },
+ {
+  "en": "Too fast, and weights inside swing out and clamp that rope.",
+  "es": "Si va muy rápido, unas pesas se abren y atrapan ese cable.",
+  "pt-BR": "Rápido demais, pesos lá dentro se abrem e prendem esse cabo.",
+  "fr": "Trop vite, et des masses s'écartent et bloquent ce câble.",
+  "de": "Zu schnell? Dann schwingen Gewichte nach außen und klemmen das Seil fest."
+ },
+ {
+  "en": "The rope stops. The car doesn't.",
+  "es": "El cable se para. La cabina no.",
+  "pt-BR": "O cabo para. A cabine não.",
+  "fr": "Le câble s'arrête. Pas la cabine.",
+  "de": "Das Seil stoppt. Die Kabine nicht."
+ },
+ {
+  "en": "So the rope yanks the wedges up, and they bite the rails.",
+  "es": "Así que el cable tira de las cuñas hacia arriba y muerden las guías.",
+  "pt-BR": "Então o cabo puxa as cunhas para cima, e elas mordem os trilhos.",
+  "fr": "Alors le câble tire les coins vers le haut, et ils mordent les rails.",
+  "de": "Also reißt das Seil die Keile hoch, und sie beißen in die Schienen."
+ },
+ {
+  "en": "No power. No computer.",
+  "es": "Sin electricidad. Sin ordenador.",
+  "pt-BR": "Sem energia. Sem computador.",
+  "fr": "Pas de courant. Pas d'ordinateur.",
+  "de": "Kein Strom. Kein Computer."
+ },
+ {
+  "en": "In the movies, the rope snaps, and you fall.",
+  "es": "En las películas, el cable se rompe y caes.",
+  "pt-BR": "Nos filmes, o cabo arrebenta e você cai.",
+  "fr": "Au cinéma, le câble casse et tu tombes.",
+  "de": "Im Film reißt das Seil, und du fällst."
+ },
+ {
+  "en": "In real life, falling too fast is what stops you.",
+  "es": "En la vida real, caer demasiado rápido es lo que te frena.",
+  "pt-BR": "Na vida real, cair rápido demais é o que faz você parar.",
+  "fr": "En vrai, c'est de tomber trop vite qui t'arrête.",
+  "de": "In echt ist es das zu schnelle Fallen, das dich stoppt."
+ }
+]
