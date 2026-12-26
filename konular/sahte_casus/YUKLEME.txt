@@ -4,7 +4,8 @@ SAHTE CASUS SHORT (U) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
 - Video: sahte_casus_kapakli.mp4 (kapanis sahneli)
 - Kapak: kapak_1080x1920.png (YouTube ve Reels), kapak_grid_3x4.png (Instagram izgarasi)
-  A SPY IN LONDON? (ilk kare), B ALL MADE UP / WW2 SPY, C 0 REAL AGENTS / 20+ FAKE SPIES, D WHERE'S THE ARMY? / 1944, E WHOSE SPY? / 2 SIDES, 2 MEDALS
+  Secilen kapak: A (ilk kare, SPY IN LONDON?)
+  Secenekler: A SPY IN LONDON? (ilk kare), B ALL MADE UP / WW2 SPY, C 0 REAL AGENTS / 20+ FAKE SPIES, D WHERE'S THE ARMY? / 1944, E WHOSE SPY? / 2 SIDES, 2 MEDALS
 - Altyazilar: sahte_casus_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
 
 YUKLEME SIRASI
