@@ -9,7 +9,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "../.."))
-from shapely.geometry import box
+from shapely.geometry import Polygon, box
+from shapely.ops import unary_union
 import lms.core as C
 
 S = C.Story(HERE)
@@ -33,8 +34,13 @@ V.INKC[:] = (34, 64, 86)
 V.INKW = (3, 2)
 C.LIVE.update(on=True, punches=[T[9], T[42], T[63], T[76], T[97], T[133], T[148], T[164], T[189]], mood=dict(saturation=0.95))
 C.setup_map(-30, 34, 64, 28)
-geo = V.countries(["Germany", "United Kingdom", "France", "Belgium", "Netherlands", "Portugal"])
-DE, UK = geo["Germany"], geo["United Kingdom"]
+geo = V.countries(["Germany", "United Kingdom", "France", "Belgium", "Netherlands", "Portugal", "Poland", "Russia"])
+# Germany in its 1937 borders: Pomerania, Silesia and East Prussia (hand-traced, good to about 10 km) cut from today's shapes
+EAST = Polygon([(14, 54.9), (17.95, 54.9), (17.95, 54.6), (17.6, 54.1), (17.35, 53.9), (17.4, 53.5), (16.95, 53.45), (17, 53.1), (16.3, 53), (15.9, 52.75), (15.75, 52.4), (15.65, 52.2),
+                (16, 51.9), (16.4, 51.85), (16.6, 51.6), (17.3, 51.6), (17.75, 51.2), (18.15, 51.15), (18.2, 50.95), (18.6, 50.85), (18.75, 50.5), (18.6, 50.2), (18.4, 49.9), (17, 49.9), (14, 50.6)])
+PRUSSIA = Polygon([(19.25, 54.35), (19.4, 54), (19.2, 53.75), (19.9, 53.2), (20.9, 53.4), (21.6, 53.5), (22.7, 53.9), (22.9, 54.4), (22.9, 55.3), (19.2, 55.3)])
+DE = unary_union([geo["Germany"].buffer(0.02), geo["Poland"].intersection(EAST).buffer(0.02), geo["Poland"].union(geo["Russia"].intersection(box(19, 54, 23, 56))).intersection(PRUSSIA).buffer(0.02)]).buffer(-0.02)
+UK = geo["United Kingdom"]
 geo["France"] = geo["France"].intersection(box(-6, 42, 8.4, 52))   # occupied mainland; Corsica was free by 1944
 BRICK, GREEN, GOLD, GHOST = (206, 92, 74), (92, 178, 104), (240, 178, 66), (150, 205, 235)
 Y, W, I = C.YEL, C.CREAM, C.INK
@@ -54,10 +60,10 @@ def at(view, x, y):
     return view[0] + (x - 540) / p, float(V.imerc(float(V.merc(view[1])) - (y - 960) / p))
 
 
-hook = vw(-3.2, 38.72, 1335, 23)
+hook = vw(-5.0, 38.72, 1305, 23)
 wide = vw(1.5, 51.5, 640, 31)
 lisb = vw(-9.0, 38.72, 1190, 5)
-scot = vw(-4.2, 55.86, 900, 7.5)
+scot = vw(-4.2, 55.86, 1010, 7.5)
 med = vw(1.0, 35.9, 1170, 37)
 lond = vw(-0.4, 51.5, 1130, 7)
 brit = vw(-3.0, 51.62, 1235, 13.4)
@@ -65,7 +71,7 @@ chan = vw(0.35, 50.1, 860, 5.6)
 kent = vw(1.35, 51.0, 980, 2.9)
 VIEWS = [
     (0, hook), (T[10] - 0.1, hook), (T[11] + 0.25, wide), (T[19] + 0.35, wide), (T[21] + 0.2, lisb), (T[25] - 0.1, lisb), (T[26] + 0.35, wide),
-    (T[29] - 0.1, wide), (T[31] + 0.05, scot), (T[45] - 0.1, scot), (T[46] + 0.3, wide), (T[49] - 0.1, wide), (T[51] + 0.1, med),
+    (T[29] - 0.1, wide), (T[31] + 0.05, scot), (T[45] + 0.1, scot), (T[46] + 0.3, wide), (T[49] - 0.1, wide), (T[51] + 0.1, med),
     (T[64] - 0.1, med), (T[65] + 0.35, lond), (T[82] - 0.1, lond), (T[84] + 0.2, brit), (T[102] - 0.05, brit), (T[103] + 0.35, wide),
     (T[107] - 0.1, wide), (T[109] - 0.4, chan), (T[125] - 0.05, chan), (T[127] + 0.2, kent), (T[141] - 0.1, kent), (T[143] + 0.1, wide),
     (T[148] - 0.45, wide), (T[149] + 0.2, chan), (T[190] - 0.15, chan), (T[191] + 0.35, hook), (TOTAL, hook),
@@ -80,7 +86,8 @@ for (t0, a), (t1, b) in zip(VIEWS, VIEWS[1:]):
 C.KEYS.append((TOTAL + 9, *hook, "lin"))
 
 CONVOY = [(-14.5, 44.5), (-13, 41), (-11.5, 37.5), (-7.5, 35.9), (-5.6, 35.95), (-2, 36.3), (3, 37.8), (8, 38.1), (11.6, 36.9), (13.6, 36.1)]
-EXTRA = [(-2.6, 56.8), (-5.6, 57.1), (-1.9, 55.2), (-3.1, 54.4), (-1.3, 54.2), (-2.9, 53.2), (-1.7, 53.3), (-2.3, 52.3), (-6.6, 54.7), (-4.1, 52.7)]
+EXTRA = [(-2.6, 57.0), (-5.6, 57.0), (-3.3, 55.1), (-1.9, 55.0), (-6.9, 54.4), (-2.8, 54.1), (-1.4, 54.1), (-4.0, 53.0), (-2.6, 53.1), (-1.2, 53.2), (0.2, 53.1), (-3.0, 52.3),
+         (-1.8, 52.3), (-0.6, 52.3), (-2.6, 51.72), (-1.6, 51.72), (-0.7, 53.75), (-2.5, 50.95), (-1.9, 50.95), (-1.0, 51.0)]
 CROWD = ["fake_lady", "fake_sailor", "fake_waiter", "fake_docker"]
 
 
@@ -137,7 +144,7 @@ def frame(t, audit=False):
         k = 1 if t0 is None else C.eback((t - t0) / 0.3)
         if k < 0.05:
             return
-        room = 2 * min(x, 1080 - x) - 50 - size // 6   # never wider than the screen
+        room = 2 * min(x, 1080 - x) - 90 - size // 6   # never wider than the screen
         size = min(size, int(size * room / C.nunito(size).getlength(s))) if s else size
         opts = dict(font=C.nunito(int(size * k)), anchor="mm", stroke_width=max(5, size // 12))
         d.text((x, y), s, c, stroke_fill=I, **opts)
@@ -149,6 +156,11 @@ def frame(t, audit=False):
         x, y = xy(p)
         d.ellipse((x - 14, y - 14, x + 14, y + 14), Y, I, 5)
         label(x + dx, y + dy, s, size, c, t0)
+
+    def lisbon(k, c):
+        x, y = xy(LIS)
+        d.ellipse((x - 17, y - 17, x + 17, y + 17), Y, I, 6)
+        label(x + 215, y, "LISBON", int(84 * k), c)
 
     def dashed(a, b, u, c=W, bend=90, w=11, head=True):
         """a growing dashed arc between two screen points"""
@@ -221,19 +233,18 @@ def frame(t, audit=False):
     # ---------------------------------------------------------------- 0 hook: a spy in London, sitting in Lisbon
     if t < T[10]:
         with opacity(out(T[10])):
-            label(540, 300, "SPY IN LONDON?", 150, Y)
+            label(540, 262, "SPY IN LONDON?", 150, Y)
             x, y = xy(LON)
             pin(LON, "LONDON", 72, -58, W, 0)
-            ghost("spy_radio", x + 150, y + 215, 240, -1, T[6] + 0.1, "l")
-            p = C.put(fr, "spy_write", list(xy(LIS)), 120, 12, 500, -1, T[10])
-            C.bubble(fr, xy(LIS)[0] + 165, 838, "Hello from London!", 1, size=58)
-            k = 1 + 0.5 * C.eback((t - T[8]) / 0.35) if t > T[8] else 1
-            label(840, 1240, "LISBON", int(92 * k), Y if t > T[8] else W)
+            ghost("spy_radio", x + 80, y + 200, 200, -1, T[6] + 0.1, "l")
+            C.put(fr, "spy_write", [205, 1345], 0, 0, 500, -1, T[10])
+            C.bubble(fr, 330, 838, "Hello from London!", 1, size=58)
+            lisbon(1 + 0.3 * C.eback((t - T[8]) / 0.35) if t > T[8] else 1, Y if t > T[8] else W)
     # ---------------------------------------------------------------- 1 sent to Britain, went to Portugal
     if during(10, 21, 0.25, 0.1):
         with opacity(ramp(T[10] + 0.25, 0.25) * out(T[21] + 0.1)):
             g, l, m, p = xy((9.5, 49.6)), xy(LON), xy(MAD), xy(LIS)
-            C.put(fr, "ger_read" if t < T[13] else "ger_pay", [830, 1010], 0, 0, 370, T[10] + 0.3, T[19] + 0.2)
+            C.put(fr, "ger_read" if t < T[13] else "ger_pay", [xy((10.4, 48.6))[0], xy((10.4, 48.6))[1]], 0, 0, 330, T[10] + 0.3, T[17] - 0.1)
             dashed((g[0] - 110, g[1] - 120), (l[0] + 25, l[1] - 5), (t - T[12]) / 0.8, W, 120)
             pin(LON, "BRITAIN", 78, -80, W, -60, T[14])
             if t >= T[16]:
@@ -246,22 +257,22 @@ def frame(t, audit=False):
     # ---------------------------------------------------------------- 2 guidebook
     if during(20, 27, 0.4, 0.1):
         with opacity(out(T[26] + 0.1, 0.25)):
-            C.put(fr, "spy_book", [340, 1340], 0, 0, 640, T[21] - 0.1, T[26])
-            C.put(fr, "guidebook", [800, 1000], 0, 0, 430, T[23] - 0.1, T[26])
+            C.put(fr, "spy_book", [340, 1340], 0, 0, 640, T[21] + 0.1, T[26] - 0.35)
+            C.put(fr, "guidebook", [800, 1000], 0, 0, 430, T[23] - 0.1, T[26] - 0.35)
             label(800, 1070, "GUIDEBOOK", 78, Y, T[23])
     if during(24, 29, 0, 0.1):
         a, b = xy((-8.4, 40)), xy(BER)
         if t > T[26]:
             with opacity(ramp(T[26] + 0.1, 0.25) * out(T[29])):
-                C.put(fr, "spy_write", [215, 1345], 0, 0, 380, T[26], T[29] - 0.1)
-                C.put(fr, "ger_read", [850, 1010], 0, 0, 370, T[26] + 0.1, T[29] - 0.1)
+                C.put(fr, "spy_write", [215, 1345], 0, 0, 380, T[26] + 0.1, T[29] - 0.1)
+                C.put(fr, "ger_read", list(xy((10.6, 48.6))), 0, 0, 330, T[26] + 0.1, T[29] - 0.1)
                 label(540, 330, "ALL MADE UP", 150, Y, T[27])
                 for j in range(4):
-                    fly((290, 1090), (800, 740), T[26] + 0.1 + j * 0.28, T[26] + 0.95 + j * 0.28)
+                    fly((345, 1180), (715, 800), T[26] + 0.1 + j * 0.28, T[26] + 0.95 + j * 0.28)
     # ---------------------------------------------------------------- 3 wine in Glasgow
     if during(29, 46, 0.3, 0):
         with opacity(ramp(T[29] + 0.3, 0.3) * out(T[45] + 0.1)):
-            pin(GLA, "GLASGOW", 92, -78, W, 0, T[30])
+            pin(GLA, "GLASGOW", 92, 78, W, 0, T[30])
             if t < T[42] - 0.05:
                 k = C.eback((t - T[31]) / 0.3) * out(T[42], 0.15)
                 if k > 0.05:
@@ -274,17 +285,16 @@ def frame(t, audit=False):
                     q = q.resize((int(860 * k), int(330 * k)), Image.LANCZOS).rotate(3, Image.BICUBIC, expand=True)
                     C.paste(fr, q, 540 - q.width / 2, 450 - q.height / 2)
                     C.reg("paper", (110, 285, 970, 615), "letter")
-            C.put(fr, "wine", [790 if t < T[42] else 760, 1345], 0, 0, 380 if t < T[42] else 470, T[41] - 0.15, T[45] - 0.05)
-            C.put(fr, "spy_write", [270, 1345], 0, 0, 400, T[31] + 0.1, T[42] - 0.2)
+            C.put(fr, "wine", [760, 1010], 0, 0, 300 if t < T[42] else 400, T[41] - 0.15, T[45] - 0.05)
             if t >= T[42]:
                 label(540, 330, "WINE?!", 230, Y, T[42])
                 label(540, 520, "IN SCOTLAND?!", 130, W, T[43])
-                p = C.put(fr, "uk_tea", [300, 1345], 0, 0, 470, T[42], T[45] - 0.05)
+                p = C.put(fr, "uk_tea", [330, 1010], 0, 0, 380, T[42], T[45] - 0.05)
     if during(45, 50, 0.2, 0):
         with opacity(ramp(T[45] + 0.2, 0.25) * out(T[49] + 0.1)):
-            p = C.put(fr, "ger_read", [700, 1330], 0, 0, 600, T[45] + 0.2, T[49])
+            p = C.put(fr, "ger_read", list(xy((10.4, 48.0))), 0, 0, 430, T[45] + 0.2, T[49])
             if p:
-                C.bubble(fr, p[0] - 60, p[1], "Excellent work!", t - T[46], size=68)
+                C.bubble(fr, p[0] - 60, p[1], "Excellent work!", t - T[46], size=74)
     # ---------------------------------------------------------------- 4 the convoy that never sailed
     if during(50, 65, 0, 0):
         with opacity(ramp(T[50], 0.3) * out(T[64] + 0.1)):
@@ -308,21 +318,21 @@ def frame(t, audit=False):
         with opacity(ramp(T[64] + 0.3, 0.3) * out(T[83])):
             if t < T[79]:
                 pin(LON, "LONDON", 100, 92, W if t < T[74] else Y)
-            p = C.put(fr, "brit_letter" if t < T[67] - 0.1 else "brit_shake", [790, 1090], 0, 0, 520, T[64] + 0.3, T[78] - 0.1)
+            p = C.put(fr, "brit_letter" if t < T[67] - 0.1 else "brit_shake", [790, 1090], 0, 0, 520, T[64] + 0.3, T[78] - 0.3)
             if p and t < T[67] - 0.1:
                 C.bubble(fr, p[0] - 120, p[1], "Who IS this guy?", t - T[65], size=64)
             u = C.ease((t - T[69]) / (T[73] - T[69] + 0.1))
             if t >= T[69]:
                 x, y = -160 + 510 * u, 1500 - 400 * u
                 if u < 1:
-                    C.put(fr, "spy_walk", [x, y], 0, 0, 480, T[69] - 0.3, T[78] - 0.1)
+                    C.put(fr, "spy_walk", [x, y], 0, 0, 480, T[69] - 0.3, T[78] - 0.3)
                 else:
-                    p = C.put(fr, "spy_hush", [350, 1100], 0, 0, 490, T[69] - 0.5, T[78] - 0.1)
+                    p = C.put(fr, "spy_hush", [350, 1100], 0, 0, 490, T[69] - 0.5, T[78] - 0.3)
                     if p:
                         C.bubble(fr, p[0] - 20, p[1], "Hello from London!", t - T[74], size=62)
                         label(540, 330, "FOR REAL!", 170, Y, T[75])
             if t >= T[78]:
-                p = C.put(fr, "spy_radio", [540, 1340], 0, 0, 640, T[78], T[83])
+                p = C.put(fr, "spy_radio", [540, 1340], 0, 0, 640, T[78] + 0.05, T[83] - 0.25)
                 k = 1 + 0.75 * C.ease((t - T[80]) / (T[82] - T[80] + 0.3))
                 label(540, 400, "THE LIE", int(130 * k), Y, T[80])
     # ---------------------------------------------------------------- 6 helpers who don't exist
@@ -330,19 +340,19 @@ def frame(t, audit=False):
         with opacity(ramp(T[83], 0.25)):
             end = T[101]
 
-            C.put(fr, "spy_radio", [xy(LON)[0] + 60, xy(LON)[1] + 90], 0, 0, 300, T[83], T[102] - 0.05)
+            C.put(fr, "spy_radio", [xy(LON)[0] + 60, xy(LON)[1] + 90], 0, 0, 300, T[83] + 0.1, T[102] - 0.05)
             sx, sy = xy(GLA)
             wx, wy = xy(SWA)
             if t >= T[93]:
                 n = len(EXTRA)
                 for j, p in sorted(enumerate(EXTRA), key=lambda e: -e[1][1]):
                     x, y = xy(p)
-                    ghost(CROWD[j % 4], x, y + 40, 150, T[93] + (T[97] - T[93]) * j / n, end + 0.05 * (j % 6), "e" * j)
-            p = ghost("fake_waiter", sx, sy + 60, 275, T[86], end, "g")
-            q = ghost("fake_docker", wx - 60, wy + 40, 290, T[89], end + 0.12, "sw")
+                    ghost(CROWD[j % 4], x, y + 40, 112, T[93] + (T[97] - T[93]) * j / n, end + 0.05 * (j % 6), "e" * j)
+            p = ghost("fake_waiter", sx, sy + 10, 210, T[86], end, "g")
+            q = ghost("fake_docker", wx - 60, wy + 10, 210, T[89], end + 0.12, "sw")
             if t < end:
-                label(sx, sy + 92, "GLASGOW", 70, W, T[88])
-                label(wx - 60, wy + 72, "SWANSEA", 70, W, T[91])
+                label(sx, sy + 45, "GLASGOW", 62, W, T[88])
+                label(wx - 60, wy + 45, "SWANSEA", 62, W, T[91])
             if t >= T[92] and t < T[98]:
                 label(540, 330, f"{int(2 + 18 * C.ease((t - T[92]) / (T[97] - T[92])))}" + ("+" if t > T[97] else "") + " HELPERS", 150, Y, T[92])
             elif t >= T[98]:
@@ -350,10 +360,10 @@ def frame(t, audit=False):
     # ---------------------------------------------------------------- 7 paid anyway
     if during(102, 108, 0.3, -0.1):
         with opacity(ramp(T[102] + 0.3, 0.25) * out(T[108] - 0.1)):
-            a = C.put(fr, "ger_pay", [820, 1010], 0, 0, 400, T[102] + 0.25, T[107] - 0.1)
-            b = C.put(fr, "spy_hush", [280, 1010], 0, 0, 400, T[102] + 0.35, T[107] - 0.1)
+            a = C.put(fr, "ger_pay", list(xy((10.8, 48.6))), 0, 0, 340, T[102] + 0.25, T[107] - 0.1)
+            b = C.put(fr, "spy_hush", list(xy((-1.6, 50.9))), 0, 0, 300, T[102] + 0.35, T[107] - 0.1)
             for j in range(9):
-                fly((690, 820), (330, 800), T[104] - 0.1 + 0.15 * j, T[104] + 0.5 + 0.15 * j, 190, coin=True)
+                fly((760, 660), (500, 610), T[104] - 0.1 + 0.15 * j, T[104] + 0.5 + 0.15 * j, 90, coin=True)
             label(540, 330, "PAID ANYWAY", 150, Y, T[104])
     # ---------------------------------------------------------------- 8 1944, the Channel
     if during(107, 126, 0.6, 0.2):
@@ -369,12 +379,12 @@ def frame(t, audit=False):
             pin(CAL, "CALAIS", 100, 80, Y, 20, T[123])
     # ---------------------------------------------------------------- 9 the fake army
     if during(125, 142, 0.2, 0.1):
-        with opacity(ramp(T[125] + 0.3, 0.3) * out(T[141] + 0.1)):
+        with opacity(ramp(T[125] + 0.3, 0.3) * out(T[141] - 0.05)):
             pin(CAL, "CALAIS", 92, 78, W, 20)
             label(540, 320, "FAKE ARMY", 170, Y, T[127])
             for j, (n, x, y) in enumerate((("us_point", 150, 760), ("uk_thumb", 330, 800), ("us_cheer", 510, 840))):
                 ghost(n, x, y, 270, T[128] + 0.14 * j, T[133] + 0.5, n)
-            for n, x, y, h, i, z in (("fake_boat", 770, 860, 150, 134, 0), ("fake_boat", 650, 985, 150, 134, 0.2), ("tent_empty", 150, 800, 190, 136, 0), ("tent_empty", 330, 930, 190, 136, 0.2), ("radio_set", 480, 720, 230, 138, 0)):
+            for n, x, y, h, i, z in (("fake_boat", 640, 850, 140, 134, 0), ("fake_boat", 330, 1095, 140, 134, 0.2), ("tent_empty", 150, 850, 180, 136, 0), ("tent_empty", 340, 960, 180, 136, 0.2), ("radio_set", 370, 735, 230, 138, 0)):
                 ghost(n, x, y, h, T[i] + z, 1e9, n)
             for i, tx in ((134, "FAKE BOATS"), (136, "FAKE CAMPS"), (138, "FAKE RADIO")):
                 if T[i] <= t < T[i] + 0.85 + (i == 138) * 0.6:
@@ -382,71 +392,70 @@ def frame(t, audit=False):
     # ---------------------------------------------------------------- 10 he reports all of it
     if during(141, 149, 0.3, -0.3):
         with opacity(ramp(T[141] + 0.35, 0.25) * out(T[148] - 0.15)):
-            p = C.put(fr, "spy_radio", [300, 1000], 0, 0, 470, T[142], T[148] - 0.2)
+            p = C.put(fr, "spy_radio", list(xy((-1.4, 50.7))), 0, 0, 330, T[142], T[148] - 0.2)
             if p:
                 C.bubble(fr, p[0] + 30, p[1], "Huge army here!", t - T[144], size=64)
-            C.put(fr, "ger_read", [850, 1000], 0, 0, 400, T[142] + 0.1, T[148] - 0.2)
-            for j in range(3):
-                fly((430, 760), (780, 760), T[144] + 0.2 * j, T[144] + 0.7 + 0.2 * j, 170, 0.7)
+            C.put(fr, "ger_read", list(xy((10.8, 48.6))), 0, 0, 330, T[142] + 0.1, T[148] - 0.2)
+            for j in range(3):   # radio waves from the case towards Germany
+                u = ((t - T[143]) * 1.1 + j / 3) % 1
+                if t > T[143]:
+                    cx, cy, q = xy((-1.4, 50.7))[0] + 95, xy((-1.4, 50.7))[1] - 170, 40 + 170 * u
+                    d.arc((cx - q, cy - q, cx + q, cy + q), -38, 38, I, 17)
+                    d.arc((cx - q + 4, cy - q + 4, cx + q - 4, cy + q - 4), -37, 37, Y, 9)
     # ---------------------------------------------------------------- 11 June 6, Normandy; the biggest lie
-    if during(148, 191, 0.25, 0.1):
+    if during(148, 190, 0.25, 0.15):
         with opacity(ramp(T[148] + 0.25, 0.3) * out(T[190] + 0.1)):
             n, c, v = xy(NOR), xy(CAL), xy(DOV)
             if t < T[155]:
                 label(540, 310, "JUNE 6", 210, Y, T[148] + 0.1)
-            pin(NOR, "NORMANDY", 78, 210, W) if t < T[190] - 0.2 else None
-            for j, (dx, i) in enumerate(((-190, 150), (0, 151), (190, 152))):
+            pin(NOR, "NORMANDY", 78, 215, W) if t < T[190] - 0.2 else None
+            for j, (dx, i) in enumerate(((-190, 150), (0, 151), (180, 152))):
                 u = C.ease((t - T[i]) / 1.2)
                 if t >= T[i]:
-                    C.put(fr, "landing_craft", [n[0] + dx, n[1] - 330 + 270 * u], 0, 0, 78, T[i], T[155])
-            C.put(fr, "us_wade", [n[0] - 70, n[1] + 60], 0, 0, 230, T[153], T[190])
-            C.put(fr, "us_cheer", [n[0] + 90, n[1] + 60], 0, 0, 220, T[154], T[190])
+                    C.put(fr, "landing_craft", [n[0] + dx, n[1] - 400 + 275 * u], 0, 0, 84, T[i], T[155])
+            C.put(fr, "us_wade" if t < T[157] else "us_point", [n[0] - 105, n[1] + 135], 0, 0, 215, T[153], T[190])
+            C.put(fr, "us_cheer", [n[0] + 105, n[1] + 135], 0, 0, 210, T[154], T[190])
             if t < T[157]:
-                C.put(fr, "para_float", [n[0] - 290, n[1] - 60 + 45 * (t - T[151])], 0, 0, 230, T[151], T[156], shadow=False)
+                C.put(fr, "para_float", [n[0] + 370, n[1] + 20 + 45 * (t - T[151])], 0, 0, 240, T[151], T[156], shadow=False)
+                C.put(fr, "para_float", [n[0] + 490, n[1] + 140 + 40 * (t - T[152])], 0, 0, 200, T[152], T[156], shadow=False)
             if during(155, 174):
                 p = C.put(fr, "spy_radio" if t < T[163] else "spy_hush", [250, 740], 0, 0, 400, T[156], T[174] - 0.1)
                 if p and t >= T[164]:
-                    C.bubble(fr, p[0] + 40, p[1] - 5, "It's a trick!", t - T[164], size=68)
+                    C.bubble(fr, 330, p[1] - 5, "Normandy's a trick!" if t < T[168] else "The real one? Calais!", t - T[164] if t < T[168] else t - T[168], size=64)
                 if t < T[164]:
                     label(700, 330, "THE BIGGEST LIE", 78, Y, T[162])
             pin(CAL, "CALAIS", 92, 78, Y, 20)
             if t >= T[168]:
                 for j in range(3):
-                    ghost("fake_boat", v[0] - 140 + 130 * j + 18 * math.sin(t + j), v[1] - 10 + 30 * (j % 2), 84, T[168] + 0.12 * j, T[187] + 0.12 * j, "b" * j)
+                    ghost("fake_boat", v[0] - 300 + 120 * j + 10 * math.sin(t + j), v[1] - 25 + 30 * (j % 2) - 25 * (j == 2), 76, T[168] + 0.12 * j, T[187] + 0.12 * j, "b" * j)
                 if t < T[187]:
                     dashed((v[0] - 10, v[1] + 30), (c[0] - 25, c[1] - 25), (t - T[170]) / 0.8, GHOST, 10, 16)
-            C.put(fr, "ger_shock", [895, 1240], 0, 0, 300, T[171], T[175])
-            for j, (x, y, i) in enumerate(((690, 1130, 175), (935, 1130, 176))):
+            C.put(fr, "ger_shock", [930, 1100], 0, 0, 280, T[171], T[175])
+            for j, (x, y, i) in enumerate(((800, 990, 175), (965, 1105, 176))):
                 C.put(fr, "ger_tank", [x + 260 * (1 - C.ease((t - T[i]) / 0.7)), y], 0, 0, 132, T[i], T[190])
-            C.put(fr, "ger_look" if t < T[182] else "ger_sleep", [860, 1340], 0, 0, 230, T[178], T[190])
+            C.put(fr, "ger_look" if t < T[182] else "ger_sleep", [800, 1230], 0, 0, 215, T[178], T[190])
             if during(181, 187):
                 k = C.eback((t - T[181]) / 0.3) * out(T[187], 0.2)
                 g = (t - T[181]) * 3.2
                 if k > 0.05:
                     for z in (2, 1, 0):
-                        d.rounded_rectangle((150 - 6 * z, 240 + 10 * z, 470 - 6 * z, 560 + 10 * z), 20, (252, 242, 214), I, 7)
-                    d.rectangle((153, 243, 467, 318), (196, 60, 44))
-                    d.text((310, 281), "WEEK", W, font=C.nunito(58), anchor="mm")
-                    d.text((310, 440), "?" * (1 + int(g) % 3), I, font=C.nunito(150), anchor="mm")
-                    C.reg("paper", (140, 240, 480, 590), "calendar")
-                label(765, 330, "WAITING...", 92, Y, T[181])
+                        d.rounded_rectangle((60 - 6 * z, 230 + 10 * z, 340 - 6 * z, 510 + 10 * z), 20, (252, 242, 214), I, 7)
+                    d.rectangle((63, 233, 337, 300), (196, 60, 44))
+                    d.text((200, 267), "WEEK", W, font=C.nunito(52), anchor="mm")
+                    d.text((200, 405), "?" * (1 + int(g) % 3), I, font=C.nunito(130), anchor="mm")
+                    C.reg("paper", (48, 230, 345, 535), "calendar")
+                label(690, 330, "WAITING...", 104, Y, T[181])
             if t >= T[187]:
                 label(540, 330, "NO ARMY", 180, Y, T[188])
     # ---------------------------------------------------------------- 12 two medals, same spy, same lies
     if T[190] + 0.35 <= t < OUTRO:
         with opacity(ramp(T[190] + 0.35, 0.25) * out(OUTRO, 0.2)):
-            x, y = xy(LIS)
+            p = C.put(fr, "spy_medal1" if t < T[196] else "spy_medals", [540, 1345], 0, 0, 680, T[190] + 0.4)
             if t < T[201]:
-                C.put(fr, "spy_medals", [540, 1345], 0, 0, 680, T[190] + 0.4, T[201] - 0.1)
                 label(540, 300, "MEDAL 1: GERMANY", 104, W if t >= T[195] else Y, T[191])
                 label(540, 430, "MEDAL 2: BRITAIN", 104, Y, T[196])
             else:
-                label(540, 300, "SPY IN LONDON?", 150, Y)
-                pin(LON, "LONDON", 72, -58, W)
-                C.put(fr, "spy_write", list(xy(LIS)), 120, 12, 500, T[201] - 0.1)
-                if t >= T[203]:
-                    C.bubble(fr, xy(LIS)[0] + 165, 838, "Hello from London!", t - T[203], size=58)
-                label(840, 1240, "LISBON", 92, W)
+                label(540, 330, "SAME SPY" if t < T[203] else "SAME LIES", 170, Y, T[201] if t < T[203] else T[203])
 
     if not audit:
         fr = C.atmos(fr, t)
