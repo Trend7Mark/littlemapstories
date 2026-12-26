@@ -1,0 +1,153 @@
+HINDI SHORT (K) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
+=====================================================================
+
+Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
+- Video: hindi_kapakli.mp4 (kapanis sahneli)
+- Kapak: kapak_1080x1920.png (YouTube ve Reels), kapak_grid_3x4.png (Instagram izgarasi)
+  Secenekler: A WHY "TURKEY"? (ilk kare), B NOT FROM TURKEY / NOT FROM INDIA, C NOT MINE! / WHOSE BIRD IS IT?, D DUTCH CHICKEN?! / IN MALAY, E SAME NAME?! / 2 BIRDS, 1 MIX-UP
+- Altyazilar: hindi_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > hindi_kapakli.mp4.
+2. Baslik + aciklama: asagidaki ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: kapak_1080x1920.png.
+4. AYARLAR bolumundaki secimleri yap > Herkese acik veya planla.
+5. Yayindan sonra "YOUTUBE'DA DILLER" adimlariyla 5 dilin altyazi + baslik/aciklamasini ekle.
+6. SABIT YORUM'u yaz ve sabitle.
+7. Instagram: onaydan sonra Claude yayinlar.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce.
+2. "Dil ekle" ile sirayla Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca ekle.
+3. Her dilde: "Altyazilar" > Ekle > "Dosya yukle" > "Zamanlamali" > o dilin .srt dosyasi;
+   "Baslik ve aciklama" > Ekle > asagidaki baslik ve aciklama > Yayinla.
+4. Ingilizce icin de hindi_en.srt yukle.
+
+SES: ElevenLabs, Alex Wright (muzik yok).
+GORSEL VERI: Natural Earth; Ingiltere siniri (Iskocya ve Galler haric) elle cizildi; Osmanli topraklari bugunku ulkelerle yaklasik gosterildi.
+KARAKTERLER: Anonim karikaturler (ChatGPT).
+KAYNAKLAR: metin.txt.
+
+
+=====================================================================
+ENGLISH
+=====================================================================
+Title: Why Is a Turkey Called Turkey? 🦃
+
+Description:
+English names this bird after Turkey. Turkish calls it hindi, “from India”. In Malay it is a Dutch chicken, and the Dutch named it after Calicut, a port in India. Everybody points at somebody else.
+
+The bird is really from Mexico, where people were raising it long before Europeans arrived. Its old name lives on in Mexican Spanish: guajolote.
+
+So why “turkey”? The best guess: the English already used that name for the African guinea fowl, which reached them through Turkish lands. The exact story is still debated.
+
+(The map is simplified: the Ottoman lands are shown roughly with today's borders, and the ship routes are illustrative.)
+
+Follow for more maps, explained.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#language #etymology #maps #history #turkey #shorts
+
+
+=====================================================================
+ESPAÑOL
+=====================================================================
+Título: ¿Por qué el pavo se llama «turkey»? 🦃
+
+Descripción:
+El inglés le puso a esta ave el nombre de Turquía. En turco se llama hindi, «de la India». En malayo es un pollo holandés, y los holandeses le dieron el nombre de Calicut, un puerto de la India. Todos señalan a otro.
+
+En realidad es de México, donde ya lo criaban mucho antes de que llegaran los europeos. Su antiguo nombre sigue vivo en el español de México: guajolote.
+
+¿Y por qué «turkey»? La mejor hipótesis: los ingleses ya llamaban así a la gallina de Guinea, un ave africana que les llegaba por tierras turcas. La historia exacta aún se discute.
+
+(El mapa está simplificado: las tierras otomanas se muestran de forma aproximada con fronteras actuales, y las rutas de los barcos son ilustrativas.)
+
+Síguenos para más mapas explicados.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#idiomas #etimologia #mapas #historia #pavo #shorts
+
+
+=====================================================================
+PORTUGUÊS (BR)
+=====================================================================
+Título: Por que o peru se chama “turkey” em inglês? 🦃
+
+Descrição:
+O inglês deu a esta ave o nome da Turquia. Em turco ela se chama hindi, “da Índia”. Em malaio é uma galinha holandesa, e os holandeses deram a ela o nome de Calicute, um porto na Índia. Todo mundo aponta para outro.
+
+Na verdade, ela é do México, onde já era criada muito antes da chegada dos europeus. O nome antigo continua vivo no espanhol mexicano: guajolote.
+
+E por que “turkey”? O melhor palpite: os ingleses já usavam esse nome para a galinha-d’angola, ave africana que chegava a eles por terras turcas. A história exata ainda é debatida.
+
+(O mapa é simplificado: as terras otomanas aparecem de forma aproximada com fronteiras atuais, e as rotas dos navios são ilustrativas.)
+
+Siga para mais mapas explicados.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#idiomas #etimologia #mapas #historia #peru #shorts
+
+
+=====================================================================
+FRANÇAIS
+=====================================================================
+Titre: Pourquoi la dinde s’appelle « turkey » ? 🦃
+
+Description:
+L’anglais a donné à cet oiseau le nom de la Turquie. En turc, on l’appelle hindi, « d’Inde ». En malais, c’est un poulet hollandais, et les Hollandais l’ont nommé d’après Calicut, un port en Inde. Chacun montre quelqu’un d’autre.
+
+En réalité, il vient du Mexique, où on l’élevait bien avant l’arrivée des Européens. Son ancien nom vit encore dans l’espagnol du Mexique : guajolote.
+
+Alors, pourquoi « turkey » ? La meilleure hypothèse : les Anglais appelaient déjà ainsi la pintade, un oiseau africain arrivé chez eux par les terres turques. L’histoire exacte reste débattue.
+
+(La carte est simplifiée : les terres ottomanes sont montrées de façon approximative avec les frontières actuelles, et les routes des navires sont illustratives.)
+
+Abonnez-vous pour d’autres cartes expliquées.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#langues #etymologie #cartes #histoire #dinde #shorts
+
+
+=====================================================================
+DEUTSCH
+=====================================================================
+Titel: Warum heißt der Truthahn „turkey“? 🦃
+
+Beschreibung:
+Das Englische benennt diesen Vogel nach der Türkei. Auf Türkisch heißt er hindi, „aus Indien“. Auf Malaiisch ist er ein holländisches Huhn, und die Holländer benannten ihn nach Calicut, einem Hafen in Indien. Jeder zeigt auf jemand anderen.
+
+In Wirklichkeit kommt er aus Mexiko, wo man ihn schon hielt, lange bevor die Europäer kamen. Sein alter Name lebt im mexikanischen Spanisch weiter: guajolote.
+
+Und warum „turkey“? Die beste Vermutung: Die Engländer nannten schon das afrikanische Perlhuhn so, das über türkisches Gebiet zu ihnen kam. Die genaue Geschichte ist noch umstritten.
+
+(Die Karte ist vereinfacht: Die osmanischen Gebiete sind ungefähr mit heutigen Grenzen gezeigt, die Schiffsrouten sind nur eine Veranschaulichung.)
+
+Folge uns für mehr erklärte Karten.
+Instagram: https://www.instagram.com/littlemapstories/
+
+#sprache #etymologie #karten #geschichte #truthahn #shorts
+
+
+=====================================================================
+ETIKETLER (Tags, YouTube)
+=====================================================================
+turkey, why is a turkey called turkey, etymology, word origins, language, languages, guinea fowl, guajolote, Mexico, India, Turkey, Portuguese, Dutch, Malay, Hindi, history, map facts, Little Map Stories
+
+AYARLAR
+- Kitle: Hayir, cocuklar icin yapilmadi (genel tarih/dil videosu).
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizgi film anlatim)
+
+INSTAGRAM REELS (@littlemapstories)
+English blames Turkey for this bird. Turkey blames India. And in India? They say “turkey”. 🦃
+Everybody points at somebody else, but the bird is really from Mexico. What is it called in your language?
+Follow @littlemapstories for more maps, explained!
+#language #etymology #maps #history #turkey #reels
+
+SABIT YORUM
+What do you call this bird in your language, and which country does it blame? 👇
+
+PAYLASIM ZAMANI
+Kullanici belirleyecek.
