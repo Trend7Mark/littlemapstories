@@ -4,6 +4,7 @@ HINDI SHORT (K) - YUKLEME METINLERI (EN + 4 dil ceviri; Turkce yok)
 Dosyalar (genel kanal, Python motoru, canli Python gorunumu)
 - Video: hindi_kapakli.mp4 (kapanis sahneli)
 - Kapak: kapak_1080x1920.png (YouTube ve Reels), kapak_grid_3x4.png (Instagram izgarasi)
+  Secilen kapak: A (ilk kare, WHY "TURKEY"?)
   Secenekler: A WHY "TURKEY"? (ilk kare), B NOT FROM TURKEY / NOT FROM INDIA, C NOT MINE! / WHOSE BIRD IS IT?, D DUTCH CHICKEN?! / IN MALAY, E SAME NAME?! / 2 BIRDS, 1 MIX-UP
 - Altyazilar: hindi_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt
 
