@@ -12,7 +12,7 @@ L+=[('cene',W('several')-.2+i*.17,.5) for i in range(5)]+[('cene',W('far')+.05+i
 L+=[('fren',W('wheel')-.2,.5),('fren',W('counterweight')+.38,.6),('fren',W('heavier'),.45),('cene',W('go')+.1,.5),('dusme',W('go')+.25,.7),('dusme',W('up'),.5),
  ('cene',W('add')+.05,.4),('fren',W('shut')+.08,.95),('cene',W('holds')+.2,.6),('elektrik',W('cut'),.7),('fren',W('cut')+.2,.9),('fren',W('locks')+.05,.6)]
 L+=[('kopma',W('every')+i*.27,.5) for i in range(5)]+[('dusme',W('breaks')+.18,.7),('dusme',W("can't")+.05,.55),('fren',W('brakes')+.1,.6),('cene',W('wedges')+.45,.4),('dusme',W('speed'),.7),
- ('cene',W('tied')+.05,.45),('carks',W('spins'),.3),('carks',W('too')+.1,.55),('cene',W('out'),.4),('cene',W('clamp')+.12,1.0),('kama',W('bite')+.08,.85),('fren',W('bite')+.3,.8),('kopma',W('snaps',2)+.03,.7),('dusme',W('fall',2),.6),('kopma',W('falling')-.02,.8),('kama',W('stops',2)-.02,.9),('fren',W('stops',2)+.3,.9)]
+ ('cene',W('tied')+.05,.45),('carks',W('spins'),.3),('carks',W('too')+.1,.55),('cene',W('out'),.4),('cene',W('clamp')+.12,1.0),('fren',W('clamp')+.14,.75),('kama',W('bite')+.08,.85),('fren',W('bite')+.3,.8),('kopma',W('snaps',2)+.03,.7),('dusme',W('fall',2),.6),('kopma',W('falling')-.02,.8),('kama',W('stops',2)-.02,.9),('fren',W('stops',2)+.3,.9)]
 v=rd('voice.flac'); v=np.pad(v,(0,max(0,N-len(v))))[:N]; fx=np.zeros(N)
 for k,t,g in L:
     y,a=B[k]; i=int((t-a)*SR); y=y[max(0,-i):]; i=max(0,i); y=y[:N-i]; fx[i:i+len(y)]+=y*g
