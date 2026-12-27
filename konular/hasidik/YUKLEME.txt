@@ -5,6 +5,7 @@ Dosyalar
 - Video: hasidik_belgesel.mp4 (1920x1080, 30 kare; kapanis ekrani icinde)
 - Kapak: kapak.jpg (1280x720). Secilen: B, WHO ARE THEY?
 - Altyazilar: hasidik_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt, _tr.srt
+- Turkce seslendirme: hasidik_turkce_ses.m4a (YouTube ses parcasi, 5:18); hasidik_belgesel_tr.mp4 (ayni goruntu, Turkce sesli)
 
 YUKLEME SIRASI
 1. YouTube Studio > Olustur > Video yukle > hasidik_belgesel.mp4.
@@ -22,7 +23,14 @@ YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
 2. "Dil ekle" ile Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca, Turkce ekle.
 3. Her dilde: Altyazilar > Ekle > Dosya yukle > Zamanlamali > o dilin .srt dosyasi; Baslik ve aciklama > asagidaki metin > Yayinla.
 
-SES: ElevenLabs, Alex Wright; sahne sesleri ElevenLabs. Muzik yok.
+TURKCE SESLENDIRME (ayni videoya ikinci ses parcasi; Turkce izleyen otomatik Turkce duyar)
+1. Bilgisayarda YouTube Studio > sol menu "Diller" > videoyu sec > Turkce.
+2. "Dublaj" satirinda Ekle > Dosya sec > hasidik_turkce_ses.m4a > Yayinla.
+3. YouTube otomatik Turkce dublaj uretmisse once onu sil.
+4. Bu secenek "Gelismis ozellikler" acik kanallarda cikar (Ayarlar > Kanal > Ozellik uygunlugu).
+   Cikmazsa: hasidik_belgesel_tr.mp4 ayri video olarak yuklenebilir (TURKCE baslik/aciklama ile).
+
+SES: Turkce: ElevenLabs, Adam - Calm, Relaxing and Informative. Ingilizce: ElevenLabs, Alex Wright; sahne sesleri ElevenLabs. Muzik yok.
 KAYNAKLAR: metin.txt.
 YAYIN: 3 Ocak 2027 Pazar, Turkiye saatiyle 21:00 (YouTube; elle planlanir).
 
