@@ -7,7 +7,7 @@ def add(x, t, g=1.0):
     i = int(t * sr); n = min(len(x), N - i); mix[i:i + n] += x[:n] * g
 C = {}
 # the very quiet takes carry a wind-like floor when raised: cut the lows and clean the noise
-FX = {"tuy_kapi": "highpass=f=120,lowpass=f=2400", "dans": "highpass=f=150,lowpass=f=2600,acompressor=threshold=0.05:ratio=4:attack=2:release=120", "koy": "highpass=f=1100,highpass=f=1100,afftdn=nr=24:nf=-52", "sokak": "highpass=f=260,afftdn=nr=14:nf=-50", "yol": "highpass=f=220,afftdn=nr=14:nf=-50", "cocuk": "highpass=f=260,afftdn=nr=12:nf=-50", "sofra": "highpass=f=180,afftdn=nr=12:nf=-50"}
+FX = {"tuy_kapi": "highpass=f=120,lowpass=f=2400", "dans": "highpass=f=150,lowpass=f=2600,acompressor=threshold=0.05:ratio=4:attack=2:release=120", "koy": "highpass=f=1100,highpass=f=1100,afftdn=nr=24:nf=-52", "sokak": "highpass=f=260,afftdn=nr=14:nf=-50", "yol": "highpass=f=220,afftdn=nr=14:nf=-50", "cocuk": "highpass=f=260,lowpass=f=2400,acompressor=threshold=0.04:ratio=5:attack=2:release=150,afftdn=nr=12:nf=-50", "sofra": "highpass=f=180,afftdn=nr=12:nf=-50"}
 def amb(name, t0, t1, level, ss=0.0, i=1.6, o=1.8):
     p = f"{HERE}/sfx/{name}.mp3"
     if name not in C: C[name] = (np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-af", FX.get(name, "highpass=f=130") , "-ac", "2", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout, np.float32).reshape(-1, 2), lufs(p))
@@ -28,7 +28,7 @@ air(); amb("sokak", 0, S.T1 + 2.2, Q - 20, i=.9, o=4.0); whoosh(S.AO, S.T1 - S.A
 amb("tuy_kapi", at("Its writings") - .2, at("Its writings") + 4.6, Q - 23, i=1.0, o=2.0); whoosh(S.SR, S.TL - S.SR, .028); whoosh(S.TS, 2.6, .032); amb("at_arabasi", S.TR - .3, S.MG + 1.5, Q - 20); amb("sofra", at("Hasidim gathered"), S.T7 + .6, Q - 21)
 amb("liman", S.T11 - .2, at("And the names of their towns"), Q - 20); amb("dans", at("their songs") - .2, at("And the names of their towns") + .4, Q - 20, i=1.0, o=1.8); whoosh(S.NS5 - .2, 2.9, .035); amb("insaat", at("they built their own"), S.WC + .8, Q - 21)
 if os.path.exists(f"{HERE}/sfx/daktilo.mp3") and os.path.getsize(f"{HERE}/sfx/daktilo.mp3") > 9000: amb("daktilo", S.TY - .1, at("And that's why"), Q - 18, i=.4, o=.8)
-amb("cocuk", S.TD, S.T15 + .5, Q - 21, i=1.6); amb("sokak", S.T16, S.DO, Q - 19); whoosh(S.DO + .4, 3.2, .03); amb("yol", S.UM, S.T20 + .6, Q - 20); whoosh(S.E1 - .4, 2.6, .03); whoosh(S.E4 + .8, 3.4, .035); amb("sokak", S.E5 - 1.5, S.TE + 5, Q - 19, ss=8, o=5.0)
+amb("cocuk", S.TD, S.T15 + .5, Q - 28, i=1.6); amb("sokak", S.T16, S.DO, Q - 19); whoosh(S.DO + .4, 3.2, .03); amb("yol", S.UM, S.T20 + .6, Q - 20); whoosh(S.E1 - .4, 2.6, .03); whoosh(S.E4 + .8, 3.4, .035); amb("sokak", S.E5 - 1.5, S.TE + 5, Q - 19, ss=8, o=5.0)
 for t in (S.A2 + .1, S.A3 + .1, S.T5 + 2.2, S.TL + .5, S.T7, at("In Yiddish Bobowa"), at("Lyubavichi in Russia"), at("And Satu Mare"), S.T12 + 1.2, S.KJT, at("New Skvir") - .1, S.NSQT, S.IS, S.UST, at("in London"), at("Antwerp"), at("and Montreal") + .1, S.UM, S.E1 + .1, S.E2 + .1, S.E3 + .1, S.E5, S.E5 + .3, S.E5 + .6): tap(t)
 a, b = int((S.T10 - .3) * sr), int((S.T11 - .4) * sr); w = np.zeros_like(mix); i0 = 0; w[:min(len(v), N)] = np.repeat(v[:N, None], 2, 1) * g; mix[a:b] = w[a:b]
 os.makedirs(S.OUT, exist_ok=True); raw = f"{S.OUT}/ses_ham.wav"; sf.write(raw, mix, sr); l = lufs(raw); G = -14 - l
