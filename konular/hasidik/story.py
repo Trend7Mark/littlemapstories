@@ -123,7 +123,7 @@ def sE(t):
     for i, (p, w) in enumerate(zip(PR, ("prayer", "joy", "song", "dance"))): f.text(112 + i * 205, 872, w, 56, ease((t - p) / .3) * k, GOLD, "gar")
     onmap(f, t, "villager_joy", *MEDZ, 330, PR[2] - .1, PR[3], 480, 120); onmap(f, t, "villager_dance", *MEDZ, 330, PR[3], SR, 480, 120)
     onmap(f, t, "scholar_book", *MEDZ, 370, SC, SR, 780, 60); onmap(f, t, "traveler_man", *MEDZ, 330, OR, SR + .1, -160, 250); onmap(f, t, "woman_scarf", *MEDZ, 330, OR + .2, SR + .1, -330, 210)
-    f.pin(*VIL, t, TL + .5, "Vilna", "TODAY VILNIUS, LITHUANIA", "r", 1, 52, t1=T6); onmap(f, t, "rabbi_stern", *VIL, 400, SR + .2, TS + .2, -190, 120); k = fade(t, TL + .2, TS - .1, .5, .5); f.band(k * .7); f.text(1400, 700, "1772", 190, k, GOLD); f.text(1408, 930, "THE NEW MOVEMENT IS BANNED", 30, k, CREAM, "osw", "l", 2)
+    f.pin(*VIL, t, TL + .5, "Vilna", "TODAY VILNIUS, LITHUANIA", "r", 1, 52, t1=TS + 1.7); onmap(f, t, "rabbi_stern", *VIL, 400, SR + .2, TS + .2, -190, 120); k = fade(t, TL + .2, TS - .1, .5, .5); f.band(k * .7); f.text(1400, 700, "1772", 190, k, GOLD); f.text(1408, 930, "THE NEW MOVEMENT IS BANNED", 30, k, CREAM, "osw", "l", 2)
     s = at("Ukraine Belarus and"); L = (("Ukraine", "Ukraine", (31.3, 49.6), at("Ukraine Belarus and")), ("Belarus", "Belarus", (28.3, 53.4), at("Belarus and Poland")), ("Poland", "Poland", (19.2, 52.2), at("Poland and on to")), ("Hungary", "Hungary", (19.4, 47.1), at("Hungary and Romania")), ("Romania", "Romania", (25.2, 45.9), at("Romania And now")))
     for n, l, p, t0 in L: f.fill(G(n), (178, 152, 106), .29 * ease((t - t0) / .7), .7, 2)
     if t > TS:
