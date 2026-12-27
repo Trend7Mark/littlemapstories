@@ -29,7 +29,7 @@ Amaç: daha çok video değil, karşılaştırılabilir sonuç. Ana kategori: **
 | Kapak | En fazla 2-4 kelime, tek ana fikir. Shorts akışında ilk kare öncelikli; ayrı kapak kartı yok. |
 
 - Başlık kalıbı: "Why Does ___ Speak ___?" / "Why Are Some ___ ___?" / "Why Is ___ Split in Two?" (soru, 1-2 emoji).
-- Ses ElevenLabs Alex Wright, aynı ton. Türkçe seslendirmede her zaman Adam (Calm, Relaxing and Informative, `RXCCWbOxP7Hisa63Xsv5`).
+- Ses: 27 Aralık 2026'dan sonra yapılan bütün videolarda ElevenLabs Adam (Calm, Relaxing and Informative, `RXCCWbOxP7Hisa63Xsv5`), İngilizce ve Türkçe. Önceki videolar Alex Wright; karşılaştırırken ses değişikliğini hesaba kat.
 - Altyazı EN + ES + PT-BR + FR + DE, çevrilmiş başlıklar. Sabitlenmiş yorum: tek soru + sonraki videonun adı.
 - Yayın: TR 19:00, Pazartesi / Çarşamba / Cuma / Pazar. Instagram Reels aynı gün aynı dosya.
 - Kitle: "Çocuklar için yapılmadı".

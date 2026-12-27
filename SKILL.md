@@ -30,10 +30,10 @@ The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık
 - **No scene cards and no cut-away illustrations.** The whole story happens on one map; the camera only pans and zooms.
 - **Facts:** check every fact, and keep a source note under the script in `metin.txt`. When sources disagree, give no exact number.
 - **Voice (ElevenLabs connector, model `eleven_v4`, two takes, Neon listens and picks the better one):**
-  - **Turkish: "Adam - Calm, Relaxing and Informative", voice_id `RXCCWbOxP7Hisa63Xsv5`.** Chosen by the user on 27 Dec 2026 after the Hasidic documentary ("bundan sonra bunu kullanalım"): every Turkish narration uses this voice; don't audition others again.
-  - English: Alex Wright, voice_id `GzE4TcXfh9rYCU9gVgPp`.
+  - **Narrator of every new video, English and Turkish: "Adam - Calm, Relaxing and Informative", voice_id `RXCCWbOxP7Hisa63Xsv5`.** Chosen by the user on 27 Dec 2026 ("bundan sonra adam olsun seslendirici"); don't audition others again.
+  - Alex Wright (`GzE4TcXfh9rYCU9gVgPp`) was the English voice until then; the videos already finished keep it.
   - Turkish dub of a finished English video: write a spoken Turkish text line by line for `altyazi.json` (`metin_tr.txt`, numbers in words), then fit it to the picture like `konular/hasidik/ses_tr.py`.
-  - The user may still send an own ElevenReader recording (Alex Wright); then use that.
+  - If the user sends an own recording, use that.
 - **Uploads:** texts in EN plus ES, PT-BR, FR and DE, and SRTs in the same 5 languages. **No Turkish translation.**
 - **Check before rendering:** always build a stills sheet and look at it before the full render. Report problems with assets or characters to the user; don't hide them.
 - **Length:** up to about 1:50. The user uploads Reels from the Instagram app (up to 3 min), so no shortened 90 s versions.

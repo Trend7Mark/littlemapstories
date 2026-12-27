@@ -27,7 +27,7 @@ You also need ffmpeg.
    cd konular/<konu>
    python story.py kare 3 15 40 70     # -> out/kareler.jpg
    ```
-3. **Voice.** The user records it in ElevenReader (Alex Wright, about 70 % expressiveness) with the SekmeKayit extension, then:
+3. **Voice.** ElevenLabs, "Adam - Calm, Relaxing and Informative" (`RXCCWbOxP7Hisa63Xsv5`, eleven_v4, two takes; see SKILL.md), then:
    ```bash
    python araclar/ses_hazirla.py konular/<konu> kayit.webm --tempo 1.06 --prompt "proper nouns, years"
    ```
