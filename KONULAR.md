@@ -12,35 +12,96 @@ Sıra editör tercihidir; izlenme verisiyle ölçülmedi.
 
 | Sıra | Belgesel | Neden önce bu |
 |---|---|---|
-| 1 | Who Are the Amish? The Map Behind the Language | Hasidik belgeseline en çok benzeyen konu: ad, kıyafet, dil ve göç tek haritada. En büyük izleyici kitlesi ABD. |
-| 2 | Who Are the Cajuns? A Word That Crossed a Continent | ABD kitlesi. "Cajun" sözünün kökeni tek cümlelik güçlü bir sürpriz. |
-| 3 | Who Are the Roma? The Name Got the Map Wrong | Adın yanlış yeri göstermesi çok iyi bir açılış. Avrupa ve Türkiye bağı var. Savaş bölümü Hasidik kurallarıyla anlatılır. |
-| 4 | Who Are the Bajau? The People of the Sea | Filipinler kitlesi. Görsel olarak diğerlerinden çok farklı: deniz. |
-| 5 | Who Are the Parsis? Persia's Name in Mumbai | Hindistan kitlesi. Freddie Mercury bağı herkesin bildiği bir isim. |
-| 6 | Who Are the Sephardic Jews of Istanbul? | Türkiye bağı ve Hasidik belgeselinin doğal devamı. |
-| 7 | Who Are the Molokans? The Milk Drinkers of Kars | Kars bağı. Çok az anlatılmış. |
-| 8 | Who Are the Mennonites of Bolivia? | Amiş belgeselinin devamı olabilir. |
+| 1 | Who Are the Amish? The Map Behind the Language | Hasidik'e en çok benzeyen konu: ad, kıyafet, dil ve göç tek haritada. En büyük izleyici kitlesi ABD. |
+| 2 | Who Are the Lithuanian Jews? Hasidism's Rivals | Hasidik belgeselinin doğrudan devamı: siyah şapkalı ama Hasidik değil. |
+| 3 | Who Are the Hutterites? | Amişlere benziyorlar ama mal ortaklığıyla yaşıyorlar. ABD ve Kanada kitlesi. |
+| 4 | Who Are the Sikhs? | Türban, sakal ve soyadı üzerinden anlatım. Hindistan, ABD ve Britanya kitlesi. |
+| 5 | Who Are the Cajuns? A Word That Crossed a Continent | "Cajun" sözünün kökeni tek cümlelik güçlü bir sürpriz. ABD kitlesi. |
+| 6 | Who Are the Roma? The Name Got the Map Wrong | Adın yanlış yeri göstermesi çok iyi bir açılış. Savaş bölümü Hasidik kurallarıyla anlatılır. |
+| 7 | Who Were the Shakers? | Neredeyse yok olmuş bir topluluk: evlenmeyen, dans eden Shaker'lar. |
+| 8 | Who Are the Bajau? The People of the Sea | Filipinler kitlesi. Görsel olarak çok farklı: deniz. |
+| 9 | Who Are the Parsis? Persia's Name in Mumbai | Hindistan kitlesi. Freddie Mercury bağı. |
+| 10 | Who Are the Sephardic Jews of Istanbul? | Türkiye bağı. |
+| 11 | Who Are the Molokans? The Milk Drinkers of Kars | Kars bağı. Çok az anlatılmış. |
+| 12 | Who Are the Mennonites of Bolivia? | Amiş belgeselinin devamı. |
 
-## 2. Belgesel konuları: "Who Are the ...?" serisi (30)
+## 2. Belgesel konuları: "Who Are the ...?" serisi (100)
 
 Kalıp Hasidik belgeseliyle aynı: bir halkın adı, dili ya da kıyafeti haritada bir yolu ele verir. Bilgilere 28 Aralık 2026'da Neon internetten baktı, düzeltmeleri işlendi.
 
 **Kurallar:** Saygılı anlatım, karikatür yok. Gerçek kişi çizilmez. Güncel siyasete girilmez. Sürgün, kölelik ve savaş bölümlerinde şaka ve efekt olmaz.
 
-### A. Adında ve dilinde harita saklı olanlar
+### A. Kendi kuralları, kıyafeti ve inancı olan topluluklar (Hasidik belgeseline en yakın)
 
 | Başlık | Sürpriz | Haritadaki yol |
 |---|---|---|
 | Who Are the Amish? The Map Behind the Language | "Pennsylvania Dutch" Felemenkçe değil, Almanca kökenli. Adları Jakob Ammann'dan gelir; Avrupa'da bugün Amiş cemaati kalmadı. | İsviçre → Alsas ve Ren → Pensilvanya → Ohio, Indiana |
+| Who Are the Mennonites of Bolivia? | Bolivya'da at arabasıyla gezen, Aşağı Almanca konuşan köyler var. Adları Hollandalı Menno Simons'tan gelir. | Hollanda → Vistül deltası → bugünkü Ukrayna → Kanada → Meksika → Bolivya |
+| Who Are the Old Believers? From Russia to Alaska | 17. yüzyıldaki kilise reformunu reddettiler; bir kolu Çin, Brezilya ve Oregon üzerinden Alaska'ya vardı. | Rusya → Harbin → Brezilya → Oregon → Alaska |
+| Who Are the Doukhobors? Tolstoy Helped Pay for the Ship | Silahlarını yakan Rus pasifistler 1899'da Kanada'ya gitti; Tolstoy bir romanının geliriyle yardım etti. | Rusya → Gürcistan → Batum → Kanada |
+| Who Are the Molokans? The Milk Drinkers of Kars | Adları Rusça "süt"ten gelir. Rusya'dan Kafkasya'ya, Kars'a, oradan Kaliforniya'ya gittiler. | Orta Rusya → Kafkasya → Kars → Los Angeles |
+| Who Are the Hutterites? | Mal ortaklığıyla, büyük çiftlik kolonilerinde yaşıyorlar. Adları Jakob Hutter'dan gelir; kendi Almanca lehçeleri var. | Tirol → Moravya → Transilvanya → Ukrayna → Güney Dakota → Kanada bozkırları |
+| Who Were the Shakers? | Adları ibadetteki titreme ve danstan gelir. Evlenmedikleri için sayıları yok denecek kadar azaldı. | Manchester → New York → Maine |
+| Who Are the Quakers? | "Quaker" (titreyen) onlara takılan bir lakaptı. Pensilvanya'yı bir Quaker kurdu. | Kuzey İngiltere → Pensilvanya → Kenya |
+| Who Are the Mormons? The Trail to Salt Lake | Baskıdan kaçıp üstü kapalı arabalarla, bir kısmı da el arabasıyla, çöldeki Tuz Gölü vadisine göçtüler. | New York → Ohio → Missouri → Illinois → Utah |
+| Who Are the Sikhs? | Türban ve uzun saç inançlarının parçası. Çok yaygın iki soyadları var: Singh (aslan) ve Kaur. | Pencap → Londra, Vancouver, Kaliforniya |
+| Who Are the Jains? | Bazı rahipler küçük canlılara zarar vermemek için ağızlarını örter, yolu süpürerek yürür. Pek çok Jain kök sebze yemez. | Bihar → Gucerat, Racastan → Anvers |
+| Who Are the Rastafari? Named After an Emperor | Adları Etiyopya imparatorunun taç giymeden önceki adından gelir: Ras Tafari. | Jamaika → Etiyopya (Shashamane) |
+| Who Are the Druze? | Mısır'da doğan bir inanç, dağlarda yaşadı. Dışarıdan katılım yüzyıllardır kapalı. | Kahire → Lübnan ve Suriye dağları |
+| Who Are the Yazidis? | Kutsal vadileri Laliş; inançlarında tavus kuşu baş meleğin simgesi. | Laliş (Kuzey Irak), Güneydoğu Anadolu → Kafkasya, Almanya |
+| Who Are the Mandaeans? | Vaftizi akan suda, sık sık tekrarlayan ve Vaftizci Yahya'yı sayan eski bir topluluk. | Güney Irak ve İran nehirleri → Avustralya, İsveç |
+| Who Are the Zoroastrians of Yazd? | Yezd'deki tapınakta ateşin yüzyıllardır sönmediği anlatılır. | Yezd → Mumbai |
+| Who Are the Waldensians? | Protestanlıktan yüzyıllar önce ortaya çıktılar, Alp vadilerinde saklandılar. | Lyon → Piyemonte vadileri → Uruguay, Kuzey Carolina |
+| Who Are the Moravians? The Village That Wouldn't Stop Praying | Saksonya'daki küçük bir köyden dünyanın dört yanına gittiler. | Moravya → Herrnhut → Grönland, Karayipler, Pensilvanya |
+| Who Are the Whirling Dervishes? | Beyaz etek kefeni, uzun külah mezar taşını simgeler. | Belh → Konya → İstanbul |
+| Who Are the Bektashi? From Anatolia to Albania | Anadolu'da doğan tarikatın dünya merkezi bugün Tiran'da. | Hacıbektaş → Balkanlar → Tiran |
+| Who Are the Monks of Mount Athos? | Yunanistan'daki bu yarımadaya bin yıldır kadınlar giremiyor. | Selanik → Aynaroz |
+| Who Are the Parsis? Persia's Name in Mumbai | "Parsi" sözü "Persli" demek. Freddie Mercury'nin Gucerat kökenli ailesi de Parsi'ydi. | İran (Pars) → Gucerat → Mumbai; Gucerat → Zanzibar |
+| Who Are the Copts? Egypt's Name in a People | "Kıpti" sözü Yunanca "Mısır"dan gelir. Kıptice, eski Mısır dilinin son aşamasıdır. | Nil boyu → İskenderiye → dünyaya göç |
+| Who Are the Samaritans? One People, Two Towns | İncil'den bilinen halk hâlâ var; sayıları binin altında ve iki yerde yaşıyorlar. | Gerizim Dağı (Nablus) ve Holon |
+
+### B. Yahudi toplulukları
+
+| Başlık | Sürpriz | Haritadaki yol |
+|---|---|---|
+| Who Are the Lithuanian Jews? Hasidism's Rivals | Hasidiklere karşı çıkanlara "Mitnagdim" (karşıtlar) dendi. Siyah şapka iki tarafta da var, hikâye farklı. | Vilnius → Kudüs, New Jersey (Lakewood) |
+| Who Are the Sephardic Jews of Istanbul? | 1492'de İspanya'dan çıkarıldılar, dilleri Ladino'yu yüzyıllarca Osmanlı şehirlerinde yaşattılar. "Sefarad" İspanya demek. | İspanya → Selanik, İstanbul → (sonradan) İzmir |
+| Who Are the Beta Israel? | Etiyopya'nın dağlarında yüzyıllarca yaşayan Yahudi topluluğu. | Gondar bölgesi → Sudan → İsrail |
+| Who Are the Bene Israel? | Anlatıya göre atalarının gemisi Konkan kıyısında battı. Yağ üreticisi olarak tanındılar. | Konkan köyleri → Mumbai |
+| Who Are the Cochin Jews? | Hint racasının sarayının yanında bir sinagog; mahallenin adı "Jew Town". | Kodungallur → Koçi → İsrail |
+| Who Are the Mountain Jews? The Red Village | Azerbaycan'daki Kırmızı Kasaba neredeyse tümüyle Yahudi. Dilleri Farsçaya yakın. | İran → Kafkasya → Quba |
+| Who Are the Bukharan Jews? | İpek Yolu şehirlerinden çoğunlukla İsrail'e, bir bölümü de New York'un Queens ilçesine taşınan topluluk. | Buhara, Semerkant → İsrail, New York (Queens) |
+| Who Are the Romaniote Jews? | Yunanca konuşan, Sefaradlardan çok önce burada olan Yahudiler. | Yanya → New York |
+| Who Were the Jews of Kaifeng? | Çin'in eski bir başkentinde yüzyıllarca süren bir sinagog. | İpek Yolu → Kaifeng |
+
+### C. Dilinde ve adında harita saklı olanlar
+
+| Başlık | Sürpriz | Haritadaki yol |
+|---|---|---|
 | Who Are the Roma? The Name Got the Map Wrong | "Gypsy" adı Mısır'dan ("Egyptian") gelir, ama dilleri Kuzey Hindistan'ı gösterir. | Kuzey Hindistan → İran → Anadolu → Balkanlar → Batı Avrupa |
 | Who Are the Cajuns? A Word That Crossed a Continent | "Cajun", "Acadian" sözünün kısalmış hali. Hikâye Louisiana'da değil, bugünkü Doğu Kanada'da başlar. 1755'te sürüldüler; Louisiana'ya yıllar sonra vardılar. | Batı Fransa → Akadya (Nova Scotia) → 1755 sürgünü: İngiliz kolonileri, İngiltere, Fransa → Louisiana |
-| Who Are the Parsis? Persia's Name in Mumbai | "Parsi" sözü "Persli" demek. Freddie Mercury'nin Gucerat kökenli ailesi de Parsi'ydi. | İran (Pars) → Gucerat → Mumbai; Gucerat → Zanzibar |
 | Who Are the Ainu? The Names on Japan's Map | Sapporo'nun adı Japonca değil, Ainu dilinden. Hokkaido'nun haritası bu adlarla dolu. | Hokkaido, Sahalin, Kuril Adaları |
-| Who Are the Copts? Egypt's Name in a People | "Kıpti" sözü Yunanca "Mısır"dan gelir. Kıptice, eski Mısır dilinin son aşamasıdır. | Nil boyu → İskenderiye → dünyaya göç |
 | Who Are the Hakka? The Guest People | Adları "misafir aileler" demek. Fujian'daki ünlü toprak yapılardan (tulou) birçoğunu onlar kurdu; Hoklo köyleri de aynısını yaptı. | Kuzey Çin → Fujian, Guangdong → Tayvan, Güneydoğu Asya |
 | Who Are the Sorbs? Germany's Slavic People | Almanya'nın doğusundaki Lusatya'da yol tabelaları iki dilli: Almanca ve Sorbca. | Lusatya: Bautzen, Cottbus |
+| Who Are the Karaims? A Turkic Language in a Lithuanian Castle Town | Trakai'de küçük bir topluluk Türk dillerinden birini yaşattı. | Kırım → Trakai (Litvanya) |
+| Who Are the Basques? A Language Without Relatives | Dillerinin bilinen yaşayan akrabası yok; koyun çobanları ABD'nin batısına kadar gitti. | Bask Ülkesi → Nevada, Boise (Idaho) |
+| Who Are the Assyrians? Speakers of Aramaic | Köklü Aramice lehçelerini bugün hâlâ konuşuyorlar. | Turabdin, Hakkâri, Ninova → Södertälje, Chicago |
+| Who Are the Laz? | Karadeniz kıyısında, Gürcüceyle akraba bir dil konuşan halk. | Doğu Karadeniz: Rize, Artvin, Batum |
+| Who Are the Hemshin? | Karadeniz'de yaşayan, bir kısmı Ermenice lehçesi konuşan halk. Türkiye'dekiler Müslüman, kuzeydekiler Hristiyan. | Hemşin → Hopa; Abhazya ve Güney Rusya |
+| Who Are the Yörüks? The Walkers | Adları "yürümek"ten gelir. Yazın yaylaya, kışın sahile göçerlerdi; bugün bunu çok azı sürdürüyor. | Toroslar: Akdeniz kıyısı ↔ yaylalar |
+| Who Are the Pomaks? | Bulgarcaya çok yakın bir dil konuşan Müslümanlar. | Rodop Dağları → Trakya |
+| Who Are the Gorani? The Mountain People | Adları "dağlı" demek; üç ülkenin birleştiği dağlarda yaşarlar. | Kosova, Arnavutluk, Kuzey Makedonya |
+| Who Are the Aromanians? Shepherds With a Latin Language | Balkan dağlarında Rumenceye akraba Latin kökenli bir dil konuşan çobanlar. | Pindus dağları (Yunanistan, Arnavutluk) ve Kuzey Makedonya |
+| Who Are the Livonians? The Last Speaker | Letonya kıyısında, Estoncaya akraba bir dil. Eski kuşaktan son ana dili konuşanı 2013'te öldü; 2020'de Livonca ana diliyle büyüyen bir çocuk doğdu. | Kurland kıyısı |
+| Who Are the Rusyns? Andy Warhol's People | Birçok ülkeye bölünmüş Karpat halkı; Andy Warhol'un ailesi onlardandı. | Karpatlar → Pittsburgh |
+| Who Are the Frisians? English's Closest Cousins | İngilizceye en yakın yaşayan dillerden birini konuşuyorlar. | Hollanda, Almanya ve Danimarka kıyısı |
+| Who Are the Ladins? A Language in the Dolomites | Alp vadilerinde Latinceden kalma küçük bir dil. | Dolomitler |
+| Who Are the Irish Travellers? | İrlanda'nın gezgin halkı; kendi sözcükleri Shelta diye bilinir. | İrlanda → Büyük Britanya; İrlanda → ABD |
+| Who Are the Yaghnobis? | Tacikistan'da İpek Yolu'nun dili Soğdcanın yaşayan akrabasını konuşuyorlar. 1970'te vadilerinden sürüldüler, bir kısmı döndü. | Yagnob Vadisi → Zaferabad → Yagnob Vadisi |
+| Who Are the Wakhi? People of the Corridor | Dağların böldüğü, dört ülkeye yayılmış bir halk. | Afganistan, Tacikistan, Pakistan, Çin |
+| Who Are the Burusho? | Hunza'da, bilinen hiçbir dile akraba olmayan bir dil konuşuyorlar. | Hunza Vadisi |
 
-### B. Okyanus aşanlar
+### D. Okyanus aşanlar
 
 | Başlık | Sürpriz | Haritadaki yol |
 |---|---|---|
@@ -50,32 +111,55 @@ Kalıp Hasidik belgeseliyle aynı: bir halkın adı, dili ya da kıyafeti harita
 | Who Are the Peranakans? | Malay dünyasına yerleşen Çinli tüccarların torunları (Baba-Nyonya) iki kültürü birleştirdi. Hint ve Arap kökenli Peranakanlar da var. | Güney Çin → Melaka, Penang, Singapur, Cava |
 | Who Are the Maroons? They Made an Empire Sign | Kölelikten kaçanlar Jamaika dağlarında köy kurdu; İngilizler 1739'da onlarla antlaşma imzaladı. | Batı Afrika → Jamaika dağları → Nova Scotia → Sierra Leone |
 | Who Are the Hadhramis? A Valley With Family Across an Ocean | Yemen'deki bir vadinin aileleri Endonezya'dan Doğu Afrika'ya yayıldı. | Hadramut → Hint Okyanusu → Cava, Singapur, Haydarabad, Zanzibar |
+| Who Are the Lebanese of West Africa? | Beyrut'tan gelen aileler Batı Afrika'nın liman şehirlerine tüccar olarak yerleşti; ilk gelenlerin bir kısmı aslında Amerika yolundaydı. | Beyrut → Marsilya → Dakar, Freetown, Abidjan |
+| Who Are the Afro-Brazilians of Lagos? | Brezilya'dan dönen azatlılar Lagos'a Brezilya mimarisi ve Portekizce soyadları getirdi. | Bahia → Lagos, Porto-Novo, Ouidah |
+| Who Are the Americo-Liberians? | ABD'den gelen özgür siyahlar Liberya'yı kurdu; başkent adını ABD başkanı Monroe'dan alır. | ABD doğu kıyısı → Monrovia |
+| Who Are the Sierra Leone Krio? | Londra, Kanada ve Jamaika'dan gelenler ile köle gemilerinden kurtarılan Afrikalılar "Özgür Şehir"de yeni bir halk oldu. | Londra, Nova Scotia, Jamaika, Batı Afrika → Freetown |
+| Who Are the Cape Malays? | Adları Malay ama ataları Endonezya, Hindistan ve Afrika'dan geldi. Bo-Kaap'ın renkli evleri onların mahallesi. | Endonezya, Hindistan → Cape Town |
+| Who Are the Kristang? Portuguese in Malaysia | Melaka'da 500 yıl sonra Portekizce kökenli bir dil yaşıyor. | Lizbon → Goa → Melaka |
+| Who Are the Burghers of Sri Lanka? | Portekizli, Hollandalı ve Britanyalı yerleşimcilerle yerli ailelerin karışımından doğan küçük bir topluluk. | Hollanda, Portekiz → Kolombo → Melbourne |
+| Who Are the Anglo-Indians? The Railway People | Hint demiryollarında çalışan karma kökenli topluluk; McCluskieganj kasabasını kurdular. | Kalküta, Chennai ve demiryolu kentleri, McCluskieganj → Birleşik Krallık, Avustralya |
+| Who Are the Goans? | Goa'da Portekizce soyadlı Katolik Hint köylüleri; pek çoğu gemilerde çalıştı. | Goa → Mumbai → Mombasa; Goa → Lizbon |
+| Who Are the Nikkei of Brazil? | 1908'de Kasato Maru gemisiyle başlayan göç, Japonya dışındaki en büyük Japon kökenli nüfusu oluşturdu. | Kobe → Santos → São Paulo |
+| Who Are the Punjabi Mexicans? | Kaliforniya'da Pencaplı çiftçiler Meksikalı kadınlarla evlendi. | Pencap → Kaliforniya Imperial Valley |
+| Who Are the Chinese of Peru? The Story of Chifa | "Chifa" restoranlarının arkasında işçi gemileri var. | Guangdong → Callao, Lima |
+| Who Are the Polish Haitians? | Napolyon'un Polonyalı askerlerinin torunlarının köyü: Cazale. | Polonya → İtalya → Haiti |
+| Who Are the Confederados? | ABD İç Savaşı'nı kaybeden Güneylilerin bir kısmı Brezilya'ya göçtü; torunları hâlâ festival düzenliyor. | ABD Güneyi → Santa Bárbara d'Oeste (Brezilya) |
 
-### C. Uzun yürüyüşler ve sürgünler
+### E. Sürgünler ve uzun yürüyüşler
 
 | Başlık | Sürpriz | Haritadaki yol |
 |---|---|---|
-| Who Are the Mennonites of Bolivia? | Bolivya'da at arabasıyla gezen, Aşağı Almanca konuşan köyler var. Adları Hollandalı Menno Simons'tan gelir. | Hollanda → Vistül deltası → bugünkü Ukrayna → Kanada → Meksika → Bolivya |
-| Who Are the Molokans? The Milk Drinkers of Kars | Adları Rusça "süt"ten gelir. Rusya'dan Kafkasya'ya, Kars'a, oradan Kaliforniya'ya gittiler. | Orta Rusya → Kafkasya → Kars → Los Angeles |
-| Who Are the Old Believers? From Russia to Alaska | 17. yüzyıldaki kilise reformunu reddettiler; bir kolu Çin, Brezilya ve Oregon üzerinden Alaska'ya vardı. | Rusya → Harbin → Brezilya → Oregon → Alaska |
 | Who Are the Kalmyks? Europe's Buddhist People | Hazar'ın kuzeybatısında, Moğol dillerinden birini konuşan Budist bir halk. 1771'de Volga'nın doğu yakasındakiler Asya'ya döndü, batı yakasındakiler kaldı. | Cungarya → Volga → 1771 ayrılığı: Cungarya'ya dönenler ve bugünkü Kalmıkya |
-| Who Are the Doukhobors? Tolstoy Helped Pay for the Ship | Silahlarını yakan Rus pasifistler 1899'da Kanada'ya gitti; Tolstoy bir romanının geliriyle yardım etti. | Rusya → Gürcistan → Batum → Kanada |
 | Who Are the Circassians? A People Across the Black Sea | 19. yüzyılda Kafkasya'dan sürüldüler. Bugün çoğu anayurdunun dışında, en çok da Türkiye'de. | Kuzeybatı Kafkasya → Karadeniz limanları → Anadolu ve Balkanlar → 1878 sonrası Amman |
 | Who Were the Volga Germans? | Büyük Katerina'nın çağrısıyla Volga'ya yerleştiler; torunları bugün Kansas, Arjantin ve Kazakistan'da. | Almanya → Volga → Kansas, Arjantin; 1941 sürgünü → Kazakistan |
 | Who Were the Huguenots? The First "Refugees" | İngilizcedeki "refugee" sözü Fransa'dan kaçan Protestanlarla yerleşti. | Fransa → Londra, Berlin, Cape Town |
+| Who Are the Acadians Who Stayed? | Sürgünden dönenlerin dili ve bayrağı Kanada'da hâlâ yaşıyor. | Nova Scotia → sürgün → New Brunswick |
+| Who Are the Koryo-saram? Koreans of Central Asia | 1937'de Uzak Doğu'dan trenlerle Orta Asya'ya sürüldüler; "Kore havucu" salatası onların icadı. | Vladivostok çevresi → Kazakistan, Özbekistan |
+| Who Are the Crimean Tatars? | 1944'te birkaç günde topluca sürüldüler, onlarca yıl sonra dönmeye başladılar. | Kırım → Özbekistan → Kırım; Eskişehir |
+| Who Are the Meskhetian Turks? | Gürcistan'dan Orta Asya'ya, oradan Ohio'ya uzanan bir sürgün zinciri. | Ahıska → Özbekistan → Rusya → Dayton (Ohio) |
+| Who Are the Transylvanian Saxons? | Surlarla çevrili kiliseler yaptılar; 1970'lerden 1990'lara büyük bölümü Almanya'ya göçtü. | Ren ve Mosel → Transilvanya → Almanya |
+| Who Are the Pontic Greeks? | Karadeniz Rumcası, Antik Yunancadan izler taşır. | Trabzon → 1923 mübadelesi → Selanik; Kafkasya |
+| Who Are the Cretan Turks? | 1923'te Ege'yi geçenlerin bir kısmı Türkçe değil Giritçe konuşuyordu. | Girit → Ayvalık, Cunda, Mersin |
+| Who Are the Karamanlides? Turkish in Greek Letters | Türkçe konuşan, Türkçeyi Yunan harfleriyle yazan Ortodokslar; 1923'te Yunanistan'a gönderildiler. | Kapadokya → Yunanistan |
+| Who Are the Black Seminoles? | Florida'dan Oklahoma'ya sürüldüler, bir kısmı oradan Meksika'ya kaçtı. Torunları orada bir köyde yaşıyor. | Florida → Oklahoma → Nacimiento (Meksika) |
 
-### D. Tek başına kalanlar ve küçük topluluklar
+### F. Denizde, çölde, dağda tek başına kalanlar
 
 | Başlık | Sürpriz | Haritadaki yol |
 |---|---|---|
 | Who Are the Bajau? The People of the Sea | Kuşaklar boyu teknelerde yaşadılar. Araştırmacılar Sulawesi'deki bir Bajau topluluğunda dalışa uyumlu, daha büyük dalak buldu. | Güneydoğu Borneo → Sulu (Güney Filipinler) → Sabah ve Sulawesi |
-| Who Are the Sephardic Jews of Istanbul? | 1492'de İspanya'dan çıkarıldılar, dilleri Ladino'yu yüzyıllarca Osmanlı şehirlerinde yaşattılar. "Sefarad" İspanya demek. | İspanya → Selanik, İstanbul → (sonradan) İzmir |
-| Who Are the Karaims? A Turkic Language in a Lithuanian Castle Town | Trakai'de küçük bir topluluk Türk dillerinden birini yaşattı. | Kırım → Trakai (Litvanya) |
 | Who Are the Sámi? One People, Four Countries | Yurtları Sápmi dört ülkeye bölünmüş durumda. | Norveç, İsveç, Finlandiya, Rusya'nın kuzeyi |
 | Who Are the Tuareg? The Blue People | Çivit boyalı geleneksel örtüleri tene renk verir; yüzünü örten erkeklerdir. Berberi yazısı Tifinag'ı yaşattılar. | Cezayir, Libya, Mali, Nijer, Burkina Faso; Sahra kervan yolları |
 | Who Are the Kalash? | Pakistan'ın üç vadisinde kendi inancını yaşatan küçük bir halk. "İskender'in torunları" sözü bir efsane. | Hindukuş, Chitral vadileri |
-| Who Are the Basques? A Language Without Relatives | Dillerinin bilinen yaşayan akrabası yok; koyun çobanları ABD'nin batısına kadar gitti. | Bask Ülkesi → Nevada, Boise (Idaho) |
-| Who Are the Samaritans? One People, Two Towns | İncil'den bilinen halk hâlâ var; sayıları binin altında ve iki yerde yaşıyorlar. | Gerizim Dağı (Nablus) ve Holon |
+| Who Are the Moken? Children Who See Underwater | Çocuklarının su altında daha net görebildiği ölçüldü. | Mergui Takımadaları (Myanmar), Surin Adaları (Tayland) |
+| Who Are the Pitcairn Islanders? | Bounty isyancılarının ve Tahitililerin torunları; adada birkaç düzine kişi yaşıyor. | İngiltere → Tahiti → Pitcairn → Norfolk Adası |
+| Who Are the People of Tristan da Cunha? | Dünyanın en uzak yerleşiminde yalnızca birkaç soyadı var. 1961'de yanardağ yüzünden herkes İngiltere'ye taşındı, çoğu geri döndü. | Britanya, Hollanda, ABD, İtalya, Saint Helena → Tristan da Cunha |
+| Who Are the Marsh Arabs? | Irak'ın bataklıklarında kamıştan evler ve yüzen adalar. | Dicle ve Fırat'ın birleştiği bataklıklar |
+| Who Are the Uros? Islands Made of Reeds | Titicaca Gölü'nde, kamıştan kendi yaptıkları adalarda yaşıyorlar. | Titicaca Gölü (Peru) |
+| Who Are the Dukha? The Reindeer People | Moğolistan'ın kuzeyinde ren geyiğine binen, Türk dillerinden birini konuşan küçük topluluk. | Tuva → Hövsgöl (Moğolistan) |
+| Who Are the Guna? The Islands of Molas | Panama'nın ada halkı 1925'te ayaklanıp özerklik kazandı. | Darién → San Blas adaları |
+| Who Are the Faroe Islanders? | Koyun adalarında Viking dilinden gelen bir dil; yazılmadığı yüzyılları baladlar ve halka dansıyla aştı. | Norveç → Faroe Adaları |
 
 ## 3. Diğer güçlü konular (12)
 
@@ -96,30 +180,22 @@ Kısa video ya da tek bölümlük belgesel olabilir.
 | Wait, Is Norway Farther East Than Istanbul? | Norveç kuzeyde iyice doğuya kıvrıldığı için en doğu kasabası Vardø (31°D), İstanbul'dan (29°D) iki boylam daha doğudadır. | Türkiye bağı, harita yanılsaması |
 | Wait, Was the Real Santa Claus From Sunny Turkey? | Noel Baba'ya ilham veren Aziz Nikolas Kuzey Kutbu'ndan değil, 4. yüzyılda Türkiye'nin güneşli Akdeniz kıyısındaki Patara ve Demre'dendi. | Türkiye bağı |
 
-## 4. Depo (540 konu)
+## 4. Depo (526 konu)
 
 Eski listelerden kalanlar. Tekrarlar birleştirildi. ⭐ eski listelerde öne çıkarılmış demek.
 
-### 4.1 Halklar ve göç (74)
+### 4.1 Halklar ve göç (62)
 
 - ⭐ **Why Are There Afro-Turks in Turkey?** Ege kıyısında Afrika kökenli Türk köyleri var.
-- ⭐ **Why Do Pitcairn Islanders Descend from Mutineers?** Pasifik'te bir ada, isyancı bir geminin torunlarıyla dolu.
-- ⭐ **Why Are There Koreans in Uzbekistan?** 1937'de bir gecede trenlere bindirilip 6.000 km uzağa sürüldüler.
 - ⭐ **Why Is There a Jewish Region in Russia's Far East?** Çin sınırında resmi adı "Yahudi Özerk Bölgesi" olan bir yer var.
-- ⭐ **Why Does Tristan da Cunha Have Only a Few Surnames?** Dünyanın en uzak yerleşiminde sadece birkaç aile adı var.
 - ⭐ **Why Are There Millions of Lebanese in Brazil?** Brezilya'da Lübnan'dakinden daha fazla Lübnan kökenli insan yaşadığı söylenir.
 - ⭐ **Why Did Boers Settle in Argentina?** Afrikaans konuşan çiftçiler Patagonya'ya yerleşti.
 - ⭐ **Why Are There German Towns in Texas?** Texas'ta Almanca tabelalı kasabalar var.
-- ⭐ **Why Is There a Town of American Confederates in Brazil?** ABD İç Savaşı'nı kaybedenlerin bir kısmı Brezilya'ya göçtü.
-- ⭐ **Why Do Some Nigerians Have Brazilian Names?** Brezilya'dan Afrika'ya dönen eski köleler Lagos'ta bir mahalle kurdu.
 - ⭐ **Why Do So Many Indians Live in South Africa?** Durban, Hindistan dışındaki en büyük Hint şehirlerinden biri.
 - ⭐ **Why Do Millions of Hungarians Live Outside Hungary?** Bir antlaşma bir gecede Macarları komşu ülkelerde bıraktı.
 - ⭐ **Why Are There So Many Japanese in Hawaii?** Hawaii'de Japon soyadları çok yaygın.
 - ⭐ **Why Are Some Argentinians Welsh?** 1865 Mimosa gemisi, Patagonya
-- ⭐ **Why Are There So Many Japanese in Brazil?** Japonya dışında en büyük Japon topluluğu Brezilya'da.
 - ⭐ **How Did Hmong Farmers Reach South America?** Laos’tan gelen Hmonglar Fransız Guyanası’ndaki Cacao ve Javouhey’de önemli tarım toplulukları kurdu. [kaynak](https://www.sciencedirect.com/org/science/article/pii/S1382237324000199)
-- **Why Did Ethiopia Have Its Own Jewish Community?** Beta İsrail binlerce yıldır Etiyopya'da yaşadı.
-- **Who Are the Cape Malays?** Cape Town'da Endonezya kökenli bir topluluk yaşıyor.
 - **Why Do Some Italians Speak Arbëresh? 🇮🇹** Osmanlı ilerleyişi sırasında İtalya’ya sığınan Arnavut toplulukları dillerini getirdi. [kaynak](https://www.lasiciliainrete.it/en/directory-tangibili/listing/lingua-arbereshe/)
 - **Why Is a Turkic Language Spoken in Moldova? 🇲🇩** Rus İmparatorluğu’nun yerleşim ayrıcalıkları Gagauz aileleri güney Besarabya’ya çekti. [kaynak](https://www.refworld.org/reference/countryrep/mrgi/2018/65038)
 - **Why Are There Muslim Tatars in Poland?** 600 yıldır Polonya'da yaşayan Müslüman Tatarlar.
@@ -131,19 +207,15 @@ Eski listelerden kalanlar. Tekrarlar birleştirildi. ⭐ eski listelerde öne ç
 - **Why Do Some Jamaicans Have Scottish Surnames?** Jamaika telefon rehberi Campbell'larla dolu.
 - **Why Do So Many Chileans Have Basque Surnames?** Şili'nin tanınmış ailelerinin önemli bir kısmı Bask kökenli.
 - **Why Is There a Chinatown in Havana?** Küba'ya 1847'den sonra on binlerce Çinli işçi getirildi.
-- **Why Was Liberia Founded by Freed Americans?** Afrika'da ABD bayrağına benzeyen bayraklı bir ülke.
 - **Why Does Melbourne Have So Many Greeks?** Melbourne dünyanın en kalabalık Yunan şehirlerinden biri sayılır.
-- **Why Do Some Haitians Have Polish Ancestors?** Napolyon'un gönderdiği Polonyalı askerlerin bir kısmı Haitililerin tarafına geçti.
 - **Why Are Almost Half of Trinidad's People of Indian Descent?** Köleliğin bitmesinden sonra Hindistan'dan sözleşmeli işçi gemileri geldi.
 - **Why Do Argentines Sound Italian?** Arjantin'e İspanya'dan çok İtalya'dan göçmen geldi.
 - **Why Is There a German Town in Namibia?** Afrika çölünün kıyısında Alman fırınları ve kiliseleri.
-- **Why Is There Chinese Food Everywhere in Peru?** Peru'da binlerce "chifa" restoranı var.
 - **Why Do Some Filipinos Trace Roots to India? 🇵🇭** Britanya ordusuyla gelen bazı Hintli askerler Cainta’ya yerleşti. [kaynak](https://www.cainta.gov.ph/history)
 - **Why Were Some Río Rico Babies US Citizens? 🇺🇸** Sulama şirketi nehir yatağını değiştirince ABD toprağı bir süre güney yakasında kaldı. [kaynak](https://www.utrgv.edu/ancient-landscapes-southtexas/landscapes/the-rio-grande/rio-rico/index.htm)
 - **Why Did Kolkata Have Two Chinatowns? 🇮🇳** Dericilik yapan Hakka ailelerinin merkez dışındaki Tangra’da toplanması ikinci mahalleyi oluşturdu. [kaynak](https://pmc.ncbi.nlm.nih.gov/articles/PMC8635470/)
 - **Why Did Davao Have a Little Japan? 🇵🇭** Abaka üreticileri plantasyonlarda çalışmak üzere Japonya’dan işçi getirdi. [kaynak](https://pia.gov.ph/features/imin-museum-remembering-the-near-forgotten-little-tokyo/)
 - **Why Did Flemish Families Settle in Wales? 🇬🇧** İngiliz kralı bölgedeki denetimini güçlendirmek için Flaman aileler yerleştirdi. [kaynak](https://www.pembrokeshirehistoricalsociety.co.uk/medieval-llangwm-in-context/)
-- **Why Did California Have Punjabi Mexican Families? 🇺🇸** Göç kısıtları Hindistan’dan eşlerin gelişini engelleyince bazı Pencaplı göçmenler Meksika kökenli kadınlarla aile kurdu. [kaynak](https://punjabidiaspora.ucdavis.edu/mexican-american-wives-of-punjabi-pioneers/)
 - **Why Did Indian Workers Settle in Kenya? 🇮🇳** Britanya Uganda Demiryolu için Hindistan’dan işçi getirdi, bazıları inşaat bitince kaldı. [kaynak](https://www.ru.ac.za/media/rhodesuniversity/content/nalsu/documents2019/Patel_van_der_Walt_%28eds%29_-_Makhan_Singh_Memorial_Lectures_%28revised_2022%29_%28WEB_version%2C_final_3.0_from_CPU_3_May_203%29_%281%29.pdf#page=21)
 - **Why Does Bedford Have a Little Italy? 🇬🇧** Bedford tuğla fabrikaları savaş sonrasında Güney İtalya’dan işçi aldı. [kaynak](https://www.aifhs.org.uk/italian-migration-to-england-368)
 - **Why Was Corby Called Little Scotland? 🇬🇧** Çelik fabrikalarındaki işler Batı İskoçya’dan çok sayıda aileyi çekti. [kaynak](https://www.bfi.org.uk/features/corby-steel-town)
@@ -177,7 +249,7 @@ Eski listelerden kalanlar. Tekrarlar birleştirildi. ⭐ eski listelerde öne ç
 - **Vikings Reached America 500 Years Before Columbus** Vikingler yaklaşık 1000 yılında Kuzey Amerika'ya ulaştı.
 - **The Mayflower Missed Its Target** Mayflower Virginia'ya gidecekti, Cape Cod'a çıktı (1620).
 
-### 4.2 Diller ve adlar (42)
+### 4.2 Diller ve adlar (40)
 
 - ⭐ **Why Does Belize Speak English?** Orta Amerika'da İngilizce konuşan tek ülke.
 - ⭐ **Why Do Some Louisianans Speak French?** Kanada'dan sürülen Akadyalılar "Cajun" oldu.
@@ -211,11 +283,9 @@ Eski listelerden kalanlar. Tekrarlar birleştirildi. ⭐ eski listelerde öne ç
 - **Why Do Villagers in Turkey Talk by Whistling?** Giresun'un dik vadilerindeki Kuşköy'de halk 400 yıldır Türkçe cümleleri kilometrelerce uzağa ulaşan UNESCO korumalı ıslık diliyle konuşur. [kaynak](https://en.wikipedia.org/wiki/Turkish_bird_language)
 - **Why Is a British Celtic Language Spoken in France?** 5. ve 6. yüzyıllarda Britanya'dan Manş'ı geçip Fransa'nın kuzeybatısına göçen Britonlar, bölgeye 'Küçük Britanya' (Bretanya) adını verdi. [kaynak](https://en.wikipedia.org/wiki/Breton_language)
 - **Why Do Hawaiians and Maoris Share So Many Words?** Aralarında 7.000 km okyanus olsa da yıldızlarla yol bulan Polinezyalı denizciler aynı dil ailesini Hawaii'den Yeni Zelanda'ya taşıdı. [kaynak](https://en.wikipedia.org/wiki/Polynesian_navigation)
-- **Why Does This Mountain Valley Have an Orphan Tongue?** Kuzey Pakistan'ın Hunza vadilerinde konuşulan Buruşaski dili, Dünya'daki hiçbir başka dil ailesiyle akraba değildir. [kaynak](https://en.wikipedia.org/wiki/Burushaski)
 - **How Does One Language Span Siberia to Greenland?** Eskimo-Aleut dil ailesi, Sibirya'dan Alaska ve Kanada Arktik'ine, oradan Grönland'a kadar binlerce kilometrelik buz kuşağını birbirine bağlar. [kaynak](https://en.wikipedia.org/wiki/Eskimo%E2%80%93Aleut_languages)
 - **Why Does Tangier Island Sound Different? 🇺🇸** Adayı çevreleyen sular günlük teması sınırlayarak yerel ağzın korunmasına yardım etti. [kaynak](https://education.nationalgeographic.org/resource/unique-speak/7th-grade/)
 - **Why Do Some Mexicans Speak Venetian? 🇲🇽** Veneto’dan gelen aileler Chipilo’ya topluca yerleşip dillerini kuşaktan kuşağa aktardı. [kaynak](https://en.wikipedia.org/wiki/Chipilo_Venetian_dialect)
-- **Why Some Malaysians Speak Portuguese** Malakka'da 500 yıllık bir Portekizce kreolü, Kristang, yaşıyor.
 - **Why Is "Mocha" a Yemeni Port?** Kahvenin adı Yemen'deki Moka limanından geliyor; bir dönem dünyanın kahvesi oradan çıkıyordu.
 - **The Country Named After a Family** Suudi Arabistan 1932'de bir ailenin adını aldı.
 - **Why Persia Became Iran** 1935'te Rıza Şah yabancı ülkelerden "Pers" yerine "İran" demelerini istedi.
