@@ -4,6 +4,7 @@ HASIDIK BELGESEL (yatay, 5:18) - YUKLEME METINLERI (EN + 5 dil: ES, PT-BR, FR, D
 Dosyalar
 - Video: hasidik_belgesel.mp4 (1920x1080, 30 kare; kapanis ekrani icinde)
 - Kapak: kapak.jpg (1280x720). Secilen: B, WHO ARE THEY?
+- Diger dillerin kapaklari: kapak_es.jpg, kapak_pt-BR.jpg, kapak_fr.jpg, kapak_de.jpg, kapak_tr.jpg
 - Altyazilar: hasidik_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt, _tr.srt
 - Turkce seslendirme: hasidik_turkce_ses.m4a (YouTube ses parcasi, 5:18); hasidik_belgesel_tr.mp4 (ayni goruntu, Turkce sesli)
 
@@ -22,6 +23,8 @@ YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
 1. Video dili: Ingilizce; hasidik_en.srt yukle ("Zamanlamali").
 2. "Dil ekle" ile Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca, Turkce ekle.
 3. Her dilde: Altyazilar > Ekle > Dosya yukle > Zamanlamali > o dilin .srt dosyasi; Baslik ve aciklama > asagidaki metin > Yayinla.
+4. Kapaklar: sol menu "Diller" > videoyu sec > dilin adina tikla > Kucuk resim yaninda "Ekle" > kapak_<dil>.jpg > Guncelle.
+   Yalnizca uzun videoda olur (Shorts'ta yok). Secenek cikmazsa ozellik kanalda henuz acik degildir; Ingilizce kapak herkese gorunur.
 
 TURKCE SESLENDIRME (ayni videoya ikinci ses parcasi; Turkce izleyen otomatik Turkce duyar)
 1. Bilgisayarda YouTube Studio > sol menu "Diller" > videoyu sec > Turkce.
