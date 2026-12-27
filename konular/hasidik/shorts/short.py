@@ -1,0 +1,106 @@
+"""Two vertical Shorts cut from the documentary's world (1080x1920, burned captions).
+python short.py <yazim|sapka> kare t1 t2 ...   |   parca a b out.mp4   |   video out.mp4   |   sure
+Word times: <name>.json (from the voice); until the voice exists they are estimated from metin.txt."""
+import os, sys, json, re, math, functools, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
+import numpy as np, cv2, lms.belgesel as B
+B.W, B.H = 1080, 1920
+import story as S
+from story import Track, who, G, borders, Frame, Cam, ease, eout, fade, cl, GOLD, CREAM, INK, SATU, LYUB, BELZ, BOBO, SKV, NSQ, NYC
+W, H, FPS = 1080, 1920, 30; OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True); WHITE = (250, 250, 244); GER = (21.24, 52.03)
+@functools.lru_cache(1)
+def _dark():
+    f = B.ground(Cam(22.5, 49.4, 13, 0)); a = cv2.GaussianBlur(cv2.resize(f, (1360, 2418), interpolation=cv2.INTER_CUBIC), (0, 0), 5).astype(np.float32); g = a.mean(2, keepdims=True); return np.clip((g - 128) * 1.5 + 112, 0, 255) * np.array([.34, .325, .31], np.float32)
+@functools.lru_cache(1)
+def _pool():
+    y, x = np.mgrid[0:H, 0:W]; return (.55 + .95 * np.exp(-(((x - W / 2) / 560) ** 2 + ((y - H * .47) / 640) ** 2)))[..., None].astype(np.float32)
+S._dark, S._pool = _dark, _pool; Dark = S.Dark
+KEY = sys.argv[1] if __name__ == "__main__" else os.environ.get("SHORT", "yazim")
+TXT = re.search(rf"== {KEY} .*?==\n(.+?)\n\n", open(os.path.join(HERE, "metin.txt"), encoding="utf-8").read(), re.S).group(1).split()
+def words():
+    p = os.path.join(HERE, KEY + ".json")
+    if os.path.exists(p): return json.load(open(p))
+    t, o = .1, []
+    for w in TXT: d = .13 + .043 * len(w); o.append([t, t + d, w]); t += d + (.42 if w[-1] in ".?!" else .18 if w[-1] == "," else .03)
+    return o
+WD = words(); S.WD = WD; S.LOW = ["".join(c for c in w[2].lower() if c.isalnum()) for w in WD]; at = S.at; TALK = WD[-1][1]; TOTAL = TALK + 2.6
+# ---------------------------------------------------------------- captions: short phrases, the spoken word in gold
+def phrases():
+    o, c = [], []
+    for w in WD:
+        c.append(w)
+        if w[2][-1] in ".,?!" or len(c) >= 4 or sum(len(x[2]) + 1 for x in c) > 20: o.append(c); c = []
+    return o + ([c] if c else [])
+PH = phrases()
+def caption(f, t):
+    for i, p in reversed(list(enumerate(PH))):
+        e = min(PH[i + 1][0][0] if i + 1 < len(PH) else p[-1][1] + .5, p[-1][1] + .5)
+        if p[0][0] - .04 <= t < e:
+            sz = 82; ws = [B.text(w[2], sz, CREAM, "osw", 1)[1] for w in p]; x = W / 2 - (sum(ws) + 20 * (len(p) - 1)) / 2; tot = sum(ws) + 20 * (len(p) - 1)
+            m = np.zeros((H, W), np.uint8); cv2.rectangle(m, (int(W / 2 - tot / 2 - 34), 1394), (int(W / 2 + tot / 2 + 34), 1522), 255, -1); f.over(cv2.GaussianBlur(m, (0, 0), 9), (16, 15, 14), .62)
+            for w, l in zip(p, ws): f.text(x, 1400, w[2], sz, 1, GOLD if w[0] - .03 <= t < w[1] + .12 else CREAM, "osw", "l", 1); x += l + 20
+            return
+def head(f, t, t0, t1, a, b="", y=250, s=130):
+    k = fade(t, t0, t1, .35, .3); f.text(W / 2, y, a, s, k, CREAM, "play", "m"); b and f.text(W / 2, y + s * 1.02, b, s, k, GOLD, "play", "m")
+def tag(f, x, y, big, small, k): f.text(x, y, big, 76, k, CREAM, "play", "m"); f.text(x, y + 104, small, 34, k, GOLD, "osw", "m", 3)
+def north(f):                       # no map data beyond 80 N: the far north sinks into dark blue
+    y = f.c.xy(f.c.lon, 80)[1]
+    if y > -160: k = np.clip((np.arange(H) - y - 10) / 170, 0, 1)[:, None, None]; f.a = (f.a * k + np.array((17, 26, 36)) * (1 - k)).astype(np.uint8)
+def more(f, t, t0):
+    k = ease((t - t0) / .5); f.rule(W / 2 - 120 * k, 1590, 240 * k, k); f.text(W / 2, 1610, "FULL DOCUMENTARY ON THE CHANNEL", 42, k, CREAM, "osw", "m", 3)
+def sign(f, txt, k=1.0, a=1.0, y=1300, h=850): f.sprite("road_sign", W / 2, y, h, a, t=0, shadow=False); f.text(W / 2, y - h + h * .132, txt, 106, k * a, WHITE, "osw", "m", 4)
+# ---------------------------------------------------------------- 1: the typo
+if KEY == "yazim":
+    a1, a2, a3, a4, a5, a6, a7, a8 = at("But the story starts"), at("After the Second"), at("In the 1950s"), at("They wanted to call"), at("But the village says"), at("And New Skvir"), at("So it's not about"), at("It's about a town")
+    C = Track((a1 - .5, (27.5, 48.6, 9.5, 24)), (a2 - .1, (28.9, 48.55, 7.6, 24)), (a3 - .1, (-73.95, 41.02, 1.25, 26)), (a4 + .5, (-73.98, 41.03, 1.1, 26)))
+    CZ = Track((a8 - .6, (-22, 40, 126, 8)), (TOTAL + 1, (-22, 41, 120, 8)))
+    def s0(t): f = Dark(t); sign(f, "NEW SQUARE"); head(f, t, -1, a1, "Named", "by a typo?", 120, 134); return f
+    def s1(t):
+        f = Frame(C(t)); north(f); borders(f, .35); f.outline(G("Ukraine"), GOLD, .8 * (1 - ease((t - a2) / .5)), 2); f.band(1 - ease((t - a2) / .5), 1150); q = 1 - ease((t - a2) / .5)
+        head(f, t, a1 + .2, a2, "Ukraine", "", 230); f.pin(30.52, 50.45, t, a1, "Kyiv", "", "r", .8 * q, 40); x, y = f.c.xy(*SKV); f.pin(*SKV, t, at("Skvyra") - .3, "Skvyra", "UKRAINE", "l", q, 74); f.text(x - 26, y + 34, "in Yiddish: Skvir", 60, q * ease((t - at("In Yiddish")) / .4), GOLD, "gar", "r")
+        g = at("A group of"); [who(f, t, n, 250 + 290 * i, 1360, 400, g + .15 * i, a2) for i, n in enumerate(("traveler_man", "scholar_book", "woman_scarf"))]
+        if t > a2: f.route(SKV, NSQ, ease((t - a2 - .1) / max(1.5, a3 - a2 - .5)), bend=.10, w=6)
+        n = at("village They") - .2; f.pin(-73.97, 40.72, t, a3 - .1, "New York City", "", "r", 1, 46); f.pin(*NSQ, t, n, "a new village", "1950s", "r", 1, 66); x, y = f.c.xy(*NSQ); who(f, t, "family_arrive", x - 150, y + 420, 420, n + .2); return f
+    def s2(t):
+        f = Dark(t); q = ease((t - a5) / .4) * (1 - ease((t - a6 + .1) / .4)); w = at("New Square", 2); g = at("got it wrong") - .1; sign(f, "NEW SKVIR", ease((t - at("New Skvir") + .1) / .3) * (1 - ease((t - w + .25) / .25)), 1 - q); t > w - .1 and f.text(W / 2, 1300 - 850 + 850 * .132, "NEW SQUARE", 106, ease((t - w) / .2) * (1 - q), WHITE, "osw", "m", 4)
+        f.sprite("typist", W / 2, 1260, 820, q * (1 - ease((t - g) / .25)), t=t); f.sprite("typist_oops", W / 2, 1260, 820, q * ease((t - g) / .25), t=t); head(f, t, a5 + .1, a6 - .1, "One wrong key?", "", 210, 120); return f
+    def s3(t): f = Dark(t); f.text(W / 2, 470, "Not a square.", 140, ease((t - a7) / .3), CREAM, "play", "m"); return f
+    def s4(t):
+        f = Frame(CZ(t)); north(f); f.route(NSQ, SKV, ease((t - a8 + .1) / 1.6), bend=.13, w=7); f.text(W / 2, 300, "A town.", 150, ease((t - a8 - .1) / .4), CREAM, "play", "m"); x, y = f.c.xy(*NSQ); f.dot(x, y, 1, r=12); f.text(x - 30, y + 34, "New Square", 58, 1); k = ease((t - a8 - 1.1) / .4); x, y = f.c.xy(*SKV); f.dot(x, y, k, r=12); f.text(x + 30, y + 34, "Skvyra", 58, k, anchor="r"); more(f, t, TALK - .2); return f
+    SHOTS = [(0, s0), (a1, s1), (a4, s2), (a7, s3), (a8, s4)]
+# ---------------------------------------------------------------- 2: the hats
+else:
+    b0, b1, b2, b3, b4, b5, b6 = at("All three"), at("The big fur"), at("Not on a normal"), at("The tall one"), at("And the last one"), at("So where do"), at("So sometimes")
+    H3 = (("hat_shtreimel", 200, 500, "Shtreimel", "SATU MARE"), ("hat_spodik", 545, 540, "Spodik", "GER"), ("hat_fedora", 890, 480, "Fedora", "LYUBAVICHI"))
+    def trio(f, t, y): [f.sprite(n, x, y, h, 1, t=t, shadow=False) for n, x, h, _, _ in H3]
+    def h0(t):
+        f = Dark(t); trio(f, t, 1150); head(f, t, -1, b0 - .1, "Who is", "Hasidic?", 230, 150); head(f, t, b0, b1 + .3, "All three.", "", 330, 170); return f
+    CM = Track((b1 - .5, (22.6, 46.4, 10.5, 22)), (b2 + .3, (22.7, 46.9, 9.2, 22))); CP = Track((b3 - .5, (20.6, 49.5, 12.5, 22)), (b4 + .3, (20.9, 49.9, 11, 22))); CL = Track((b4 - .5, (30.4, 52.6, 13, 22)), (b5 + .3, (30.7, 52.9, 11.5, 22)))
+    def hat(t, cam, spr, name, sub, t0, t1, pins, land):
+        f = Frame(cam(t), dim=.12); borders(f, .35); [f.fill(G(n), (178, 152, 106), .22, .6, 2) for n in land]; f.band(1.0, 1100); tag(f, W / 2, 200, name, sub, fade(t, t0, t1 + .4, .35, .3))
+        for i, (p, n, s, d) in enumerate(pins): f.pin(*p, t, t0 + .5 + .25 * i, n, s, d, 1, 54)
+        f.sprite(spr, W / 2, 1385, 540, ease((t - t0 + .3) / .4), t=t, shadow=False); return f
+    def h1(t): return hat(t, CM, "hat_shtreimel", "Shtreimel", "MARRIED MEN, IN MANY GROUPS", b1, b2, ((BELZ, "Belz", "UKRAINE", "r"), (BOBO, "Bobowa", "POLAND", "l"), (SATU, "Satu Mare", "ROMANIA", "r")), ("Romania", "Poland", "Ukraine"))
+    def h2(t): f = Dark(t); who(f, t, "satmar_man", W / 2, 1290, 760, b2 - .1); head(f, t, b2, b3 + .3, "A normal Tuesday", "", 300, 116); return f
+    def h3(t): return hat(t, CP, "hat_spodik", "Spodik", "SOME GROUPS WITH POLISH ROOTS", b3, b4, ((GER, "Ger", "POLAND", "r"),), ("Poland",))
+    def h4(t): return hat(t, CL, "hat_fedora", "Fedora", "LUBAVITCH", at("That's Lubavitch") - .1, b5, ((LYUB, "Lyubavichi", "RUSSIA", "l"),), ("Russia",))
+    def h5(t):
+        f = Dark(t); a, b, c = at("But they were once"), at("Fashion changed"), at("The hat became"); head(f, t, b5, a, "Where from?", "", 260, 140); head(f, t, at("Nobody knows") - .1, a, "", "Nobody knows", 330, 116); f.sprite("fur_hat", W / 2, 1000, 330, fade(t, b5, a + .1, .35, .3), t=t, shadow=False)
+        k = ease((t - a) / .4); q = ease((t - b) / .6); f.sprite("hat_noble", W / 2 - 260 * q, 1180, 640 - 120 * q, k, t=t, shadow=False); f.sprite("hat_shtreimel", W / 2 + 270, 1180, 520, ease((t - c + .3) / .4), t=t, shadow=False); f.text(W / 2 - 260 * q, 1200, "a fashion", 64, k, CREAM, "gar", "m"); f.text(W / 2 + 270, 1200, "a tradition", 64, ease((t - c) / .4), GOLD, "gar", "m"); head(f, t, a + .1, b6, "Once in fashion", "", 280, 116); return f
+    def h6(t):
+        f = Dark(t); trio(f, t, 1080); head(f, t, b6, 99, "A hat can be", "a clue to a town", 230, 112)
+        for i, (_, x, _, n, s) in enumerate(H3): k = ease((t - b6 - .3 - .2 * i) / .4); f.text(x, 1105, n, 56, k, CREAM, "play", "m"); f.text(x, 1185, s, 36, k, GOLD, "osw", "m", 2)
+        more(f, t, TALK - .2); return f
+    SHOTS = [(0, h0), (b1, h1), (b2, h2), (b3, h3), (b4, h4), (b5, h5), (b6, h6)]
+DIS = .18
+def frame(t):
+    i = max(k for k, (a, _) in enumerate(SHOTS) if a <= t + 1e-6); a = SHOTS[i][0]; f = SHOTS[i][1](t)
+    if i and t - a < DIS: g = SHOTS[i - 1][1](t); f.a = cv2.addWeighted(f.a, .5 + (t - a) / DIS / 2, g.a, .5 - (t - a) / DIS / 2, 0)
+    if i + 1 < len(SHOTS) and SHOTS[i + 1][0] - t < DIS: u = .5 - (SHOTS[i + 1][0] - t) / DIS / 2; g = SHOTS[i + 1][1](t); f.a = cv2.addWeighted(f.a, 1 - u, g.a, u, 0)
+    caption(f, t); return f.finish(t)
+if __name__ == "__main__":
+    m = sys.argv[2]
+    if m == "sure": print(KEY, len(TXT), "kelime", round(TOTAL, 1), "s", [round(a, 1) for a, _ in SHOTS]); sys.exit()
+    if m != "video": S.load()
+    if m == "kare":
+        for s in sys.argv[3:]: t = float(s) if s != "son" else TOTAL - .3; cv2.imwrite(f"{OUT}/{KEY}_{t:05.2f}.jpg", frame(t)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 92])
