@@ -15,7 +15,7 @@ def _dark():
 def _pool():
     y, x = np.mgrid[0:H, 0:W]; return (.55 + .95 * np.exp(-(((x - W / 2) / 560) ** 2 + ((y - H * .47) / 640) ** 2)))[..., None].astype(np.float32)
 S._dark, S._pool = _dark, _pool; Dark = S.Dark
-KEY = sys.argv[1] if __name__ == "__main__" else os.environ.get("SHORT", "yazim")
+KEY = sys.argv[1]
 TXT = re.search(rf"== {KEY} .*?==\n(.+?)\n\n", open(os.path.join(HERE, "metin.txt"), encoding="utf-8").read(), re.S).group(1).split()
 def words():
     p = os.path.join(HERE, KEY + ".json")
@@ -47,7 +47,7 @@ def north(f):                       # no map data beyond 80 N: the far north sin
     y = f.c.xy(f.c.lon, 80)[1]
     if y > -160: k = np.clip((np.arange(H) - y - 10) / 170, 0, 1)[:, None, None]; f.a = (f.a * k + np.array((17, 26, 36)) * (1 - k)).astype(np.uint8)
 def more(f, t, t0):
-    k = ease((t - t0) / .5); f.rule(W / 2 - 120 * k, 1590, 240 * k, k); f.text(W / 2, 1610, "FULL DOCUMENTARY ON THE CHANNEL", 42, k, CREAM, "osw", "m", 3)
+    k = ease((t - t0) / .5); f.rule(W / 2 - 120 * k, 1590, 240 * k, k); f.text(W / 2, 1610, os.environ.get("SON", "FULL DOCUMENTARY ON THE CHANNEL"), 42, k, CREAM, "osw", "m", 3)
 def sign(f, txt, k=1.0, a=1.0, y=1300, h=850): f.sprite("road_sign", W / 2, y, h, a, t=0, shadow=False); f.text(W / 2, y - h + h * .132, txt, 106, k * a, WHITE, "osw", "m", 4)
 # ---------------------------------------------------------------- 1: the typo
 if KEY == "yazim":
@@ -104,3 +104,16 @@ if __name__ == "__main__":
     if m != "video": S.load()
     if m == "kare":
         for s in sys.argv[3:]: t = float(s) if s != "son" else TOTAL - .3; cv2.imwrite(f"{OUT}/{KEY}_{t:05.2f}.jpg", frame(t)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 92])
+    if m == "parca":
+        a, b, o = int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]; p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M", "-threads", "1", "-pix_fmt", "yuv420p", o], stdin=subprocess.PIPE)
+        for i in range(a, b): p.stdin.write(frame(i / FPS).tobytes())
+        p.stdin.close(); sys.exit(p.wait())
+    if m == "video":                    # eight parts in four processes, then out/<name>_ses.wav (shorts/ses.py)
+        o = sys.argv[3]; n = round(TOTAL * FPS); e = [n * i // 8 for i in range(9)]; d = o + "_p"; os.makedirs(d, exist_ok=True)
+        from concurrent.futures import ThreadPoolExecutor
+        def job(i):
+            f = f"{d}/{i}.mp4"
+            if not os.path.exists(f + ".ok"): subprocess.run([sys.executable, os.path.abspath(__file__), KEY, "parca", str(e[i]), str(e[i + 1]), f], check=True); open(f + ".ok", "w").close()
+        with ThreadPoolExecutor(4) as ex: list(ex.map(job, range(8)))
+        open(d + "/l.txt", "w").write("".join(f"file '{os.path.abspath(d)}/{i}.mp4'\n" for i in range(8)))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", d + "/l.txt", "-i", f"{OUT}/{KEY}_ses.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", o], check=True)

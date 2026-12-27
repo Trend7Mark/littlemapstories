@@ -1,0 +1,91 @@
+HASIDIK SHORT: SAPKA - YUKLEME METINLERI (EN + 5 dil: ES, PT-BR, FR, DE, TR)
+=====================================================================
+
+Dosyalar
+- YouTube Shorts: hasidik_sapka_youtube.mp4 (sonunda "Full documentary on the channel")
+- Instagram Reels: hasidik_sapka_kapakli.mp4 (sonunda "Full documentary on YouTube"; Claude yayinlar)
+- Kapak: kapak.jpg, ilk kare (WHO IS HASIDIC?)
+- Altyazilar: hasidik_sapka_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt, _tr.srt
+Sahneler: konular/hasidik/shorts/short.py. Kaynaklar: konular/hasidik/shorts/metin.txt.
+
+YAYIN: 6 Ocak 2027 Carsamba, Turkiye saatiyle 21:00 (YouTube elle planlanir; Reels zamanlanir).
+
+YUKLEME (YouTube Studio)
+1. hasidik_sapka_youtube.mp4 yukle; ENGLISH baslik ve aciklama; etiketler.
+2. "Ilgili video" (Related video): Hasidik belgeseli sec. (Belgesel yayinda olmali.)
+3. Altyazilar ve diger dillerin baslik/aciklamalari: belgeseldeki adimlarla.
+4. Kitle: cocuklar icin degil. Kategori: Egitim. Altered content: Hayir.
+
+
+ENGLISH
+BASLIK
+Which One Is Hasidic? 🎩 #shorts
+
+ACIKLAMA
+A wide fur hat, a tall fur hat and a fedora: all three can be Hasidic. And sometimes the hat tells you which town the group's name comes from.
+
+Which hat did you know?
+
+
+ESPANOL
+BASLIK
+¿Cuál es jasídico? 🎩 #shorts
+
+ACIKLAMA
+Un sombrero de piel ancho, uno alto y un fedora: los tres pueden ser jasídicos. Y a veces el sombrero revela de qué pueblo viene el nombre del grupo.
+
+¿Qué sombrero conocías?
+
+
+PORTUGUES (BRASIL)
+BASLIK
+Qual deles é hassídico? 🎩 #shorts
+
+ACIKLAMA
+Um chapéu de pele largo, um alto e um fedora: os três podem ser hassídicos. E às vezes o chapéu revela de que cidade vem o nome do grupo.
+
+Qual chapéu você conhecia?
+
+
+FRANCAIS
+BASLIK
+Lequel est hassidique ? 🎩 #shorts
+
+ACIKLAMA
+Un chapeau de fourrure large, un haut et un fedora : les trois peuvent être hassidiques. Et parfois, le chapeau révèle de quelle ville vient le nom du groupe.
+
+Quel chapeau connaissiez-vous ?
+
+
+DEUTSCH
+BASLIK
+Wer von ihnen ist chassidisch? 🎩 #shorts
+
+ACIKLAMA
+Ein breiter Pelzhut, ein hoher Pelzhut und ein Fedora: Alle drei können chassidisch sein. Und manchmal verrät der Hut, von welcher Stadt der Name der Gruppe kommt.
+
+Welchen Hut kanntest du?
+
+
+TURKCE
+BASLIK
+Hangisi Hasidik? 🎩 #shorts
+
+ACIKLAMA
+Geniş bir kürk şapka, uzun bir kürk şapka ve bir fötr: Üçü de Hasidik olabilir. Bazen de şapka, grubun adının hangi kasabadan geldiğini ele verir.
+
+Siz hangi şapkayı biliyordunuz?
+
+
+ETIKETLER
+Hasidic Jews, shtreimel, spodik, fedora, Lubavitch, Satmar, Ger, hats, Jewish culture, Eastern Europe, history, map, Little Map Stories
+
+INSTAGRAM REELS (@littlemapstories)
+Which of these men is a Hasidic Jew? 🎩
+All three. And sometimes, the hat is a clue to a town.
+Which hat did you know? 👇
+Full documentary on YouTube: Little Map Stories.
+#maps #history #culture #hats #easterneurope #brooklyn #reels
+
+SABIT YORUM
+Shtreimel, spodik or fedora: which one did you know before this video? 👇

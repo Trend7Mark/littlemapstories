@@ -1,0 +1,91 @@
+HASIDIK SHORT: YAZIM - YUKLEME METINLERI (EN + 5 dil: ES, PT-BR, FR, DE, TR)
+=====================================================================
+
+Dosyalar
+- YouTube Shorts: hasidik_yazim_youtube.mp4 (sonunda "Full documentary on the channel")
+- Instagram Reels: hasidik_yazim_kapakli.mp4 (sonunda "Full documentary on YouTube"; Claude yayinlar)
+- Kapak: kapak.jpg, ilk kare (NAMED BY A TYPO?)
+- Altyazilar: hasidik_yazim_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt, _tr.srt
+Sahneler: konular/hasidik/shorts/short.py. Kaynaklar: konular/hasidik/shorts/metin.txt.
+
+YAYIN: 4 Ocak 2027 Pazartesi, Turkiye saatiyle 21:00 (YouTube elle planlanir; Reels zamanlanir).
+
+YUKLEME (YouTube Studio)
+1. hasidik_yazim_youtube.mp4 yukle; ENGLISH baslik ve aciklama; etiketler.
+2. "Ilgili video" (Related video): Hasidik belgeseli sec. (Belgesel yayinda olmali.)
+3. Altyazilar ve diger dillerin baslik/aciklamalari: belgeseldeki adimlarla.
+4. Kitle: cocuklar icin degil. Kategori: Egitim. Altered content: Hayir.
+
+
+ENGLISH
+BASLIK
+Did a Typo Name This Village? 🪧 #shorts
+
+ACIKLAMA
+New Square, New York, isn't named after a square. The name points to Skvyra, a town in Ukraine, and the village says a typist did the rest.
+
+What does your town's name mean?
+
+
+ESPANOL
+BASLIK
+¿Una errata le dio nombre a este pueblo? 🪧 #shorts
+
+ACIKLAMA
+New Square, en Nueva York, no se llama así por una plaza. El nombre apunta a Skvyra, un pueblo de Ucrania; del resto, dice el pueblo, se encargó una mecanógrafa.
+
+¿Qué significa el nombre de tu ciudad?
+
+
+PORTUGUES (BRASIL)
+BASLIK
+Um erro de digitação deu nome a esta vila? 🪧 #shorts
+
+ACIKLAMA
+New Square, em Nova York, não tem esse nome por causa de uma praça. O nome aponta para Skvyra, uma cidade da Ucrânia; o resto, diz a vila, foi obra de uma datilógrafa.
+
+O que significa o nome da sua cidade?
+
+
+FRANCAIS
+BASLIK
+Une faute de frappe a nommé ce village ? 🪧 #shorts
+
+ACIKLAMA
+New Square, dans l’État de New York, ne doit pas son nom à une place. Il renvoie à Skvyra, une ville d’Ukraine ; pour le reste, dit le village, c’est une dactylo.
+
+Que signifie le nom de votre ville ?
+
+
+DEUTSCH
+BASLIK
+Gab ein Tippfehler diesem Dorf den Namen? 🪧 #shorts
+
+ACIKLAMA
+New Square im Staat New York heißt nicht nach einem Platz. Der Name verweist auf Skwyra, eine Stadt in der Ukraine; den Rest, sagt das Dorf, erledigte eine Schreibkraft.
+
+Was bedeutet der Name deiner Stadt?
+
+
+TURKCE
+BASLIK
+Bu Köyün Adı Yazım Hatası mı? 🪧 #shorts
+
+ACIKLAMA
+New York'taki New Square, adını bir meydandan almıyor. Ad, Ukrayna'daki Skvıra kasabasına uzanıyor; köyün anlattığına göre gerisini bir daktilocu halletmiş.
+
+Sizin şehrinizin adı ne anlama geliyor?
+
+
+ETIKETLER
+New Square, New York, Skvyra, Skvir, place names, etymology, typo, Hasidic Jews, Ukraine, map, history, Little Map Stories
+
+INSTAGRAM REELS (@littlemapstories)
+Did a typo name this village in New York? 🪧
+They wanted “New Skvir”, after a town in Ukraine. The village says a typist had other plans.
+What does your town's name mean? 👇
+Full documentary on YouTube: Little Map Stories.
+#maps #history #newyork #etymology #placenames #ukraine #reels
+
+SABIT YORUM
+They wanted “New Skvir”. They got “New Square”. What's the strangest place name near you? 👇
