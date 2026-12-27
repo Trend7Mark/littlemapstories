@@ -59,7 +59,7 @@ if KEY == "yazim":
         f = Frame(C(t)); north(f); borders(f, .35); f.outline(G("Ukraine"), GOLD, .8 * (1 - ease((t - a2) / .5)), 2); f.band(1 - ease((t - a2) / .5), 1150); q = 1 - ease((t - a2) / .5)
         head(f, t, a1 + .2, a2, "Ukraine", "", 230); f.pin(30.52, 50.45, t, a1, "Kyiv", "", "r", .8 * q, 40); x, y = f.c.xy(*SKV); f.pin(*SKV, t, at("Skvyra") - .3, "Skvyra", "UKRAINE", "l", q, 74); f.text(x - 26, y + 34, "in Yiddish: Skvir", 60, q * ease((t - at("In Yiddish")) / .4), GOLD, "gar", "r")
         g = at("A group of"); [who(f, t, n, 250 + 290 * i, 1360, 400, g + .15 * i, a2) for i, n in enumerate(("traveler_man", "scholar_book", "woman_scarf"))]
-        if t > a2: f.route(SKV, NSQ, ease((t - a2 - .1) / max(1.5, a3 - a2 - .5)), bend=.10, w=6)
+        if t > a2: f.route(SKV, NSQ, eout((t - a2) / ((a3 - a2) * .62)), bend=.10, w=6)
         n = at("village They") - .2; f.pin(-73.97, 40.72, t, a3 - .1, "New York City", "", "r", 1, 46); f.pin(*NSQ, t, n, "a new village", "1950s", "r", 1, 66); x, y = f.c.xy(*NSQ); who(f, t, "family_arrive", x - 150, y + 420, 420, n + .2); return f
     def s2(t):
         f = Dark(t); q = ease((t - a5) / .4) * (1 - ease((t - a6 + .1) / .4)); w = at("New Square", 2); g = at("got it wrong") - .1; sign(f, "NEW SKVIR", ease((t - at("New Skvir") + .1) / .3) * (1 - ease((t - w + .25) / .25)), 1 - q); t > w - .1 and f.text(W / 2, 1300 - 850 + 850 * .132, "NEW SQUARE", 106, ease((t - w) / .2) * (1 - q), WHITE, "osw", "m", 4)
