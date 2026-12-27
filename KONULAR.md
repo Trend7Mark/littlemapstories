@@ -6,26 +6,72 @@ Tüm konular bu dosyada. Eski 16 liste `arsiv/konular_eski/` klasöründe durur,
 
 **Tarz:** Yeni konular belgesel görünümünde hazırlanır (`konular/hasidik/`, `lms/belgesel.py`). Her büyük konudan 1 belgesel (yaklaşık 5 dakika), 1 özet Short ve 1-2 kısa Short çıkar.
 
-## 1. Sıradakiler
+## 1. Sıradakiler: alışılmadık topluluklar
 
-Sıra editör tercihidir; izlenme verisiyle ölçülmedi.
+Kanal sahibinin asıl istediği tür (28 Aralık 2026): Hasidikler gibi, bizden bambaşka yaşayan, kendi kuralları olan topluluklar. Yeni belgeseller önce buradan seçilir.
 
-| Sıra | Belgesel | Neden önce bu |
+Bilgilere Neon internetten baktı, düzeltmeleri işlendi. Sıra editör tercihidir, izlenme verisiyle ölçülmedi. Videoda "garip" ya da "tuhaf" denmez: soru meraklı, anlatım saygılı olur.
+
+**Kalıp:** dışarıdan görülen şaşırtıcı ayrıntı → "neden?" → haritada nereden geldikleri → kurallarının mantığı → bugün nasıl yaşıyorlar.
+
+### Önce bunlar
+
+| Sıra | Başlık | Neden |
 |---|---|---|
-| 1 | Who Are the Amish? The Map Behind the Language | Hasidik'e en çok benzeyen konu: ad, kıyafet, dil ve göç tek haritada. En büyük izleyici kitlesi ABD. |
-| 2 | Who Are the Lithuanian Jews? Hasidism's Rivals | Hasidik belgeselinin doğrudan devamı: siyah şapkalı ama Hasidik değil. |
-| 3 | Who Are the Hutterites? | Amişlere benziyorlar ama mal ortaklığıyla yaşıyorlar. ABD ve Kanada kitlesi. |
-| 4 | Who Are the Sikhs? | Türban, sakal ve soyadı üzerinden anlatım. Hindistan, ABD ve Britanya kitlesi. |
-| 5 | Who Are the Cajuns? A Word That Crossed a Continent | "Cajun" sözünün kökeni tek cümlelik güçlü bir sürpriz. ABD kitlesi. |
-| 6 | Who Are the Roma? The Name Got the Map Wrong | Adın yanlış yeri göstermesi çok iyi bir açılış. Savaş bölümü Hasidik kurallarıyla anlatılır. |
-| 7 | Who Were the Shakers? | Neredeyse yok olmuş bir topluluk: evlenmeyen, dans eden Shaker'lar. |
-| 8 | Who Are the Bajau? The People of the Sea | Filipinler kitlesi. Görsel olarak çok farklı: deniz. |
-| 9 | Who Are the Parsis? Persia's Name in Mumbai | Hindistan kitlesi. Freddie Mercury bağı. |
-| 10 | Who Are the Sephardic Jews of Istanbul? | Türkiye bağı. |
-| 11 | Who Are the Molokans? The Milk Drinkers of Kars | Kars bağı. Çok az anlatılmış. |
-| 12 | Who Are the Mennonites of Bolivia? | Amiş belgeselinin devamı. |
+| 1 | Why Do the Amish Live Without Cars? | Hasidik'e en yakın: herkes görmüş, kimse nedenini bilmiyor. En büyük izleyici kitlesi ABD. |
+| 2 | Where the Dead Stay Home | Çok güçlü merak. Saygılı ve sakin anlatım ister. |
+| 3 | The Mountain Where Women Are Banned | Harita üzerinde tek yarımada, tek kural. |
+| 4 | The Family That Missed World War II | Film gibi bir hikâye. Haritada ormanda tek nokta. |
+| 5 | The Island Where No One Is Allowed to Land | "Kimse gidemez" başlı başına bir kanca. |
+| 6 | The Women Who Became Men | Az bilinen, çok şaşırtıcı bir gelenek. |
+| 7 | Who Are the Hutterites? The Colonies That Share Everything | Amiş videosunun doğal devamı. |
+| 8 | The Black Hats Who Are Not Hasidic | Hasidik belgeselinin doğrudan devamı. |
 
-## 2. Belgesel konuları: "Who Are the ...?" serisi (100)
+### Kendi kurallarıyla yaşayanlar
+
+| Başlık | Şaşırtan şey | Haritada |
+|---|---|---|
+| Why Do the Amish Live Without Cars? | Araba sürmezler, evlerine elektrik hattı bağlatmazlar ama her teknolojiyi tek tek tartışıp karar verirler. Gençler vaftize kendileri karar verir. | İsviçre → Alsas → Pensilvanya, Ohio |
+| Who Are the Hutterites? The Colonies That Share Everything | Özel mülk yok: kazanç ortak, yemek ortak salonda. Koloni büyüyünce ikiye bölünür. | Tirol → Ukrayna → Güney Dakota → Kanada |
+| The Religion That Refused to Have Children | Shaker'lar evlenmedi ve çocuk yapmadı; üye bulup evlat edinerek büyüdüler. Bugün bir elin parmaklarından az kişi kaldı. | Manchester → New York → Maine (Sabbathday Lake) |
+| Why Do Mennonites Live in Bolivia's Forest? | Bolivya'da at arabalı, Aşağı Almanca konuşan koloniler var. Askerlik, zorunlu okul ve toprak arayışı onları ülke ülke taşıdı. | Hollanda → Prusya → bugünkü Ukrayna → Kanada → Meksika → Bolivya |
+| The Black Hats Who Are Not Hasidic | Litvanya geleneğinden Yahudiler Hasidikliğe karşı çıktı; bugün dışarıdan aynı sanılıyorlar. | Vilnius → Lakewood (New Jersey), Kudüs |
+| The Monks Who Try Not to Hurt an Ant | Caynist rahipler böcekleri bile ezmemeye çalışır. Bir kolun bazı rahipleri ağzını örter, öteki kolun erkek rahipleri hiç giysi giymez. | Hindistan: Racastan, Gucerat, Karnataka |
+| The People Who Protect Trees With Their Lives | Bişnoiler 29 kurala göre yaşar. Anlatıya göre 1730'da 363 kişi ağaçları kestirmemek için öldü. | Hindistan: Racastan, Khejarli |
+| The Christians Who Handle Snakes | ABD'nin Apalaş dağlarında birkaç küçük kilise, İncil'deki bir ayete dayanarak ayinde zehirli yılan tutar. | ABD: Tennessee, Kentucky, Batı Virginia |
+
+### Dünyadan kopanlar ve girilmeyen yerler
+
+| Başlık | Şaşırtan şey | Haritada |
+|---|---|---|
+| The Island Where No One Is Allowed to Land | Kuzey Sentinel Adası'nda yaşayanlar dışarıyla teması reddediyor; Hindistan adaya yaklaşmayı yasaklıyor. | Andaman Adaları, Kuzey Sentinel |
+| The Mountain Where Women Are Banned | Aynaroz'da 20 manastır var, kadınlar yaklaşık bin yıldır giremiyor. Girmek için özel izin kâğıdı gerekiyor. | Selanik → Aynaroz yarımadası |
+| The Family That Missed World War II | Eski İnananlardan Lykov ailesi 1936'da Sibirya ormanına kaçtı. 1940'ların ortasından sonra dünyadan tamamen koptular, 1978'de jeologlar buldu. | Rusya: Hakasya, Batı Sayan dağları |
+| The Village Without Men | Kenya'daki Umoja köyünü şiddetten kaçan kadınlar 1990'da kurdu; erkekler orada yaşayamaz. | Kenya: Samburu |
+| The Town That Lives Underground | Coober Pedy'de yaz sıcağından kaçmak için halkın yaklaşık yarısı yerin altındaki evlerde yaşar; yer altında kilise bile var. | Güney Avustralya: Coober Pedy |
+| The Pacifists Who Burned Their Own Houses | Doukhobor'ların küçük bir kolu, mala ve devlete karşı çıkmak için kendi evlerini yaktı ve çıplak yürüyüş yaptı. | Rusya → Gürcistan → Kanada (Britanya Kolumbiyası) |
+
+### Aile, ölüm ve kutsal: bize çok uzak gelenekler
+
+| Başlık | Şaşırtan şey | Haritada |
+|---|---|---|
+| Where the Dead Stay Home | Toraja'da aile, ölen yakınını cenazeye kadar aylarca, bazen yıllarca evde tutar ve ona hasta gibi davranır. | Endonezya, Sulawesi: Tana Toraja |
+| The People With "Walking Marriages" | Mosuo'larda aile anneden gelir. Geleneksel "yürüyen evlilik"te erkek gece gelir, sabah annesinin evine döner; bugün resmî evlilik de var. | Çin: Yunnan-Sichuan sınırı, Lugu Gölü |
+| The Women Who Became Men | Arnavutluk dağlarında bazı kadınlar evlenmeme yemini edip toplumda erkek sayıldı: burrnesha. Bugün çok az kaldılar. | Kuzey Arnavutluk dağları |
+| The Living Goddesses of Nepal | Katmandu Vadisi'nde bazı küçük kızlar, ergenliğe kadar yaşayan tanrıça Kumari sayılır; sonra sıradan hayata dönerler. | Nepal: Katmandu Vadisi |
+| The Villages That Revere a Prince | Vanuatu'nun Tanna Adası'nda iki köyden birkaç yüz kişi, İngiltere kraliçesinin eşi Prens Philip'i kutsal bir ruh saydı. | Vanuatu, Tanna Adası → Londra |
+| The Villages Waiting for John Frum | Tanna'da küçük bir topluluk her 15 Şubat'ta ABD bayrağı çekip yürüyüş yapar ve John Frum'un dönüşünü bekler. | Vanuatu, Tanna Adası; 2. Dünya Savaşı üsleri |
+
+### Bambaşka bir hayat
+
+| Başlık | Şaşırtan şey | Haritada |
+|---|---|---|
+| The Village With Its Own Sign Language | Bali'deki Bengkala'da doğuştan sağırlık yaygın; duyan köylülerin çoğu da köyün kendi işaret dilini bilir. | Bali: Bengkala |
+| The People Who Lived on Boats | Bajau'lar kuşaklar boyu teknelerde yaşadı; bir topluluklarında dalışa uyumlu, daha büyük dalak bulundu. | Sulu Denizi, Sabah, Sulawesi |
+| The Divers Who Never Used Air Tanks | Japonya'nın ama dalgıçları, çoğu ileri yaşta kadınlar, tüpsüz dalar; gelenek iki bin yıl geriye uzanır. | Japonya: Mie (Toba, Shima) |
+| The Reindeer People of Mongolia | Dukha'lar çadırda yaşar, ren geyiğine biner ve sütünü içer; geyiklerini nadiren keserler. | Moğolistan: Hövsgöl taygası |
+
+## 2. Yedek belgesel konuları: halklar ve göçler (100)
 
 Kalıp Hasidik belgeseliyle aynı: bir halkın adı, dili ya da kıyafeti haritada bir yolu ele verir. Bilgilere 28 Aralık 2026'da Neon internetten baktı, düzeltmeleri işlendi.
 
