@@ -18,7 +18,7 @@ def at(phrase, n=1, end=False):
             n -= 1
             if n == 0: return WD[i + len(q) - 1][1] if end else WD[i][0]
     raise KeyError(phrase)
-TOTAL = WD[-1][1] + 1.5
+LK = at("So where does your towns"); TE = LK - .85; TOTAL = LK + 15.0        # TE: closing card, long enough for YouTube's end screen (5-20 s)
 # ------------------------------------------------------------------ places and shapes
 WIL, CRH, BOP = (-73.957, 40.708), (-73.943, 40.669), (-73.990, 40.634)
 SATU, LYUB, BOBO, BELZ, SKV = (22.88, 47.79), (30.97, 54.84), (20.948, 49.708), (24.007, 50.383), (29.683, 49.733)
@@ -34,9 +34,9 @@ def G(name):
     if name == "PL39": return B.geo(Polygon([(18.4, 54.8), (18.6, 54.4), (18.9, 53.9), (19.2, 53.6), (19.8, 53.2), (20.7, 53.3), (21.6, 53.5), (22.1, 53.6), (22.6, 54), (22.8, 54.35), (23.3, 54.25), (24, 54), (24.3, 54.3), (24.9, 54.6), (25.2, 55), (25.9, 55.2), (26.6, 55.7), (27.6, 55.8), (27.9, 55.2), (27.1, 54.6), (26.7, 54.1), (26.7, 53.5), (27.1, 53.1), (27.5, 52.4), (27.2, 51.7), (27, 51), (26.3, 50.3), (26.2, 49.8), (26.2, 48.6), (25.3, 48.3), (24.9, 47.75), (24.4, 48.1), (23.5, 48.6), (22.6, 49.1), (22, 49.2), (21, 49.4), (20.1, 49.2), (19.4, 49.6), (18.8, 49.7), (18.5, 50), (18.8, 50.4), (18.4, 50.9), (18.2, 51.2), (17.2, 51.6), (16.4, 51.9), (15.9, 52.3), (16, 52.8), (17, 53.2), (17.2, 53.7), (17.4, 54.1), (17.9, 54.5), (18.2, 54.8)]).buffer(-.12).buffer(.12))
     return B.geo(B.country(name))
 EU = ["Poland", "Ukraine", "Belarus", "Lithuania", "Latvia", "Estonia", "Russia", "Romania", "Hungary", "Slovakia", "Moldova", "Germany", "Austria", "Bulgaria", "Republic of Serbia", "Serbia", "Croatia", "Czechia", "Czech Republic", "Slovenia", "Bosnia and Herzegovina"]
-def borders(f, a=.42, col=(66, 48, 38)):
+def borders(f, a=.55, col=(36, 33, 29)):
     for n in EU:
-        if n in B._poly()[0]: f.outline(G(n), col, a, 2)
+        if n in B._poly()[0]: f.outline(G(n), col, a, 1)
 # ------------------------------------------------------------------ helpers
 class Track:
     """camera keys (t, (lon, lat, span, tilt)); eased van Wijk zooms between them, a slow creep in the holds"""
@@ -50,7 +50,7 @@ class Track:
         return Cam(*k[-1][1])
 @functools.lru_cache(1)
 def _dark():
-    f = B.ground(Cam(22.5, 49.4, 21, 0)); a = cv2.resize(f, (2240, 1260), interpolation=cv2.INTER_CUBIC); a = cv2.GaussianBlur(a, (0, 0), 5).astype(np.float32); g = a.mean(2, keepdims=True); a = np.clip((g - 128) * 1.5 + 112, 0, 255); return (a * np.array((.62, .52, .44), np.float32)).astype(np.uint8)
+    f = B.ground(Cam(22.5, 49.4, 21, 0)); a = cv2.resize(f, (2240, 1260), interpolation=cv2.INTER_CUBIC); a = cv2.GaussianBlur(a, (0, 0), 5).astype(np.float32); g = a.mean(2, keepdims=True); a = np.clip((g - 128) * 1.5 + 112, 0, 255); return (a * np.array((.50, .48, .46), np.float32)).astype(np.uint8)
 @functools.lru_cache(1)
 def _pool():
     y, x = np.mgrid[0:H, 0:W]; return (.50 + .92 * np.exp(-(((x - W / 2) / 760) ** 2 + ((y - H * .50) / 430) ** 2)))[..., None].astype(np.float32)
@@ -105,7 +105,7 @@ def ring(f, x, y, r, col, a, k):
     m = np.zeros((H, W), np.uint8); cv2.circle(m, (int(x * 16), int(y * 16)), int(r * eout(k) * 16), 255, -1, cv2.LINE_AA, 4); f.over(m, col, a * ease(k)); m[:] = 0; cv2.circle(m, (int(x * 16), int(y * 16)), int(r * eout(k) * 16), 255, 3, cv2.LINE_AA, 4); f.over(m, tuple(min(255, int(v * 1.5 + 30)) for v in col), .9 * ease(k))
 def sC(t):
     f = Dark(t); a, b, c = at("The big one"), at("Inside it Orthodox"), at("And inside that"); m = at("But most Jews"); e = at("So Hasidic Jews are")
-    ring(f, 640, 540, 455, (52, 92, 118), .55, (t - a) / .9); ring(f, 640, 640, 330, (74, 120, 104), .62, (t - b) / .9); ring(f, 640, 762, 185, (196, 146, 66), .85, (t - c) / .9)
+    ring(f, 640, 540, 455, (58, 78, 92), .55, (t - a) / .9); ring(f, 640, 640, 330, (92, 100, 88), .62, (t - b) / .9); ring(f, 640, 762, 185, (168, 132, 78), .85, (t - c) / .9)
     f.text(640, 128, "Jewish people", 50, ease((t - a - .3) / .5), anchor="m"); f.text(640, 350, "Orthodox Jews", 44, ease((t - b - .3) / .5), anchor="m"); f.text(640, 726, "Hasidim", 54, ease((t - c - .3) / .5), anchor="m")
     k1 = fade(t, b + 1.6, c, .5, .4); f.text(1200, 150, "Orthodox", 72, k1); f.text(1203, 256, "follow the religious laws closely", 46, k1, GOLD, "gar")
     who(f, t, "scholar_book", 1480, 930, 540, b + 1.8, c + .1); k2 = fade(t, c + .5, m, .5, .4); f.text(1200, 150, "Hasidim", 72, k2); f.text(1203, 256, "one part of Orthodox Judaism", 46, k2, GOLD, "gar"); who(f, t, "satmar_man", 1480, 930, 540, c + .5, m)
@@ -116,7 +116,7 @@ def sD(t):
 PR = [at("With prayer"), at("With joy"), at("With a song"), at("Even with a dance")]; TS = at("But the ban"); SC = at("Scholars came"); OR = at("Ordinary people"); SR = at("Some rabbis did not")
 CE = Track((T5 - .6, (25.0, 50.4, 24, 24)), (T5 + 3.6, (27.3, 49.75, 7.2, 30)), (SR - .3, (27.6, 49.78, 6.6, 30)), (TL + .1, (25.9, 54.35, 7.6, 28)), (TS - .1, (25.7, 54.4, 7.2, 28)), (TS + 2.4, (25.6, 50.7, 25, 20)), (T6 + .5, (25.4, 50.6, 23.5, 20)))
 def sE(t):
-    f = Frame(CE(t)); borders(f, .4 * ease((f.c.span - 5) / 12) + .12); g = ease((t - T5 - 1.6) / 1.2) * ease((SR + 1.0 - t) / .8); f.outline(G("Ukraine"), GOLD, .8 * g, 4); [f.pin(*q, t, T5 + 1.2, n, "", "r", .75 * ease((SR + .4 - t) / .5), 30) for q, n in (((30.52, 50.45), "Kyiv"), ((24.03, 49.84), "Lviv"))]
+    f = Frame(CE(t)); borders(f, .4 * ease((f.c.span - 5) / 12) + .12); g = ease((t - T5 - 1.6) / 1.2) * ease((SR + 1.0 - t) / .8); f.outline(G("Ukraine"), GOLD, .55 * g, 2); [f.pin(*q, t, T5 + 1.2, n, "", "r", .75 * ease((SR + .4 - t) / .5), 30) for q, n in (((30.52, 50.45), "Kyiv"), ((24.03, 49.84), "Lviv"))]
     f.pin(*MEDZ, t, T5 + 2.2, "Medzhybizh", "TODAY'S WESTERN UKRAINE", "l" if t < SR else "r", 1, 46, t1=SC); chapter(f, t, at("in the 1700s"), at("You can get"), "The 1700s", "WHERE THE STORY BEGINS")
     onmap(f, t, "healer_teach", *MEDZ, 400, at("A healer"), SR + .1, 150, 90); note(f, t, at("known as") - .1, at("You can get"), "A healer and teacher, known as the Baal Shem Tov", 1180, 900, 52)
     k = fade(t, at("You can get"), SC - .1, .6, .4); f.band(k); f.text(110, 790, "Closer to God in everyday life", 56, k); f.rule(112, 776, 90, k)
@@ -125,9 +125,9 @@ def sE(t):
     onmap(f, t, "scholar_book", *MEDZ, 370, SC, SR, 780, 60); onmap(f, t, "traveler_man", *MEDZ, 330, OR, SR + .1, -160, 250); onmap(f, t, "woman_scarf", *MEDZ, 330, OR + .2, SR + .1, -330, 210)
     f.pin(*VIL, t, TL + .5, "Vilna", "TODAY VILNIUS, LITHUANIA", "r", 1, 52, t1=T6); onmap(f, t, "rabbi_stern", *VIL, 400, SR + .2, TS + .2, -190, 120); k = fade(t, TL + .2, TS - .1, .5, .5); f.band(k * .7); f.text(1400, 700, "1772", 190, k, GOLD); f.text(1408, 930, "THE NEW MOVEMENT IS BANNED", 30, k, CREAM, "osw", "l", 2)
     s = at("Ukraine Belarus and"); L = (("Ukraine", "Ukraine", (31.3, 49.6), at("Ukraine Belarus and")), ("Belarus", "Belarus", (28.3, 53.4), at("Belarus and Poland")), ("Poland", "Poland", (19.2, 52.2), at("Poland and on to")), ("Hungary", "Hungary", (19.4, 47.1), at("Hungary and Romania")), ("Romania", "Romania", (25.2, 45.9), at("Romania And now")))
-    for n, l, p, t0 in L: f.fill(G(n), (222, 172, 84), .40 * ease((t - t0) / .7), .8, 3)
+    for n, l, p, t0 in L: f.fill(G(n), (178, 152, 106), .29 * ease((t - t0) / .7), .7, 2)
     if t > TS:
-        for i, (n, l, p, t0) in enumerate(L): f.route(MEDZ, p, ease((t - TS - .5 - i * .15) / 2.2), bend=.12, w=3, al=.75 * (1 - ease((t - t0) / .7)))
+        for i, (n, l, p, t0) in enumerate(L): f.route(MEDZ, p, ease((t - TS - .5 - i * .15) / 2.2), bend=.12, w=4, col=CREAM, al=.95 * (1 - ease((t - t0) / .7)))
     for n, l, p, t0 in L: x, y = f.c.xy(*p); f.text(x, y - 36, l, 50, ease((t - t0) / .7), anchor="m")
     return f
 TR = at("People traveled"); AD = at("ask for advice"); MG = at("And many groups")
@@ -157,7 +157,7 @@ def sH(t):
 CI = Track((T9 - .5, (24.0, 50.2, 15.5, 22)), (T10 + .5, (24.0, 50.35, 12.5, 22)))
 def sI(t):
     f = Frame(CI(t), sat=.9); a, b, c, d = at("Belz was in Austria"), at("Then in Poland"), at("Today it's in Ukraine"), at("The town never"); k = ease((t - c) / .5); borders(f, .5 * k)
-    ka, kb = fade(t, a, b + .15, .4, .4), fade(t, b, c + .15, .4, .4); f.fill(G("AH"), (214, 170, 88), .42 * ka, .9, 4); f.fill(G("PL39"), (196, 104, 88), .42 * kb, .9, 4); f.fill(G("Ukraine"), (96, 146, 178), .46 * k, .9, 4)
+    ka, kb = fade(t, a, b + .15, .4, .4), fade(t, b, c + .15, .4, .4); f.fill(G("AH"), (182, 152, 98), .40 * ka, .55, 2, 3); f.fill(G("PL39"), (158, 96, 80), .42 * kb, .55, 2, 3); f.fill(G("Ukraine"), (108, 128, 138), .32 * k, .8, 2)
     f.band(1.0); f.pin(*BELZ, t, T9 - .3, "Belz", "", "r", 1, 76)
     for n, s, u in (("Austria", "UNTIL 1918", ka), ("Poland", "BETWEEN THE WARS", kb), ("Ukraine", "TODAY", k * (1 - ease((t - d) / .4)))): f.text(110, 760, n, 120, u); f.text(116, 912, s, 34, u, GOLD, "osw", "l", 3)
     f.text(110, 780, "The town never moved.", 92, ease((t - d) / .5)); f.text(1810, 1010, "HISTORICAL BORDERS SIMPLIFIED", 18, .75 * max(ka, kb), CREAM, "osw", "r", 1); return f
@@ -173,7 +173,7 @@ def sJ(t):
         k = ease((t - T10 - .5 - i * .1) / .9) * (1 - .80 * ease((t - HU - i * .22) / 1.3)) * (1 - ease((t - ES) / .8)); X, Y = f.c.xy(x, y); k *= Y < 830; f.text(X, Y - 46, n, 34, k, CREAM, "gar", "m")
     f.text(W / 2, 905, "Six million Jews were murdered", 58, fade(t, SX - .1, MH - .1, .8, .6), CREAM, "play", "m"); f.text(W / 2, 905, "Most of Europe's Hasidim were among them", 58, fade(t, MH, HU - .1, .8, .6), CREAM, "play", "m"); f.text(W / 2, 905, "Many groups never came back", 58, fade(t, HU + 2.2, ES, .8, .5), CREAM, "play", "m")
     a, c = at("in 1940"), at("in 1946"); f.route((21.0, 52.2), NYC, ease((t - L40 - .3) / (a - L40)), bend=.16, w=4); f.route(SATU, NYC, ease((t - S46 - .4) / (c - S46)), bend=.02, w=4, col=(226, 150, 96)); x, y = f.c.xy(*NYC); f.dot(x, y, ease((t - L40 - .3) / .5), t=t, t0=L40 + .3); f.text(x - 20, y + 24, "New York", 52, ease((t - L40 - .5) / .5))
-    f.text(1010, 262, "1940", 84, ease((t - a + .1) / .4), GOLD, "play", "m"); f.text(1010, 366, "THE LUBAVITCH REBBE", 28, ease((t - a + .1) / .4), CREAM, "osw", "m", 2); f.text(1010, 700, "1946", 84, ease((t - c + .1) / .4), (236, 164, 112), "play", "m"); f.text(1010, 804, "THE SATMAR REBBE", 28, ease((t - c + .1) / .4), CREAM, "osw", "m", 2); return f
+    f.text(1010, 262, "1940", 84, ease((t - a + .1) / .4), GOLD, "play", "m"); f.text(1010, 366, "THE LUBAVITCH REBBE", 28, ease((t - a + .1) / .4), CREAM, "osw", "m", 2); f.text(1010, 700, "1946", 84, ease((t - c + .1) / .4), (190, 134, 104), "play", "m"); f.text(1010, 804, "THE SATMAR REBBE", 28, ease((t - c + .1) / .4), CREAM, "osw", "m", 2); return f
 CK = Track((T11 - .5, (-73.970, 40.684, .27, 32)), (T12 + .5, (-73.966, 40.681, .240, 32)))
 def sK(t):
     f = Frame(CK(t), sat=.94); n = at("And the names of their towns"); r = at("They brought their traditions")
@@ -186,7 +186,7 @@ def sK(t):
 NS5 = at("In the 1950s"); WC = at("They wanted to call"); TY = at("But the village says"); WR = at("a typist got"); NSQT = at("New Square")
 CL = Track((T12 - .5, (28.2, 49.7, 12, 24)), (NS5 - .2, (29.3, 49.72, 7, 26)), (NS5 + 2.6, (-73.95, 40.97, 1.45, 28)), (WC + .6, (-73.97, 40.98, 1.32, 28)))
 def sL(t):
-    f = Frame(CL(t)); borders(f, .3); f.outline(G("Ukraine"), GOLD, .8 * (1 - ease((t - NS5) / .8)), 4); f.pin(30.52, 50.45, t, T12, "Kyiv", "", "r", .8, 32, t1=NS5 + .6); f.pin(*SKV, t, T12 + 1.2, "Skvyra", "UKRAINE", "r", 1, 64, t1=NS5 + 1.0); k = ease((t - at("called Skvyra") - .2) / .4) * (1 - ease((t - NS5) / .5)); x, y = f.c.xy(*SKV); f.text(x + 26, y + 26, "in Yiddish, Skvir", 48, k, GOLD, "gar")
+    f = Frame(CL(t)); borders(f, .3); f.outline(G("Ukraine"), GOLD, .8 * (1 - ease((t - NS5) / .8)), 2); f.pin(30.52, 50.45, t, T12, "Kyiv", "", "r", .8, 32, t1=NS5 + .6); f.pin(*SKV, t, T12 + 1.2, "Skvyra", "UKRAINE", "r", 1, 64, t1=NS5 + 1.0); k = ease((t - at("called Skvyra") - .2) / .4) * (1 - ease((t - NS5) / .5)); x, y = f.c.xy(*SKV); f.text(x + 26, y + 26, "in Yiddish, Skvir", 48, k, GOLD, "gar")
     if t > NS5: f.route(SKV, NSQ, ease((t - NS5) / 2.3), bend=.10); f.pin(-73.97, 40.75, t, NS5 + 2.4, "New York City", "", "r", 1, 44); f.pin(*NSQ, t, at("north of New York") , "a new village", "1950s", "r", 1, 56)
     return f
 def sL2(t):
@@ -196,8 +196,8 @@ def sL2(t):
     f.sprite("typist", 960, 930, 640, q * (1 - ease((t - at("got it wrong") - .1) / .3)), t=t); f.sprite("typist_oops", 960, 930, 640, q * ease((t - at("got it wrong") - .1) / .3), t=t); note(f, t, TY + .3, at("And that's why") - .1, "the village's own story", 960, 960, 46, GOLD); return f
 CM = Track((T13 - .5, (17.5, 50.5, 34, 20)), (T14 + .5, (19.5, 50.5, 29, 20))); YI = at("Yiddish"); GE = at("mostly out of"); HE = at("with Hebrew and"); LE = at("and it's written"); TM = at("more than ten million"); TD = at("Today many of the")
 def sM(t):
-    f = Frame(CM(t), dim=.22, sat=.75); borders(f, .35); f.fill(G("Germany"), (214, 170, 88), .5 * ease((t - GE) / .6) * (1 - ease((t - TM + .8) / .6)), .9, 3); big = 1 - ease((t - TM + .7) / .5)
-    for n in ("Poland", "Ukraine", "Belarus", "Russia", "Slovakia"): f.fill(G(n), (176, 104, 84), .36 * ease((t - at("Slavic words")) / .6) * big, .5, 2)
+    f = Frame(CM(t), dim=.22, sat=.75); borders(f, .35); f.fill(G("Germany"), (178, 152, 106), .36 * ease((t - GE) / .6) * (1 - ease((t - TM + .8) / .6)), .7, 2); big = 1 - ease((t - TM + .7) / .5)
+    for n in ("Poland", "Ukraine", "Belarus", "Russia", "Slovakia"): f.fill(G(n), (154, 98, 84), .33 * ease((t - at("Slavic words")) / .6) * big, .5, 2)
     f.text(1370, 150, "Yiddish", 150, ease((t - YI) / .4) * big, CREAM, "play", "m"); f.text(1370, 340, "ייִדיש", 150, ease((t - LE) / .5) * big, GOLD, "heb", "m"); f.text(1370, 540, "“YIDDISH”, IN HEBREW LETTERS", 26, ease((t - LE - .3) / .5) * big, CREAM, "osw", "m", 2)
     x, y = f.c.xy(10.2, 51); f.text(x, y - 40, "German", 60, ease((t - GE) / .5) * big, anchor="m"); f.text(1370, 690, "+ Slavic words", 48, ease((t - at("Slavic words")) / .5) * big, CREAM, "play", "m"); f.text(1370, 610, "+ Hebrew words", 48, ease((t - HE) / .5) * big, CREAM, "play", "m")
     k = fade(t, TM - .1, TD + .1); f.text(W / 2, 330, "10 million +", 190, k, GOLD, "play", "m"); f.text(W / 2, 590, "Yiddish speakers before the war", 60, k, CREAM, "gar", "m")
@@ -234,25 +234,25 @@ def sQ(t):
     note(f, t, at("Some groups prefer"), DO, "Some keep to themselves", 960, 890, 60); return f
 def sQ2(t):
     f = Frame(CQ(t), sat=.9)
-    for i, p in enumerate(CITY): u = ease((t - at("It sends families") - i * .10) / 1.6); f.route(NYC, p, u, bend=.10, w=3, al=.8); x, y = f.c.xy(*p); f.glow(x, y, 34, GOLD, .9 * ease((u - .95) / .05)) if u > .95 else None
+    for i, p in enumerate(CITY): u = ease((t - at("It sends families") - i * .10) / 1.6); f.route(NYC, p, u, bend=.10, w=3, al=.8); x, y = f.c.xy(*p); f.glow(x, y, 16, GOLD, .55 * ease((u - .95) / .05)) if u > .95 else None
     f.pin(*NYC, t, DO, "Lubavitch", "BROOKLYN", "r", 1, 54, t1=AW); who(f, t, "young_couple", 330, 1000, 340, at("It sends families")); return f
 IS, UST, OTH = at("Nearly half were"), at("About four in ten"), at("And there are communities"); HP = at("hundred and thirty thousand"); ILS, MON, LON, ANT = (34.9, 31.6), (-73.57, 45.5), (-0.12, 51.5), (4.4, 51.2)
 CR = Track((T18 - .5, (-30, 41, 152, 12)), (T19 + .5, (-30, 41, 144, 12)))
 def sR(t):
     f = Frame(CR(t), sat=.85, dim=.08); k = 1 - ease((t - IS + .1) / .5); f.text(960, 330, "about 130,000", 170, ease((t - HP + .3) / .5) * k, GOLD, "play", "m"); f.text(960, 565, "Hasidic households worldwide (2016 study)", 54, ease((t - HP) / .5) * k, CREAM, "gar", "m"); note(f, t, T18 + .1, HP - .1, "How many Hasidim are there?", 960, 440, 84, CREAM, "play")
-    for p, a, b, t0, side, r in ((ILS, "Nearly half", "ISRAEL", IS, "l", 210), ((-90, 38.5), "About 4 in 10", "UNITED STATES", UST, "r", 200)): x, y = f.c.xy(*p); u = ease((t - t0) / .7); f.glow(x, y, r * u + 2, GOLD, .9 * u); f.pin(*p, t, t0, a, b, side, 1, 72)
+    for p, a, b, t0, side, r in ((ILS, "Nearly half", "ISRAEL", IS, "l", 210), ((-90, 38.5), "About 4 in 10", "UNITED STATES", UST, "r", 200)): x, y = f.c.xy(*p); u = ease((t - t0) / .7); f.glow(x, y, r * .55 * u + 2, GOLD, .32 * u); f.pin(*p, t, t0, a, b, side, 1, 72)
     f.pin(*LON, t, at("in London"), "London", "", "l", 1, 44); f.pin(*ANT, t, at("Antwerp"), "Antwerp", "", "r", 1, 44); f.pin(*MON, t, at("and Montreal") + .1, "Montreal", "", "r", 1, 44); return f
 UM = at("to a city called Uman"); PG = at("They pray at"); EV = at("Even during the war"); OV = at("they came overland")
 CS = Track((T19 - .5, (10, 46, 60, 18)), (UM + 1.0, (28.6, 48.9, 17, 26)), (T20 + .5, (27.8, 49.0, 14.5, 26)))
 def sS(t):
-    f = Frame(CS(t)); borders(f, .4); f.outline(G("Ukraine"), GOLD, .8 * ease((t - at("go back to")) / .6), 4)
+    f = Frame(CS(t)); borders(f, .4); f.outline(G("Ukraine"), GOLD, .8 * ease((t - at("go back to")) / .6), 2)
     for i, p in enumerate((ILS, (2.3, 48.8), (-.1, 51.5), NYC, (4.4, 51.2))): f.route(p, UMAN, ease((t - T19 - .6 - .15 * i) / 4.2), bend=.10, w=4, al=1 - ease((t - EV) / .8))
     f.pin(*UMAN, t, UM, "Uman", "UKRAINE", "r", 1, 72); x, y = f.c.xy(*UMAN); chapter(f, t, T19 + .3, UM + 1.2, "Every Jewish New Year", "TENS OF THOUSANDS OF PILGRIMS")
     f.band(fade(t, PG, EV)); f.text(W / 2, 930, "The grave of a rebbe who died in 1810", 58, fade(t, PG + .2, EV), CREAM, "gar", "m"); 
-    for i, (p, n) in enumerate((((21.9, 50.0), "Poland"), ((26.3, 47.8), "Romania"), ((28.8, 47.2), "Moldova"))): f.route(p, UMAN, ease((t - OV + .2 - .15 * i) / 1.7), bend=.03, w=6, col=(236, 164, 112)); X, Y = f.c.xy(*p); f.text(X - 14, Y - 26, n, 40, ease((t - OV + .2 - .15 * i) / .4), CREAM, "play", "r")
+    for i, (p, n) in enumerate((((21.9, 50.0), "Poland"), ((26.3, 47.8), "Romania"), ((28.8, 47.2), "Moldova"))): f.route(p, UMAN, ease((t - OV + .2 - .15 * i) / 1.7), bend=.03, w=6, col=(190, 134, 104)); X, Y = f.c.xy(*p); f.text(X - 14, Y - 26, n, 40, ease((t - OV + .2 - .15 * i) / .4), CREAM, "play", "r")
     who(f, t, "pilgrim_walk", x - 480 + 30 * (t - UM), y + 330, 330, UM + .4, OV + 9); who(f, t, "scholar_book", x + 330, y + 290, 330, PG); who(f, t, "satmar_man", x + 560, y + 330, 340, PG + .2); chapter(f, t, EV + .1, T20, "No flights", "SINCE 2022, PILGRIMS CROSS BY LAND"); return f
 E1, E2, E3, E4, E5 = at("A city in Romania", 2), at("A village in Russia", 2), at("A small town in Poland", 2), at("An ocean away"), at("And so are the names")
-CT = Track((T20 - .5, (-73.970, 40.684, .27, 32)), (E1 - .3, (-73.967, 40.682, .25, 32)), (E1 + 2.0, (-19, 50.0, 122, 18)), (E4 + .8, (-19, 50.0, 117, 18)), (E5 - .5, (-73.968, 40.683, .258, 30)), (TOTAL + 1, (-73.966, 40.681, .240, 30)))
+CT = Track((T20 - .5, (-73.970, 40.684, .27, 32)), (E1 - .3, (-73.967, 40.682, .25, 32)), (E1 + 2.0, (-19, 50.0, 122, 18)), (E4 + .8, (-19, 50.0, 117, 18)), (E5 - .5, (-73.968, 40.683, .258, 30)), (TE + 1, (-73.966, 40.681, .240, 30)))
 def sT(t):
     f = Frame(CT(t)); far = ease((f.c.span - 8) / 30); near = ease((1.2 - f.c.span) / .8)
     for a, b, t0, n, c, side in ((WIL, SATU, E1, "Satu Mare", "ROMANIA", "d"), (CRH, LYUB, E2, "Lyubavichi", "RUSSIA", "l"), (BOP, BOBO, E3, "Bobowa", "POLAND", "l")):
@@ -261,7 +261,25 @@ def sT(t):
     for p, m, s, sp, side, t0 in ((WIL, "Satmar", "SATU MARE, ROMANIA", "satmar_man", "r", E5), (CRH, "Lubavitch", "LYUBAVICHI, RUSSIA", "lubavitch_man", "r", E5 + .3), (BOP, "Bobov", "BOBOWA, POLAND", "bobov_man", "l", E5 + .6)):
         t0 = T20 - .3 if t < E4 else t0; x, y = f.c.xy(*p); f.pin(*p, t, t0, m, s if t > E4 else "", side, near, 66); k = near * ease((t - t0) / .5); f.sprite(sp, x + (-100 if side == "r" else 100), y + 62, 268, k, side == "l", t)
     return f
-SHOTS = [(0, sA), (T1 - .05, sB), (T2 - .1, sB2), (T3 - .1, sC), (T4 - .1, sD), (T5 - .15, sE), (T6 - .1, sF), (T7 - .1, sG), (T8 - .15, sH), (T9 - .1, sI), (T10 - .15, sJ), (T11 - .15, sK), (T12 - .15, sL), (WC - .15, sL2), (T13 - .1, sM), (T14 - .1, sN), (T15 - .1, sO), (T16 - .1, sP), (T17 - .1, sQ), (DO - .1, sQ2), (T18 - .1, sR), (T19 - .15, sS), (T20 - .15, sT)]
+CU = Track((TE - .5, (25.6, 50.6, 27, 20)), (TOTAL + 1, (25.6, 51.1, 23, 20)))
+def slot(f, x, y, r, a, col=GOLD, th=3, fill=(18, 17, 16)):
+    if a <= .01: return
+    x0, y0, x1, y1 = f.roi(x - r - 6, y - r - 6, x + r + 6, y + r + 6); q = f.a[y0:y1, x0:x1]; o = q.copy(); c = (int((x - x0) * 16), int((y - y0) * 16)); cv2.circle(o, c, int(r * 16), fill, -1, cv2.LINE_AA, 4); q[:] = cv2.addWeighted(q, 1 - .62 * a, o, .62 * a, 0); o = q.copy(); cv2.circle(o, c, int(r * 16), col, th, cv2.LINE_AA, 4); q[:] = cv2.addWeighted(q, 1 - a, o, a, 0)
+def panel(f, x, y, w, h, a, col=GOLD, th=3, fill=(18, 17, 16), al=.62):
+    if a <= .01: return
+    q = f.a[y - 6:y + h + 6, x - 6:x + w + 6]; o = q.copy(); cv2.rectangle(o, (6, 6), (6 + w, 6 + h), fill, -1); q[:] = cv2.addWeighted(q, 1 - al * a, o, al * a, 0); o = q.copy(); cv2.rectangle(o, (6, 6), (6 + w, 6 + h), col, th, cv2.LINE_AA); q[:] = cv2.addWeighted(q, 1 - a, o, a, 0)
+def sU(t):
+    """closing card: like, subscribe, comment on their words; an empty 16:9 frame and a circle wait for YouTube's own end screen elements"""
+    f = Frame(CU(t), dim=.42, sat=.75); borders(f, .25)
+    for i, q in enumerate((SATU, LYUB, BOBO, BELZ, SKV, MEDZ, UMAN)): x, y = f.c.xy(*q); f.glow(x, y, 26, (255, 214, 140), .5 + .2 * math.sin(t * 1.3 + i))
+    a = ease((t - TE - .3) / .8); f.text(130, 92, "Thank you for watching", 76, a); f.rule(133, 204, 170 * eout((t - TE - .4) / .9), a)
+    b = ease((t - TE - .8) / .8); f.text(130, 262, "WATCH NEXT", 38, b, GOLD, "osw", "l", 5); panel(f, 130, 330, 896, 504, b)
+    f.text(1450, 262, "SUBSCRIBE", 38, b, GOLD, "osw", "m", 5); slot(f, 1450, 500, 165, b)
+    cm, lk, sb = LK + 3.3, LK + 4.3, LK + 5.3
+    for x, n, w, t0 in ((1230, "ikon_yorum", "Comment", cm), (1450, "ikon_begen", "Like", lk), (1670, "ikon_zil", "Subscribe", sb)):
+        k = ease((t - TE - 1.0) / .7); h = ease((t - t0) / .25); p = 1 + .28 * h * math.exp(-max(0, t - t0) * 3.2); f.glow(x, 760, 120, (235, 205, 150), .22 * h * math.exp(-max(0, t - t0 - .3) * .9)); f.sprite(n, x, 760 + 48 * p, 96 * p, k * (.55 + .45 * h), shadow=False); f.text(x, 822, w, 40, k * (.6 + .4 * h), CREAM, "gar", "m")
+    f.text(W / 2, 925, "Where does your town's name come from?", 58, ease((t - LK - .5) / .7), CREAM, "gar", "m"); return f
+SHOTS = [(0, sA), (T1 - .05, sB), (T2 - .1, sB2), (T3 - .1, sC), (T4 - .1, sD), (T5 - .15, sE), (T6 - .1, sF), (T7 - .1, sG), (T8 - .15, sH), (T9 - .1, sI), (T10 - .15, sJ), (T11 - .15, sK), (T12 - .15, sL), (WC - .15, sL2), (T13 - .1, sM), (T14 - .1, sN), (T15 - .1, sO), (T16 - .1, sP), (T17 - .1, sQ), (DO - .1, sQ2), (T18 - .1, sR), (T19 - .15, sS), (T20 - .15, sT), (TE - .1, sU)]
 DIS = .30        # half length of a dissolve
 def frame(t):
     i = max(k for k, (a, _) in enumerate(SHOTS) if a <= t + 1e-6); a = SHOTS[i][0]; f = SHOTS[i][1](t)
@@ -280,7 +298,7 @@ if __name__ == "__main__":
         from concurrent.futures import ThreadPoolExecutor
         def job(q):
             f = f"{d}/{q[0]:03d}.mp4"
-            if not os.path.exists(f + ".ok"): subprocess.run([sys.executable, __file__, "parca", str(q[1]), str(q[2]), f], check=True); open(f + ".ok", "w").close()
+            if not os.path.exists(f + ".ok"): subprocess.run([sys.executable, os.path.abspath(__file__), "parca", str(q[1]), str(q[2]), f], check=True); open(f + ".ok", "w").close()
         with ThreadPoolExecutor(4) as ex: list(ex.map(job, Q))
         open(d + "/l.txt", "w").write("".join(f"file '{os.path.abspath(d)}/{i:03d}.mp4'\n" for i in range(n)))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", d + "/l.txt", "-ss", str(t0), "-t", str(t1 - t0), "-i", os.path.join(OUT, "ses.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", o], check=True)

@@ -4,7 +4,7 @@
 
 Needs konular/<konu>/altyazi.json: a list of cues, each {"en": ..., "es": ..., "pt-BR": ..., "fr": ..., "de": ...}.
 The "en" texts, joined, must be exactly the voice text in metin.txt (word for word): that is how each cue
-finds its time. Writes out/altyazi/<konu>_<lang>.srt. No Turkish (channel rule).
+finds its time. Writes out/altyazi/<konu>_<lang>.srt. Extra keys (e.g. "tr", asked for on the long documentaries) work too.
 """
 import os, sys, json
 konu = sys.argv[1]; OFF = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0; name = os.path.basename(os.path.normpath(konu))

@@ -1,0 +1,208 @@
+HASIDIK BELGESEL (yatay, 5:18) - YUKLEME METINLERI (EN + 5 dil: ES, PT-BR, FR, DE, TR)
+=====================================================================
+
+Dosyalar
+- Video: hasidik_belgesel.mp4 (1920x1080, 30 kare; kapanis ekrani icinde)
+- Kapak: kapak.jpg (1280x720)
+- Altyazilar: hasidik_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt, _tr.srt
+
+YUKLEME SIRASI
+1. YouTube Studio > Olustur > Video yukle > hasidik_belgesel.mp4.
+2. Baslik + aciklama: ENGLISH bolumu. Etiketler: ETIKETLER bolumu.
+3. Kucuk resim: kapak.jpg.
+4. Video ogeleri > "Bitis ekrani ekle": baslangic 5:03, bitis 5:18.
+   - Video ogesi: soldaki bos cerceveye oturt ("Izleyiciye en uygun" ya da sectigin bir video).
+   - Abone ol ogesi: sagdaki bos daireye oturt.
+5. AYARLAR bolumundaki secimleri yap > Herkese acik veya planla.
+6. "YOUTUBE'DA DILLER" adimlariyla altyazi + baslik/aciklamalari ekle.
+7. SABIT YORUM'u yaz ve sabitle.
+
+YOUTUBE'DA DILLER (YouTube Studio > Altyazilar > videoyu sec):
+1. Video dili: Ingilizce; hasidik_en.srt yukle ("Zamanlamali").
+2. "Dil ekle" ile Ispanyolca, Portekizce (Brezilya), Fransizca, Almanca, Turkce ekle.
+3. Her dilde: Altyazilar > Ekle > Dosya yukle > Zamanlamali > o dilin .srt dosyasi; Baslik ve aciklama > asagidaki metin > Yayinla.
+
+SES: ElevenLabs, Alex Wright; sahne sesleri ElevenLabs. Muzik yok.
+KAYNAKLAR: metin.txt.
+
+
+=====================================================================
+ENGLISH
+BASLIK
+Who Are Hasidic Jews? The Map Behind the Names
+
+ACIKLAMA
+Why are communities in Brooklyn named after towns in Romania, Russia and Poland? This short documentary follows Hasidic Jews on the map: from the villages of Eastern Europe to New York, through moving borders, war, a language and a few famous hats.
+
+Where does your town's name come from? Tell us in the comments, and subscribe for the next map.
+
+0:00 European towns in Brooklyn
+0:25 Who are Hasidic Jews?
+0:46 How it began
+1:42 The names
+2:03 The borders that moved
+2:12 The Second World War
+2:37 Rebuilding in Brooklyn
+2:46 New Square
+3:04 Yiddish
+3:28 The hats
+4:17 How many are there?
+4:33 Back to Ukraine
+4:48 The names are still here
+
+Historical borders are simplified. Characters are anonymous drawings.
+Map data: Natural Earth, US Census Bureau, Mapzen/AWS Terrain Tiles.
+
+
+=====================================================================
+ESPANOL
+BASLIK
+¿Quiénes son los judíos jasídicos? El mapa detrás de los nombres
+
+ACIKLAMA
+¿Por qué hay comunidades en Brooklyn con nombres de pueblos de Rumanía, Rusia y Polonia? Este breve documental sigue a los judíos jasídicos en el mapa: de los pueblos de Europa del Este a Nueva York, entre fronteras que se mueven, una guerra, un idioma y unos sombreros famosos.
+
+¿De dónde viene el nombre de tu ciudad? Cuéntanoslo en los comentarios y suscríbete para el próximo mapa.
+
+0:00 Pueblos europeos en Brooklyn
+0:25 ¿Quiénes son los judíos jasídicos?
+0:46 Cómo empezó
+1:42 Los nombres
+2:03 Las fronteras que se movieron
+2:12 La Segunda Guerra Mundial
+2:37 Reconstruir en Brooklyn
+2:46 New Square
+3:04 El yidis
+3:28 Los sombreros
+4:17 ¿Cuántos son?
+4:33 De vuelta a Ucrania
+4:48 Los nombres siguen aquí
+
+Las fronteras históricas están simplificadas. Los personajes son dibujos anónimos.
+Datos del mapa: Natural Earth, US Census Bureau, Mapzen/AWS Terrain Tiles.
+
+
+=====================================================================
+PORTUGUES (BRASIL)
+BASLIK
+Quem são os judeus hassídicos? O mapa por trás dos nomes
+
+ACIKLAMA
+Por que há comunidades no Brooklyn com nomes de cidades da Romênia, da Rússia e da Polônia? Este pequeno documentário segue os judeus hassídicos no mapa: das aldeias do Leste Europeu a Nova York, entre fronteiras que mudam, uma guerra, uma língua e alguns chapéus famosos.
+
+De onde vem o nome da sua cidade? Conte nos comentários e inscreva-se para o próximo mapa.
+
+0:00 Cidades europeias no Brooklyn
+0:25 Quem são os judeus hassídicos?
+0:46 Como começou
+1:42 Os nomes
+2:03 As fronteiras que mudaram
+2:12 A Segunda Guerra Mundial
+2:37 A reconstrução no Brooklyn
+2:46 New Square
+3:04 O iídiche
+3:28 Os chapéus
+4:17 Quantos são?
+4:33 De volta à Ucrânia
+4:48 Os nomes ainda estão aqui
+
+As fronteiras históricas foram simplificadas. Os personagens são desenhos anônimos.
+Dados do mapa: Natural Earth, US Census Bureau, Mapzen/AWS Terrain Tiles.
+
+
+=====================================================================
+FRANCAIS
+BASLIK
+Qui sont les juifs hassidiques ? La carte derrière les noms
+
+ACIKLAMA
+Pourquoi des communautés de Brooklyn portent-elles des noms de villes de Roumanie, de Russie et de Pologne ? Ce court documentaire suit les juifs hassidiques sur la carte : des villages d’Europe de l’Est à New York, à travers des frontières mouvantes, une guerre, une langue et quelques chapeaux célèbres.
+
+D’où vient le nom de votre ville ? Dites-le-nous en commentaire et abonnez-vous pour la prochaine carte.
+
+0:00 Des villes d’Europe à Brooklyn
+0:25 Qui sont les juifs hassidiques ?
+0:46 Les débuts
+1:42 Les noms
+2:03 Les frontières qui bougent
+2:12 La Seconde Guerre mondiale
+2:37 Reconstruire à Brooklyn
+2:46 New Square
+3:04 Le yiddish
+3:28 Les chapeaux
+4:17 Combien sont-ils ?
+4:33 Retour en Ukraine
+4:48 Les noms sont toujours là
+
+Les frontières historiques sont simplifiées. Les personnages sont des dessins anonymes.
+Données cartographiques : Natural Earth, US Census Bureau, Mapzen/AWS Terrain Tiles.
+
+
+=====================================================================
+DEUTSCH
+BASLIK
+Wer sind chassidische Juden? Die Karte hinter den Namen
+
+ACIKLAMA
+Warum tragen Gemeinschaften in Brooklyn die Namen von Städten in Rumänien, Russland und Polen? Diese kurze Dokumentation folgt chassidischen Juden auf der Karte: aus den Dörfern Osteuropas nach New York, durch wandernde Grenzen, Krieg, eine Sprache und ein paar berühmte Hüte.
+
+Woher kommt der Name deiner Stadt? Schreib es in die Kommentare und abonniere für die nächste Karte.
+
+0:00 Europäische Städte in Brooklyn
+0:25 Wer sind chassidische Juden?
+0:46 Der Anfang
+1:42 Die Namen
+2:03 Die Grenzen, die wanderten
+2:12 Der Zweite Weltkrieg
+2:37 Neuanfang in Brooklyn
+2:46 New Square
+3:04 Jiddisch
+3:28 Die Hüte
+4:17 Wie viele gibt es?
+4:33 Zurück in die Ukraine
+4:48 Die Namen sind noch da
+
+Historische Grenzen sind vereinfacht. Die Figuren sind anonyme Zeichnungen.
+Kartendaten: Natural Earth, US Census Bureau, Mapzen/AWS Terrain Tiles.
+
+
+=====================================================================
+TURKCE
+BASLIK
+Hasidik Yahudiler Kimdir? Adların Ardındaki Harita
+
+ACIKLAMA
+Brooklyn'deki topluluklar neden Romanya, Rusya ve Polonya'daki kasabaların adını taşıyor? Bu kısa belgesel Hasidik Yahudileri haritada izliyor: Doğu Avrupa köylerinden New York'a; yer değiştiren sınırlar, savaş, bir dil ve birkaç ünlü şapka üzerinden.
+
+Sizin şehrinizin adı nereden geliyor? Yorumlara yazın, bir sonraki harita için abone olun.
+
+0:00 Brooklyn'deki Avrupa kasabaları
+0:25 Hasidik Yahudiler kimdir?
+0:46 Nasıl başladı?
+1:42 Adlar
+2:03 Yer değiştiren sınırlar
+2:12 İkinci Dünya Savaşı
+2:37 Brooklyn'de yeniden kuruluş
+2:46 New Square
+3:04 Yidiş
+3:28 Şapkalar
+4:17 Kaç kişiler?
+4:33 Ukrayna'ya dönüş
+4:48 Adlar hâlâ burada
+
+Tarihî sınırlar basitleştirilmiştir. Karakterler anonim çizimlerdir.
+Harita verisi: Natural Earth, US Census Bureau, Mapzen/AWS Terrain Tiles.
+
+
+=====================================================================
+ETIKETLER
+Hasidic Jews, Hasidim, who are Hasidic Jews, Brooklyn, Williamsburg, Borough Park, Crown Heights, Satmar, Lubavitch, Bobov, Belz, New Square, Yiddish, shtreimel, Jewish history, Eastern Europe, Ukraine, Uman, map documentary, history documentary, Little Map Stories
+
+AYARLAR
+- Kitle: Hayir, cocuklar icin yapilmadi.
+- Kategori: Egitim
+- Video dili: Ingilizce
+- "Altered or synthetic content": Hayir (cizim anlatim; gercek kisi ya da olay goruntusu yok)
+
+SABIT YORUM
+Belz has been in Austria, Poland and Ukraine without moving an inch. Where does your town's name come from? 👇

@@ -1,4 +1,4 @@
-# elevation -> painted documentary relief (dark teal sea, warm parchment-olive land)
+# elevation -> painted documentary relief (slate navy sea, stone and earth land: the serious documentary palette)
 import sys,pickle,math,numpy as np,cv2,shapely,shapefile
 from shapely.geometry import shape,box
 CEN='census/'
@@ -48,20 +48,20 @@ def paint(name,ex):
         gx=cv2.Sobel(A,cv2.CV_32F,1,0,ksize=3)/8/res*ex; gy=cv2.Sobel(A,cv2.CV_32F,0,1,ksize=3)/8/res*ex; n=np.sqrt(gx*gx+gy*gy+1); a=np.radians(az); alt=np.radians(42)
         return (np.sin(alt)+np.cos(alt)*(-np.sin(a)*gx+np.cos(a)*gy)*-1*-1)/n
     sh=.6*shade(L,ex,315)+.4*shade(cv2.GaussianBlur(L,(0,0),5),ex*1.6,315); sh=np.clip(sh/np.sin(np.radians(42)),.35,1.75)
-    st=[(0,(126,134,98)),(120,(146,148,106)),(300,(172,162,116)),(700,(178,150,106)),(1500,(158,126,92)),(2600,(200,188,170)),(4500,(236,232,226))]
+    st=[(0,(108,105,94)),(120,(118,114,101)),(300,(130,124,106)),(700,(146,134,114)),(1500,(142,128,112)),(2600,(178,170,156)),(4500,(212,208,200))]
     k=[s[0] for s in st]; C=np.stack([np.interp(L,k,[s[1][c] for s in st]) for c in range(3)],-1)
-    C=C*sh[...,None]**.9
-    D=np.clip(-cv2.GaussianBlur(E,(0,0),2),0,None); k=[0,60,200,2000,6000]; q=[(74,116,122),(58,100,112),(44,82,98),(30,60,80),(22,46,66)]
+    C=C*sh[...,None]**np.array((1.06,1.0,.90))
+    D=np.clip(-cv2.GaussianBlur(E,(0,0),2),0,None); k=[0,60,200,2000,6000]; q=[(56,74,82),(47,63,71),(38,52,60),(27,39,48),(20,30,38)]
     O=np.stack([np.interp(D,k,[s[c] for s in q]) for c in range(3)],-1)*np.clip(shade(cv2.GaussianBlur(np.minimum(E,0),(0,0),3),ex*.35,315)/np.sin(np.radians(42)),.8,1.2)[...,None]
     m=(cv2.GaussianBlur(M,(0,0),.7).astype(np.float32)/255)[...,None]
-    near=cv2.GaussianBlur((E>0).astype(np.float32),(0,0),9)[...,None]; O=O*(1+.22*near)
+    near=cv2.GaussianBlur((E>0).astype(np.float32),(0,0),9)[...,None]; O=O*(1+.12*near)
     if name=='brooklyn':
         L1=np.zeros((h,w),np.uint8); L2=L1.copy()
         for k in ('047','061','081'):
             for r in shapefile.Reader(CEN+f'tl_2023_36{k}_roads/tl_2023_36{k}_roads').iterShapeRecords():
                 big=r.record['MTFCC'] in('S1100','S1200'); c=np.round(px(np.array(r.shape.points))*16).astype(np.int32)
                 if len(c)>1: cv2.polylines(L2 if big else L1,[c],False,255,2 if big else 1,cv2.LINE_AA,4)
-        for l,a in ((L1,.30),(L2,.55)): u=(l/255.*a)[...,None]; C=C*(1-u)+np.array((226,214,176))*u
+        for l,a in ((L1,.20),(L2,.42)): u=(l/255.*a)[...,None]; C=C*(1-u)+np.array((192,186,170))*u
     I=O*(1-m)+C*m
     r=np.random.default_rng(3); n=cv2.GaussianBlur(r.normal(0,1,(h,w)).astype(np.float32),(0,0),1.2); I*=1+.035*(n/n.std())[...,None]
     I=np.clip(I,0,255).astype(np.uint8); cv2.imwrite(name+'.png',I[...,::-1]); print(name,I.shape,flush=True)

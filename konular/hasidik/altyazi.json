@@ -1,0 +1,650 @@
+[
+ {
+  "en": "In Williamsburg, Brooklyn, there's a community named after a city in Romania.",
+  "es": "En Williamsburg, Brooklyn, hay una comunidad que lleva el nombre de una ciudad de Rumanía.",
+  "pt-BR": "Em Williamsburg, no Brooklyn, há uma comunidade com o nome de uma cidade da Romênia.",
+  "fr": "À Williamsburg, à Brooklyn, une communauté porte le nom d’une ville de Roumanie.",
+  "de": "In Williamsburg, Brooklyn, gibt es eine Gemeinschaft, die nach einer Stadt in Rumänien benannt ist.",
+  "tr": "Brooklyn'in Williamsburg semtinde, adını Romanya'daki bir şehirden alan bir topluluk var."
+ },
+ {
+  "en": "In Crown Heights, one named after a village in Russia.",
+  "es": "En Crown Heights, una que lleva el nombre de un pueblo de Rusia.",
+  "pt-BR": "Em Crown Heights, uma com o nome de uma aldeia da Rússia.",
+  "fr": "À Crown Heights, une autre porte le nom d’un village de Russie.",
+  "de": "In Crown Heights eine, die nach einem Dorf in Russland benannt ist.",
+  "tr": "Crown Heights'ta, adını Rusya'daki bir köyden alan bir topluluk."
+ },
+ {
+  "en": "And in Borough Park, a small town in Poland.",
+  "es": "Y en Borough Park, un pueblo pequeño de Polonia.",
+  "pt-BR": "E em Borough Park, uma cidadezinha da Polônia.",
+  "fr": "Et à Borough Park, celui d’une petite ville de Pologne.",
+  "de": "Und in Borough Park ist es eine Kleinstadt in Polen.",
+  "tr": "Borough Park'ta ise Polonya'daki küçük bir kasabadan."
+ },
+ {
+  "en": "All in the same part of New York.",
+  "es": "Todas en la misma zona de Nueva York.",
+  "pt-BR": "Todas na mesma parte de Nova York.",
+  "fr": "Tout cela dans le même coin de New York.",
+  "de": "Alle im selben Teil von New York.",
+  "tr": "Hepsi New York'un aynı bölgesinde."
+ },
+ {
+  "en": "So how did the names of Eastern European towns end up in Brooklyn?",
+  "es": "¿Cómo acabaron en Brooklyn los nombres de pueblos de Europa del Este?",
+  "pt-BR": "Como nomes de cidades do Leste Europeu foram parar no Brooklyn?",
+  "fr": "Comment des noms de villes d’Europe de l’Est sont-ils arrivés à Brooklyn ?",
+  "de": "Wie kamen die Namen osteuropäischer Städte nach Brooklyn?",
+  "tr": "Peki Doğu Avrupa kasabalarının adları Brooklyn'e nasıl geldi?"
+ },
+ {
+  "en": "These are Hasidic Jews.",
+  "es": "Son judíos jasídicos.",
+  "pt-BR": "Estes são os judeus hassídicos.",
+  "fr": "Ce sont des juifs hassidiques.",
+  "de": "Das sind chassidische Juden.",
+  "tr": "Bunlar Hasidik Yahudiler."
+ },
+ {
+  "en": "You may know the black coats and the big fur hats.",
+  "es": "Quizá conozcas los abrigos negros y los grandes sombreros de piel.",
+  "pt-BR": "Talvez você conheça os casacos pretos e os grandes chapéus de pele.",
+  "fr": "Vous connaissez peut-être les manteaux noirs et les grands chapeaux de fourrure.",
+  "de": "Vielleicht kennst du die schwarzen Mäntel und die großen Pelzhüte.",
+  "tr": "Siyah paltoları ve büyük kürk şapkaları belki biliyorsunuz."
+ },
+ {
+  "en": "But the real story is on the map.",
+  "es": "Pero la verdadera historia está en el mapa.",
+  "pt-BR": "Mas a verdadeira história está no mapa.",
+  "fr": "Mais la vraie histoire est sur la carte.",
+  "de": "Aber die wahre Geschichte steht auf der Karte.",
+  "tr": "Ama asıl hikâye haritada."
+ },
+ {
+  "en": "First, who are they? Think of three circles.",
+  "es": "Primero, ¿quiénes son? Piensa en tres círculos.",
+  "pt-BR": "Primeiro, quem são eles? Pense em três círculos.",
+  "fr": "D’abord, qui sont-ils ? Imaginez trois cercles.",
+  "de": "Zuerst: Wer sind sie? Stell dir drei Kreise vor.",
+  "tr": "Önce, kim bunlar? Üç daire düşünün."
+ },
+ {
+  "en": "The big one: Jewish people.",
+  "es": "El grande: el pueblo judío.",
+  "pt-BR": "O maior: o povo judeu.",
+  "fr": "Le grand : les Juifs.",
+  "de": "Der große: das jüdische Volk.",
+  "tr": "Büyük olan: Yahudiler."
+ },
+ {
+  "en": "Inside it, Orthodox Jews, who follow the religious laws closely.",
+  "es": "Dentro, los judíos ortodoxos, que siguen de cerca las leyes religiosas.",
+  "pt-BR": "Dentro dele, os judeus ortodoxos, que seguem de perto as leis religiosas.",
+  "fr": "À l’intérieur, les juifs orthodoxes, qui suivent de près les lois religieuses.",
+  "de": "Darin die orthodoxen Juden, die die religiösen Gesetze genau befolgen.",
+  "tr": "Onun içinde, dinî kurallara sıkı sıkıya uyan Ortodoks Yahudiler."
+ },
+ {
+  "en": "And inside that, the Hasidim.",
+  "es": "Y dentro de ese, los jasidim.",
+  "pt-BR": "E dentro desse, os hassídicos.",
+  "fr": "Et à l’intérieur, les hassidim.",
+  "de": "Und darin die Chassidim.",
+  "tr": "Onun da içinde Hasidiler."
+ },
+ {
+  "en": "So Hasidic Jews are Orthodox. But most Jews are not Hasidic.",
+  "es": "Así que los judíos jasídicos son ortodoxos. Pero la mayoría de los judíos no son jasídicos.",
+  "pt-BR": "Então os judeus hassídicos são ortodoxos. Mas a maioria dos judeus não é hassídica.",
+  "fr": "Les juifs hassidiques sont donc orthodoxes. Mais la plupart des Juifs ne sont pas hassidiques.",
+  "de": "Chassidische Juden sind also orthodox. Aber die meisten Juden sind nicht chassidisch.",
+  "tr": "Yani Hasidik Yahudiler Ortodokstur. Ama Yahudilerin çoğu Hasidik değildir."
+ },
+ {
+  "en": "The word \"Hasid\" means, roughly, \"a pious person\".",
+  "es": "La palabra «jasid» significa, más o menos, «persona piadosa».",
+  "pt-BR": "A palavra “hassid” significa, mais ou menos, “pessoa piedosa”.",
+  "fr": "Le mot « hassid » veut dire, à peu près, « personne pieuse ».",
+  "de": "Das Wort „Chassid“ bedeutet ungefähr „ein frommer Mensch“.",
+  "tr": "\"Hasid\" kelimesi aşağı yukarı \"dindar kişi\" demek."
+ },
+ {
+  "en": "And the story starts here, in the 1700s, in what is now western Ukraine.",
+  "es": "Y la historia empieza aquí, en el siglo XVIII, en lo que hoy es el oeste de Ucrania.",
+  "pt-BR": "E a história começa aqui, no século XVIII, no que hoje é o oeste da Ucrânia.",
+  "fr": "Et l’histoire commence ici, au XVIIIe siècle, dans l’ouest de l’Ukraine actuelle.",
+  "de": "Und die Geschichte beginnt hier, im 18. Jahrhundert, in der heutigen Westukraine.",
+  "tr": "Hikâye burada başlıyor: 1700'lerde, bugünkü Batı Ukrayna'da."
+ },
+ {
+  "en": "A healer and mystic, known as the Baal Shem Tov, was teaching a simple idea.",
+  "es": "Un sanador y místico, conocido como el Baal Shem Tov, enseñaba una idea sencilla.",
+  "pt-BR": "Um curandeiro e místico, conhecido como Baal Shem Tov, ensinava uma ideia simples.",
+  "fr": "Un guérisseur et mystique, connu sous le nom de Baal Shem Tov, enseignait une idée simple.",
+  "de": "Ein Heiler und Mystiker, bekannt als Baal Schem Tov, lehrte eine einfache Idee.",
+  "tr": "Baal Şem Tov adıyla bilinen bir şifacı ve mistik, basit bir fikir öğretiyordu."
+ },
+ {
+  "en": "You can get closer to God in everyday life.",
+  "es": "Puedes acercarte a Dios en la vida diaria.",
+  "pt-BR": "É possível se aproximar de Deus na vida cotidiana.",
+  "fr": "On peut se rapprocher de Dieu dans la vie de tous les jours.",
+  "de": "Man kann Gott im Alltag näherkommen.",
+  "tr": "Tanrı'ya günlük hayatın içinde yaklaşabilirsiniz."
+ },
+ {
+  "en": "With prayer. With joy. With a song. Even with a dance.",
+  "es": "Con la oración. Con alegría. Con una canción. Incluso con un baile.",
+  "pt-BR": "Com oração. Com alegria. Com uma canção. Até com uma dança.",
+  "fr": "Par la prière. Par la joie. Par un chant. Et même par une danse.",
+  "de": "Mit Gebet. Mit Freude. Mit einem Lied. Sogar mit einem Tanz.",
+  "tr": "Duayla. Neşeyle. Bir şarkıyla. Hatta bir dansla."
+ },
+ {
+  "en": "Scholars came to hear it. Ordinary people loved it.",
+  "es": "Los eruditos venían a escucharla. A la gente común le encantaba.",
+  "pt-BR": "Estudiosos vinham ouvi-la. As pessoas comuns a adoravam.",
+  "fr": "Des érudits venaient l’écouter. Les gens simples l’adoraient.",
+  "de": "Gelehrte kamen, um sie zu hören. Einfache Leute liebten sie.",
+  "tr": "Âlimler dinlemeye geldi. Sıradan insanlar çok sevdi."
+ },
+ {
+  "en": "Some rabbis did not.",
+  "es": "A algunos rabinos, no.",
+  "pt-BR": "Alguns rabinos, não.",
+  "fr": "Certains rabbins, non.",
+  "de": "Manche Rabbiner nicht.",
+  "tr": "Bazı hahamlar ise sevmedi."
+ },
+ {
+  "en": "In 1772, leaders in Vilna, today the capital of Lithuania, banned the new movement.",
+  "es": "En 1772, los líderes de Vilna, hoy capital de Lituania, prohibieron el nuevo movimiento.",
+  "pt-BR": "Em 1772, líderes em Vilna, hoje capital da Lituânia, proibiram o novo movimento.",
+  "fr": "En 1772, les dirigeants de Vilna, aujourd’hui capitale de la Lituanie, interdirent le nouveau mouvement.",
+  "de": "1772 verboten Gemeindeführer in Wilna, heute Hauptstadt Litauens, die neue Bewegung.",
+  "tr": "1772'de, bugün Litvanya'nın başkenti olan Vilna'daki önderler yeni hareketi yasakladı."
+ },
+ {
+  "en": "Its writings were destroyed in public. But the ban did not stop it.",
+  "es": "Sus escritos fueron destruidos en público. Pero la prohibición no lo detuvo.",
+  "pt-BR": "Seus escritos foram destruídos em público. Mas a proibição não o deteve.",
+  "fr": "Ses écrits furent détruits en public. Mais l’interdiction ne l’arrêta pas.",
+  "de": "Ihre Schriften wurden öffentlich vernichtet. Doch das Verbot hielt sie nicht auf.",
+  "tr": "Yazıları halkın önünde yok edildi. Ama yasak onu durdurmadı."
+ },
+ {
+  "en": "It spread through today's Ukraine, Belarus and Poland, and on to Hungary and Romania.",
+  "es": "Se extendió por las actuales Ucrania, Bielorrusia y Polonia, y siguió hasta Hungría y Rumanía.",
+  "pt-BR": "Ele se espalhou pelas atuais Ucrânia, Belarus e Polônia, e seguiu até a Hungria e a Romênia.",
+  "fr": "Il se répandit dans l’Ukraine, la Biélorussie et la Pologne actuelles, puis en Hongrie et en Roumanie.",
+  "de": "Sie breitete sich in der heutigen Ukraine, Belarus und Polen aus, und weiter nach Ungarn und Rumänien.",
+  "tr": "Bugünkü Ukrayna, Belarus ve Polonya'ya, oradan Macaristan ve Romanya'ya yayıldı."
+ },
+ {
+  "en": "And now, the names.",
+  "es": "Y ahora, los nombres.",
+  "pt-BR": "E agora, os nomes.",
+  "fr": "Et maintenant, les noms.",
+  "de": "Und jetzt zu den Namen.",
+  "tr": "Şimdi gelelim adlara."
+ },
+ {
+  "en": "Hasidim gathered around leaders, called rebbes.",
+  "es": "Los jasidim se reunían en torno a líderes llamados rebes.",
+  "pt-BR": "Os hassídicos se reuniam em torno de líderes chamados rebes.",
+  "fr": "Les hassidim se rassemblaient autour de chefs appelés rebbe.",
+  "de": "Chassidim scharten sich um Anführer, die Rebbes genannt werden.",
+  "tr": "Hasidiler, \"rebbe\" denen önderlerin çevresinde toplandı."
+ },
+ {
+  "en": "People traveled for days to see one, ask for advice, and sit at his table.",
+  "es": "La gente viajaba días para ver a uno, pedirle consejo y sentarse a su mesa.",
+  "pt-BR": "As pessoas viajavam dias para ver um deles, pedir conselhos e sentar-se à sua mesa.",
+  "fr": "On voyageait des jours pour en voir un, demander conseil et s’asseoir à sa table.",
+  "de": "Menschen reisten tagelang, um einen zu sehen, Rat zu suchen und an seinem Tisch zu sitzen.",
+  "tr": "İnsanlar birini görmek, akıl danışmak ve sofrasına oturmak için günlerce yol gitti."
+ },
+ {
+  "en": "And many groups became known by the town where their rebbe lived.",
+  "es": "Y muchos grupos se dieron a conocer por el pueblo donde vivía su rebe.",
+  "pt-BR": "E muitos grupos ficaram conhecidos pelo nome da cidade onde seu rebe morava.",
+  "fr": "Et beaucoup de groupes furent connus sous le nom de la ville où vivait leur rebbe.",
+  "de": "Und viele Gruppen wurden nach der Stadt benannt, in der ihr Rebbe lebte.",
+  "tr": "Ve birçok grup, rebbesinin yaşadığı kasabanın adıyla anılır oldu."
+ },
+ {
+  "en": "Belz? That's Belz. Easy.",
+  "es": "¿Belz? Es Belz. Fácil.",
+  "pt-BR": "Belz? É Belz. Fácil.",
+  "fr": "Belz ? C’est Belz. Facile.",
+  "de": "Belz? Das ist Belz. Einfach.",
+  "tr": "Belz mi? O, Belz. Kolay."
+ },
+ {
+  "en": "In Yiddish, Bobowa, in Poland, was Bobov.",
+  "es": "En yidis, Bobowa, en Polonia, era Bobov.",
+  "pt-BR": "Em iídiche, Bobowa, na Polônia, era Bobov.",
+  "fr": "En yiddish, Bobowa, en Pologne, se disait Bobov.",
+  "de": "Auf Jiddisch hieß Bobowa in Polen Bobov.",
+  "tr": "Polonya'daki Bobowa'nın Yidişçesi Bobov'du."
+ },
+ {
+  "en": "Lyubavichi, in Russia, was Lubavitch.",
+  "es": "Lyubavichi, en Rusia, era Lubavitch.",
+  "pt-BR": "Lyubavichi, na Rússia, era Lubavitch.",
+  "fr": "Lioubavitchi, en Russie, se disait Loubavitch.",
+  "de": "Ljubawitschi in Russland hieß Lubawitsch.",
+  "tr": "Rusya'daki Lyubaviçi, Lubaviç'ti."
+ },
+ {
+  "en": "And Satu Mare was Satmar.",
+  "es": "Y Satu Mare era Satmar.",
+  "pt-BR": "E Satu Mare era Satmar.",
+  "fr": "Et Satu Mare, c’était Satmar.",
+  "de": "Und Satu Mare war Satmar.",
+  "tr": "Satu Mare ise Satmar'dı."
+ },
+ {
+  "en": "When a rebbe died, a son or a son-in-law often took over.",
+  "es": "Cuando moría un rebe, a menudo lo sucedía un hijo o un yerno.",
+  "pt-BR": "Quando um rebe morria, muitas vezes um filho ou genro assumia.",
+  "fr": "À la mort d’un rebbe, un fils ou un gendre prenait souvent la suite.",
+  "de": "Starb ein Rebbe, übernahm oft ein Sohn oder Schwiegersohn.",
+  "tr": "Bir rebbe öldüğünde yerine çoğu zaman oğlu ya da damadı geçerdi."
+ },
+ {
+  "en": "And sometimes followers gathered around different successors, and one group became two.",
+  "es": "Y a veces los seguidores se reunían en torno a distintos sucesores, y un grupo se convertía en dos.",
+  "pt-BR": "E às vezes os seguidores se dividiam entre sucessores diferentes, e um grupo virava dois.",
+  "fr": "Et parfois, les fidèles suivaient des successeurs différents, et un groupe en devenait deux.",
+  "de": "Manchmal scharten sich die Anhänger um verschiedene Nachfolger, und aus einer Gruppe wurden zwei.",
+  "tr": "Bazen de bağlıları farklı haleflerin çevresinde toplanır, bir grup ikiye bölünürdü."
+ },
+ {
+  "en": "Meanwhile, the borders kept moving.",
+  "es": "Mientras tanto, las fronteras no dejaban de moverse.",
+  "pt-BR": "Enquanto isso, as fronteiras não paravam de mudar.",
+  "fr": "Pendant ce temps, les frontières ne cessaient de bouger.",
+  "de": "Währenddessen verschoben sich ständig die Grenzen.",
+  "tr": "Bu arada sınırlar durmadan değişiyordu."
+ },
+ {
+  "en": "Belz was in Austria. Then in Poland. Today it's in Ukraine.",
+  "es": "Belz estaba en Austria. Luego en Polonia. Hoy está en Ucrania.",
+  "pt-BR": "Belz ficava na Áustria. Depois, na Polônia. Hoje fica na Ucrânia.",
+  "fr": "Belz était en Autriche. Puis en Pologne. Aujourd’hui, elle est en Ukraine.",
+  "de": "Belz lag in Österreich. Dann in Polen. Heute liegt es in der Ukraine.",
+  "tr": "Belz önce Avusturya'daydı. Sonra Polonya'da. Bugün Ukrayna'da."
+ },
+ {
+  "en": "The town never moved an inch.",
+  "es": "El pueblo no se movió ni un centímetro.",
+  "pt-BR": "A cidade não se moveu um centímetro.",
+  "fr": "La ville, elle, n’a jamais bougé d’un pouce.",
+  "de": "Die Stadt selbst hat sich keinen Zentimeter bewegt.",
+  "tr": "Kasaba ise yerinden bir santim oynamadı."
+ },
+ {
+  "en": "Then came the Second World War.",
+  "es": "Después llegó la Segunda Guerra Mundial.",
+  "pt-BR": "Então veio a Segunda Guerra Mundial.",
+  "fr": "Puis vint la Seconde Guerre mondiale.",
+  "de": "Dann kam der Zweite Weltkrieg.",
+  "tr": "Sonra İkinci Dünya Savaşı geldi."
+ },
+ {
+  "en": "Nazi Germany and its helpers murdered six million Jews.",
+  "es": "La Alemania nazi y sus colaboradores asesinaron a seis millones de judíos.",
+  "pt-BR": "A Alemanha nazista e seus colaboradores assassinaram seis milhões de judeus.",
+  "fr": "L’Allemagne nazie et ses complices assassinèrent six millions de Juifs.",
+  "de": "Nazi-Deutschland und seine Helfer ermordeten sechs Millionen Juden.",
+  "tr": "Nazi Almanyası ve işbirlikçileri altı milyon Yahudi'yi katletti."
+ },
+ {
+  "en": "Most of Europe's Hasidim were among them.",
+  "es": "La mayoría de los jasidim de Europa estaban entre ellos.",
+  "pt-BR": "A maioria dos hassídicos da Europa estava entre eles.",
+  "fr": "La plupart des hassidim d’Europe étaient parmi eux.",
+  "de": "Die meisten Chassidim Europas waren unter ihnen.",
+  "tr": "Avrupa'daki Hasidilerin çoğu da onların arasındaydı."
+ },
+ {
+  "en": "Hundreds of communities were destroyed, and many groups never came back.",
+  "es": "Cientos de comunidades fueron destruidas, y muchos grupos nunca volvieron.",
+  "pt-BR": "Centenas de comunidades foram destruídas, e muitos grupos nunca voltaram.",
+  "fr": "Des centaines de communautés furent détruites, et beaucoup de groupes ne revinrent jamais.",
+  "de": "Hunderte Gemeinden wurden zerstört, und viele Gruppen kamen nie zurück.",
+  "tr": "Yüzlerce topluluk yok edildi, birçok grup bir daha geri gelmedi."
+ },
+ {
+  "en": "Some people had escaped. Some survived.",
+  "es": "Algunos habían escapado. Algunos sobrevivieron.",
+  "pt-BR": "Algumas pessoas tinham fugido. Algumas sobreviveram.",
+  "fr": "Certains s’étaient enfuis. Certains survécurent.",
+  "de": "Einige waren entkommen. Einige überlebten.",
+  "tr": "Bazıları kaçabilmişti. Bazıları hayatta kaldı."
+ },
+ {
+  "en": "The Lubavitch rebbe reached New York in 1940.",
+  "es": "El rebe de Lubavitch llegó a Nueva York en 1940.",
+  "pt-BR": "O rebe de Lubavitch chegou a Nova York em 1940.",
+  "fr": "Le rebbe de Loubavitch arriva à New York en 1940.",
+  "de": "Der Rebbe von Lubawitsch erreichte New York 1940.",
+  "tr": "Lubaviç rebbesi 1940'ta New York'a ulaştı."
+ },
+ {
+  "en": "The Satmar rebbe survived a concentration camp, and arrived in 1946.",
+  "es": "El rebe de Satmar sobrevivió a un campo de concentración y llegó en 1946.",
+  "pt-BR": "O rebe de Satmar sobreviveu a um campo de concentração e chegou em 1946.",
+  "fr": "Le rebbe de Satmar survécut à un camp de concentration et arriva en 1946.",
+  "de": "Der Rebbe von Satmar überlebte ein Konzentrationslager und kam 1946 an.",
+  "tr": "Satmar rebbesi bir toplama kampından sağ çıktı ve 1946'da geldi."
+ },
+ {
+  "en": "In Brooklyn, they started to rebuild.",
+  "es": "En Brooklyn empezaron a reconstruir.",
+  "pt-BR": "No Brooklyn, eles começaram a reconstruir.",
+  "fr": "À Brooklyn, ils commencèrent à reconstruire.",
+  "de": "In Brooklyn begannen sie mit dem Wiederaufbau.",
+  "tr": "Brooklyn'de yeniden kurmaya başladılar."
+ },
+ {
+  "en": "They brought their traditions, their songs, their memories.",
+  "es": "Trajeron sus tradiciones, sus canciones, sus recuerdos.",
+  "pt-BR": "Trouxeram suas tradições, suas canções, suas memórias.",
+  "fr": "Ils apportèrent leurs traditions, leurs chants, leurs souvenirs.",
+  "de": "Sie brachten ihre Traditionen, ihre Lieder, ihre Erinnerungen mit.",
+  "tr": "Geleneklerini, şarkılarını, anılarını getirdiler."
+ },
+ {
+  "en": "And the names of their towns.",
+  "es": "Y los nombres de sus pueblos.",
+  "pt-BR": "E os nomes de suas cidades.",
+  "fr": "Et les noms de leurs villes.",
+  "de": "Und die Namen ihrer Städte.",
+  "tr": "Bir de kasabalarının adlarını."
+ },
+ {
+  "en": "One group came from a Ukrainian town called Skvyra.",
+  "es": "Un grupo venía de un pueblo ucraniano llamado Skvyra.",
+  "pt-BR": "Um grupo veio de uma cidade ucraniana chamada Skvyra.",
+  "fr": "Un groupe venait d’une ville ukrainienne appelée Skvyra.",
+  "de": "Eine Gruppe kam aus einer ukrainischen Stadt namens Skwyra.",
+  "tr": "Bir grup, Ukrayna'nın Skvıra kasabasından geliyordu."
+ },
+ {
+  "en": "In the 1950s, they built their own village north of New York City.",
+  "es": "En los años 50 construyeron su propio pueblo al norte de la ciudad de Nueva York.",
+  "pt-BR": "Nos anos 1950, construíram sua própria vila ao norte da cidade de Nova York.",
+  "fr": "Dans les années 1950, ils bâtirent leur propre village au nord de New York.",
+  "de": "In den 1950ern bauten sie nördlich von New York City ihr eigenes Dorf.",
+  "tr": "1950'lerde New York şehrinin kuzeyinde kendi köylerini kurdular."
+ },
+ {
+  "en": "They wanted to call it New Skvir.",
+  "es": "Querían llamarlo New Skvir.",
+  "pt-BR": "Queriam chamá-la de New Skvir.",
+  "fr": "Ils voulaient l’appeler New Skvir.",
+  "de": "Sie wollten es New Skvir nennen.",
+  "tr": "Adını New Skvir koymak istediler."
+ },
+ {
+  "en": "But the village says a typist got it wrong.",
+  "es": "Pero, según el pueblo, una mecanógrafa se equivocó.",
+  "pt-BR": "Mas, segundo a vila, uma datilógrafa errou.",
+  "fr": "Mais, selon le village, une dactylo s’est trompée.",
+  "de": "Doch laut dem Dorf hat sich eine Schreibkraft vertippt.",
+  "tr": "Ama köyün anlattığına göre daktilocu yanlış yazmış."
+ },
+ {
+  "en": "And that's why, today, there's a village in New York called... New Square.",
+  "es": "Por eso hoy hay un pueblo en Nueva York llamado... New Square.",
+  "pt-BR": "E é por isso que hoje existe em Nova York uma vila chamada... New Square.",
+  "fr": "Voilà pourquoi il existe aujourd’hui, dans l’État de New York, un village appelé... New Square.",
+  "de": "Und deshalb gibt es heute im Staat New York ein Dorf namens ... New Square.",
+  "tr": "İşte bu yüzden bugün New York'ta bir köyün adı... New Square."
+ },
+ {
+  "en": "They brought a language, too. Yiddish.",
+  "es": "También trajeron un idioma. El yidis.",
+  "pt-BR": "Trouxeram também uma língua. O iídiche.",
+  "fr": "Ils apportèrent aussi une langue. Le yiddish.",
+  "de": "Sie brachten auch eine Sprache mit. Jiddisch.",
+  "tr": "Bir dil de getirdiler: Yidiş."
+ },
+ {
+  "en": "It grew mostly out of German, with Hebrew and Slavic words mixed in, and it's written in Hebrew letters.",
+  "es": "Nació sobre todo del alemán, con palabras hebreas y eslavas, y se escribe con letras hebreas.",
+  "pt-BR": "Nasceu principalmente do alemão, com palavras hebraicas e eslavas, e é escrito com letras hebraicas.",
+  "fr": "Il vient surtout de l’allemand, mêlé de mots hébreux et slaves, et s’écrit en lettres hébraïques.",
+  "de": "Es entstand vor allem aus dem Deutschen, mit hebräischen und slawischen Wörtern, und wird in hebräischen Buchstaben geschrieben.",
+  "tr": "Büyük ölçüde Almancadan doğdu, İbranice ve Slavca sözler karıştı. İbrani harfleriyle yazılır."
+ },
+ {
+  "en": "Before the war, more than ten million people spoke it.",
+  "es": "Antes de la guerra lo hablaban más de diez millones de personas.",
+  "pt-BR": "Antes da guerra, mais de dez milhões de pessoas o falavam.",
+  "fr": "Avant la guerre, plus de dix millions de personnes le parlaient.",
+  "de": "Vor dem Krieg sprachen es mehr als zehn Millionen Menschen.",
+  "tr": "Savaştan önce on milyondan fazla kişi konuşuyordu."
+ },
+ {
+  "en": "Today, many of the children who grow up speaking it are Hasidic.",
+  "es": "Hoy, muchos de los niños que crecen hablándolo son jasídicos.",
+  "pt-BR": "Hoje, muitas das crianças que crescem falando iídiche são hassídicas.",
+  "fr": "Aujourd’hui, beaucoup des enfants qui grandissent en le parlant sont hassidiques.",
+  "de": "Heute sind viele der Kinder, die damit aufwachsen, chassidisch.",
+  "tr": "Bugün bu dille büyüyen çocukların birçoğu Hasidik."
+ },
+ {
+  "en": "In one village near New York, Kiryas Joel, about nine in ten people speak it at home.",
+  "es": "En un pueblo cerca de Nueva York, Kiryas Joel, lo hablan en casa unas nueve de cada diez personas.",
+  "pt-BR": "Numa vila perto de Nova York, Kiryas Joel, cerca de nove em cada dez pessoas o falam em casa.",
+  "fr": "Dans un village près de New York, Kiryas Joel, environ neuf habitants sur dix le parlent à la maison.",
+  "de": "In Kiryas Joel, einem Dorf bei New York, sprechen es etwa neun von zehn Menschen zu Hause.",
+  "tr": "New York yakınındaki Kiryas Joel köyünde, yaklaşık on kişiden dokuzu evde Yidiş konuşuyor."
+ },
+ {
+  "en": "And half the people there are under fifteen.",
+  "es": "Y la mitad de sus habitantes tiene menos de quince años.",
+  "pt-BR": "E metade dos moradores tem menos de quinze anos.",
+  "fr": "Et la moitié des habitants a moins de quinze ans.",
+  "de": "Und die Hälfte der Menschen dort ist unter fünfzehn.",
+  "tr": "Ve oradakilerin yarısı on beş yaşın altında."
+ },
+ {
+  "en": "Now, about those hats. The big fur one is called a shtreimel.",
+  "es": "Ahora, esos sombreros. El grande de piel se llama shtreimel.",
+  "pt-BR": "Agora, aqueles chapéus. O grande, de pele, se chama shtreimel.",
+  "fr": "Parlons de ces chapeaux. Le grand, en fourrure, s’appelle un shtreimel.",
+  "de": "Nun zu den Hüten. Der große aus Pelz heißt Schtreimel.",
+  "tr": "Gelelim şapkalara. Büyük kürk olanın adı ştreymel."
+ },
+ {
+  "en": "In many groups, married men wear it on the Sabbath and on holidays.",
+  "es": "En muchos grupos, los hombres casados lo llevan en sabbat y en las fiestas.",
+  "pt-BR": "Em muitos grupos, os homens casados o usam no sábado sagrado e nos feriados.",
+  "fr": "Dans beaucoup de groupes, les hommes mariés le portent le jour du sabbat et les jours de fête.",
+  "de": "In vielen Gruppen tragen ihn verheiratete Männer am Sabbat und an Feiertagen.",
+  "tr": "Birçok grupta evli erkekler onu Şabat'ta ve bayramlarda takar."
+ },
+ {
+  "en": "Not on a normal Tuesday.",
+  "es": "No un martes cualquiera.",
+  "pt-BR": "Não numa terça-feira qualquer.",
+  "fr": "Pas un mardi ordinaire.",
+  "de": "Nicht an einem normalen Dienstag.",
+  "tr": "Sıradan bir salı günü değil."
+ },
+ {
+  "en": "Where does it come from? Nobody knows for sure.",
+  "es": "¿De dónde viene? Nadie lo sabe con certeza.",
+  "pt-BR": "De onde ele vem? Ninguém sabe ao certo.",
+  "fr": "D’où vient-il ? Personne ne le sait vraiment.",
+  "de": "Woher kommt er? Das weiß niemand genau.",
+  "tr": "Nereden geliyor? Kimse kesin olarak bilmiyor."
+ },
+ {
+  "en": "Fur hats were once in fashion across Eastern Europe.",
+  "es": "Los sombreros de piel estuvieron de moda en toda Europa del Este.",
+  "pt-BR": "Chapéus de pele já estiveram na moda em todo o Leste Europeu.",
+  "fr": "Les chapeaux de fourrure furent autrefois à la mode dans toute l’Europe de l’Est.",
+  "de": "Pelzhüte waren einst in ganz Osteuropa in Mode.",
+  "tr": "Kürk şapkalar bir zamanlar bütün Doğu Avrupa'da modaydı."
+ },
+ {
+  "en": "Fashion changed. The hat became a tradition.",
+  "es": "La moda cambió. El sombrero se volvió tradición.",
+  "pt-BR": "A moda mudou. O chapéu virou tradição.",
+  "fr": "La mode a changé. Le chapeau est devenu une tradition.",
+  "de": "Die Mode änderte sich. Der Hut wurde zur Tradition.",
+  "tr": "Moda değişti. Şapka gelenek oldu."
+ },
+ {
+  "en": "And there's no single Hasidic uniform.",
+  "es": "Y no hay un único uniforme jasídico.",
+  "pt-BR": "E não existe um uniforme hassídico único.",
+  "fr": "Et il n’y a pas d’uniforme hassidique unique.",
+  "de": "Und es gibt keine einheitliche chassidische Kleidung.",
+  "tr": "Tek tip bir Hasidik kıyafeti de yok."
+ },
+ {
+  "en": "Some groups wear a taller fur hat. Lubavitch men don't wear one at all.",
+  "es": "Algunos grupos llevan un sombrero de piel más alto. Los hombres de Lubavitch no lo llevan.",
+  "pt-BR": "Alguns grupos usam um chapéu de pele mais alto. Os homens de Lubavitch não usam nenhum.",
+  "fr": "Certains groupes portent un chapeau de fourrure plus haut. Les hommes de Loubavitch n’en portent pas.",
+  "de": "Manche Gruppen tragen einen höheren Pelzhut. Lubawitscher Männer tragen gar keinen.",
+  "tr": "Bazı gruplar daha uzun bir kürk şapka takar. Lubaviç erkekleri ise hiç takmaz."
+ },
+ {
+  "en": "So sometimes, a hat is a clue to the town.",
+  "es": "Así que, a veces, un sombrero es una pista del pueblo.",
+  "pt-BR": "Então, às vezes, um chapéu é uma pista da cidade.",
+  "fr": "Parfois, un chapeau est donc un indice sur la ville.",
+  "de": "Manchmal verrät also ein Hut die Stadt.",
+  "tr": "Yani bazen şapka, kasabanın ipucudur."
+ },
+ {
+  "en": "Many married women cover their hair, often with a wig or a scarf.",
+  "es": "Muchas mujeres casadas se cubren el pelo, a menudo con una peluca o un pañuelo.",
+  "pt-BR": "Muitas mulheres casadas cobrem o cabelo, geralmente com peruca ou lenço.",
+  "fr": "Beaucoup de femmes mariées couvrent leurs cheveux, souvent d’une perruque ou d’un foulard.",
+  "de": "Viele verheiratete Frauen bedecken ihr Haar, oft mit einer Perücke oder einem Tuch.",
+  "tr": "Evli kadınların birçoğu saçını örter, çoğu zaman perukla ya da eşarpla."
+ },
+ {
+  "en": "And in most groups, life turns around family, prayer, school, and helping the neighbors.",
+  "es": "Y en la mayoría de los grupos la vida gira en torno a la familia, la oración, la escuela y la ayuda a los vecinos.",
+  "pt-BR": "E na maioria dos grupos a vida gira em torno da família, da oração, da escola e da ajuda aos vizinhos.",
+  "fr": "Et dans la plupart des groupes, la vie tourne autour de la famille, de la prière, de l’école et de l’entraide.",
+  "de": "In den meisten Gruppen dreht sich das Leben um Familie, Gebet, Schule und Hilfe für die Nachbarn.",
+  "tr": "Grupların çoğunda hayat aile, dua, okul ve komşuya yardım çevresinde döner."
+ },
+ {
+  "en": "But they don't agree on everything. Some groups prefer to keep to themselves.",
+  "es": "Pero no están de acuerdo en todo. Algunos grupos prefieren mantenerse aparte.",
+  "pt-BR": "Mas eles não concordam em tudo. Alguns grupos preferem viver mais fechados.",
+  "fr": "Mais ils ne sont pas d’accord sur tout. Certains groupes préfèrent rester entre eux.",
+  "de": "Aber sie sind sich nicht in allem einig. Manche Gruppen bleiben lieber unter sich.",
+  "tr": "Ama her konuda anlaşmazlar. Bazı gruplar kendi içinde yaşamayı tercih eder."
+ },
+ {
+  "en": "Lubavitch does the opposite. It sends families all over the world to meet other Jews.",
+  "es": "Lubavitch hace lo contrario. Envía familias por todo el mundo para encontrarse con otros judíos.",
+  "pt-BR": "Lubavitch faz o contrário. Envia famílias ao mundo todo para encontrar outros judeus.",
+  "fr": "Loubavitch fait l’inverse. Il envoie des familles dans le monde entier à la rencontre d’autres Juifs.",
+  "de": "Lubawitsch macht das Gegenteil. Es schickt Familien in die ganze Welt, um andere Juden zu treffen.",
+  "tr": "Lubaviç tam tersini yapar. Başka Yahudilerle buluşmaları için dünyanın her yerine aileler gönderir."
+ },
+ {
+  "en": "So how many Hasidim are there?",
+  "es": "¿Cuántos jasidim hay?",
+  "pt-BR": "Então, quantos hassídicos existem?",
+  "fr": "Alors, combien y a-t-il de hassidim ?",
+  "de": "Wie viele Chassidim gibt es also?",
+  "tr": "Peki kaç Hasidi var?"
+ },
+ {
+  "en": "In 2016, one big study counted about a hundred and thirty thousand households.",
+  "es": "En 2016, un gran estudio contó unos ciento treinta mil hogares.",
+  "pt-BR": "Em 2016, um grande estudo contou cerca de cento e trinta mil lares.",
+  "fr": "En 2016, une grande étude a compté environ cent trente mille foyers.",
+  "de": "2016 zählte eine große Studie rund hundertdreißigtausend Haushalte.",
+  "tr": "2016'da büyük bir araştırma yaklaşık yüz otuz bin hane saydı."
+ },
+ {
+  "en": "Nearly half were in Israel. About four in ten, in the United States.",
+  "es": "Casi la mitad estaba en Israel. Unos cuatro de cada diez, en Estados Unidos.",
+  "pt-BR": "Quase metade estava em Israel. Cerca de quatro em cada dez, nos Estados Unidos.",
+  "fr": "Près de la moitié étaient en Israël. Environ quatre sur dix, aux États-Unis.",
+  "de": "Fast die Hälfte war in Israel. Etwa vier von zehn in den USA.",
+  "tr": "Neredeyse yarısı İsrail'deydi. Yaklaşık onda dördü ABD'de."
+ },
+ {
+  "en": "And there are communities in London, Antwerp and Montreal, too.",
+  "es": "Y también hay comunidades en Londres, Amberes y Montreal.",
+  "pt-BR": "E também há comunidades em Londres, Antuérpia e Montreal.",
+  "fr": "Et il y a aussi des communautés à Londres, Anvers et Montréal.",
+  "de": "Auch in London, Antwerpen und Montreal gibt es Gemeinden.",
+  "tr": "Londra, Anvers ve Montreal'de de topluluklar var."
+ },
+ {
+  "en": "And every Jewish New Year, tens of thousands of pilgrims go back to Ukraine, to a city called Uman.",
+  "es": "Y cada Año Nuevo judío, decenas de miles de peregrinos vuelven a Ucrania, a una ciudad llamada Uman.",
+  "pt-BR": "E a cada Ano-Novo judaico, dezenas de milhares de peregrinos voltam à Ucrânia, a uma cidade chamada Uman.",
+  "fr": "Et à chaque Nouvel An juif, des dizaines de milliers de pèlerins retournent en Ukraine, dans une ville appelée Ouman.",
+  "de": "Und zu jedem jüdischen Neujahr kehren Zehntausende Pilger in die Ukraine zurück, in eine Stadt namens Uman.",
+  "tr": "Ve her Yahudi yeni yılında on binlerce hacı Ukrayna'ya, Uman adlı şehre döner."
+ },
+ {
+  "en": "They pray at the grave of a rebbe who died in 1810.",
+  "es": "Rezan ante la tumba de un rebe que murió en 1810.",
+  "pt-BR": "Eles rezam no túmulo de um rebe que morreu em 1810.",
+  "fr": "Ils prient sur la tombe d’un rebbe mort en 1810.",
+  "de": "Sie beten am Grab eines Rebbe, der 1810 starb.",
+  "tr": "1810'da ölen bir rebbenin mezarı başında dua ederler."
+ },
+ {
+  "en": "Even during the war, with no flights into the country, they came overland.",
+  "es": "Incluso durante la guerra, sin vuelos al país, llegaron por tierra.",
+  "pt-BR": "Mesmo durante a guerra, sem voos para o país, eles vieram por terra.",
+  "fr": "Même pendant la guerre, sans aucun vol vers le pays, ils sont venus par la route.",
+  "de": "Selbst im Krieg, ohne Flüge ins Land, kamen sie auf dem Landweg.",
+  "tr": "Savaş sırasında, ülkeye uçuş yokken bile karadan geldiler."
+ },
+ {
+  "en": "So, back to Brooklyn. A city in Romania. A village in Russia. A small town in Poland.",
+  "es": "Volvamos a Brooklyn. Una ciudad de Rumanía. Una aldea de Rusia. Un pueblo pequeño de Polonia.",
+  "pt-BR": "De volta ao Brooklyn. Uma cidade na Romênia. Uma aldeia na Rússia. Uma cidadezinha na Polônia.",
+  "fr": "Retour à Brooklyn. Une ville de Roumanie. Un village de Russie. Une petite ville de Pologne.",
+  "de": "Also zurück nach Brooklyn. Eine Stadt in Rumänien. Ein Dorf in Russland. Eine Kleinstadt in Polen.",
+  "tr": "Şimdi Brooklyn'e dönelim. Romanya'da bir şehir. Rusya'da bir köy. Polonya'da küçük bir kasaba."
+ },
+ {
+  "en": "An ocean away from where they began, these communities are still here.",
+  "es": "A un océano de donde empezaron, estas comunidades siguen aquí.",
+  "pt-BR": "A um oceano de onde começaram, essas comunidades ainda estão aqui.",
+  "fr": "À un océan de leur point de départ, ces communautés sont toujours là.",
+  "de": "Einen Ozean entfernt von ihrem Ursprung sind diese Gemeinschaften noch immer da.",
+  "tr": "Başladıkları yerden bir okyanus ötede, bu topluluklar hâlâ burada."
+ },
+ {
+  "en": "And so are the names of their towns.",
+  "es": "Y también los nombres de sus pueblos.",
+  "pt-BR": "E os nomes de suas cidades também.",
+  "fr": "Et les noms de leurs villes aussi.",
+  "de": "Und die Namen ihrer Städte auch.",
+  "tr": "Kasabalarının adları da."
+ },
+ {
+  "en": "So, where does your town's name come from?",
+  "es": "¿Y de dónde viene el nombre de tu ciudad?",
+  "pt-BR": "E o nome da sua cidade, de onde vem?",
+  "fr": "Et le nom de votre ville, d’où vient-il ?",
+  "de": "Und woher kommt der Name deiner Stadt?",
+  "tr": "Peki sizin şehrinizin adı nereden geliyor?"
+ }
+]

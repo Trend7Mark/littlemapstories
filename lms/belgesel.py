@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 cv2.setNumThreads(1)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS = 1920, 1080, 30
-GOLD, CREAM, INK, RUST = (236, 190, 98), (248, 240, 222), (38, 28, 24), (196, 84, 56)
+GOLD, CREAM, INK, RUST = (204, 174, 124), (235, 230, 218), (38, 28, 24), (196, 84, 56)
 cl = lambda x: max(0.0, min(1.0, x))
 def ease(x): x = cl(x); return x * x * (3 - 2 * x)
 def eout(x): return 1 - (1 - cl(x)) ** 3
@@ -16,7 +16,7 @@ def N(lon, lat): return ((lon + 180) / 360, (1 - math.log(math.tan(math.radians(
 # ------------------------------------------------------------------ plates
 class Plate:
     def __init__(s, d, name):
-        z, X, Y = map(int, open(f"{d}/{name}.txt").read().split()); im = cv2.imread(f"{d}/{name}.png")[..., ::-1].astype(np.float32); g = im.mean(2, keepdims=True); im = np.clip((g + (im - g) * 1.28 - 118) * 1.10 + 130, 0, 255).astype(np.uint8)
+        z, X, Y = map(int, open(f"{d}/{name}.txt").read().split()); im = cv2.imread(f"{d}/{name}.png")[..., ::-1].astype(np.float32); g = im.mean(2, keepdims=True); k = np.where(im[..., :1] > im[..., 2:], .62, 1.0).astype(np.float32); im = np.clip((g + (im - g) * k - 96) * 1.14 + 98, 0, 255).astype(np.uint8)      # stone-grey land, navy water
         s.name, s.k = name, 256 * 2 ** z; s.o = (X * 256, Y * 256); s.h, s.w = im.shape[:2]; s.pyr = [np.ascontiguousarray(im)]
         while min(s.pyr[-1].shape[:2]) > 500: s.pyr.append(cv2.pyrDown(s.pyr[-1]))
         m = np.zeros((128, 128), np.float32); m[8:-8, 8:-8] = 1; s.m = (cv2.GaussianBlur(m, (0, 0), 3.2) * 255).astype(np.uint8)
@@ -94,11 +94,11 @@ class Frame:
         g = cv2.cvtColor(s.a, cv2.COLOR_RGB2GRAY); k = 1 - dim; o = cv2.addWeighted(s.a, sat * k, cv2.merge([g, g, g]), (1 - sat) * k, 0)
         s.a = cv2.multiply(o, (*tint, 1)) if tint != (1, 1, 1) else o
     def roi(s, x0, y0, x1, y1): return max(0, int(x0)), max(0, int(y0)), min(W, int(x1)), min(H, int(y1))
-    def fill(s, G, col, a, edge=.9, ew=2):
+    def fill(s, G, col, a, edge=.9, ew=2, soft=0):
         if a <= .004: return
         R = rings(s.c, G)
         if not R: return
-        m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, R, 255, cv2.LINE_AA, 4); A = np.concatenate(R) / 16; x0, y0, x1, y1 = s.roi(A[:, 0].min() - 4, A[:, 1].min() - 4, A[:, 0].max() + 5, A[:, 1].max() + 5)
+        m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, R, 255, cv2.LINE_AA, 4); m = cv2.GaussianBlur(m, (0, 0), soft) if soft else m; A = np.concatenate(R) / 16; x0, y0, x1, y1 = s.roi(A[:, 0].min() - 4, A[:, 1].min() - 4, A[:, 0].max() + 5, A[:, 1].max() + 5)
         if x1 <= x0 or y1 <= y0: return
         b = s.a[y0:y1, x0:x1].astype(np.float32); y = b.mean(2, keepdims=True) / 128; k = (m[y0:y1, x0:x1, None] * (a / 255)).astype(np.float32)
         s.a[y0:y1, x0:x1] = np.clip(b * (1 - k) + np.minimum(y * np.array(col, np.float32), 255) * k, 0, 255).astype(np.uint8)
@@ -127,11 +127,13 @@ class Frame:
     # -------------------------------------------------------------- people, words, places
     def sprite(s, name, x, y, h, a=1.0, flip=False, t=0.0, shadow=True, up=0.0):
         if a <= .004: return
-        im = sprite(name, int(h), flip); 
+        if s.c is not None and not name.startswith(('hat_', 'ikon_', 'road')): h *= .88      # smaller people on the maps
+        im = sprite(name, int(h), flip)
         if shadow: s.blit(_shadow(int(im.shape[1] * .8)), x - im.shape[1] * .52, y - im.shape[1] * .20, a * .8)
         s.blit(im, x - im.shape[1] / 2, y - im.shape[0] + 3 + up + 1.2 * math.sin(t * 1.5 + x), a)
     def text(s, x, y, txt, size=48, a=1.0, col=CREAM, font="play", anchor="l", track=0, up=0.0):
         if a <= .004: return 0
+        if size > 88: y += size * .08; size = 88 + (size - 88) * .62        # no shouting headings
         im, w = text(txt, size, col, font, track); s.blit(im, x - PAD - (0 if anchor == "l" else w / 2 if anchor == "m" else w), y - PAD + up, a); return w
     def rule(s, x, y, w, a=1.0, col=GOLD, th=3):
         if w < 1 or a <= 0: return
@@ -143,7 +145,7 @@ class Frame:
         x, y = s.c.xy(lon, lat); s.dot(x, y, k, col, t, t0); u = (1 - eout((t - t0) / .6)) * 14
         dx = {"r": 26, "l": -26, "u": 0, "d": 0}[side]; an = {"r": "l", "l": "r", "u": "m", "d": "m"}[side]; hy = size * (1.32 if sub else .72) if side in "rl" else (size * 1.35 + (30 if sub else 0) + 18 if side == "u" else -24)
         s.text(x + dx, y - hy + (0 if side != "d" else 0), name, size, k, CREAM, font, an, up=u)
-        if sub: s.text(x + dx, y - hy + size * 1.22, sub, 27, k, (255, 222, 150) if col == GOLD else col, "osw", an, 1.5, up=u)
+        if sub: s.text(x + dx, y - hy + size * 1.22, sub, 27, k, (216, 194, 152) if col == GOLD else col, "osw", an, 1.5, up=u)
         return x, y
     def dot(s, x, y, k, col=GOLD, t=0, t0=0, r=8):
         p = cl((t - t0) / 1.1); s.glow(x, y, 60, col, .35 * k); X, Y = int(x * 16), int(y * 16)
@@ -151,22 +153,23 @@ class Frame:
         for rr, cc in ((r + 4, INK), (r + 1, CREAM), (r - 2, col)):
             m = np.zeros((H, W), np.uint8); cv2.circle(m, (X, Y), int(rr * 16), 255, -1, cv2.LINE_AA, 4); s.over(m, cc, k * (.55 if cc == INK else 1))
     def route(s, a, b, p, col=GOLD, al=1.0, bend=.18, w=4, head=True, trail=None):
+        w = max(2, round(w * .7))
         """a glowing line that grows from a to b (lon, lat); returns the head on screen"""
         if p <= 0 or al <= 0: return
         (x0, y0), (x1, y1) = N(*a), N(*b); d = math.hypot(x1 - x0, y1 - y0); mx, my = (x0 + x1) / 2 - (y1 - y0) * bend * (1 if x1 >= x0 else -1) * -1 * 0, min(y0, y1) * .5 + (y0 + y1) * .25 - d * bend
         u = np.linspace(0 if trail is None else max(0, p - trail), min(p, 1), 90)[:, None]; P = (1 - u) ** 2 * [x0, y0] + 2 * u * (1 - u) * [mx, my] + u * u * [x1, y1]; Q = s.c.nn(P); Q = np.clip(Q, -4000, 6000); q = [np.round(Q * 16).astype(np.int32)]
         m = np.zeros((H, W), np.uint8); cv2.polylines(m, q, False, 255, w + 3, cv2.LINE_AA, 4); s.over(m, INK, .35 * al); m[:] = 0; cv2.polylines(m, q, False, 255, w, cv2.LINE_AA, 4); s.over(m, col, .95 * al)
         x, y = Q[-1]
-        if head and p < 1: s.glow(x, y, 70, col, .8 * al)
+        if head and p < 1: s.glow(x, y, 26, col, .6 * al)
         return x, y
     def band(s, a, y0=700):
         """soft darkening of the lower part, so that words stay readable on the map"""
         if a <= .01: return
-        k = 1 - np.clip((np.arange(y0, H) - y0) / 260, 0, 1)[:, None, None] * .52 * a; s.a[y0:] = (s.a[y0:] * k).astype(np.uint8)
+        k = 1 - np.clip((np.arange(y0, H) - y0) / 260, 0, 1)[:, None, None] * .36 * a; s.a[y0:] = (s.a[y0:] * k).astype(np.uint8)
     def finish(s, t, vig=1.0):
         c = _clouds(); o = int(t * 7) % 700; m = c[o // 4:o // 4 + H // 8 + 2, o // 2:o // 2 + W // 8 + 2]; k = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR) * _vig(round(vig, 2)); f = int(t * FPS)
         g = _grain(); y, x = (f * 197) % 500, (f * 331) % 500; a = s.a.astype(np.float32); a *= k[..., None]; a += g[y:y + H, x:x + W, None]
-        a[..., 0] *= 1.02; a[..., 2] *= .97; return np.clip(a, 0, 255).astype(np.uint8)
+        return np.clip(a, 0, 255).astype(np.uint8)
 
 # ------------------------------------------------------------------ cached pictures
 @functools.lru_cache(64)
@@ -177,19 +180,19 @@ def _clouds():
     r = np.random.default_rng(5); n = sum(cv2.resize(r.normal(0, 1, (400 // k + 2, 700 // k + 2)).astype(np.float32), (700, 400), interpolation=cv2.INTER_CUBIC) * w for k, w in ((90, 1), (40, .5), (18, .25))); n = (n - n.min()) / (n.max() - n.min()); return .90 + .12 * n
 @functools.lru_cache(16)
 def _vig(v):
-    y, x = np.mgrid[0:H, 0:W].astype(np.float32); d = np.sqrt(((x - W / 2) / (W * .62)) ** 2 + ((y - H / 2) / (H * .66)) ** 2); return (1 - v * .34 * np.clip(d - .35, 0, 1) ** 1.6 * 1.6).astype(np.float32)
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32); d = np.sqrt(((x - W / 2) / (W * .62)) ** 2 + ((y - H / 2) / (H * .66)) ** 2); return (1 - v * .32 * np.clip(d - .35, 0, 1) ** 1.6 * 1.6).astype(np.float32)
 @functools.lru_cache(1)
-def _grain(): return cv2.GaussianBlur(np.random.default_rng(1).normal(0, 5.5, (H + 500, W + 500)).astype(np.float32), (0, 0), .7)
+def _grain(): return cv2.GaussianBlur(np.random.default_rng(1).normal(0, 4.6, (H + 500, W + 500)).astype(np.float32), (0, 0), .7)
 def pre(im): a = np.asarray(im.convert("RGBA")).astype(np.float32); a[..., 3] /= 255; a[..., :3] *= a[..., 3:]; return a
 SPR = [""]
 @functools.lru_cache(160)
 def sprite(name, h, flip=False):
     p = os.path.join(SPR[0], name + ".png"); im = Image.open(p).convert("RGBA"); w = max(1, round(im.width * h / im.height)); a = pre(im); a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA if h < im.height else cv2.INTER_CUBIC)
     if name.startswith('hat_'): a *= np.clip((h - np.arange(h)) / (h * .10), 0, 1)[:, None, None].astype(np.float32)
-    g = a[..., :3].mean(2, keepdims=True); a[..., :3] = (a[..., :3] * .84 + g * .16) * np.array((1.0, .97, .90), np.float32); a = np.clip(a, 0, 255); a[..., 3] = np.clip(a[..., 3], 0, 1); return np.ascontiguousarray(a[:, ::-1]) if flip else a
+    g = a[..., :3].mean(2, keepdims=True); a[..., :3] = (a[..., :3] * .62 + g * .38) * np.array((.90, .88, .85), np.float32) + 7 * a[..., 3:]; a = np.clip(a, 0, 255); a[..., 3] = np.clip(a[..., 3], 0, 1); return np.ascontiguousarray(a[:, ::-1]) if flip else a
 @functools.lru_cache(64)
 def _shadow(w):
-    h = max(8, int(w * .24)); m = np.zeros((h * 2, int(w * 1.3)), np.float32); cv2.ellipse(m, (m.shape[1] // 2, h), (int(w * .46), int(h * .42)), 0, 0, 360, 1, -1, cv2.LINE_AA); m = cv2.GaussianBlur(m, (0, 0), w * .045); a = np.zeros((*m.shape, 4), np.float32); a[..., 3] = m * .62; return a
+    h = max(8, int(w * .24)); m = np.zeros((h * 2, int(w * 1.3)), np.float32); cv2.ellipse(m, (m.shape[1] // 2, h), (int(w * .46), int(h * .42)), 0, 0, 360, 1, -1, cv2.LINE_AA); m = cv2.GaussianBlur(m, (0, 0), w * .045); a = np.zeros((*m.shape, 4), np.float32); a[..., 3] = m * .70; return a
 PAD = 36; FT = ["lnum"]
 FONTS = {"play": "PlayfairDisplay-Bold", "osw": "Oswald-Medium", "gar": "EBGaramond-Italic", "gsb": "EBGaramond-SemiBold", "heb": "FrankRuhlLibre-Bold"}
 @functools.lru_cache(400)
@@ -198,4 +201,4 @@ def text(txt, size, col, font, track):
     if track:
         for ch in txt: d.text((x, PAD), ch, font=f, fill=(*col, 255), features=FT); x += f.getlength(ch, features=FT) + track
     else: d.text((PAD, PAD), txt, font=f, fill=(*col, 255), features=FT)
-    a = pre(im); m = a[..., 3].copy(); sh = np.clip(cv2.GaussianBlur(m, (0, 0), 10) * 1.5 + cv2.GaussianBlur(m, (0, 0), 2.4) * .95, 0, .88); a[..., 3] = m + sh * (1 - m); a[..., :3] += np.array((20, 15, 12), np.float32) * (sh * (1 - m))[..., None]; return a, w
+    a = pre(im); m = a[..., 3].copy(); sh = np.clip(cv2.GaussianBlur(m, (0, 0), 9) * .62 + cv2.GaussianBlur(m, (0, 0), 2.2) * .50, 0, .52); a[..., 3] = m + sh * (1 - m); a[..., :3] += np.array((20, 15, 12), np.float32) * (sh * (1 - m))[..., None]; return a, w
