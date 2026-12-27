@@ -9,7 +9,8 @@ description: Make a vertical (1080x1920) history-on-a-map Short/Reel for the "Li
 > Instagram, is made like `konular/hasidik/`.** Engine `lms/belgesel.py` (plates: `araclar/belgesel/README.md`): real relief, stone-grey land, navy sea, serif
 > titles in cream and gold, slow camera, calm serious narration by Adam, scene sounds and no music, no jokes in tragic parts. A topic can give a horizontal
 > documentary (`story.py`), vertical Shorts/Reels (`shorts/short.py`, `<name>` English, `<name>_tr` Turkish) and a vertical one-minute summary (`ozet`).
-> `_tr` vertical versions are only sent to the user, never published. Screens are approved before the render. The canlı look below stays for the videos already made.
+> `_tr` vertical versions are only sent to the user, never published. Burned captions: plain letters with a light shadow, never a dark box behind them (the
+> user found it disturbing, 27 Dec). Screens are approved before the render. The canlı look below stays for the videos already made.
 
 > **Render: canlı Python (the standard since Pheasant Island, Dec 2026).** The user chose the Python engine with the
 > living look over Remotion ("python ile devam edelim, standart bu olsun"): Remotion on this cloud machine (software
