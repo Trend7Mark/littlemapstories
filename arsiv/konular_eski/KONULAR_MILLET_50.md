@@ -1,12 +1,12 @@
 # Little Map Stories — 50 yeni konu
 
-21 Aralık 2026 · [Test planındaki](TEST_PLANI.md) sekiz videodan sonrası için aday havuzu. K 45–65 sn, U 80–110 sn. Geçmiş sahnelerde dönemi haritada belirt. Kesikli yaylar köken bağını gösterir, kesin yolculuk güzergâhını göstermez.
+21 Aralık 2026 · [Test planındaki](../../TEST_PLANI.md) sekiz videodan sonrası için aday havuzu. K 45–65 sn, U 80–110 sn. Geçmiş sahnelerde dönemi haritada belirt. Kesikli yaylar köken bağını gösterir, kesin yolculuk güzergâhını göstermez.
 
 **Puan sırası** — Talep / Çelişki / Kitle / Harita / Kategori. Her biri 0–2. Kitlede beş ana pazardan biriyle doğrudan bağ 2, dolaylı bağ 1. Eşitlikte ilk kare ve anlatım sadeliği belirleyici. 7 puanlılar üretim eşiğinin altında.
 
 **Talep 2** yalnızca aynı coğrafya sorusunu işleyen üç videoya dayanıyor. Web dizininde [Puducherry için 130.491](https://www.youtube.com/watch?v=B-O3XFtctWE), [Gambiya için 129.487](https://www.youtube.com/watch?v=AGACfr9RZTA) ve [Lesotho için 167.503](https://www.youtube.com/watch?v=riRFxkLaQ18) izlenme göründü. Bunlar kanal için izlenme tahmini değil.
 
-**Talep 1** yakın örnek desteği. [Kanal verilerinde](KANAL_ANALIZ.md) göç ve köken için Güney Afrika 4.826, dil için Ekvator Ginesi 1.011, sınır için el değiştiren ada 1.243 izlenme aldı. Daha yakın örnekler arasında [Polonezköy 2.366](https://www.youtube.com/watch?v=zhs3EEA6Ouw), [Fransa’nın Kanada açıklarındaki adaları 33.426](https://www.youtube.com/watch?v=czgAiD6KzDQ) ve [Vennbahn 37.773](https://www.youtube.com/watch?v=mCI2e_ViVlU) var. Tablodaki bağlantılar olgusal kaynaklara gider.
+**Talep 1** yakın örnek desteği. [Kanal verilerinde](../../KANAL_ANALIZ.md) göç ve köken için Güney Afrika 4.826, dil için Ekvator Ginesi 1.011, sınır için el değiştiren ada 1.243 izlenme aldı. Daha yakın örnekler arasında [Polonezköy 2.366](https://www.youtube.com/watch?v=zhs3EEA6Ouw), [Fransa’nın Kanada açıklarındaki adaları 33.426](https://www.youtube.com/watch?v=czgAiD6KzDQ) ve [Vennbahn 37.773](https://www.youtube.com/watch?v=mCI2e_ViVlU) var. Tablodaki bağlantılar olgusal kaynaklara gider.
 
 | # | Başlık | İlk 3 sn | İlk kare | Tek ana neden | Süre | T/Ç/Ki/H/Ka | Toplam | Kaynak |
 |---:|---|---|---|---|:---:|:---:|:---:|---|
@@ -66,7 +66,7 @@
 1. **Puducherry** — İki kıyıdaki dört nokta Hindistan izleyicisine soruyu tek bakışta veriyor ve aynı sorunun izlenme kanıtı güçlü.
 2. **St. Malo** — Filipinler ve ABD kitleleri, Louisiana bataklığındaki tek bir balıkçı köyünde buluşuyor.
 3. **Polonezköy** — Boğaz’ın Asya yakasında Polonya renkleri, köyün adını bilmeyen izleyiciye de ipucu veriyor.
-4. **Jersey** — Fransa’ya yakınlık ile Britanya tacı arasındaki fark, [Studio’daki](ANALIZ_NOTLARI.md) Yunan adaları örneğinin görsel mantığını taşıyor.
+4. **Jersey** — Fransa’ya yakınlık ile Britanya tacı arasındaki fark, [Studio’daki](../../ANALIZ_NOTLARI.md) Yunan adaları örneğinin görsel mantığını taşıyor.
 5. **Cainta** — Manila’nın hemen yanından Hindistan’a uzanan tek aile ağacı iki ana pazarı bağlıyor.
 6. **Gambiya** — Nehrin kıvrımını izleyen ülke şekli küçük telefonda bile okunuyor.
 7. **Lesotho** — Kapalı sınır halkası soruyu kuruyor, kralın koruma talebi uzun formatın karakter sahnesini sağlıyor.

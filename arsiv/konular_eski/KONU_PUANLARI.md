@@ -1,6 +1,6 @@
 # Little Map Stories — Konu puanları, 21 Aralık 2026
 
-**Seçim** · [Test planı](TEST_PLANI.md) sırasıyla 25–6, 13–14, 16–17 ve 18–2. Seçilen üç konu 10, beş konu 9 puan aldı. K grubunun toplamı 37, U grubunun 38.
+**Seçim** · [Test planı](../../TEST_PLANI.md) sırasıyla 25–6, 13–14, 16–17 ve 18–2. Seçilen üç konu 10, beş konu 9 puan aldı. K grubunun toplamı 37, U grubunun 38.
 
 | Çift | Ortak soru | Uzun videodaki ikinci adım |
 |---|---|---|
@@ -13,7 +13,7 @@
 
 ## Yöntem
 
-- [Studio özeti](ANALIZ_NOTLARI.md#21122026-sahibinin-studio-ozeti-son-28-gun-22-kas---19-ara) · ABD %18,5, Hindistan %7,8, Filipinler %6,2, Türkiye %6,1, Birleşik Krallık %5,7. [Kanal analizi](KANAL_ANALIZ.md) içinde Güney Afrika’nın 4.826 izlenmeden 13 abone getirmesi topluluk çiftini destekliyor.
+- [Studio özeti](../../ANALIZ_NOTLARI.md#21122026-sahibinin-studio-ozeti-son-28-gun-22-kas---19-ara) · ABD %18,5, Hindistan %7,8, Filipinler %6,2, Türkiye %6,1, Birleşik Krallık %5,7. [Kanal analizi](../../KANAL_ANALIZ.md) içinde Güney Afrika’nın 4.826 izlenmeden 13 abone getirmesi topluluk çiftini destekliyor.
 - İlk sekiz satır eski test sırasını koruyor. 9–12 [öncelik listesi](KONULAR_ONCELIK.md), 13–14 kanal analizi, 15–21 [kimlik listesi](KONULAR_KIMLIK_50.md) (18, 22, 40, 6, 32, 44, 50), 22 [V35](KONULAR_VAN_TARZI.md), 23–25 yeni öneriler. Başlıkları kapsamı daraltmak için yer yer değiştirdim.
 - **Talep** için 2 = doğrudan Studio sinyali veya aynı soruyu işleyen coğrafya videosunda en az 100.000 izlenme. 1 = daha küçük doğrudan örnek (en az 1.000), yakın konu veya başka formatta destek. 0 = örnek bulunamadı ya da yalnızca çok düşük izlenme. Eşikler bu seçim için editoryal. Studio çarpanları kanal sahibinin notlarından geliyor.
 - **Çelişki, kitle, harita, kategori** için 2 = güçlü ters beklenti, doğrudan pazar bağı, ilk karede okunabilen konum/rota, ana temaya tam uyum. 1 = tanıdık durum, dolaylı bağ, ek açıklama ihtiyacı veya yan tema. 0 = ilgili özellik yok. Üretim eşiği 8/10.

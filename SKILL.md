@@ -27,7 +27,7 @@ The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık
   - `konular/bir_tawil/`: script, voice, word times, sprites, `story.py`, covers, subtitles, upload texts. Rendering it from a clean checkout reproduces the published video exactly.
   - `konular/istanbul/`: a city close-up with OSM coastline through `setup_map(patches=...)`, because Natural Earth has no Golden Horn.
   - `konular/kore/`: the dense opening, countries with faces, a countdown clock, and a real border line taken from the Natural Earth shared boundary.
-- Topic list: `KONULAR_100.md`. Always choose new topics from it together with the user, and update its status section after each video.
+- Topic list: `KONULAR.md`, the only one (old lists are in `arsiv/konular_eski/`). Choose new topics from its sections 1-2 together with the user, and move a topic to section 5 after each video. New topic ideas go into this file, never into a new one.
 - Read `STIL_HARITA_V3.md` (the style) and `README.md` (the commands) before starting.
 - The engine also lives in the user's GitHub repo `Trend7Mark/littlemapstories` (the repo root is this folder). If that repo is in the session, work there. Otherwise copy this skill folder into the working directory.
 

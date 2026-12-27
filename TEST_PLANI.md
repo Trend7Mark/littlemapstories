@@ -37,7 +37,7 @@ Amaç: daha çok video değil, karşılaştırılabilir sonuç. Ana kategori: **
 ## Tek değişken: süre
 - **K (kısa): 45-65 sn** — çelişki, tek sebep, sonuç.
 - **U (uzun): 80-110 sn** — aynı yapı + bir ikinci sürpriz ve bir karakter sahnesi (Güney Afrika modeli, 93 sn).
-[25 adayın puanları ve kaynakları](KONU_PUANLARI.md) üzerinden dört çift seçildi. A kıyı sınırları, B nüfus dağılımı, C Hint Okyanusu göçleri, D ABD güneyindeki diller. Çiftlerin başlangıç süresi K/U/K/U şeklinde değişir. Her grup iki kez ilk sırada yer alır. Sabit haftalık takvimde gün etkisi süreden ayrılamaz.
+[25 adayın puanları ve kaynakları](arsiv/konular_eski/KONU_PUANLARI.md) üzerinden dört çift seçildi. A kıyı sınırları, B nüfus dağılımı, C Hint Okyanusu göçleri, D ABD güneyindeki diller. Çiftlerin başlangıç süresi K/U/K/U şeklinde değişir. Her grup iki kez ilk sırada yer alır. Sabit haftalık takvimde gün etkisi süreden ayrılamaz.
 
 | Sıra | Çift | Grup | Konu | Çelişki (ilk 3 sn) |
 |---|---|---|---|---|
