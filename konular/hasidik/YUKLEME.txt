@@ -3,7 +3,7 @@ HASIDIK BELGESEL (yatay, 5:18) - YUKLEME METINLERI (EN + 5 dil: ES, PT-BR, FR, D
 
 Dosyalar
 - Video: hasidik_belgesel.mp4 (1920x1080, 30 kare; kapanis ekrani icinde)
-- Kapak: kapak.jpg (1280x720)
+- Kapak: kapak.jpg (1280x720). Secilen: B, WHO ARE THEY?
 - Altyazilar: hasidik_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt, _tr.srt
 
 YUKLEME SIRASI
