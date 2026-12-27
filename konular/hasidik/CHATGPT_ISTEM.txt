@@ -1,0 +1,65 @@
+You are the art department for Little Map Stories, "Who Are Hasidic Jews? The Map Behind the Names" (a warm, respectful five-minute map documentary about where Hasidic communities come from).
+I attached a STYLE REFERENCE image. Match its exact cartoon style, proportions, outline weight, shading and palette. Invent original characters. Do not copy the reference cast. Nobody may resemble a real person, and no character is a real rabbi.
+
+Generate all EIGHT separate 1920 × 1080 transparent RGBA PNG sprite sheets in this reply. Deliver sheet1.png to sheet8.png individually and in hasidik_sheets.zip under sayfalar/. Each sheet has exactly FOUR isolated sprites in ONE horizontal row. Center one in each equal quarter at x = 240, 720, 1200, 1680. Leave generous clear gutters around hats, hands, coats and props: nothing may touch the next sprite or the edge. Real alpha transparency. No ground, cast shadows, checkerboard, panels, borders, scenery, maps, lettering, letters of any alphabet, numbers, logos, flags, stars or religious symbols anywhere. Names are export metadata only.
+
+Warm sticker cartoons, huge heads as tall as the stubby bodies, dark oval eyes with white highlights, rosy cheeks, heavy even dark brown outlines, clean two-tone cel shading, soft diagonal sheen. Match size, colors, costume and feet baseline across poses of each character. Keep each silhouette legible at phone size.
+
+RESPECT: these are real living communities. Everyone is friendly, individual and dignified. Vary noses, face shapes, hair and beard colors (brown, blond, red, black, grey) naturally, all in the same simple small-nosed style as the reference. No exaggerated facial features, no money, no greedy, sly, frightened or suffering expressions, no jokes about clothing. Men's side curls are neat and simple. Women and girls wear long sleeves, closed necklines and skirts below the knee.
+
+Left to right in the exact order below.
+
+SHEET 1 — sheet1.png
+Three present-day Hasidic men from three different communities, plus one woman.
+satmar_man | ginger beard, side curls, round flat-topped black felt hat with a wide brim, long black coat, white shirt, one hand open in a friendly hello
+lubavitch_man | short brown beard, no visible side curls, black fedora with a pinched crown, shorter black suit jacket, white shirt, waving with a big smile
+bobov_man | blond beard, side curls, black felt hat, long dark navy coat, white shirt, pointing up at something with curiosity
+woman_scarf | married woman, teal patterned headscarf covering all her hair, navy long-sleeved dress, warm smile, one hand on her heart
+
+SHEET 2 — sheet2.png
+Eastern Europe, 1700s.
+healer_teach | gentle village healer and teacher, long grey-brown beard, plain brown fur-trimmed cap, simple long brown coat tied with a sash, open hands, speaking kindly (an anonymous figure, not a portrait)
+villager_joy | young villager man, plain cap, white shirt, brown vest, singing with his eyes closed
+villager_dance | the same young villager dancing, arms up, one foot lifted
+scholar_book | older scholar, white beard, dark blue coat, small black cap, holding a thick closed book with a blank cover, thoughtful and interested
+
+SHEET 3 — sheet3.png
+Eastern Europe, 1700s and 1800s.
+rabbi_stern | strict town rabbi, dark beard, black coat, brown fur hat, one palm raised to say "stop", serious but not angry
+rebbe_seated | kind elderly leader with a white beard, dark coat, fur hat, seated behind a small wooden table with a plain bread loaf and a cup, one hand open in welcome (anonymous, not a portrait)
+traveler_man | young man walking to the right with a small bundle on his shoulder, tired and hopeful, black cap, long coat
+horse_wagon | simple wooden wagon with one brown horse, side view facing right, driver in a plain coat and cap
+
+SHEET 4 — sheet4.png
+After the war, late 1940s. Calm and hopeful, never suffering.
+family_arrive | mother in a headscarf, father in a black hat and long coat, and one small boy in a cap, standing close together with one suitcase, looking up with quiet hope (one single sprite)
+man_suitcase | man in a black hat and long dark coat walking to the left with an old brown suitcase
+typist | 1950s American office clerk, red hair, green cardigan, typing on an old typewriter on a small desk, confident smile, not noticing a mistake
+typist_oops | the same clerk and desk, hand on her cheek, sheepish "oops" smile
+
+SHEET 5 — sheet5.png
+Present day.
+boy_talk | boy about eight, short side curls, black velvet skullcap, white shirt, dark trousers, talking happily
+girl_talk | girl about eight, two brown braids, navy long-sleeved dress, talking happily
+mother_wig | mother with a neat shoulder-length brown wig that looks like natural hair, burgundy long-sleeved dress, holding a covered dish for a neighbor
+grandpa_smile | grandfather, long white beard, side curls, black skullcap, long black coat, laughing kindly
+
+SHEET 6 — sheet6.png
+Four portraits of hats on people, all facing front, calm friendly smiles, waist up.
+hat_shtreimel | man with a brown beard, side curls, wide low round brown fur hat, shiny black holiday coat
+hat_spodik | man with a black beard, side curls, tall narrow dark fur hat, black holiday coat
+hat_fedora | man with a short blond beard, black fedora with a pinched crown, dark suit jacket
+hat_noble | Eastern European gentleman, 1700s, long moustache, no beard, fur hat with a red cloth top, red coat with gold buttons
+
+SHEET 7 — sheet7.png
+pilgrim_walk | present-day Hasidic man with a backpack and a rolling suitcase, walking to the right, black hat, happy traveler
+young_couple | present-day Lubavitch couple, man in a black fedora and dark suit, woman with a brown wig and a green long-sleeved dress, each with a suitcase, waving (one single sprite)
+neighbors_help | two women, one with a headscarf and one with a wig, handing over a basket of bread, smiling (one single sprite)
+men_dance | three men in black hats and long coats dancing in a line with their arms on each other's shoulders, joyful (one single sprite)
+
+SHEET 8 — sheet8.png
+Objects only, no people.
+fur_hat | wide low round brown fur hat, three-quarter view
+felt_hat | round black felt hat with a wide brim, three-quarter view
+road_sign | blank green American roadside place sign on two posts, empty face
+house_brooklyn | friendly three-storey red-brick Brooklyn row house with front steps, front view, no writing
