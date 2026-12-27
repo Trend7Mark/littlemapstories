@@ -6,6 +6,7 @@ Dosyalar
 - Instagram Reels: hasidik_yazim_kapakli.mp4 (sonunda "Full documentary on YouTube"; Claude yayinlar)
 - Kapak: kapak.jpg, ilk kare (NAMED BY A TYPO?)
 - Altyazilar: hasidik_yazim_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt, _tr.srt
+SES: ElevenLabs, Adam - Calm, Relaxing and Informative.
 Sahneler: konular/hasidik/shorts/short.py. Kaynaklar: konular/hasidik/shorts/metin.txt.
 
 YAYIN: 4 Ocak 2027 Pazartesi, Turkiye saatiyle 21:00 (YouTube elle planlanir; Reels zamanlanir).
@@ -72,7 +73,7 @@ BASLIK
 Bu Köyün Adı Yazım Hatası mı? 🪧 #shorts
 
 ACIKLAMA
-New York'taki New Square, adını bir meydandan almıyor. Ad, Ukrayna'daki Skvıra kasabasına uzanıyor; köyün anlattığına göre gerisini bir daktilocu halletmiş.
+New York'taki New Square, adını bir meydandan almıyor. Ad, Ukrayna'daki Skvira kasabasına uzanıyor; köyün anlattığına göre gerisini bir daktilocu halletmiş.
 
 Sizin şehrinizin adı ne anlama geliyor?
 

@@ -15,15 +15,26 @@ def _dark():
 def _pool():
     y, x = np.mgrid[0:H, 0:W]; return (.55 + .95 * np.exp(-(((x - W / 2) / 560) ** 2 + ((y - H * .47) / 640) ** 2)))[..., None].astype(np.float32)
 S._dark, S._pool = _dark, _pool; Dark = S.Dark
-KEY = sys.argv[1]
-TXT = re.search(rf"== {KEY} .*?==\n(.+?)\n\n", open(os.path.join(HERE, "metin.txt"), encoding="utf-8").read(), re.S).group(1).split()
+NAME = sys.argv[1]; TR = NAME.endswith("_tr"); KEY = NAME.removesuffix("_tr")        # yazim | sapka | yazim_tr | sapka_tr
+TXT = re.search(rf"== {NAME} .*?==\n(.+?)\n\n", open(os.path.join(HERE, "metin.txt"), encoding="utf-8").read(), re.S).group(1).split()
 def words():
-    p = os.path.join(HERE, KEY + ".json")
+    p = os.path.join(HERE, NAME + ".json")
     if os.path.exists(p): return json.load(open(p))
     t, o = .1, []
     for w in TXT: d = .13 + .043 * len(w); o.append([t, t + d, w]); t += d + (.42 if w[-1] in ".?!" else .18 if w[-1] == "," else .03)
     return o
-WD = words(); S.WD = WD; S.LOW = ["".join(c for c in w[2].lower() if c.isalnum()) for w in WD]; at = S.at; TALK = WD[-1][1]; TOTAL = TALK + 2.6
+WD = words(); S.WD = WD; S.LOW = ["".join(c for c in w[2].lower() if c.isalnum()) for w in WD]; at = S.at
+if TR:                              # the Turkish version: the same scenes, pinned to the Turkish words, with Turkish words on screen
+    AT = {"But the story starts": "Ama hikâye burada", "After the Second": "İkinci Dünya", "In the 1950s": "1950'lerde", "They wanted to call": "Adını New Skvir", "But the village says": "Ama köye göre", "And New Skvir": "Ve New Skvir", "So it's not about": "Yani adın", "It's about a town": "Bir kasabayla",
+          "Skvyra": "Skvira", "In Yiddish": "Yidişçesi", "A group of": "Bir grup", "village They": "köylerini", "got it wrong": "yanlış yazmış", "New Skvir": "New Skvir", "New Square": "New Square",
+          "All three": "Üçü de", "The big fur": "Büyük kürk", "Not on a normal": "Sıradan bir", "The tall one": "Uzun olanı", "And the last one": "Peki ya sonuncusu", "So where do": "Peki kürk şapkalar", "So sometimes": "Yani bazen", "That's Lubavitch": "O Lubaviç", "But they were once": "Ama bir zamanlar", "Fashion changed": "Moda değişti", "The hat became": "Şapka gelenek", "Nobody knows": "Kimse kesin"}
+    SAY = {"Named": "Adı bir", "by a typo?": "yazım hatası mı?", "Ukraine": "Ukrayna", "Kyiv": "Kiev", "Skvyra": "Skvira", "UKRAINE": "UKRAYNA", "in Yiddish: Skvir": "Yidişçesi: Skvir", "New York City": "New York", "a new village": "yeni bir köy", "1950s": "1950'LER", "One wrong key?": "Tek yanlış tuş mu?", "Not a square.": "Meydan değil.", "A town.": "Bir kasaba.",
+           "Shtreimel": "Ştreymel", "Fedora": "Fötr", "LYUBAVICHI": "LYUBAVİÇİ", "Who is": "Hangisi", "Hasidic?": "Hasidik?", "All three.": "Üçü de.", "MARRIED MEN, IN MANY GROUPS": "BİRÇOK GRUPTA, EVLİ ERKEKLER", "POLAND": "POLONYA", "ROMANIA": "ROMANYA", "RUSSIA": "RUSYA", "A normal Tuesday": "Sıradan bir salı", "SOME GROUPS WITH POLISH ROOTS": "POLONYA KÖKENLİ BAZI GRUPLAR", "LUBAVITCH": "LUBAVİÇ", "Lyubavichi": "Lyubaviçi",
+           "Where from?": "Nereden geliyor?", "Nobody knows": "Kimse bilmiyor", "a fashion": "moda", "a tradition": "gelenek", "Once in fashion": "Bir zamanlar moda", "A hat can be": "Bir şapka,", "a clue to a town": "bir kasabanın ipucu", "FULL DOCUMENTARY ON THE CHANNEL": "LITTLE MAP STORIES"}
+    at = lambda p, n=1, end=False: S.at(AT[p], 2 if p == "New Square" else 1, end)
+    for k in ("play", "osw", "gar", "gsb"): B.FONTS[k] = "tam/" + B.FONTS[k]
+    _text = B.text; B.text = functools.lru_cache(400)(lambda txt, *a: _text(SAY.get(txt, txt), *a))
+TALK = WD[-1][1]; TOTAL = TALK + 2.6
 # ---------------------------------------------------------------- captions: short phrases, the spoken word in gold
 def phrases():
     o, c = [], []
@@ -100,10 +111,10 @@ def frame(t):
     caption(f, t); return f.finish(t)
 if __name__ == "__main__":
     m = sys.argv[2]
-    if m == "sure": print(KEY, len(TXT), "kelime", round(TOTAL, 1), "s", [round(a, 1) for a, _ in SHOTS]); sys.exit()
+    if m == "sure": print(NAME, len(TXT), "kelime", round(TOTAL, 1), "s", [round(a, 1) for a, _ in SHOTS]); sys.exit()
     if m != "video": S.load()
     if m == "kare":
-        for s in sys.argv[3:]: t = float(s) if s != "son" else TOTAL - .3; cv2.imwrite(f"{OUT}/{KEY}_{t:05.2f}.jpg", frame(t)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 92])
+        for s in sys.argv[3:]: t = float(s) if s != "son" else TOTAL - .3; cv2.imwrite(f"{OUT}/{NAME}_{t:05.2f}.jpg", frame(t)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 92])
     if m == "parca":
         a, b, o = int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]; p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M", "-threads", "1", "-pix_fmt", "yuv420p", o], stdin=subprocess.PIPE)
         for i in range(a, b): p.stdin.write(frame(i / FPS).tobytes())
@@ -113,7 +124,7 @@ if __name__ == "__main__":
         from concurrent.futures import ThreadPoolExecutor
         def job(i):
             f = f"{d}/{i}.mp4"
-            if not os.path.exists(f + ".ok"): subprocess.run([sys.executable, os.path.abspath(__file__), KEY, "parca", str(e[i]), str(e[i + 1]), f], check=True); open(f + ".ok", "w").close()
+            if not os.path.exists(f + ".ok"): subprocess.run([sys.executable, os.path.abspath(__file__), NAME, "parca", str(e[i]), str(e[i + 1]), f], check=True); open(f + ".ok", "w").close()
         with ThreadPoolExecutor(4) as ex: list(ex.map(job, range(8)))
         open(d + "/l.txt", "w").write("".join(f"file '{os.path.abspath(d)}/{i}.mp4'\n" for i in range(8)))
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", d + "/l.txt", "-i", f"{OUT}/{KEY}_ses.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", o], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", d + "/l.txt", "-i", f"{OUT}/{NAME}_ses.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", o], check=True)

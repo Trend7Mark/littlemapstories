@@ -1,10 +1,13 @@
-"""Turkish narration for the finished documentary picture (same length, same scenes).
-python ses_tr.py hizala 1a 2b 3a   takes + their Whisper words ($TR folder) -> voice_tr.flac, each line on its English line; words_tr.json
-python ses_tr.py                   voice_tr.flac + the same scene sounds -> out/ses_tr.wav"""
+"""A new narration for the finished documentary picture (same length, same scenes): Turkish, or the English text by another voice.
+python ses_yeni.py <tr|adam> hizala 1a 2b 3a   takes + their Whisper words ($TR folder) -> voice_<x>.flac, each line on its first English line; words_<x>.json
+python ses_yeni.py <tr|adam>                   voice_<x>.flac + the same scene sounds -> out/ses_<x>.wav"""
 import os, sys, re, json, difflib, subprocess, numpy as np, soundfile as sf
-HERE = os.path.dirname(os.path.abspath(__file__)); sr = 48000; TR = os.environ.get("TR", "."); GAP = .10; MAXT = 1.14
-nz = lambda w: re.sub(r"[^a-zçğıöşüâîû0-9]", "", w.replace("I", "ı").replace("İ", "i").lower())
-L = open(f"{HERE}/metin_tr.txt", encoding="utf-8").read().strip().split("\n"); PART = [(0, 23), (23, 51), (51, 81)]
+HERE = os.path.dirname(os.path.abspath(__file__)); sr = 48000; TR = os.environ.get("TR", "."); X_ = sys.argv.pop(1); GAP = .10; MAXT = 1.14
+nz = lambda w: re.sub(r"[^a-zçğıöşüâîû0-9]", "", (w.replace("I", "ı").replace("İ", "i") if X_ == "tr" else w).lower())
+def en():
+    W = [w[2] for w in json.load(open(f"{HERE}/words.json"))]; i = 0
+    for c in json.load(open(f"{HERE}/altyazi.json")): n = len(c["en"].split()); yield " ".join(W[i:i + n]); i += n
+L = open(f"{HERE}/metin_tr.txt", encoding="utf-8").read().strip().split("\n") if X_ == "tr" else list(en()); PART = [(0, 23), (23, 51), (51, 81)]
 def dec(p, t=1.0): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-af", f"highpass=f=65,atempo={t:.4f}", "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
 def lines(k, a, b):
     """(start, end) of lines a..b in a take: word matches, then the edges moved into the nearest quiet spot"""
@@ -16,8 +19,17 @@ def lines(k, a, b):
     x = dec(f"{TR}/{k}.mp3"); h = sr // 100; e = np.sqrt(np.convolve(x ** 2, np.ones(h * 3) / h / 3, "same")[::h]); E = []
     for i in range(a, b): q = [o[j] for j, (n, _) in enumerate(T) if n == i and o[j]]; E.append([q[0][0], q[-1][1]])
     cut = [0]
-    for i in range(len(E) - 1):                                # the quietest 90 ms around the change of line
-        p, q = sorted((E[i][1], E[i + 1][0])); p, q = int(p * 100) - 14, int(q * 100) + 14; cut.append(max(cut[-1] + 5, p + int(np.argmin(np.convolve(e[p:q], np.ones(9), "same")[4:-4])) + 4))
+    quiet = e < max(e.max() * .012, .0009)
+    for i in range(len(E) - 1):                                # the longest pause around the change of line (Whisper's edges can be .3 s off)
+        p, q = sorted((E[i][1], E[i + 1][0])); p, q = int(p * 100), int(q * 100); best = (-99, (p + q) // 2, 0); j = max(cut[-1] + 5, p - 40)
+        while j < min(len(e), q + 40):
+            if quiet[j]:
+                z = j
+                while z < len(e) and quiet[z]: z += 1
+                m = (j + z) // 2; best = max(best, (z - j - .5 * max(0, p - z, j - q), m, z - j)); j = z
+            j += 1
+        if best[2] < 9: print("  kisa ara", k, round(best[1] / 100, 2), best[2], "|", L[a + i][-30:], "|", L[a + i + 1][:25])
+        cut.append(best[1])
     cut.append(len(e))
     R = []
     for i in range(len(E)):                                    # trim the silence at both ends of the line
@@ -41,7 +53,7 @@ if len(sys.argv) > 1:
     for s, t, p, l in zip(seg, st, tp, L):
         if p > 1.004: s = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", f"rubberband=tempo={p:.4f}:pitchq=quality:formant=preserved", "-f", "f32le", "-"], input=s.astype(np.float32).tobytes(), capture_output=True).stdout, np.float32)
         s = s.copy(); s[:f] *= np.linspace(0, 1, f); s[-f:] *= np.linspace(1, 0, f); a = int(t * sr); s = s[:N - a]; X[a:a + len(s)] += s; W.append([round(t, 3), round(t + len(s) / sr, 3), l])
-    sf.write(f"{HERE}/voice_tr.flac", X * min(1, .9 / abs(X).max()), sr); json.dump(W, open(f"{HERE}/words_tr.json", "w"), ensure_ascii=False, indent=0)
+    sf.write(f"{HERE}/voice_{X_}.flac", X * min(1, .9 / abs(X).max()), sr); json.dump(W, open(f"{HERE}/words_{X_}.json", "w"), ensure_ascii=False, indent=0)
     late = [w[0] - s for w, s in zip(W, S0)]; print("en gec", round(max(late), 2), "s, .6 s'den gec:", [(i, round(x, 2)) for i, x in enumerate(late) if x > .6]); print("tempo ort", round(np.mean(tp), 3), "hizli:", [(i, round(p, 2)) for i, p in enumerate(tp) if p > 1.1]); print("bitis", W[-1][1])
 else:
-    s = open(f"{HERE}/ses.py").read().replace("/voice.flac", "/voice_tr.flac").replace("ses_ham.wav", "ses_tr_ham.wav").replace("/ses.wav", "/ses_tr.wav"); sys.path.insert(0, HERE); exec(compile(s, "ses_tr", "exec"))
+    s = open(f"{HERE}/ses.py").read().replace("/voice.flac", f"/voice_{X_}.flac").replace("ses_ham.wav", f"ses_{X_}_ham.wav").replace("/ses.wav", f"/ses_{X_}.wav"); sys.path.insert(0, HERE); exec(compile(s, "ses", "exec"))

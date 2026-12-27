@@ -6,6 +6,7 @@ Dosyalar
 - Instagram Reels: hasidik_sapka_kapakli.mp4 (sonunda "Full documentary on YouTube"; Claude yayinlar)
 - Kapak: kapak.jpg, ilk kare (WHO IS HASIDIC?)
 - Altyazilar: hasidik_sapka_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt, _tr.srt
+SES: ElevenLabs, Adam - Calm, Relaxing and Informative.
 Sahneler: konular/hasidik/shorts/short.py. Kaynaklar: konular/hasidik/shorts/metin.txt.
 
 YAYIN: 6 Ocak 2027 Carsamba, Turkiye saatiyle 21:00 (YouTube elle planlanir; Reels zamanlanir).
