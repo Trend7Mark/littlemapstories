@@ -1,5 +1,5 @@
-"""Two vertical Shorts cut from the documentary's world (1080x1920, burned captions).
-python short.py <yazim|sapka> kare t1 t2 ...   |   parca a b out.mp4   |   video out.mp4   |   sure
+"""Vertical Shorts cut from the documentary's world (1080x1920, burned captions).
+python short.py <yazim|sapka|ozet>[_tr] kare t1 t2 ...   |   parca a b out.mp4   |   video out.mp4   |   sure
 Word times: <name>.json (from the voice); until the voice exists they are estimated from metin.txt."""
 import os, sys, json, re, math, functools, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
@@ -15,7 +15,7 @@ def _dark():
 def _pool():
     y, x = np.mgrid[0:H, 0:W]; return (.55 + .95 * np.exp(-(((x - W / 2) / 560) ** 2 + ((y - H * .47) / 640) ** 2)))[..., None].astype(np.float32)
 S._dark, S._pool = _dark, _pool; Dark = S.Dark
-NAME = sys.argv[1]; TR = NAME.endswith("_tr"); KEY = NAME.removesuffix("_tr")        # yazim | sapka | yazim_tr | sapka_tr
+NAME = sys.argv[1]; TR = NAME.endswith("_tr"); KEY = NAME.removesuffix("_tr")        # yazim | sapka | ozet (+ _tr)
 TXT = re.search(rf"== {NAME} .*?==\n(.+?)\n\n", open(os.path.join(HERE, "metin.txt"), encoding="utf-8").read(), re.S).group(1).split()
 def words():
     p = os.path.join(HERE, NAME + ".json")
@@ -27,10 +27,14 @@ WD = words(); S.WD = WD; S.LOW = ["".join(c for c in w[2].lower() if c.isalnum()
 if TR:                              # the Turkish version: the same scenes, pinned to the Turkish words, with Turkish words on screen
     AT = {"But the story starts": "Ama hikâye burada", "After the Second": "İkinci Dünya", "In the 1950s": "1950'lerde", "They wanted to call": "Adını New Skvir", "But the village says": "Ama köye göre", "And New Skvir": "Ve New Skvir", "So it's not about": "Yani adın", "It's about a town": "Bir kasabayla",
           "Skvyra": "Skvira", "In Yiddish": "Yidişçesi", "A group of": "Bir grup", "village They": "köylerini", "got it wrong": "yanlış yazmış", "New Skvir": "New Skvir", "New Square": "New Square",
-          "All three": "Üçü de", "The big fur": "Büyük kürk", "Not on a normal": "Sıradan bir", "The tall one": "Uzun olanı", "And the last one": "Peki ya sonuncusu", "So where do": "Peki kürk şapkalar", "So sometimes": "Yani bazen", "That's Lubavitch": "O Lubaviç", "But they were once": "Ama bir zamanlar", "Fashion changed": "Moda değişti", "The hat became": "Şapka gelenek", "Nobody knows": "Kimse kesin"}
+          "All three": "Üçü de", "The big fur": "Büyük kürk", "Not on a normal": "Sıradan bir", "The tall one": "Uzun olanı", "And the last one": "Peki ya sonuncusu", "So where do": "Peki kürk şapkalar", "So sometimes": "Yani bazen", "That's Lubavitch": "O Lubaviç", "But they were once": "Ama bir zamanlar", "Fashion changed": "Moda değişti", "The hat became": "Şapka gelenek", "Nobody knows": "Kimse kesin",
+          "One named after": "Biri adını", "And one after": "Biri de", "So how did": "Peki Doğu", "These are Hasidic": "Bunlar Hasidik", "Their story starts": "Hikâyeleri 1700'lerde", "A healer": "Baal Şem", "You can get": "Tanrı'ya günlük", "With prayer": "Duayla", "With joy": "Neşeyle", "Even with": "Hatta dansla", "The movement spread": "Hareket Doğu", "People gathered": "İnsanlar rebbe", "called rebbes": "rebbe denen", "And many groups": "Ve birçok", "In Yiddish Bobowa": "Yidişçede Bobowa", "Lyubavichi was": "Lyubaviçi Lubaviç'ti", "And Satu Mare": "Satu Mare ise",
+          "Then came": "Sonra İkinci", "murdered six": "altı milyon", "Most of": "Avrupa'daki Hasidiklerin", "Hundreds of": "Yüzlerce topluluk", "Some people": "Bazıları kaçmıştı", "And in Brooklyn": "Ve Brooklyn'de", "They brought": "Geleneklerini dilleri", "and the names": "ve kasabalarının", "Today these": "Bugün bu", "an ocean away": "başladıkları yerden", "So where does": "Peki senin"}
     SAY = {"Named": "Adı bir", "by a typo?": "yazım hatası mı?", "Ukraine": "Ukrayna", "Kyiv": "Kiev", "Skvyra": "Skvira", "UKRAINE": "UKRAYNA", "in Yiddish: Skvir": "Yidişçesi: Skvir", "New York City": "New York", "a new village": "yeni bir köy", "1950s": "1950'LER", "One wrong key?": "Tek yanlış tuş mu?", "Not a square.": "Meydan değil.", "A town.": "Bir kasaba.",
            "Shtreimel": "Ştreymel", "Fedora": "Fötr", "LYUBAVICHI": "LYUBAVİÇİ", "Who is": "Hangisi", "Hasidic?": "Hasidik?", "All three.": "Üçü de.", "MARRIED MEN, IN MANY GROUPS": "BİRÇOK GRUPTA, EVLİ ERKEKLER", "POLAND": "POLONYA", "ROMANIA": "ROMANYA", "RUSSIA": "RUSYA", "A normal Tuesday": "Sıradan bir salı", "SOME GROUPS WITH POLISH ROOTS": "POLONYA KÖKENLİ BAZI GRUPLAR", "LUBAVITCH": "LUBAVİÇ", "Lyubavichi": "Lyubaviçi",
-           "Where from?": "Nereden geliyor?", "Nobody knows": "Kimse bilmiyor", "a fashion": "moda", "a tradition": "gelenek", "Once in fashion": "Bir zamanlar moda", "A hat can be": "Bir şapka,", "a clue to a town": "bir kasabanın ipucu", "FULL DOCUMENTARY ON THE CHANNEL": "LITTLE MAP STORIES"}
+           "Where from?": "Nereden geliyor?", "Nobody knows": "Kimse bilmiyor", "a fashion": "moda", "a tradition": "gelenek", "Once in fashion": "Bir zamanlar moda", "A hat can be": "Bir şapka,", "a clue to a town": "bir kasabanın ipucu", "FULL DOCUMENTARY ON THE CHANNEL": "LITTLE MAP STORIES",
+           "Hasidic Jews?": "Kimdir?", "Who Are": "Hasidikler", "THE MAP BEHIND THE NAMES": "ADLARIN ARKASINDAKİ HARİTA", "SATU MARE, ROMANIA": "SATU MARE, ROMANYA", "LYUBAVICHI, RUSSIA": "LYUBAVİÇİ, RUSYA", "BOBOWA, POLAND": "BOBOWA, POLONYA", "Lubavitch": "Lubaviç", "Hasidic Jews": "Hasidik Yahudiler", "The 1700s": "1700'ler", "WHERE THE STORY BEGINS": "HİKÂYENİN BAŞLADIĞI YER", "TODAY'S WESTERN UKRAINE": "BUGÜNKÜ BATI UKRAYNA", "Closer to God": "Tanrı'ya yakın,", "in everyday life": "günlük hayatta", "prayer": "dua", "joy": "neşe", "dance": "dans",
+           "Poland": "Polonya", "Romania": "Romanya", "Hungary": "Macaristan", "the leader of a Hasidic group": "bir Hasidik grubun önderi", "in Yiddish: Bobov": "Yidişçesi: Bobov", "in Yiddish: Lubavitch": "Yidişçesi: Lubaviç", "in Yiddish: Satmar": "Yidişçesi: Satmar", "Six million Jews": "Altı milyon Yahudi", "were murdered": "öldürüldü", "Starting again": "Yeniden başlangıç", "BROOKLYN, AFTER THE WAR": "SAVAŞTAN SONRA BROOKLYN", "FROM SATU MARE": "SATU MARE'DEN", "FROM LYUBAVICHI": "LYUBAVİÇİ'DEN", "FROM BOBOWA": "BOBOWA'DAN", "Where does your": "Senin kasabanın", "town's name come from?": "adı nereden geliyor?"}
     at = lambda p, n=1, end=False: S.at(AT[p], 2 if p == "New Square" else 1, end)
     for k in ("play", "osw", "gar", "gsb"): B.FONTS[k] = "tam/" + B.FONTS[k]
     _text = B.text; B.text = functools.lru_cache(400)(lambda txt, *a: _text(SAY.get(txt, txt), *a))
@@ -80,7 +84,7 @@ if KEY == "yazim":
         f = Frame(CZ(t)); north(f); f.route(NSQ, SKV, ease((t - a8 + .1) / 1.6), bend=.13, w=7); f.text(W / 2, 300, "A town.", 150, ease((t - a8 - .1) / .4), CREAM, "play", "m"); x, y = f.c.xy(*NSQ); f.dot(x, y, 1, r=12); f.text(x - 30, y + 34, "New Square", 58, 1); k = ease((t - a8 - 1.1) / .4); x, y = f.c.xy(*SKV); f.dot(x, y, k, r=12); f.text(x + 30, y + 34, "Skvyra", 58, k, anchor="r"); more(f, t, TALK - .2); return f
     SHOTS = [(0, s0), (a1, s1), (a4, s2), (a7, s3), (a8, s4)]
 # ---------------------------------------------------------------- 2: the hats
-else:
+elif KEY == "sapka":
     b0, b1, b2, b3, b4, b5, b6 = at("All three"), at("The big fur"), at("Not on a normal"), at("The tall one"), at("And the last one"), at("So where do"), at("So sometimes")
     H3 = (("hat_shtreimel", 200, 500, "Shtreimel", "SATU MARE"), ("hat_spodik", 545, 540, "Spodik", "GER"), ("hat_fedora", 890, 480, "Fedora", "LYUBAVICHI"))
     def trio(f, t, y): [f.sprite(n, x, y, h, 1, t=t, shadow=False) for n, x, h, _, _ in H3]
@@ -103,6 +107,68 @@ else:
         for i, (_, x, _, n, s) in enumerate(H3): k = ease((t - b6 - .3 - .2 * i) / .4); f.text(x, 1105, n, 56, k, CREAM, "play", "m"); f.text(x, 1185, s, 36, k, GOLD, "osw", "m", 2)
         more(f, t, TALK - .2); return f
     SHOTS = [(0, h0), (b1, h1), (b2, h2), (b3, h3), (b4, h4), (b5, h5), (b6, h6)]
+# ---------------------------------------------------------------- 3: the whole documentary in one minute
+else:
+    from story import WIL, CRH, BOP, MEDZ, LIGHTS, NAMES
+    c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15 = [at(p) for p in ("One named after", "And one after", "So how did", "These are Hasidic", "Their story starts", "The movement spread", "People gathered", "And many groups", "Then came", "Some people", "And in Brooklyn", "and the names", "Today these", "an ocean away", "So where does")]
+    TOWNS = ((WIL, SATU, "Satu Mare", "ROMANIA", "r", "Satmar", "SATU MARE"), (CRH, LYUB, "Lyubavichi", "RUSSIA", "l", "Lubavitch", "LYUBAVICHI"), (BOP, BOBO, "Bobowa", "POLAND", "l", "Bobov", "BOBOWA"))
+    def top(f, k, h=760):           # a soft dark band behind a title at the top
+        if k > 0: m = (1 - .72 * k * np.clip(1 - np.arange(h) / h, 0, 1) ** .8)[:, None, None]; f.a[:h] = (f.a[:h] * m).astype(np.uint8)
+    def title(f, t, t0, t1, a, sub, y=230, s=120): k = fade(t, t0, t1, .35, .35); top(f, k); f.text(W / 2, y, a, s, k, CREAM, "play", "m"); f.text(W / 2, y + s * 1.32, sub, 40, k, GOLD, "osw", "m", 4)
+    KA = Track((-1, (-73.961, 40.668, .150, 26)), (c3 - .2, (-73.961, 40.667, .145, 26)), (c4 - .3, (23.4, 50.0, 17, 20)))
+    def z0(t):
+        f = Frame(KA(t)); near = ease((.5 - f.c.span) / .3); far = ease((t - c3 - .3) / (c4 - c3 - .6)); north(f); f.c.span > 8 and borders(f, .3)
+        if near > 0:
+            for (p, _, _, _, _, m, s), t0, n, sd in zip(TOWNS, (-2, c1, c2), ("satmar_man", "lubavitch_man", "bobov_man"), ("r", "r", "r")): f.pin(*p, t, t0, m, {"SATU MARE": "SATU MARE, ROMANIA", "LYUBAVICHI": "LYUBAVICHI, RUSSIA", "BOBOWA": "BOBOWA, POLAND"}[s], sd, near, 70); x, y = f.c.xy(*p); who(f, t, n, x - 130, y + 90, 330, t0, c3 + .1)
+            k = fade(t, -2, c1 + .4, .3, .4); top(f, k, 620); f.text(W / 2, 120, "Who Are", 112, k, CREAM, "play", "m"); f.text(W / 2, 238, "Hasidic Jews?", 112, k, GOLD, "play", "m")
+        if t > c3:
+            for a, b, n, s, sd, _, _ in TOWNS: f.route(a, b, far, bend=.10, w=6); f.pin(*b, t, c4 - 1.3, n, s, sd, 1, 62)
+        return f
+    def z1(t):
+        f = Dark(t); head(f, t, c4, c5 + .4, "Hasidic Jews", "", 330, 132)
+        for i, (n, h) in enumerate((("satmar_man", 720), ("woman_scarf", 670), ("lubavitch_man", 700))): who(f, t, n, 205 + 335 * i, 1290, h, c4 - .3 + .14 * i)
+        return f
+    pr, jo, da, he, yo = at("With prayer"), at("With joy"), at("Even with"), at("A healer"), at("You can get")
+    KB = Track((c5 - .6, (26.4, 49.6, 17, 22)), (c5 + 2.6, (27.7, 48.55, 6.4, 28)), (c6 - .1, (27.7, 48.5, 5.9, 28)), (c6 + 1.8, (25.0, 48.6, 19, 20)), (c7 + .4, (25.0, 48.6, 18, 20)))
+    LANDS = (("Ukraine", (31.0, 49.0)), ("Belarus", (28.0, 53.5)), ("Poland", (19.6, 52.3)), ("Hungary", (19.3, 47.0)), ("Romania", (25.0, 45.7)))
+    def z2(t):
+        f = Frame(KB(t)); borders(f, .4); f.outline(G("Ukraine"), GOLD, .55 * ease((t - c5 - .8) / .8) * ease((c6 - t) / .5), 2); title(f, t, c5 + .1, yo - .1, "The 1700s", "WHERE THE STORY BEGINS")
+        q = ease((c6 + .3 - t) / .5); f.pin(*MEDZ, t, c5 + 1.4, "Medzhybizh", "TODAY'S WESTERN UKRAINE", "r", 1 if t < c6 else q, 58); x, y = f.c.xy(*MEDZ); who(f, t, "healer_teach", x + 40, 1360, 560, he - .1, c6)
+        k = fade(t, yo, c6 + .1, .4, .3); top(f, k); f.text(W / 2, 200, "Closer to God", 112, k, CREAM, "play", "m"); f.text(W / 2, 326, "in everyday life", 78, k, GOLD, "gar", "m")
+        for i, (p, w) in enumerate(((pr, "prayer"), (jo, "joy"), (da, "dance"))): f.text(W / 2 + (i - 1) * 270, 452, w, 74, ease((t - p + .05) / .25) * k, CREAM, "gar", "m")
+        who(f, t, "scholar_book", x - 330, 1360, 420, pr - .1, jo); who(f, t, "villager_joy", x - 330, 1360, 420, jo - .1, da); who(f, t, "villager_dance", x - 330, 1360, 420, da - .1, c6)
+        if t > c6:
+            for i, (n, p) in enumerate(LANDS):
+                a = ease((t - c6 - .7 - .18 * i) / .6); f.fill(G(n), (178, 152, 106), .30 * a, .7, 2); f.route(MEDZ, p, ease((t - c6 - .2) / 1.4), bend=.12, w=5, col=CREAM, al=.9 * (1 - a)); X, Y = f.c.xy(*p); f.text(X, Y - 36, n, 62, a, anchor="m")
+        return f
+    def z3(t):
+        f = Dark(t); k = fade(t, at("called rebbes") - .15, c8 + .4, .4, .3); f.text(W / 2, 250, "rebbe", 170, k, GOLD, "play", "m"); f.text(W / 2, 460, "the leader of a Hasidic group", 66, k, CREAM, "gar", "m")
+        who(f, t, "scholar_book", 170, 1300, 470, c7 + .2); who(f, t, "traveler_man", 915, 1300, 480, c7 + .4, flip=True); who(f, t, "rebbe_seated", W / 2, 1290, 700, c7 - .3); return f
+    yi = (at("And Satu Mare"), at("Lyubavichi was"), at("In Yiddish Bobowa")); KC = Track((c8 - .6, (22.6, 49.4, 19, 20)), (c9 + .4, (22.4, 49.6, 17.4, 20)))
+    def z4(t):
+        f = Frame(KC(t), sat=.95); borders(f, .35)
+        for i, ((_, b, n, s, sd, m, _), t0) in enumerate(zip(TOWNS, yi)): f.pin(*b, t, c8 + .3 + .3 * i, n, s, sd, 1, 66); x, y = f.c.xy(*b); g = 1 if sd == "r" else -1; f.text(x + 26 * g, y + 44, "in Yiddish: " + m, 52, ease((t - t0) / .35), GOLD, "gar", sd == "r" and "l" or "r")
+        return f
+    six, most, hun = at("murdered six"), at("Most of"), at("Hundreds of"); KD = Track((c9 - .5, (24.8, 50.6, 18, 14)), (c10, (24.9, 50.7, 16.4, 14)), (c10 + 1.6, (-22, 40, 126, 10)), (c11 + .4, (-24, 40, 121, 10)))
+    def z5(t):                      # the war: only the map, the lights and the names; no characters, no effects
+        e = ease((t - c9) / 1.4); b = ease((t - c10) / 1.6); f = Frame(KD(t), dim=.60 * e - .22 * b, sat=1 - .82 * e + .4 * b); north(f); wide = ease((f.c.span - 26) / 20)
+        for i, (x, y) in enumerate(LIGHTS):
+            r = (i * 37 % len(LIGHTS)) / len(LIGHTS); off = six + r * (c10 - .8 - six); k = ease((t - c9 - .3) / .9) * (1 - ease((t - off) / 1.2) * (0 if r > .94 else 1)); X, Y = f.c.xy(x, y); k *= max(wide, cl((1370 - Y) / 60) * cl((Y - 460) / 60)); f.glow(X, Y, 30 - 18 * wide, (255, 206, 130), .8 * k); f.glow(X, Y, 7, (255, 244, 214), .9 * k)
+        for i, (n, x, y) in enumerate(q for q in NAMES if q[0] not in ("Ger", "Vyzhnytsia", "Medzhybizh")): k = ease((t - c9 - .3 - i * .06) / .7) * (1 - .8 * ease((t - hun - i * .12) / 1)) * (1 - ease((t - c10) / .5)); X, Y = f.c.xy(x, y); f.text(X, Y - 54, n, 44, k, CREAM, "gar", "m")
+        k = fade(t, six - .1, hun, .7, .6); f.text(W / 2, 190, "Six million Jews", 100, k, CREAM, "play", "m"); f.text(W / 2, 306, "were murdered", 100, k, CREAM, "play", "m")
+        if t > c10: [f.route(a, NYC, ease((t - c10 - .5 - .1 * i) / 2.0), bend=-.10, w=5) for i, a in enumerate((SATU, LYUB, BOBO))]
+        return f
+    br = at("They brought"); KE = Track((c11 - .5, (-73.962, 40.655, .150, 26)), (c13, (-73.964, 40.659, .142, 26)), (c14 + 1.0, (-22, 40, 126, 8)), (TOTAL + 1, (-22, 41, 120, 8)))
+    def z6(t):
+        f = Frame(KE(t)); north(f); near = ease((.5 - f.c.span) / .3); far = ease((f.c.span - 8) / 30)
+        if near > 0:
+            title(f, t, c11 + .1, br + .2, "Starting again", "BROOKLYN, AFTER THE WAR"); who(f, t, "house_brooklyn", 300, 1080, 470, c11 + .3, c12); who(f, t, "house_brooklyn", 790, 1040, 440, c11 + .55, c12); who(f, t, "family_arrive", 560, 1370, 560, c11 + .1, c12)
+            for i, ((p, _, _, _, _, m, s), sd) in enumerate(zip(TOWNS, ("r", "r", "r"))): f.pin(*p, t, c12 + .05 + i * .3, m, "FROM " + s, sd, near, 78)
+        if t > c13:
+            p = ease((t - c13 - .5) / (c14 + 1.4 - c13)); [f.route(a, b, p, bend=.10 + .03 * i, w=6) for i, (a, b, *_) in enumerate(TOWNS)]; k = ease((t - c14 - .9) / .4); x, y = f.c.xy(*NYC); f.dot(x, y, far, r=12); f.text(x - 30, y + 34, "Brooklyn", 58, far)
+            for (_, b, n, *_), (dx, dy, an) in zip(TOWNS, ((34, 24, "r"), (20, -84, "m"), (-24, -34, "r"))): x, y = f.c.xy(*b); f.dot(x, y, k, r=9); f.text(min(x + dx, 1050 if an == "r" else 900), y + dy, n, 46, k, anchor=an)
+        k = ease((t - c15) / .4); top(f, k * .8); f.text(W / 2, 250, "Where does your", 92, k, CREAM, "play", "m"); f.text(W / 2, 362, "town's name come from?", 82, k, GOLD, "play", "m"); more(f, t, TALK - .2); return f
+    SHOTS = [(0, z0), (c4, z1), (c5, z2), (c7, z3), (c8, z4), (c9, z5), (c11, z6)]
 DIS = .18
 def frame(t):
     i = max(k for k, (a, _) in enumerate(SHOTS) if a <= t + 1e-6); a = SHOTS[i][0]; f = SHOTS[i][1](t)
