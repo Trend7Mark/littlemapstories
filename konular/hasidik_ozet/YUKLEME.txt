@@ -1,0 +1,104 @@
+HASIDIK BELGESEL OZETI - YUKLEME METINLERI (EN + 5 dil: ES, PT-BR, FR, DE, TR)
+=====================================================================
+
+Dosyalar
+- YouTube Shorts: hasidik_ozet_youtube.mp4 (sonunda "Full documentary on the channel")
+- Instagram Reels: hasidik_ozet_kapakli.mp4 (sonunda "Full documentary on YouTube"; Claude yayinlar)
+- Kapak: kapak.jpg (WHO ARE HASIDIC JEWS?)
+- Altyazilar: hasidik_ozet_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt, _tr.srt
+SES: ElevenLabs, Adam - Calm, Relaxing and Informative.
+Sahneler: konular/hasidik/shorts/short.py ozet. Kaynaklar: belgeselin kaynaklari (konular/hasidik).
+
+YAYIN: Instagram 3 Ocak 2027 Pazar 21:00 (Claude). YouTube Shorts 7 Ocak 2027 Persembe 21:00 (elle planlanir). Turkiye saati.
+
+YUKLEME (YouTube Studio)
+1. hasidik_ozet_youtube.mp4 yukle; ENGLISH baslik ve aciklama; etiketler.
+2. "Ilgili video" (Related video): Hasidik belgeseli sec. (Belgesel yayinda olmali.)
+3. Altyazilar ve diger dillerin baslik/aciklamalari: belgeseldeki adimlarla.
+4. Kitle: cocuklar icin degil. Kategori: Egitim. Altered content: Hayir.
+
+
+ENGLISH
+BASLIK
+Who Are Hasidic Jews? Their Names Are on the Map 🗺️ #shorts
+
+ACIKLAMA
+Satmar, Lubavitch, Bobov: three communities in Brooklyn, three towns in Eastern Europe. How the names crossed an ocean, in one minute.
+
+Watch the full documentary on the channel.
+
+Where does your town's name come from?
+
+
+ESPANOL
+BASLIK
+¿Quiénes son los judíos jasídicos? 🗺️ #shorts
+
+ACIKLAMA
+Satmar, Lubavitch, Bobov: tres comunidades de Brooklyn, tres lugares de Europa del Este. Cómo esos nombres cruzaron un océano, en un minuto.
+
+El documental completo está en el canal.
+
+¿De dónde viene el nombre de tu ciudad?
+
+
+PORTUGUES (BRASIL)
+BASLIK
+Quem são os judeus hassídicos? 🗺️ #shorts
+
+ACIKLAMA
+Satmar, Lubavitch, Bobov: três comunidades do Brooklyn, três lugares do Leste Europeu. Como esses nomes cruzaram um oceano, em um minuto.
+
+O documentário completo está no canal.
+
+De onde vem o nome da sua cidade?
+
+
+FRANCAIS
+BASLIK
+Qui sont les juifs hassidiques ? 🗺️ #shorts
+
+ACIKLAMA
+Satmar, Loubavitch, Bobov : trois communautés de Brooklyn, trois lieux d’Europe de l’Est. Comment ces noms ont traversé un océan, en une minute.
+
+Le documentaire complet est sur la chaîne.
+
+D’où vient le nom de votre ville ?
+
+
+DEUTSCH
+BASLIK
+Wer sind chassidische Juden? 🗺️ #shorts
+
+ACIKLAMA
+Satmar, Lubawitsch, Bobov: drei Gemeinschaften in Brooklyn, drei Orte in Osteuropa. Wie die Namen einen Ozean überquerten, in einer Minute.
+
+Die ganze Doku gibt es auf dem Kanal.
+
+Woher kommt der Name deiner Stadt?
+
+
+TURKCE
+BASLIK
+Hasidik Yahudiler Kimdir? 🗺️ #shorts
+
+ACIKLAMA
+Satmar, Lubaviç, Bobov: Brooklyn'de üç topluluk, Doğu Avrupa'da üç yer. Adların bir okyanusu nasıl aştığı, bir dakikada.
+
+Belgeselin tamamı kanalda.
+
+Sizin şehrinizin adı nereden geliyor?
+
+
+ETIKETLER
+Hasidic Jews, Hasidim, Satmar, Lubavitch, Bobov, Brooklyn, Yiddish, place names, Eastern Europe, migration, map, history, documentary, Little Map Stories
+
+INSTAGRAM REELS (@littlemapstories)
+Who are Hasidic Jews? The answer is on the map. 🗺️
+Satmar, Lubavitch, Bobov: three communities in Brooklyn, three towns in Eastern Europe.
+Where does your town's name come from? 👇
+Full documentary on YouTube: Little Map Stories.
+#maps #history #brooklyn #documentary #placenames #easterneurope #reels
+
+SABIT YORUM
+Three communities in Brooklyn, three towns an ocean away. Where does your town's name come from? 👇
