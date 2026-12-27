@@ -92,14 +92,14 @@ def sA(t):
 CB = Track((T2 - .5, (25.4, 51.2, 25, 24)), (T3 + .5, (25.4, 51.2, 22.5, 24)))
 def sB(t):
     f = Dark(t)
-    for i, (n, h) in enumerate((("satmar_man", 560), ("lubavitch_man", 545), ("hat_shtreimel", 430), ("bobov_man", 565), ("woman_scarf", 530))):
-        t0 = (T1 + .05 + .16 * i) if n != "hat_shtreimel" else at("and the big fur hats") - .1
-        who(f, t, n, 290 + 335 * i, 900 if n != "hat_shtreimel" else 868, h, t0)
+    for i, (n, h) in enumerate((("satmar_man", 560), ("lubavitch_man", 545), ("rebbe_seated", 520), ("bobov_man", 565), ("woman_scarf", 530))):
+        t0 = (T1 + .05 + .16 * i) if n != "rebbe_seated" else at("and the big fur hats") - .1
+        who(f, t, n, 290 + 335 * i, 900 if n != "rebbe_seated" else 868, h, t0)
     return f
 def sB2(t):
     f = Frame(CB(t), dim=.30, sat=.7); borders(f, .3); k = ease((t - T2 - .1) / .7)
     for q in (SATU, LYUB, BOBO, BELZ, SKV, MEDZ, UMAN): x, y = f.c.xy(*q); f.dot(x, y, k * .9, t=t, t0=T2 + .1)
-    f.text(W / 2, 372, "Who Are Hasidic Jews?", 124, k, CREAM, "play", "m"); f.rule(W / 2 - 170 * eout((t - T2 - .3) / .9), 560, 340 * eout((t - T2 - .3) / .9), k); f.text(W / 2, 584, "THE MAP BEHIND THE NAMES", 44, ease((t - T2 - .5) / .7), GOLD, "osw", "m", 7); return f
+    f.text(W / 2, 372, "Who Are Hasidic Jews?", 124, k, CREAM, "play", "m"); f.rule(W / 2 - 170 * eout((t - T2 - .3) / .9), 560, 340 * eout((t - T2 - .3) / .9), k); f.text(W / 2, 584, "THE MAP BEHIND THE NAMES", 46, ease((t - T2 - .5) / .7), GOLD, "osw", "m", 7); return f
 def ring(f, x, y, r, col, a, k):
     if k <= 0: return
     m = np.zeros((H, W), np.uint8); cv2.circle(m, (int(x * 16), int(y * 16)), int(r * eout(k) * 16), 255, -1, cv2.LINE_AA, 4); f.over(m, col, a * ease(k)); m[:] = 0; cv2.circle(m, (int(x * 16), int(y * 16)), int(r * eout(k) * 16), 255, 3, cv2.LINE_AA, 4); f.over(m, tuple(min(255, int(v * 1.5 + 30)) for v in col), .9 * ease(k))
@@ -125,10 +125,10 @@ def sE(t):
     onmap(f, t, "scholar_book", *MEDZ, 370, SC, SR, 780, 60); onmap(f, t, "traveler_man", *MEDZ, 330, OR, SR + .1, -160, 250); onmap(f, t, "woman_scarf", *MEDZ, 330, OR + .2, SR + .1, -330, 210)
     f.pin(*VIL, t, TL + .5, "Vilna", "TODAY VILNIUS, LITHUANIA", "r", 1, 52, t1=T6); onmap(f, t, "rabbi_stern", *VIL, 400, SR + .2, TS + .2, -190, 120); k = fade(t, TL + .2, TS - .1, .5, .5); f.band(k * .7); f.text(1400, 700, "1772", 190, k, GOLD); f.text(1408, 930, "THE NEW MOVEMENT IS BANNED", 30, k, CREAM, "osw", "l", 2)
     s = at("Ukraine Belarus and"); L = (("Ukraine", "Ukraine", (31.3, 49.6), at("Ukraine Belarus and")), ("Belarus", "Belarus", (28.3, 53.4), at("Belarus and Poland")), ("Poland", "Poland", (19.2, 52.2), at("Poland and on to")), ("Hungary", "Hungary", (19.4, 47.1), at("Hungary and Romania")), ("Romania", "Romania", (25.2, 45.9), at("Romania And now")))
-    for n, l, p, t0 in L:
-        u = ease((t - t0) / .7); f.fill(G(n), (222, 172, 84), .40 * u, .8, 3); x, y = f.c.xy(*p); f.text(x, y - 36, l, 50, u, anchor="m")
+    for n, l, p, t0 in L: f.fill(G(n), (222, 172, 84), .40 * ease((t - t0) / .7), .8, 3)
     if t > TS:
-        for i, (n, l, p, t0) in enumerate(L): f.route(MEDZ, p, ease((t - TS - .5 - i * .15) / 2.2), bend=.12, w=3, al=.75)
+        for i, (n, l, p, t0) in enumerate(L): f.route(MEDZ, p, ease((t - TS - .5 - i * .15) / 2.2), bend=.12, w=3, al=.75 * (1 - ease((t - t0) / .7)))
+    for n, l, p, t0 in L: x, y = f.c.xy(*p); f.text(x, y - 36, l, 50, ease((t - t0) / .7), anchor="m")
     return f
 TR = at("People traveled"); AD = at("ask for advice"); MG = at("And many groups")
 CF = Track((T6 - .5, (24.3, 50.2, 9, 30)), (T7 + .4, (24.1, 50.3, 6.6, 32)))
@@ -178,8 +178,8 @@ CK = Track((T11 - .5, (-73.970, 40.684, .27, 32)), (T12 + .5, (-73.966, 40.681, 
 def sK(t):
     f = Frame(CK(t), sat=.94); n = at("And the names of their towns"); r = at("They brought their traditions")
     chapter(f, t, T11 + .1, r, "Starting again", "BROOKLYN, AFTER THE WAR"); X, Y = f.c.xy(*CRH)
-    who(f, t, "house_brooklyn", X + 130, Y + 60, 330, T11 + .5, n); who(f, t, "house_brooklyn", X + 330, Y + 100, 350, T11 + .8, n); who(f, t, "family_arrive", X - 170, Y + 190, 400, T11 + .2, n); who(f, t, "man_suitcase", X + 590, Y + 200, 370, T11 + 1.0, n)
-    f.band(fade(t, r, n)); who(f, t, "men_dance", X - 620, Y + 60, 300, at("their songs"), n)
+    who(f, t, "house_brooklyn", X + 130, Y + 60, 330, T11 + .5, n); who(f, t, "house_brooklyn", X + 330, Y + 100, 350, T11 + .8, n); who(f, t, "family_arrive", X - 170, Y + 190, 400, T11 + .2, at("their songs") + .1); who(f, t, "man_suitcase", X + 590, Y + 200, 370, T11 + 1.0, n)
+    f.band(fade(t, r, n)); who(f, t, "men_dance", X - 190, Y + 190, 330, at("their songs"), n)
     for w, x in (("traditions", 420), ("songs", 960), ("memories", 1500)): f.text(x, 925, w, 58, fade(t, at("their " + w), n + .1, .35), GOLD, "gar", "m")
     for i, (p, m, s, side) in enumerate(((WIL, "Satmar", "FROM SATU MARE", "r"), (CRH, "Lubavitch", "FROM LYUBAVICHI", "r"), (BOP, "Bobov", "FROM BOBOWA", "l"))): f.pin(*p, t, n + .1 + i * .35, m, s, side, 1, 64)
     return f
@@ -272,7 +272,7 @@ def load(): B.load(PLAKA, ["dunya", "atlantik", "avrupa", "dogu", "deu", "nyc", 
 if __name__ == "__main__":
     if sys.argv[1] != "video": load()
     if sys.argv[1] == "parca":      # one worker: raw frames a..b into a silent h264 part
-        a, b, o = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]; p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast" if len(sys.argv) > 5 else "medium", "-crf", "17", "-threads", "1", "-pix_fmt", "yuv420p", o], stdin=subprocess.PIPE)
+        a, b, o = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]; p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast" if len(sys.argv) > 5 else "medium", "-crf", "21", "-maxrate", "9M", "-bufsize", "18M", "-threads", "1", "-pix_fmt", "yuv420p", o], stdin=subprocess.PIPE)
         for i in range(a, b): p.stdin.write(frame(i / FPS).tobytes())
         p.stdin.close(); sys.exit(p.wait())
     if sys.argv[1] == "video":      # video t0 t1 out.mp4 : parts in 4 processes, then voice + sfx (out/ses.wav)
