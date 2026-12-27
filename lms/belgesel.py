@@ -22,8 +22,23 @@ class Plate:
         m = np.zeros((128, 128), np.float32); m[8:-8, 8:-8] = 1; s.m = (cv2.GaussianBlur(m, (0, 0), 3.2) * 255).astype(np.uint8)
         s.edge = np.clip(np.minimum.outer(np.minimum(np.arange(128), 127 - np.arange(128)), np.full(128, 99)) / 14., 0, 1); s.m = (np.minimum(s.edge, s.edge.T) ** 1.0 * 255).astype(np.uint8)
 PL = []
+def match_sea(p, coarse, n=128):
+    """Give plate p the sea depth-shade of the coarser plates under it, so its edge never shows in open water."""
+    lo = lambda a: cv2.resize(a, (n, n), interpolation=cv2.INTER_AREA).astype(np.float32); me = lo(p.pyr[-1]); base = np.full_like(me, -1)
+    for q in coarse:
+        l = min(len(q.pyr) - 1, max(0, int(math.log2(max(1, p.w / p.k * q.k / n))))); f = 2 ** l; r = q.k / p.k
+        A = np.array([[p.w / n * r / f, 0, (p.o[0] * r - q.o[0]) / f], [0, p.h / n * r / f, (p.o[1] * r - q.o[1]) / f]])
+        g = cv2.warpAffine(q.pyr[l].astype(np.float32), A, (n, n), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_CONSTANT, borderValue=(-1, -1, -1)); ok = g.min(2) >= 0; base[ok] = g[ok]
+    sea = ((me[..., 2] > me[..., 0] + 6) & (base[..., 2] > base[..., 0] + 6) & (base[..., 0] >= 0)).astype(np.float32); B = lambda a: cv2.GaussianBlur(a, (0, 0), 5)
+    d = np.clip(B((base - me) * sea[..., None]) / (B(sea)[..., None] + .04), -60, 60)
+    for i, im in enumerate(p.pyr):
+        h, w = im.shape[:2]
+        for y in range(0, h, 1024):                       # in strips: the plates are large
+            t = im[y:y + 1024].astype(np.float32); hh = len(t); A = np.array([[n / w, 0, 0], [0, n / h, y * n / h]]); e = cv2.warpAffine(d, A, (w, hh), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+            im[y:y + 1024] = np.clip(t + e * np.clip((t[..., 2:] - t[..., :1] - 2) / 12, 0, 1), 0, 255).astype(np.uint8)
 def load(d, names):
     PL[:] = [Plate(d, n) for n in names]
+    for i, p in enumerate(PL): i and match_sea(p, PL[:i])
 
 # ------------------------------------------------------------------ camera
 class Cam:

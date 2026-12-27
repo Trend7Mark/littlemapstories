@@ -77,12 +77,12 @@ T1 = at("These are Hasidic"); T2 = at("But the real story"); T3 = at("First who 
 T8 = at("When a rebbe died"); T9 = at("Meanwhile the borders"); T10 = at("Then came the Second"); T11 = at("In Brooklyn they started"); T12 = at("One group came from"); T13 = at("They brought a language"); T14 = at("In one village near")
 T15 = at("Now about those hats"); T16 = at("Many married women"); T17 = at("But they don't agree"); T18 = at("So how many Hasidim"); T19 = at("And every Jewish New"); T20 = at("So back to Brooklyn"); TL = at("In 1772")
 A1, A2, A3 = 0.0, at("In Crown Heights"), at("And in Borough Park"); AO = at("So how did the names")
-CA = Track((-1, (-73.970, 40.684, .262, 30)), (AO - 1.0, (-73.966, 40.681, .240, 30)), (T1 + .4, (25.4, 51.4, 25, 24)))
+CA = Track((-1, (-73.970, 40.676, .262, 30)), (AO - 1.0, (-73.968, 40.673, .250, 30)), (T1 + .4, (25.4, 51.4, 25, 24)))
 def sA(t):
-    c = CA(t); f = Frame(c); near = ease((1.5 - c.span) / 1.0)
+    c = CA(t); f = Frame(c); near = ease((.62 - c.span) / .28)
     if near > 0:
-        for p, n, t0, t1 in ((WIL, "Williamsburg", -2, A2), (CRH, "Crown Heights", A2, A3), (BOP, "Borough Park", A3, AO)): chapter(f, t, t0, t1, n, "BROOKLYN, NEW YORK")
-        for p, n, s, t0, sp, dx, side in ((WIL, "SATMAR", "SATU MARE, ROMANIA", -2, "satmar_man", 0, "r"), (CRH, "LUBAVITCH", "LYUBAVICHI, RUSSIA", A2 + .1, "lubavitch_man", 0, "r"), (BOP, "BOBOV", "BOBOWA, POLAND", A3 + .1, "bobov_man", 0, "l")):
+        for p, n, t0, t1 in ((WIL, "Williamsburg", -2, A2), (CRH, "Crown Heights", A2, A3), (BOP, "Borough Park", A3, AO - .9)): chapter(f, t, t0, t1, n, "BROOKLYN, NEW YORK")
+        for p, n, s, t0, sp, dx, side in ((WIL, "SATMAR", "SATU MARE, ROMANIA", -2, "satmar_man", 0, "r"), (CRH, "LUBAVITCH", "LYUBAVICHI, RUSSIA", A2 + .1, "lubavitch_man", 0, "r"), (BOP, "BOBOV", "BOBOWA, POLAND", A3 + .1, "bobov_man", 0, "r")):
             x, y = c.xy(*p); f.pin(*p, t, t0, n, s, side, near, 58); who(f, t, sp, x + (-100 if side == "r" else 100), y + 62, 262, t0, AO + .2, side == "l")
     p = ease((t - AO - .2) / (T1 - AO - .2))
     if t > AO:
@@ -118,7 +118,7 @@ CE = Track((T5 - .6, (25.0, 50.4, 24, 24)), (T5 + 3.6, (27.3, 49.75, 7.2, 30)), 
 def sE(t):
     f = Frame(CE(t)); borders(f, .4 * ease((f.c.span - 5) / 12) + .12); g = ease((t - T5 - 1.6) / 1.2) * ease((SR + 1.0 - t) / .8); f.outline(G("Ukraine"), GOLD, .55 * g, 2); [f.pin(*q, t, T5 + 1.2, n, "", "r", .75 * ease((SR + .4 - t) / .5), 30) for q, n in (((30.52, 50.45), "Kyiv"), ((24.03, 49.84), "Lviv"))]
     f.pin(*MEDZ, t, T5 + 2.2, "Medzhybizh", "TODAY'S WESTERN UKRAINE", "l" if t < SR else "r", 1, 46, t1=SC); chapter(f, t, at("in the 1700s"), at("You can get"), "The 1700s", "WHERE THE STORY BEGINS")
-    onmap(f, t, "healer_teach", *MEDZ, 400, at("A healer"), SR + .1, 150, 90); note(f, t, at("known as") - .1, at("You can get"), "A healer and teacher, known as the Baal Shem Tov", 1180, 900, 52)
+    onmap(f, t, "healer_teach", *MEDZ, 400, at("A healer"), SR + .1, 150, 90); note(f, t, at("known as") - .1, at("You can get"), "A healer and mystic, known as the Baal Shem Tov", 1180, 900, 52)
     k = fade(t, at("You can get"), SC - .1, .6, .4); f.band(k); f.text(110, 790, "Closer to God in everyday life", 56, k); f.rule(112, 776, 90, k)
     for i, (p, w) in enumerate(zip(PR, ("prayer", "joy", "song", "dance"))): f.text(112 + i * 205, 872, w, 56, ease((t - p) / .3) * k, GOLD, "gar")
     onmap(f, t, "villager_joy", *MEDZ, 330, PR[2] - .1, PR[3], 480, 120); onmap(f, t, "villager_dance", *MEDZ, 330, PR[3], SR, 480, 120)
@@ -134,7 +134,7 @@ TR = at("People traveled"); AD = at("ask for advice"); MG = at("And many groups"
 CF = Track((T6 - .5, (24.3, 50.2, 9, 30)), (T7 + .4, (24.1, 50.3, 6.6, 32)))
 def sF(t):
     f = Frame(CF(t), sat=.92); borders(f, .3); x, y = f.c.xy(*BELZ); note(f, t, T6 + .1, T6 + 1.9, "And now, the names", W / 2, 180, 88, CREAM, "play")
-    who(f, t, "rebbe_seated", x + 40, y + 190, 430, at("Hasidim gathered") + .3); k = fade(t, at("called rebbes") - .1, MG - .2); f.text(x + 270, y - 250, "rebbe", 96, k); f.text(x + 273, y - 122, "the leader of a Hasidic group", 42, k, GOLD, "gar")
+    who(f, t, "rebbe_seated", x + 40, y + 190, 430, at("Hasidim gathered") + .3); k = fade(t, at("called rebbes") - .1, MG - .2); f.text(x + 270, y - 250, "rebbe", 96, k); f.text(x + 273, y - 122, "the leader of a Hasidic group", 54, k, CREAM, "gar")
     p = cl((t - TR) / 4.6); who(f, t, "horse_wagon", 120 + 420 * p, y + 330, 190, TR - .1); who(f, t, "traveler_man", 1800 - 470 * p, y + 330, 300, TR + .2, flip=True); who(f, t, "satmar_man", x - 300, y + 160, 330, at("sit at his table") - .4)
     f.pin(*BELZ, t, MG + .6, "a town, a name", "", "l", 0); note(f, t, MG + .3, T7 - .1, "The town gave the group its name", W / 2, 960, 58); return f
 CG = Track((T7 - .5, (24.6, 51.0, 28.5, 18)), (T8 + .5, (24.8, 51.0, 27, 18)))
@@ -223,6 +223,7 @@ def sO(t):
 FA = at("And in most groups")
 def sP(t):
     f = Dark(t); who(f, t, "mother_wig", 660, 900, 620, T16, FA); who(f, t, "woman_scarf", 1260, 900, 600, at("or a scarf") - .4, FA); f.text(660, 915, "a wig", 58, fade(t, at("a wig"), FA), GOLD, "gar", "m"); f.text(1260, 915, "a scarf", 58, fade(t, at("a scarf"), FA), GOLD, "gar", "m")
+    f.text(W / 2, 150, "Life turns around", 76, fade(t, FA + .15, at("But they don't agree"), .5, .4), CREAM, "play", "m")
     for n, x, h, w in (("family_arrive", 330, 0, "family"), ("grandpa_smile", 330, 520, "family"), ("scholar_book", 760, 520, "prayer"), ("boy_talk", 1130, 430, "school"), ("neighbors_help", 1560, 450, "neighbors")):
         if h: t0 = at(w + (" prayer" if w == "family" else " school" if w == "prayer" else " and helping" if w == "school" else "")); who(f, t, n, x, 850, h, t0 - .1); f.text(x, 875, w, 56, ease((t - t0) / .4), GOLD, "gar", "m")
     return f
@@ -247,17 +248,17 @@ CS = Track((T19 - .5, (10, 46, 60, 18)), (UM + 1.0, (28.6, 48.9, 17, 26)), (T20 
 def sS(t):
     f = Frame(CS(t)); borders(f, .4); f.outline(G("Ukraine"), GOLD, .8 * ease((t - at("go back to")) / .6), 2)
     for i, p in enumerate((ILS, (2.3, 48.8), (-.1, 51.5), NYC, (4.4, 51.2))): f.route(p, UMAN, ease((t - T19 - .6 - .15 * i) / 4.2), bend=.10, w=4, al=1 - ease((t - EV) / .8))
-    f.pin(*UMAN, t, UM, "Uman", "UKRAINE", "r", 1, 72); x, y = f.c.xy(*UMAN); chapter(f, t, T19 + .3, UM + 1.2, "Every Jewish New Year", "TENS OF THOUSANDS OF PILGRIMS")
+    f.pin(*UMAN, t, UM, "Uman", "UKRAINE", "r", 1, 72); x, y = f.c.xy(*UMAN); chapter(f, t, T19 + .3, UM + .4, "Every Jewish New Year", "TENS OF THOUSANDS OF PILGRIMS")
     f.band(fade(t, PG, EV)); f.text(W / 2, 930, "The grave of a rebbe who died in 1810", 58, fade(t, PG + .2, EV), CREAM, "gar", "m"); 
-    for i, (p, n) in enumerate((((21.9, 50.0), "Poland"), ((26.3, 47.8), "Romania"), ((28.8, 47.2), "Moldova"))): f.route(p, UMAN, ease((t - OV + .2 - .15 * i) / 1.7), bend=.03, w=6, col=(190, 134, 104)); X, Y = f.c.xy(*p); f.text(X - 14, Y - 26, n, 40, ease((t - OV + .2 - .15 * i) / .4), CREAM, "play", "r")
-    who(f, t, "pilgrim_walk", x - 480 + 30 * (t - UM), y + 330, 330, UM + .4, OV + 9); who(f, t, "scholar_book", x + 330, y + 290, 330, PG); who(f, t, "satmar_man", x + 560, y + 330, 340, PG + .2); chapter(f, t, EV + .1, T20, "No flights", "SINCE 2022, PILGRIMS CROSS BY LAND"); return f
+    for i, (p, n) in enumerate((((21.9, 50.0), "Poland"), ((26.3, 47.8), "Romania"), ((28.8, 47.2), "Moldova"))): f.route(p, UMAN, ease((t - OV + .2 - .15 * i) / 1.7), bend=.03, w=6, col=(190, 134, 104)); X, Y = f.c.xy(*p); f.text(X + (18 if n == "Moldova" else -14), Y - 26, n, 40, ease((t - OV + .2 - .15 * i) / .4), CREAM, "play", "l" if n == "Moldova" else "r")
+    who(f, t, "pilgrim_walk", x - 590 + 14 * (t - UM), y + 330, 330, UM + .4, OV + 9); who(f, t, "scholar_book", x + 330, y + 290, 330, PG); who(f, t, "satmar_man", x + 560, y + 330, 340, PG + .2); chapter(f, t, EV + .1, T20, "No flights", "SINCE 2022, PILGRIMS CROSS BY LAND"); return f
 E1, E2, E3, E4, E5 = at("A city in Romania", 2), at("A village in Russia", 2), at("A small town in Poland", 2), at("An ocean away"), at("And so are the names")
-CT = Track((T20 - .5, (-73.970, 40.684, .27, 32)), (E1 - .3, (-73.967, 40.682, .25, 32)), (E1 + 2.0, (-19, 50.0, 122, 18)), (E4 + .8, (-19, 50.0, 117, 18)), (E5 - .5, (-73.968, 40.683, .258, 30)), (TE + 1, (-73.966, 40.681, .240, 30)))
+CT = Track((T20 - .5, (-73.970, 40.684, .27, 32)), (E1 - 1.15, (-73.967, 40.682, .25, 32)), (E1 + .55, (-19, 50.0, 122, 18)), (E4 + .8, (-19, 50.0, 117, 18)), (E5 - .5, (-73.968, 40.683, .258, 30)), (TE + 1, (-73.966, 40.681, .240, 30)))
 def sT(t):
-    f = Frame(CT(t)); far = ease((f.c.span - 8) / 30); near = ease((1.2 - f.c.span) / .8)
+    f = Frame(CT(t)); far = ease((f.c.span - 8) / 30); near = ease((.62 - f.c.span) / .28)
     for a, b, t0, n, c, side in ((WIL, SATU, E1, "Satu Mare", "ROMANIA", "d"), (CRH, LYUB, E2, "Lyubavichi", "RUSSIA", "l"), (BOP, BOBO, E3, "Bobowa", "POLAND", "l")):
         if t > t0: f.route(b, a, ease((t - t0 - .1) / 1.5), bend=.09, w=4, al=far); f.pin(*b, t, t0 + .1, n, c, side, far, 46)
-    X, Y = f.c.xy(-73.9, 40.7); f.text(X + 4, Y + 24, "Brooklyn", 56, far * ease((t - E1 - 1.2) / .5))
+    X, Y = f.c.xy(-73.9, 40.7); f.text(X + 4, Y + 24, "Brooklyn", 56, far * ease((t - E1 - .3) / .5))
     for p, m, s, sp, side, t0 in ((WIL, "Satmar", "SATU MARE, ROMANIA", "satmar_man", "r", E5), (CRH, "Lubavitch", "LYUBAVICHI, RUSSIA", "lubavitch_man", "r", E5 + .3), (BOP, "Bobov", "BOBOWA, POLAND", "bobov_man", "l", E5 + .6)):
         t0 = T20 - .3 if t < E4 else t0; x, y = f.c.xy(*p); f.pin(*p, t, t0, m, s if t > E4 else "", side, near, 66); k = near * ease((t - t0) / .5); f.sprite(sp, x + (-100 if side == "r" else 100), y + 62, 268, k, side == "l", t)
     return f
