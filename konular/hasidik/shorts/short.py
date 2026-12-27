@@ -47,13 +47,23 @@ def phrases():
         if w[2][-1] in ".,?!" or len(c) >= 4 or sum(len(x[2]) + 1 for x in c) > 20: o.append(c); c = []
     return o + ([c] if c else [])
 PH = phrases()
+CAPW, CAPG, CAP = (252, 249, 240), (246, 200, 96), os.environ.get("CAP", "B")
+@functools.lru_cache(400)
+def letters(txt, size, col):        # caption word without any box: a thin dark edge that follows the letters (the user found the shaded box disturbing)
+    from PIL import Image, ImageDraw, ImageFont
+    f = ImageFont.truetype(os.path.join(B.ROOT, "fonts", B.FONTS["osw"] + ".ttf"), size); n = (int(f.getlength(txt, features=B.FT)) + len(txt) + 60, int(size * 1.5) + 48); L = []
+    for sw in (0, 5):
+        im = Image.new("L", n, 0); d = ImageDraw.Draw(im); x = 24
+        for ch in txt: d.text((x, 24), ch, font=f, fill=255, stroke_width=sw, features=B.FT); x += f.getlength(ch, features=B.FT) + 1
+        L.append(np.asarray(im).astype(np.float32) / 255)
+    m, o = L; sh = np.clip(np.roll(o if CAP == "A" else m, 3, 0), 0, 1); sh = cv2.GaussianBlur(sh, (0, 0), 2.5) * (.45 if CAP == "A" else .95); o = np.maximum(o * .92, sh) if CAP == "A" else sh
+    a = m + o * (1 - m); return np.dstack([m[..., None] * np.array(col, np.float32) + (o * (1 - m))[..., None] * np.array((18, 16, 15), np.float32), a]).astype(np.float32)
 def caption(f, t):
     for i, p in reversed(list(enumerate(PH))):
         e = min(PH[i + 1][0][0] if i + 1 < len(PH) else p[-1][1] + .5, p[-1][1] + .5)
         if p[0][0] - .04 <= t < e:
             sz = 82; ws = [B.text(w[2], sz, CREAM, "osw", 1)[1] for w in p]; x = W / 2 - (sum(ws) + 20 * (len(p) - 1)) / 2; tot = sum(ws) + 20 * (len(p) - 1)
-            m = np.zeros((H, W), np.uint8); cv2.rectangle(m, (int(W / 2 - tot / 2 - 34), 1394), (int(W / 2 + tot / 2 + 34), 1522), 255, -1); f.over(cv2.GaussianBlur(m, (0, 0), 9), (16, 15, 14), .62)
-            for w, l in zip(p, ws): f.text(x, 1400, w[2], sz, 1, GOLD if w[0] - .03 <= t < w[1] + .12 else CREAM, "osw", "l", 1); x += l + 20
+            for w, l in zip(p, ws): im = letters(w[2], sz, CAPG if w[0] - .03 <= t < w[1] + .12 else CAPW); f.blit(im, x - 24, 1400 - 24); x += l + 20
             return
 def head(f, t, t0, t1, a, b="", y=250, s=130):
     k = fade(t, t0, t1, .35, .3); f.text(W / 2, y, a, s, k, CREAM, "play", "m"); b and f.text(W / 2, y + s * 1.02, b, s, k, GOLD, "play", "m")
