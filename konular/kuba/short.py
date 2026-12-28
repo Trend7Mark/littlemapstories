@@ -45,8 +45,8 @@ def title(f, t, t0, t1, a, b="", y=215, s=112, sb=44, band=True, col=CREAM):
 def two(f, t, t0, t1, a, b, y=215, s=100): k = fade(t, t0, t1, .35, .3); top(f, k); f.text(W / 2, y, a, s, k, CREAM, "play", "m"); f.text(W / 2, y + s * 1.2, b, s, k, GOLD, "play", "m")
 def more(f, t, t0): k = ease((t - t0) / .5); f.rule(W / 2 - 120 * k, 1590, 240 * k, k); f.text(W / 2, 1610, "FOLLOW FOR MORE MAP STORIES", 42, k, CREAM, "osw", "m", 3)
 HAV, KW, CCS, MIA, MEX = (-82.35, 23.13), (-81.78, 24.55), (-66.9, 10.5), (-80.2, 25.8), (-94.4, 18.2)
-a1, a2, a3, a4, a5, a6, a7, a8, a9 = [at(p) for p in ("The target was", "Cuba is only", "President Trump said", "But he gave", "Cuba says it has", "So how did", "In January", "Venezuela was one", "Then Washington")]
-b1, b2, b3, b4, b5, b6, b7, b8 = [at(p) for p in ("Almost no tankers", "By May", "The two sides", "Then came the", "Cuba says one", "It cut diplomatic", "Trump says", "Cuba says it will")]; c1, c2 = at("This is what"), at("The story is")
+a1, a2, a3, a4, a5, a6, a7, a8, a9 = [at(p) for p in ("The target was", "Cuba is only", "President Trump said", "He posted images", "Cuba says it has", "So how did", "In January", "Venezuela was one", "Then Washington")]
+b1, b2, b3, b4, b5, b6, b7, b8 = [at(p) for p in ("Almost no tankers", "By May", "Cuba had confirmed", "Then came the", "Cuba says one", "It cut diplomatic", "Trump says", "Cuba says it will")]; c1, c2 = at("This is what"), at("The story is")
 def cuba(f, a=.42, col=(214, 92, 52)): f.fill(G("Cuba"), col, a, .9, 3)
 def usa(f, a=.22): f.fill(G("United States of America"), (66, 120, 178), a, .8, 2)
 def salvo(f, t, t0, n=3):
@@ -68,7 +68,7 @@ def says(f, t, rows):
     for y, h, l, t0 in rows: k = ease((t - t0) / .4); f.text(W / 2, y, h, 54, k, GOLD, "play", "m"); f.text(W / 2, y + 76, l, 64, k, CREAM, "play", "m")
 def v3(t):
     f = Dark(t); k = ease((t - a5 + .1) / .5); who(f, t, "trump", W / 2 - 250 * k, 1330, 700 - 60 * k, a3 - .1); who(f, t, "diaz_canel", 800, 1330, 640, a5); [f.text(x, 1345, n, 36, ease((t - q) / .4), CREAM, "play", "m") for x, n, q in ((W / 2 - 250 * k, "Donald Trump", a3), (800, "Miguel Díaz-Canel", a5 + .2))]
-    says(f, t, ((150, "Trump:", "Cuba built drones and missiles.", a3 + .2), (330, "Reporters:", "no evidence given, not confirmed.", a4), (510, "Cuba:", "no weapons to attack America.", a5))); return f
+    says(f, t, ((150, "Trump:", "Cuba built drones and missiles.", a3 + .2), (330, "Reporters:", "could not verify his images.", a4), (510, "Cuba:", "no weapons to attack America.", a5))); return f
 KD = Track((a6 - .5, (-80.5, 23.0, 14, 20)), (a6 + .5, (-80, 22.5, 16, 20)), (a7 + .7, (-73.6, 14.6, 27, 18)), (a9 + .4, (-73.8, 14.8, 25.5, 18)))
 def v4(t):
     f = Frame(KD(t)); borders(f, .5); cuba(f); f.fill(G("Venezuela"), (226, 168, 78), .42 * ease((t - a7) / .6), .9, 3); two(f, t, a6 + .02, a7 + .05, "How did it", "come to this?", s=112); title(f, t, a7 + .15, a8 + .1, "January 2026", "US FORCES CAPTURE VENEZUELA'S PRESIDENT", s=116, sb=42); title(f, t, a8 + .2, a9 + .3, "Cuba's oil", "VENEZUELA WAS A MAIN SOURCE", s=124, sb=46)

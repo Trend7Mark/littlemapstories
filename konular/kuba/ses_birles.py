@@ -2,7 +2,7 @@
 import os, sys, json, difflib, importlib.util, numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.argv = ["x", "ozet"]; q = importlib.util.spec_from_file_location("sb", HERE + "/../iran_savasi/ses_birles.py"); B = importlib.util.module_from_spec(q); q.loader.exec_module(B)
 S = os.environ["SES"]; sr = 48000; o = open(HERE + "/metin.txt", encoding="utf-8").read().split("-" * 20)[-1].lstrip("-"); i = o.index("Then came the strike"); X, W, t0 = [], [], 0.0
-for k, g, tx in zip(("k1b", "k2a"), (.10, .55), (o[:i], o[i:])):
+for k, g, tx in zip(("k3b", "k2a"), (.10, .55), (o[:i], o[i:])):
     x, p = B.ac(k); T = tx.split(); H = json.load(open(f"{S}/{k}.json")); r = [None] * len(T)
     for op, a, b, c, d in difflib.SequenceMatcher(None, [B.nz(w) for w in T], [B.nz(h[2]) for h in H], autojunk=False).get_opcodes():
         if op == "equal":
