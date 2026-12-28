@@ -1,0 +1,74 @@
+KULLANIM (Türkçe)
+1. ChatGPT'de yeni sohbet aç, stil_ornek.jpg dosyasını ekle, "MESAJ 1"i yapıştır.
+2. Aynı sohbette sırayla MESAJ 2, 3, 4, 5, 6 ve 7'yi gönder.
+3. Resimleri tek tek verirse "next" yaz, sıradakini çizsin.
+4. MESAJ 6 (gerçek kişiler) reddedilirse zorlama, atla. O bölümleri isim ve haritayla anlatırım.
+5. Çıkan resimleri buraya at. Zip olması şart değil, dosya adları da önemli değil.
+
+================ MESAJ 1 (stil + ilk sahneler) ================
+You are the art department for a serious five-minute map documentary, "How Did the 2026 Iran War Start? The Map Behind the War". The film is neutral: it takes no side.
+
+The attached image is the STYLE REFERENCE (four separate samples on one sheet; your images must be single scenes). Paint people with the same fine brushwork as its landscapes, with no hard outline around them. Match its painting style: a realistic painted documentary illustration, natural adult proportions, fine brush detail, believable light. Do not copy its people or places. Not a cartoon, not a photograph, not 3D.
+
+RULES FOR EVERY IMAGE IN THIS CHAT
+- Full painted scene, landscape 16:9, as large as you can. People and vehicles are painted INTO the place, standing on its ground, with the same light and natural shadows.
+- COLOR: noticeably richer and more saturated than the reference. Deep turquoise sea, warm ochre and terracotta land, strong blue skies, glowing gold light. Clear contrast, no grey haze, no washed-out tones. Even the sad scenes keep real color.
+- COMPOSITION: keep the main subject inside the middle third, because the image is also cropped to a vertical video. Leave calm sky in the top quarter for a title.
+- No text, letters or numbers in any language. No flags, emblems, insignia, logos, religious symbols or watermarks. Uniforms and vehicles are plain.
+- No blood, no wounds, no bodies, no one being hurt. Fire and smoke only at a distance.
+- Ordinary people are invented and dignified. Nobody is shown as a villain or a caricature.
+- One image per scene. Never combine scenes into a grid.
+
+Paint these four scenes, one image each:
+01_tehran_morning: Tehran on a clear late-winter morning, the white Azadi Tower in the middle distance, wide avenue with ordinary traffic, snow-covered Alborz mountains behind, golden light.
+02_tehran_1979: a very large crowd filling a Tehran avenue in winter 1979, seen from slightly above and behind, period coats and cars, late afternoon light. No banners, no portraits.
+03_nuclear_site: a generic industrial site in the Iranian desert, low pale buildings and a perimeter fence, dry red-brown mountains behind, strong midday sun. No people.
+04_geneva_talks: a bright formal room with tall windows and a view of Lake Geneva. Two small delegations in dark suits sit on opposite sides of a long table, a mediator in a long white Omani robe and patterned turban sits at the head. Serious faces, blank papers, water glasses.
+
+================ MESAJ 2 (savaşın ilk günü) ================
+Same style and same rules. Paint these five scenes, one image each:
+05_jets_dawn: four plain grey fighter jets flying over snow-topped mountains at dawn, orange and deep blue sky.
+06_tehran_smoke: Tehran seen from a hillside in the morning, several tall columns of dark smoke rising far away among the buildings, Alborz mountains behind. Two residents seen from behind, watching from a rooftop.
+07_missile_launch: a missile rising from a remote desert valley at dusk, bright orange flame and a long smoke trail, purple mountains. No people.
+08_night_interception: a coastal city at blue dusk, thin glowing trails in the sky and two small bright flashes very high above. City lights on, sky still rich blue, not black.
+09_school_silent: a one-storey school in a warm southern Iranian town, seen from the street after an attack. Part of the wall and roof has collapsed, dust in the sunlight, a palm tree, an open gate, a few closed books on the step. Completely empty and quiet: no people, no children, no toys, no bodies.
+
+================ MESAJ 3 (savaşın yayılması) ================
+Same style and same rules. Paint these four scenes, one image each:
+10_gulf_airbase: a large desert air base beside a turquoise Gulf coast, rows of plain grey transport planes and jets, hangars, a control tower, heat shimmer, late golden light.
+11_beirut_smoke: Beirut seen from the sea, pale apartment blocks climbing the green hills, two columns of smoke far away in the city, deep blue Mediterranean in front.
+12_lebanon_road: plain sand-green armored vehicles moving along a road through the green and rocky hills of southern Lebanon, olive trees, afternoon light. No fighting.
+13_leaving_home: Iranian families leaving a city by car on a crowded highway toward the mountains, mattresses and bags tied on the roofs. In front, a father closes the trunk while a mother holds a child's hand. Tired but calm, warm evening light.
+
+================ MESAJ 4 (Hürmüz Boğazı) ================
+Same style and same rules. Paint these six scenes, one image each:
+14_hormuz_busy: high aerial view of the Strait of Hormuz on a normal day, a line of large oil tankers crossing bright turquoise water, bare red-brown rocky mountains on both sides.
+15_tanker_smoke: a large oil tanker standing still at sea, thick black smoke and some orange fire at its stern, seen from far away, deep blue-green water. No people.
+16_sea_mine: under water: a round dark naval mine with short horns, floating on a chain in clear teal water, sun rays from above, the dark hull of a distant ship at the surface.
+17_waiting_sailors: four sailors from different countries leaning on the rail of an anchored cargo ship, looking at many other ships waiting on a calm sea at sunset. Orange overalls, patient and worried faces.
+18_gas_station: an ordinary gas station in the evening somewhere far from the war, a man filling his small car and looking worriedly at the pump, more cars waiting. The pump screen is blank, no brand signs.
+19_warship_blockade: a plain grey destroyer lying across the path of an oil tanker on open sea, both seen from the side at a distance, strong waves, dramatic but colorful sky.
+
+================ MESAJ 5 (görüşmeler, bedel, kapanış) ================
+Same style and same rules. Paint these six scenes, one image each:
+20_islamabad_city: Islamabad seen from above at early morning, the green Margalla Hills behind wide tree-lined avenues, golden light.
+21_talks_over: a grand meeting room late at night after long talks. The long table is covered with blank papers and empty tea cups, chairs pushed back, two delegations leaving through two separate doors, seen from behind. Warm lamps.
+22_signing: close view of two hands in dark suit sleeves, each signing its own blank document with a pen, on a polished wooden table, warm light. No faces.
+23_candles: many small lit candles, white flowers and folded scarves on stone steps at blue dusk, a few people standing quietly with their backs to us.
+24_lebanon_families: Lebanese families walking and driving north along the coast road with bags and blankets, the blue Mediterranean beside them, an elderly woman helped by her grandson.
+25_strait_evening: the Strait of Hormuz at a red and gold sunset, many tankers standing still on calm water, dark mountains on both sides, one narrow path of light between them.
+
+================ MESAJ 6 (gerçek kişiler) ================
+Same painting style and same rich color. These are respectful editorial portraits of public figures for a neutral news documentary. Each is a separate portrait 4:5 image: head and chest, natural likeness, neutral calm expression, facing slightly to the side, plain warm grey-blue painted background. No caricature, no props, no scene, no flags, no text.
+P1: Donald Trump, President of the United States, dark blue suit, red tie.
+P2: Ali Khamenei, supreme leader of Iran from 1989 to 2026, black turban, glasses, white beard, dark robe.
+P3: Mojtaba Khamenei, supreme leader of Iran since March 2026, black turban, glasses, greying beard, dark robe.
+P4: Masoud Pezeshkian, President of Iran, dark jacket, open-collared shirt, short grey beard.
+P5: Shehbaz Sharif, Prime Minister of Pakistan, dark suit.
+If you cannot paint one of them, skip that one and continue with the others.
+
+================ MESAJ 7 (harita üstü parçalar) ================
+Same painting style and same rich color, but these are isolated objects that will move on a map. Make THREE separate landscape PNG sheets with REAL transparent background. Each sheet has exactly FOUR objects in ONE horizontal row, one centered in each equal quarter, with wide empty gaps. No shadows on the ground, no scenery, no text, no flags, no borders.
+SHEET A: 1 loaded oil tanker, red-brown and black hull, exact side view facing right | 2 container cargo ship, exact side view facing right | 3 plain grey destroyer, exact side view facing right | 4 traditional wooden dhow boat, exact side view facing right
+SHEET B: 1 plain grey fighter jet seen from directly above, nose pointing up | 2 long pale missile seen from the side, nose pointing right, short orange flame behind | 3 small delta-wing drone seen from directly above, nose pointing up | 4 round dark naval mine with short horns
+SHEET C: 1 large old iron padlock, closed | 2 the same padlock, open | 3 dark blue steel oil barrel | 4 fountain pen lying on a blank folded document
