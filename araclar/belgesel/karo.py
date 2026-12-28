@@ -13,7 +13,8 @@ os.makedirs('t',exist_ok=True)
 import math
 def tx(lon,z): return (lon+180)/360*2**z
 def ty(lat,z): return (1-math.log(math.tan(math.radians(lat))+1/math.cos(math.radians(lat)))/math.pi)/2*2**z
-for name,z,l0,l1,t,b in (('dunya',4,-180,180,78,-58),('avrupa',7,-12,45,62,40),('atlantik',5,-100,60,70,20),('nyc',10,-75.2,-73.0,41.8,40.2)):
+ARG=[(q[0],int(q[1]),*map(float,q[2:])) for q in (x.split(',') for x in sys.argv[1:])]      # python karo.py iran,8,33,65,41,21 ... : only these regions (name,z,lon0,lon1,top,bottom)
+for name,z,l0,l1,t,b in ARG or (('dunya',4,-180,180,78,-58),('avrupa',7,-12,45,62,40),('atlantik',5,-100,60,70,20),('nyc',10,-75.2,-73.0,41.8,40.2)):
     X0,X1,Y0,Y1=int(tx(l0,z)),int(math.ceil(tx(l1,z))),int(ty(t,z)),int(math.ceil(ty(b,z)))
     J=[(x,y) for y in range(Y0,Y1) for x in range(X0,X1)]
     with cf.ThreadPoolExecutor(24) as ex: R=list(ex.map(lambda q:get(z,*q),J))

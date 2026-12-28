@@ -15,13 +15,14 @@ def N(lon, lat): return ((lon + 180) / 360, (1 - math.log(math.tan(math.radians(
 
 # ------------------------------------------------------------------ looks: the default is the grave stone-and-navy one; DAY is the daylight look
 DAY = [False]
+RICH = [False]      # saturated plates (araclar/belgesel/zengin.py) and sprites, same dark type as the grave look
 SUN = {CREAM: (50, 36, 28), GOLD: (142, 30, 22), (216, 194, 152): (128, 52, 36), (255, 206, 130): (214, 84, 34), (255, 214, 140): (214, 84, 34), (255, 244, 214): (140, 30, 20)}      # words become dark ink, the accent barn red, town lights red dots
 def tone(c): return SUN.get(tuple(c), c) if DAY[0] else c
 WASH = np.array((248, 241, 222), np.float32)
 # ------------------------------------------------------------------ plates
 class Plate:
     def __init__(s, d, name):
-        z, X, Y = map(int, open(f"{d}/{name}.txt").read().split()); im = cv2.imread(f"{d}/{name}.png")[..., ::-1].astype(np.float32); g = im.mean(2, keepdims=True) if not DAY[0] else im; k = np.where(im[..., :1] > im[..., 2:], .62, 1.0).astype(np.float32); im = im.astype(np.uint8) if DAY[0] else np.clip((g + (im - g) * k - 96) * 1.14 + 98, 0, 255).astype(np.uint8)      # stone-grey land, navy water
+        z, X, Y = map(int, open(f"{d}/{name}.txt").read().split()); im = cv2.imread(f"{d}/{name}.png")[..., ::-1].astype(np.float32); g = im.mean(2, keepdims=True) if not DAY[0] else im; k = np.where(im[..., :1] > im[..., 2:], .62, 1.0).astype(np.float32); im = im.astype(np.uint8) if DAY[0] or RICH[0] else np.clip((g + (im - g) * k - 96) * 1.14 + 98, 0, 255).astype(np.uint8)      # stone-grey land, navy water
         s.name, s.k = name, 256 * 2 ** z; s.o = (X * 256, Y * 256); s.h, s.w = im.shape[:2]; s.pyr = [np.ascontiguousarray(im)]
         while min(s.pyr[-1].shape[:2]) > 500: s.pyr.append(cv2.pyrDown(s.pyr[-1]))
         m = np.zeros((128, 128), np.float32); m[8:-8, 8:-8] = 1; s.m = (cv2.GaussianBlur(m, (0, 0), 3.2) * 255).astype(np.uint8)
@@ -215,7 +216,7 @@ SPR = [""]
 def sprite(name, h, flip=False):
     p = os.path.join(SPR[0], name + ".png"); im = Image.open(p).convert("RGBA"); w = max(1, round(im.width * h / im.height)); a = pre(im); a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA if h < im.height else cv2.INTER_CUBIC)
     if name.startswith('hat_'): a *= np.clip((h - np.arange(h)) / (h * .10), 0, 1)[:, None, None].astype(np.float32)
-    g = a[..., :3].mean(2, keepdims=True); a[..., :3] = a[..., :3] if DAY[0] else (a[..., :3] * .62 + g * .38) * np.array((.90, .88, .85), np.float32) + 7 * a[..., 3:]; a = np.clip(a, 0, 255); a[..., 3] = np.clip(a[..., 3], 0, 1); return np.ascontiguousarray(a[:, ::-1]) if flip else a
+    g = a[..., :3].mean(2, keepdims=True); a[..., :3] = a[..., :3] if DAY[0] else a[..., :3] * .95 if RICH[0] else (a[..., :3] * .62 + g * .38) * np.array((.90, .88, .85), np.float32) + 7 * a[..., 3:]; a = np.clip(a, 0, 255); a[..., 3] = np.clip(a[..., 3], 0, 1); return np.ascontiguousarray(a[:, ::-1]) if flip else a
 @functools.lru_cache(64)
 def _shadow(w):
     h = max(8, int(w * .24)); m = np.zeros((h * 2, int(w * 1.3)), np.float32); cv2.ellipse(m, (m.shape[1] // 2, h), (int(w * .46), int(h * .42)), 0, 0, 360, 1, -1, cv2.LINE_AA); m = cv2.GaussianBlur(m, (0, 0), w * .045); a = np.zeros((*m.shape, 4), np.float32); a[..., 3] = m * (.38 if DAY[0] else .70); return a
