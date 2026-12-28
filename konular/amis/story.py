@@ -213,7 +213,7 @@ def dots():
             if shapely.contains_xy(g, *p): o.append((p, r.random())); k += 1
     return sorted(o, key=lambda q: q[1])
 FAR = [(-75.2, 44.6), (-77.0, 42.8), (-79.0, 42.3), (-90.7, 43.7), (-89.5, 44.4), (-85.4, 41.9), (-84.9, 43.6), (-92.6, 39.8), (-93.4, 37.4), (-87.3, 36.8), (-85.0, 37.4), (-87.4, 35.2), (-91.9, 43.5), (-91.7, 42.6), (-92.0, 40.8), (-95.2, 38.0), (-88.5, 39.7), (-81.0, 38.0), (-78.6, 37.2), (-69.5, 45.6), (-80.9, 42.8), (-80.9, 43.6)]   # New York, Wisconsin, Michigan, Missouri, Kentucky, Tennessee, Minnesota, Iowa, Kansas, Illinois, West Virginia, Virginia, Maine, Ontario
-CS = Track((T18 - .5, (-81.0, 40.7, 15, 22)), (SE - .2, (-81.0, 40.7, 13.6, 22)), (CA + .5, (-82, 15, 128, 4)), (PC + .5, (-82, 15, 126, 4)), (PC + 2.2, (-81.0, 40.8, 14, 22)), (T19 + .5, (-81.0, 40.8, 13.4, 22)))
+CS = Track((T18 - .5, (-81.0, 40.7, 15, 22)), (SE - .2, (-81.0, 40.7, 13.6, 22)), (CA + .5, (-82, 17, 158, 0)), (PC + .5, (-82, 17, 156, 0)), (PC + 2.2, (-81.0, 40.8, 14, 22)), (T19 + .5, (-81.0, 40.8, 13.4, 22)))
 def sR(t):
     f = Frame(CS(t), dim=.12, sat=.85); w = f.c.span; states(f, .5); far = ease((w - 18) / 14)
     for n, p, l in (("PA", (-77.7, 41.75), "Pennsylvania"), ("OH", (-82.8, 39.55), "Ohio"), ("IN", (-86.3, 39.55), "Indiana")): k = ease((t - MO - .5) / .6); f.fill(G(n), (196, 158, 96), .30 * k, .9, 2); x, y = f.c.xy(*p); f.text(x, y - 30, l, 44, k * (1 - far) * (1 - ease((t - PC) / .5)), CREAM, "play", "m")
@@ -224,7 +224,7 @@ def sR(t):
     for i, p in enumerate(FAR):
         k = ease((t - SE - .3 - i * .07) / .5) * far; x, y = f.c.xy(*p); f.glow(x, y, 13, (255, 206, 130), .8 * k); f.glow(x, y, 5, (255, 244, 214), k)
     f.band(1.0); g = 1 - ease((t - SE + .1) / .4); k = fade(t, K19, K4 + .1); f.text(110, 790, "Around 1900", 60, k, GOLD, "gar"); f.text(110, 860, "a few thousand", 110, k); k = fade(t, K4 + .1, MO, .4, .3); f.text(110, 790, "Today", 60, k, GOLD, "gar"); f.text(110, 860, "more than 400,000", 110, k); f.text(1810, 905, "doubles about every 20 years", 50, k * ease((t - DB) / .4), GOLD, "gar", "r"); f.text(1810, 1030, "LIGHTS ARE ILLUSTRATIVE", 18, .7 * a * (1 - far), CREAM, "osw", "r", 1)
-    k = fade(t, SE + .1, PC, .5, .4); f.text(110, 850, "More than 30 states", 84, k); f.text(113, 955, "Canada, and even Bolivia", 54, k * ease((t - CA) / .4), GOLD, "gar"); x, y = f.c.xy(-92, 54); f.text(x, y - 30, "Canada", 52, k * ease((t - CA) / .4), CREAM, "play", "m"); f.fill(G("Bolivia"), (196, 158, 96), .6 * ease((t - BO) / .5), 1, 2); x, y = f.c.xy(-64.7, -16.7); f.text(x + 60, y - 26, "Bolivia", 48, k * ease((t - BO - .3) / .4), CREAM, "play", "l")
+    k = fade(t, SE + .1, PC, .5, .4); f.text(110, 850, "More than 30 states", 84, k); f.text(113, 955, "Canada, and even Bolivia", 54, k * ease((t - CA) / .4), GOLD, "gar"); x, y = f.c.xy(-97, 56); f.text(x, y - 30, "Canada", 52, k * ease((t - CA) / .4), CREAM, "play", "m"); f.fill(G("Bolivia"), (196, 158, 96), .6 * ease((t - BO) / .5), 1, 2); x, y = f.c.xy(-64.7, -16.7); f.text(x + 60, y - 26, "Bolivia", 48, k * ease((t - BO - .3) / .4), CREAM, "play", "l")
     f.sprite("buggy", 300 + 1250 * cl((t - PC - 1.0) / (T19 - PC)), 960, 250, ease((t - PC - 1.0) / .5), t=0); note(f, t, at("and they're growing"), T19, "Growing much faster than the country around them", W / 2, 90, 60, CREAM, "play"); return f
 CT = Track((T19 - .5, (-76.105, 40.046, .76, 30)), (T20 + .5, (-76.105, 40.046, .67, 30)))
 def sS(t):
