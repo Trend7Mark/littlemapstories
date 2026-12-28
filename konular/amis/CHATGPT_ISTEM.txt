@@ -1,0 +1,30 @@
+You are the art department for Little Map Stories, "Why Do the Amish Live Without Cars?" (a warm, respectful five-minute map documentary).
+The attached image shows characters ALREADY DRAWN for this video. Match their exact cartoon style, proportions, outline weight, shading and palette. The Amish boy of 17 (purple shirt) and the elder must look exactly like the ones in the attached image; all other characters are new. Nobody may resemble a real person.
+
+Each sheet is one 1920 x 1080 PNG with a TRANSPARENT background and exactly FOUR isolated sprites in ONE horizontal row, one centred in each equal quarter (x = 240, 720, 1200, 1680). Leave clear empty gutters: nothing may touch the next sprite or the edge. No ground, cast shadows, panels, borders, scenery, maps, lettering, numbers, logos, flags, crosses or other symbols anywhere.
+
+Warm sticker cartoons, huge heads as tall as the stubby bodies, dark oval eyes with white highlights, rosy cheeks, heavy even dark brown outlines, clean two-tone cel shading. Each silhouette must read at phone size.
+
+RESPECT: these are real living communities. Everyone is friendly, individual and dignified. Never a caricature.
+AMISH DRESS: married men have a full beard and NO moustache, wide-brimmed straw or black felt hat, plain solid-colour shirt, dark trousers, suspenders. Unmarried young men are clean-shaven. Women wear a plain solid-colour long dress with a cape and apron and a white prayer covering on their hair. No patterns, no jewellery, no visible zippers.
+RECURRING CHARACTER "Eli": about 35, reddish-brown beard without moustache, straw hat, blue shirt, black suspenders, black trousers. Same face, colours and costume every time.
+
+Generate all THREE sheets as separate PNG files, sheet6.png, sheet7.png and sheet8.png, and give them together in amis_sheets.zip.
+
+SHEET 6: sheet6.png
+1. singing: three Amish teenagers on one wooden bench, singing from plain closed-cover books
+2. choice: the Amish boy of 17 in the purple shirt, a car key in one open hand and his straw hat in the other, undecided
+3. leaving: a young man in plain modern clothes, no hat, small suitcase, walking away to the right, looking back sadly
+4. couple_apart: the Amish elder from the attached image and his wife (white covering, dark blue dress, black apron) standing side by side looking to the right, sad and quiet
+
+SHEET 7: sheet7.png
+1. villagers_1525: three Swiss villagers of the 1520s, two men and a woman, simple wool clothes and soft caps, talking quietly
+2. family_flee: a Swiss farming family of the 1600s with bundles on their backs walking to the right, serious, no weapons
+3. couple_1700: a farming couple of the 1730s, plain dark clothes, the man with an untrimmed beard, one wooden travel chest between them, hopeful
+4. ship: SIDE VIEW facing left: a wooden three-masted sailing ship of the 1730s, cream sails, no flags
+
+SHEET 8: sheet8.png
+1. telephone: an old black wall telephone with a mouthpiece and hand crank
+2. power_pole: a wooden electricity pole with two crossarms and short cut wires
+3. radio_tv: a 1950s wooden radio standing next to a 1950s television with a blank grey screen
+4. worship: five Amish people of different ages sitting on two simple wooden benches in a home, seen from the front, quiet and friendly

@@ -1,40 +1,88 @@
-AMİŞLER NEDEN ARABASIZ YAŞIYOR?  (İngilizce senaryonun Türkçesi, onay için)
-
-Bu adam araba sahibi olmaz. Ama işe gitmek için komşusuna para verip kendini götürtebilir.
-Mutfağında telefon yok. Ama yolun sonundaki küçük tahta kulübede bir tane olabilir.
-Evi elektrik şebekesine bağlı değil. Ama atölyesi motorlu aletlerle dolu.
+Bu adam asla araba sahibi olmaz.
+Ama işe gitmek için komşusuna para verip onun arabasına binebilir.
+Mutfağında telefon yok.
+Ama yolun sonundaki küçük tahta kulübede bir tane olabilir.
+Evi elektrik şebekesine bağlı değil.
+Ama atölyesi motorlu aletlerle dolu.
 Peki buradaki kural tam olarak ne?
-
-Bunlar Eski Düzen Amişler. Ve hayır, arabaların kötü olduğunu düşünmüyorlar. Büyük nedenlerden biri haritada saklı.
-
-Bir çiftliğin çevresine daire çizin. Bir atın sizi rahatça götürüp eve geri getirebileceği kadar. İçinde anne babanız, kuzenleriniz, okulunuz, kiliseniz ve ahırınız yanınca yardıma gelen komşunuz var.
-Şimdi herkese araba verin. Daire patlar. Bir saat uzakta çalışırsınız, bir saat uzakta alışveriş yaparsınız. Tanıdığınız herkesten bir saat uzakta yaşarsınız.
-Amişleri kaygılandıran buydu. Motor değil, mesafe.
-1900'lerin başında arabalar Amerika'ya yayılırken kiliseleri bir çizgi çekti. Binmek? Genellikle sorun değil. Sahip olmak? Hayır.
-
-Ama bir kilise neden arabalara karar versin? Bunun için yaklaşık beş yüz yıl geriye, İsviçre'ye gidiyoruz.
-1525'te Zürih'te küçük bir grup yetişkinleri vaftiz etmeye başladı. Onlara göre inanç bir seçim olmalıydı ve bir bebek seçim yapamazdı. Düşmanları onlara Anabaptist dedi: yeniden vaftiz edenler.
-Bu bir suçtu. Avrupa'da yüzlercesi idam edildi. Diğerleri uzak çiftliklere ve vadilere kaçtı. Birbirlerine yakın, dünyadan biraz ayrı durmayı öğrendiler.
-1693'te bir anlaşmazlık grubu böldü. Jakob Ammann adlı bir önder daha sıkı kurallar istedi: sade giysiler, kesilmemiş sakallar ve kiliseye verdiği sözü bozanlarla araya mesafe. Ammann'ın ardından gidenler Amişler oldu.
-Birçoğu bugün Fransa'daki Alsas'ta ve Almanya'daki Palatina'da yaşıyordu. Okyanusun ötesinde Pensilvanya din özgürlüğü vaat ediyordu. Bir de tarla. 1700'lerde Amiş aileler Atlantik'i geçmeye başladı. 1800'lerde yenileri geldi; Ohio'ya ve Indiana'ya kadar gittiler.
-Avrupa'da kalanlar mı? Yavaş yavaş başka kiliselere katıldılar. Oradaki son Amiş cemaati 1937'de sona erdi. Yani bugün Amişlerin doğduğu yerde hiç Amiş topluluğu yok.
-Ama dilleri yolculuğu tamamladı. Evde çoğu "Pennsylvania Dutch" konuşur. Felemenkçe değil, bir tür Almanca. Eski İngilizcede "Dutch", Almanca konuşanlar için de kullanılırdı. Ad öyle kaldı ve o gün bugündür insanların kafasını karıştırıyor.
-
-Kurallara dönelim. Bir adları var: Ordnung. Almanca "düzen". Genellikle yazılı bile değildir.
-Amişlerin bir genel merkezi ya da başkanı yok. Kuralları yirmi ila kırk ailelik kilise bölgeleri koyar. Birinin evinde ibadet edebilecek kadar küçükler.
-Yeni bir makine çıkınca soru "modern mi?" değildir. Soru şudur: "Bize ne yapacak?"
-Mutfakta telefon? Yemeği bölebilir. Bu yüzden birçok yerde dışarıya, bazen birkaç ailenin paylaştığı bir kulübeye taşındı.
-Şebeke elektriği? Dış dünyadan oturma odanıza uzanan bir tel. Telin ardından radyo ve televizyon gelir. Ama pil ya da güneş paneli? Birçok toplulukta sorun değil.
-Bazı atölyeler aletlerini basınçlı havayla çalıştırır. Adı bile var: Amiş elektriği.
-Her bölge kendi karar verdiği için cevap bir yolun karşısına geçince değişebilir. Burada arabaların elektrikli farı var, orada yalnızca fener. Burada traktör serbest, tekerleği çelikse. Onunla şehre gitmekte kolay gelsin.
-
-Peki Amiş büyüyüp araba isterseniz? Hatırlayın, inanç bir seçim olmalı. On altı yaş civarında gençler daha özgür olur. Buna "rumspringa" denir: "etrafta koşturmak". Televizyon bunu çılgın bir parti gibi gösterir. Çoğu için daha çok şarkı, voleybol ve evlenecek birini bulmaktır.
-Sonra soru gelir: Vaftiz olup kurallara uyacağına söz vermek istiyor musun, istemiyor musun?
-Kaçı kalıyor? Ortalama yüzde seksen beşi.
-Ama yakın kalmanın bir bedeli var. Okul genellikle sekizinci sınıfta biter. Vaftiz olup sonra ayrılırsanız kendi aileniz bile araya mesafe koyabilir. Bazıları için bu çok ağır bir bedel.
-
-Haritaya bakın. 1900 civarında yalnızca birkaç bin Amiş vardı. Bugün dört yüz binden fazlalar ve sayıları yaklaşık yirmi yılda ikiye katlanıyor. Çoğu Pensilvanya, Ohio ve Indiana'da. Ama otuzdan fazla eyalette, Kanada'da, hatta Bolivya'da yerleşimleri var.
+Bunlar Eski Düzen Amişler.
+Ve hayır, arabaların kötü olduğunu düşünmüyorlar.
+Asıl nedenlerden biri haritada saklı.
+Bir çiftliğin çevresine daire çizin.
+Bir atın sizi rahatça götürüp eve geri getirebileceği kadar.
+İçinde anne babanız, kuzenleriniz, okulunuz, kiliseniz,
+ahırınız yanınca yardıma koşan komşunuz var.
+Şimdi herkese bir araba verin.
+Daire patlar.
+Bir saat uzakta çalışır, bir saat uzakta alışveriş yaparsınız.
+Tanıdığınız herkesten bir saat uzakta yaşarsınız.
+Amişleri kaygılandıran buydu.
+Motor değil. Mesafe.
+Yirminci yüzyılın başında arabalar Amerika'ya yayılırken, kiliseleri bir çizgi çekti.
+Binmek mi? Genellikle olur. Sahip olmak mı? Hayır.
+Peki bir kilise neden arabalara karar versin?
+Bunun için yaklaşık beş yüz yıl geriye, İsviçre'ye gidiyoruz.
+Bin beş yüz yirmi beşte, Zürih'te küçük bir grup yetişkinleri vaftiz etmeye başladı.
+Onlara göre inanç bir seçim olmalıydı. Bir bebek ise seçemezdi.
+Düşmanları onlara Anabaptist dedi: yeniden vaftiz edenler.
+Bu bir suçtu. Avrupa'da yüzlercesi idam edildi.
+Diğerleri uzak çiftliklere, vadilere kaçtı.
+Birbirlerine yakın, dünyadan biraz ayrı durmayı öğrendiler.
+Sonra, bin altı yüz doksan üçte, bir anlaşmazlık grubu böldü.
+Yakob Amman adlı bir önder daha sıkı kurallar istedi.
+Sade giysiler. Kesilmemiş sakallar.
+Ve kiliseye verdiği sözü bozanlarla araya mesafe.
+Amman'ın ardından gidenler... Amişler oldu.
+Birçoğu bugün Fransa'da olan Alsas'ta ve Almanya'daki Palatina'da yaşıyordu.
+Ama okyanusun ötesinde Pensilvanya din özgürlüğü vaat ediyordu. Bir de tarla.
+Bin yedi yüzlerde Amiş aileler Atlantik'i geçmeye başladı.
+Bin sekiz yüzlerde yenileri geldi, Ohayo'ya ve İndiana'ya gitti.
+Avrupa'da kalanlar mı? Yavaş yavaş başka kiliselere katıldılar.
+Oradaki son Amiş cemaati bin dokuz yüz otuz yedide sona erdi.
+Yani bugün Amişlerin doğduğu yerde hiç Amiş topluluğu yok.
+Ama dilleri yolculuğu tamamladı.
+Evde çoğu "Pensilvanya Daç" konuşur. Adı Felemenkçe demek, ama değil.
+Bir tür Almanca. En yakın akrabaları burada, Palatina'da.
+Eski İngilizcede "Daç", Almanca konuşanlar için de kullanılırdı.
+Ad öyle kaldı ve o gün bugündür kafa karıştırıyor.
+Şimdi kurallara dönelim. Bir adları var: Ordnung. Almanca "düzen".
+Genellikle yazılı bile değildir.
+Amişlerin bir genel merkezi yok. Başkanı da yok.
+Kuralları yirmi ila kırk ailelik kilise bölgeleri kendileri koyar.
+Birinin evinde ibadet edebilecek kadar küçükler.
+Yeni bir makine çıkınca soru "modern mi?" değildir.
+Soru şudur: "Bize ne yapacak?"
+Mutfakta telefon mu? Yemeği bölebilir.
+Bu yüzden birçok yerde dışarıya, bazen birkaç ailenin paylaştığı bir kulübeye taşındı.
+Şebeke elektriği mi? Dış dünyadan doğruca oturma odanıza gelen bir tel.
+Telin ardından radyo gelir, televizyon gelir.
+Peki pil? Güneş paneli? Birçok toplulukta sorun değil.
+Bazı atölyelerde aletler basınçlı havayla çalışır.
+Buna bir ad bile takılmış: Amiş elektriği.
+Her bölge kendi karar verdiği için, cevap yolun karşısına geçince değişebilir.
+Burada at arabalarının elektrikli lambası var. Orada yalnızca fener.
+Burada traktör serbest, tekerlekleri çelikse. Onunla şehre inmek mi? Kolay gelsin.
+Peki ya Amiş olarak büyüdüyseniz... ve arabayı istiyorsanız?
+Hatırlayın, inanç bir seçim olmalı.
+On altı yaş civarında gençler daha özgür olur.
+Buna "rumşpringa" denir: "etrafta koşturmak".
+Televizyon bunu çılgın bir parti gibi gösterir.
+Çoğu içinse şarkı, voleybol ve evlenecek birini bulmaktır.
+Sonra o soru gelir.
+Vaftiz olup kurallara uyacağına söz vermek istiyor musun? İstemiyor musun?
+Peki kaçı kalıyor? Ortalama yüzde seksen beşi.
+Ama yakın kalmanın bir bedeli var.
+Okul genellikle sekizinci sınıfta biter.
+Vaftiz olup sonra ayrılırsanız, kendi aileniz bile araya mesafe koyabilir.
+Bazıları için bu çok ağır bir bedel.
+Ama haritaya bakın. Bin dokuz yüz civarında yalnızca birkaç bin Amiş vardı.
+Bugün dört yüz binden fazlalar
+ve sayıları yaklaşık yirmi yılda bir ikiye katlanıyor.
+Çoğu Pensilvanya, Ohayo ve İndiana'da yaşıyor.
+Ama otuzdan fazla eyalette, Kanada'da, hatta Bolivya'da bile yerleşimleri var.
 Arabasız bir halk... ve çevrelerindeki ülkeden çok daha hızlı büyüyorlar.
-
-Peki Amişler neden arabasız yaşıyor? Çünkü araba sizi her yere götürebilir. Onlar ise bütün hayatlarını birbirlerine yakın kalmak üzerine kurdu.
-Şimdi kendi dairenizi çizin. Bir atın bugün sizi götürüp eve getirebileceği kadar. İçinde kim var?
+Peki Amişler neden arabasız yaşıyor?
+Çünkü araba sizi her yere götürebilir.
+Onlar ise bütün hayatlarını birbirlerine yakın kalmak üzerine kurdu.
+Şimdi kendi dairenizi çizin. Bir atın bugün sizi götürüp eve getirebileceği kadar.
+İçinde kim var?
