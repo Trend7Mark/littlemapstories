@@ -16,6 +16,9 @@ description: Make a vertical (1080x1920) history-on-a-map Short/Reel for the "Li
 > gerçeğe yakın olsun"):** no cartoon or big-head characters, no toy-like maps, icons or painted cartoon stages. People and places are true to life
 > (realistic proportions, fictional and anonymous, often from behind or in half shadow), maps are real satellite imagery (NASA Blue Marble / GIBS worldwide,
 > USGS imagery for the US; both public domain, credit them) with thin lines and serif names. The narration (Adam) stays as it is: the user likes it.
+> **Photo look rejected (28 Dec, "berbat, önceki bile daha iyiydi"):** no photorealistic AI stills with camera moves and no dark satellite photo maps. Keep the animated
+> illustrated scenes and living map, and make those grown-up: painted illustration, adult proportions, a real place behind every sentence (`konular/amis/demo_tadil.py`,
+> waiting for the user's approval), and the light map painted from the real field pattern.
 > The exact image style is approved on sample screens first. The big-head characters stay only in the light, funny map Shorts.
 
 > **Render: canlı Python (the standard since Pheasant Island, Dec 2026).** The user chose the Python engine with the
