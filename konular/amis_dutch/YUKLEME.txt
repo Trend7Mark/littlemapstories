@@ -9,7 +9,7 @@ Dosyalar
 SES: ElevenLabs, Adam - Calm, Relaxing and Informative.
 Sahneler: konular/amis/shorts/kisa.py dutch.
 
-YAYIN: henuz planlanmadi (belgeselden sonra).
+YAYIN: 12 Ocak 2027 Sali: Reels 19:00 (Claude), YouTube 21:00.
 
 YUKLEME (YouTube Studio)
 1. amis_dutch_youtube.mp4 yukle; ENGLISH baslik ve aciklama; etiketler.
