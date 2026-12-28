@@ -43,8 +43,8 @@ def s3(t):
     f = Day(t); f.sprite("worship", 540, 1330, 560, fade(t, z3, rid, .3, .25)); head(f, t, z3, rid, "Their churches", "drew a line", 270, 118); u = eout((t - rid) / 1.2); f.sprite("car_ride", -500 + 1040 * u + 1500 * ease((t - ow + .1) / .7) ** 2, 1375, 430, ease((t - rid) / .2) * (t < ow + .7)); f.sprite("car_old", 540, 1375, 520, ease((t - ow - .1) / .35))
     k = fade(t, rid, ow, .25, .2); f.text(W / 2, 230, "Riding in one?", 104, k, CREAM, "play", "m"); f.text(W / 2, 360, "Usually fine", 124, k * ease((t - uf) / .25), GOLD, "play", "m"); f.text(W / 2, 230, "Owning one?", 104, ease((t - ow) / .3), CREAM, "play", "m"); f.text(W / 2, 370, "No.", 200, ease((t - no) / .2), GOLD, "play", "m"); return f
 Q.s1, Q.s3 = s1, s3; Q.SHOTS = [(a, {"s1": s1, "s3": s3}.get(g.__name__, g)) for a, g in Q.SHOTS]
-def cover():
-    f = Day(rid + 1); f.sprite("car_old", 700, 1290, 400); f.sprite("eli_think", 270, 1400, 800); f.text(W / 2, 150, "Why Do the", 116, 1, CREAM, "play", "m"); f.text(W / 2, 275, "Amish Live", 116, 1, CREAM, "play", "m"); f.text(W / 2, 405, "Without Cars?", 136, 1, GOLD, "play", "m"); return f.finish(0)
+def cover():                          # the chosen cover (kapak_sahne/uclu.py dikey): farmer and horse on dark stone
+    return cv2.imread(os.path.join(R.HERE, "out", "kapak", "uclu_dikey_en.jpg"))[..., ::-1].copy()
 Q.cover = cover; _f = Q.frame
 def frame(t): R.NOW[0] = t; return _f(t)
 if __name__ == "__main__":

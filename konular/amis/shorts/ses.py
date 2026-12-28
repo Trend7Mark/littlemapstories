@@ -1,10 +1,10 @@
 """python ses.py ozet [raw.mp3 raw.json]   raw take + its Whisper words -> ozet.flac + ozet.json, then the mix out/ozet_ses.wav (-14 LUFS)"""
 import os, sys, re, json, difflib, subprocess, numpy as np, soundfile as sf
-HERE = os.path.dirname(os.path.abspath(__file__)); K = "ozet"; FX = os.path.join(os.path.dirname(HERE), "sfx"); sr = 48000
+HERE = os.path.dirname(os.path.abspath(__file__)); K = sys.argv.pop(1) if len(sys.argv) > 1 else "ozet"; FX = os.path.join(os.path.dirname(HERE), "sfx"); sr = 48000
 nz = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
-if len(sys.argv) > 2:
-    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[2], "-af", "highpass=f=65", "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout, np.float32); on = np.where(np.abs(x) > .012)[0]; c0 = max(0, on[0] - int(.08 * sr)); x = x[c0:on[-1] + 9000]; sf.write(f"{HERE}/{K}.flac", x, sr); off = c0 / sr
-    T = re.search(rf"== {K} .*?==\n(.+?)\n\n", open(f"{HERE}/metin.txt", encoding="utf-8").read().replace("== ozet ==", "== ozet x ==") + "\n\n", re.S).group(1).split(); R = json.load(open(sys.argv[3])); o = [None] * len(T)
+if len(sys.argv) > 1:
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[1], "-af", "highpass=f=65", "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout, np.float32); on = np.where(np.abs(x) > .012)[0]; c0 = max(0, on[0] - int(.08 * sr)); x = x[c0:on[-1] + 9000]; sf.write(f"{HERE}/{K}.flac", x, sr); off = c0 / sr
+    T = re.search(rf"== {K} ?.*?==\n(.+?)\n\n", open(f"{HERE}/metin.txt", encoding="utf-8").read().replace("== ozet ==", "== ozet x ==") + "\n\n", re.S).group(1).split(); R = json.load(open(sys.argv[2])); o = [None] * len(T)
     for t, a, z, c, d in difflib.SequenceMatcher(None, [nz(w) for w in T], [nz(r[2]) for r in R], autojunk=False).get_opcodes():
         if t == "equal": 
             for i, j in zip(range(a, z), range(c, d)): o[i] = R[j][:2]
@@ -13,7 +13,8 @@ if len(sys.argv) > 2:
             for i in range(a, z): o[i] = [u + (v - u) * (i - a) / n, u + (v - u) * (i - a + 1) / n]
     assert all(o), [T[i] for i, q in enumerate(o) if not q]
     json.dump([[round(p - off, 3), round(q - off, 3), w] for (p, q), w in zip(o, T)], open(f"{HERE}/{K}.json", "w"), ensure_ascii=False); print("ses", round(len(x) / sr, 2), "s", len(T), "kelime")
-import short as M
+if K == "ozet": import short as M
+else: import kisa_sure as M; M.yukle(K)
 at = M.at; N = int(M.TOTAL * sr); X = np.zeros((N, 2), np.float32); rng = np.random.default_rng(5)
 def add(x, t, g=1.0):
     i = max(0, int(t * sr)); x = x[:max(0, N - i)]; X[i:i + len(x)] += x * g
@@ -25,7 +26,9 @@ def whoosh(*a, **k): pass      # no low wind and no room tone under the voice (t
 def tap(t, g=.07):
     n = int(.16 * sr); u = np.arange(n) / sr; x = np.sin(2 * np.pi * 210 * u) * np.exp(-u * 48) + .35 * np.sin(2 * np.pi * 640 * u) * np.exp(-u * 95); x[:96] *= np.linspace(0, 1, 96); add(np.repeat(x[:, None], 2, 1).astype(np.float32), t, g)
 v, _ = sf.read(f"{HERE}/{K}.flac", dtype="float32"); add(np.repeat(v[:, None], 2, 1), 0, 10 ** ((-20 - lufs(f"{HERE}/{K}.flac")) / 20))
-tap(.02); amb("koy", .1, M.z2, -44, i=.4); amb("araba", M.dr - .1, M.ru + .3, -38, i=.4); amb("at_arabasi", M.hr - .1, M.ins + .6, -39, i=.4); [tap(t, .06) for t in M.INS]; amb("araba", M.gv, M.ex + 1.2, -37, i=.4); whoosh(M.ex - .1, 1.8, .07); tap(M.ne, .08); tap(M.di, .1)
-amb("eski_araba", M.ow - .1, M.z4 + .1, -40, i=.3); amb("telefon", M.z4 + .1, M.gr, -42, i=.2, o=.5); [tap(t, .06) for t in (M.gr, M.ba)]; whoosh(M.z6 - .2, 1.8, .045); amb("liman", M.oc, M.z7 + .3, -44); whoosh(M.am - .2, 1.6, .05); tap(M.nw, .09); tap(M.p85, .09); whoosh(M.z9 - .2, 1.6, .045); amb("koy", M.z9, M.TOTAL, -43); tap(M.wh, .08)
+if K == "ozet":
+    tap(.02); amb("koy", .1, M.z2, -44, i=.4); amb("araba", M.dr - .1, M.ru + .3, -38, i=.4); amb("at_arabasi", M.hr - .1, M.ins + .6, -39, i=.4); [tap(t, .06) for t in M.INS]; amb("araba", M.gv, M.ex + 1.2, -37, i=.4); whoosh(M.ex - .1, 1.8, .07); tap(M.ne, .08); tap(M.di, .1)
+    amb("eski_araba", M.ow - .1, M.z4 + .1, -40, i=.3); amb("telefon", M.z4 + .1, M.gr, -42, i=.2, o=.5); [tap(t, .06) for t in (M.gr, M.ba)]; whoosh(M.z6 - .2, 1.8, .045); amb("liman", M.oc, M.z7 + .3, -44); whoosh(M.am - .2, 1.6, .05); tap(M.nw, .09); tap(M.p85, .09); whoosh(M.z9 - .2, 1.6, .045); amb("koy", M.z9, M.TOTAL, -43); tap(M.wh, .08)
+else: M.sesler(amb, tap)
 e = int(1.2 * sr); X[-e:] *= np.linspace(1, 0, e)[:, None]; raw = f"{M.OUT}/{K}_ham.wav"; sf.write(raw, X, sr); g = -14 - lufs(raw)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"volume={g}dB,alimiter=limit=0.78:level=0", "-ar", "48000", "-c:a", "pcm_s16le", f"{M.OUT}/{K}_ses.wav"], check=True); os.remove(raw); print(K, "miks", round(M.TOTAL, 2), "s", lufs(f"{M.OUT}/{K}_ses.wav"), "LUFS", [round(a, 1) for a, _ in M.SHOTS])
