@@ -1,0 +1,41 @@
+KULLANIM (Türkçe)
+1. ChatGPT'de yeni sohbet aç, stil_ornek.jpg dosyasını ekle, MESAJ 1'i yapıştır.
+2. Aynı sohbette MESAJ 2'yi gönder (gerçek kişiler). Reddedilen kişiyi atla.
+3. Çıkan resimleri ya da zip'i buraya at.
+
+================ MESAJ 1 ================
+You are the art department for Little Map Stories, "Why Did America Attack Cuba?": a serious, neutral one-minute map documentary about the strike of December 28, 2026. The film shows a large relief map, and your drawings stand on it as separate cut-out figures.
+I attached a STYLE REFERENCE image with characters and objects from our previous documentary. Match its exact illustration style, proportions, outline weight, colors and shading. Invent original characters and do not copy the reference cast. In this message nobody may resemble a real person.
+
+Generate TWO separate 1920 × 1080 transparent RGBA PNG sprite sheets: sheet1.png and sheet2.png. Each sheet has exactly FOUR isolated sprites in ONE horizontal row. Center one in each equal quarter at x = 240, 720, 1200, 1680. Leave generous clear gutters: nothing may touch the next sprite or the edge, and every figure is complete from head to shoes. Real alpha transparency. No ground, cast shadows, checkerboard, panels, borders, scenery, maps, lettering, letters of any alphabet, numbers, logos, flags, emblems, insignia, stars or religious symbols anywhere. Names are export metadata only.
+
+STYLE: large heads on small bodies as in the reference, dark oval eyes with white highlights, heavy even dark brown outlines, clean two-tone cel shading, soft diagonal sheen. Buildings and objects use the same outlines and shading. Each silhouette must be easy to read at phone size.
+COLOR: rich and saturated: deep teal, warm ochre, brick red, strong navy, bright orange, clean white. No pale, dusty or greyish colors.
+TONE: these are real events. No jokes, no funny poses, no smiling. Faces are serious, calm, worried or tired. Everyone is dignified and nobody looks like a villain, whatever their country. No blood, no wounds, no bodies, no weapons.
+
+Left to right in the exact order below.
+
+SHEET 1 — sheet1.png — Havana
+shipyard | naval shipyard: one tall teal harbor crane, two long warehouses with ochre walls and brick red roofs, a short piece of concrete quay, no ships, no people
+shipyard_damaged | the same shipyard after the strike: one warehouse roof broken open with an orange glow and dark smoke rising, the crane still standing, no people
+havana_block | row of three old Havana apartment houses in teal, ochre and brick red with balconies, all windows dark, as in a power cut
+classic_car | bright teal 1950s American sedan as still used in Cuba, exact side view facing right, parked, blank plate
+
+SHEET 2 — sheet2.png — ordinary people and the end of the talks
+cuban_family | Cuban grandmother, father and young son sitting close together at a small table around one candle in a power cut, worried
+cuban_driver | middle-aged Cuban man in an ochre short-sleeved shirt holding an empty red fuel can, looking tired
+cuban_woman | young Cuban woman in a teal blouse holding a radio to her ear and listening, very serious
+embassy_door | large closed double door of a pale stone embassy building with two columns, a plain blank plate beside it, no people
+
+Before delivering, check: two files, four sprites each, real transparency, no text, no flags, nobody smiling.
+
+================ MESAJ 2 (gerçek kişiler) ================
+Same style reference, same rules, same serious tone. These are respectful editorial drawings of public figures for a neutral news documentary. Draw recognizable but restrained likenesses: natural features, no exaggeration, no caricature, standing calmly with neutral faces, hands at the sides or folded, no props, no flags, no text, complete from head to shoes.
+
+SHEET 3 — sheet3.png (four sprites, same layout)
+diaz_canel | Miguel Díaz-Canel, President of Cuba, white guayabera shirt, dark trousers, grey hair
+maduro | Nicolás Maduro, former President of Venezuela, dark suit, white shirt, black hair, thick black mustache
+bruno_rodriguez | Bruno Rodríguez, Foreign Minister of Cuba, dark suit, tie, glasses, grey hair
+hegseth | Pete Hegseth, United States Secretary of Defense, navy suit, tie, brown hair combed back
+
+If you cannot draw one of them, leave that quarter empty and draw the others.

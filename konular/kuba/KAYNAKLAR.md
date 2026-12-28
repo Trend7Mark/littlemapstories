@@ -10,7 +10,7 @@ Okunan: AP (OPB üzerinden), NBC News, Al Jazeera (iki yazı), Wikipedia (kısme
 | Küba: ABD'ye saldırmak için silah edinmedik, geliştirmedik | Al Jazeera (Díaz-Canel) |
 | 3 Ocak: Maduro yakalandı | AP, Al Jazeera |
 | 29 Ocak: Küba'ya petrol verenlere gümrük tehdidi | Wikipedia; Al Jazeera |
-| 14 Mayıs: Küba petrol ve dizelin bittiğini söyledi | Wikipedia (arama özeti) - YAYINDAN ÖNCE DOĞRULA |
+| 14 Mayıs: enerji bakanı dizel ve fuel oil bittiğini söyledi; Rusya martta tek tanker gönderdi | Reuters (Daily Maverick), CNBC, The Hill (arama özetleri) |
 | Görüşmeler oldu, içeriği belirsiz | AP, Al Jazeera |
 | Bir yaralı (Küba'nın açıklaması); diplomatik ilişkiler kesildi | AP, NBC, Al Jazeera |
 | Trump: "We're not finished" | AP, NBC |
