@@ -6,7 +6,7 @@ KULLANIM (Türkçe)
 
 ================ MESAJ 1 ================
 You are the art department for Little Map Stories, "How Did the 2026 Iran War Start? The Map Behind the War": a serious, neutral five-minute map documentary. The film shows a large relief map, and your drawings stand on it as separate cut-out figures.
-I attached a STYLE REFERENCE image with characters and objects from our previous documentary. Match its exact illustration style, proportions, outline weight and shading. Invent original characters. Do not copy the reference cast. In this message nobody may resemble a real person.
+I attached a STYLE REFERENCE image with characters and objects from our previous documentary. Match its exact illustration style, proportions, outline weight and shading. Invent original characters. Do not copy the reference cast. The reference shows a different community: use none of its hats, side curls or clothes, and not its smiles. In this message nobody may resemble a real person.
 
 Generate all NINE separate 1920 × 1080 transparent RGBA PNG sprite sheets. Deliver sheet1.png to sheet9.png individually and in iran_sheets.zip. Each sheet has exactly FOUR isolated sprites in ONE horizontal row. Center one in each equal quarter at x = 240, 720, 1200, 1680. Leave generous clear gutters: nothing may touch the next sprite or the edge. Real alpha transparency. No ground, cast shadows, checkerboard, panels, borders, scenery, maps, lettering, letters of any alphabet, numbers, logos, flags, emblems, insignia, stars or religious symbols anywhere. Names are export metadata only.
 
