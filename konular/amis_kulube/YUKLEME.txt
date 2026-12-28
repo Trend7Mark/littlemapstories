@@ -9,7 +9,7 @@ Dosyalar
 SES: ElevenLabs, Adam - Calm, Relaxing and Informative.
 Sahneler: konular/amis/shorts/kisa.py kulube.
 
-YAYIN: 10 Ocak 2027 Pazar: Reels 19:00 (Claude), YouTube 21:00.
+YAYIN: iptal (kullanici istemedi, 28 Aralik).
 
 YUKLEME (YouTube Studio)
 1. amis_kulube_youtube.mp4 yukle; ENGLISH baslik ve aciklama; etiketler.

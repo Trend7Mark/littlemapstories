@@ -9,7 +9,7 @@ Dosyalar
 SES: ElevenLabs, Adam - Calm, Relaxing and Informative.
 Sahneler: konular/hasidik/shorts/short.py. Kaynaklar: konular/hasidik/shorts/metin.txt.
 
-YAYIN: 4 Ocak 2027 Pazartesi, Turkiye saatiyle 21:00 (YouTube elle planlanir; Reels zamanlanir).
+YAYIN: iptal (kullanici istemedi, 28 Aralik).
 
 YUKLEME (YouTube Studio)
 1. hasidik_yazim_youtube.mp4 yukle; ENGLISH baslik ve aciklama; etiketler.
