@@ -60,12 +60,12 @@ class Day2(Z.Day):
                 if T > S.A7: name = "eli_kol"
                 elif T > S.A4 - .2: u = ease((T - S.A4) / .4); put("eli_stand", x, y + 110, h * q, a * u); a *= 1 - u
                 dy = 110
-            q, dy = {"farmhouse": (.98, -70), "workshop": (1.24, 120), "phone_hut": (1, 50), "power_pole": (1.08, 10)}.get(name, (q, dy))
+            q, dy = {"farmhouse": (.98, -70), "workshop": (1.24, 120), "phone_hut": (1.2, 70), "power_pole": (1.08, 10)}.get(name, (q, dy))
         elif S.RI - 1 < T < S.T5: q, dy = (.68, 60) if name == "car_ride" else (.86, 60)
         elif T < S.T6 and name == "worship": q, dy = 1.0, 60
         elif S.T12 - 1 < T < S.TP + 1 and name == "elder": name = "elder2"
         elif S.TP - 1 < T < S.HU + 1 and name == "telephone": x, y, h = x - 75, 455, 205
-        elif S.HU - 1 < T < S.T14 and name == "farmhouse": dy = -40 if h > 400 else 20
+        elif S.HU - 1 < T < S.T14 and name == "farmhouse": dy = -40 if h > 400 else 20 if x < 1700 else -95; h = 215 if x > 1700 else h
         elif S.HU - 1 < T < S.T14 and name == "phone_hut": q, dy = .74, 0
         elif name == "radio_tv": x, y, q = 1700, 915, .56
         elif S.T14 - 1 < T < S.T15 + 1 and name == "workshop": q, dy = 1.12, 90
@@ -81,11 +81,11 @@ class Day2(Z.Day):
         put(name, x, y + dy, h * q, a)
     def text(s, x, y, txt, size=48, *a, **k):
         T = s.t; o = y
-        if T < S.T1: y = {"So what is": 130, "the rule?": 250, "Full of power tools.": 70}.get(txt, y - 740 if y > 830 else y); x += 235 if txt == "Full of power tools." else 0
+        if T < S.T1: y = {"So what is": 130, "the rule?": 250, "Full of power tools.": 70, "At the end of the lane.": 55}.get(txt, y - 740 if y > 830 else y); x += 180 if txt == "Full of power tools." else 0
         elif S.HU < T < S.T16 and o > 830: y = 235 if o < 950 else 150
         elif S.JA < T < S.AM and o > 900: y = 205
         elif txt == "No": a = (a[0], B.GOLD) + a[2:]
-        elif S.T12 < T < S.HU + .6: y = {360: 200, 510: 350, 500: 430}.get(o, o); x += 320 if txt == "It can interrupt dinner" else 0
+        elif S.T12 < T < S.HU + .6: y = {360: 200, 510: 350, 500: 430}.get(o, o); x += 380 if txt == "It can interrupt dinner" else 0
         elif T < S.T5 and o > 830: y = 100
         elif S.T16 - .5 < T < S.C16 + .1: y = {330: 110, 440: 215, 380: 120, 500: 245}.get(o, o)
         elif S.FM - .3 < T < S.QU + .1 and o == 840: y = 250; x = {400: 400, 980: 1060, 1530: 1560}.get(x, x)
@@ -115,6 +115,11 @@ def _sprite(s, name, x, y, h, a=1.0, flip=False, t=0.0, **k):
             if name == "ruth": return
             if name == "eli_stand": name, x, h = "konusan", 1600, 500
     _sp(s, name, x, y, h, a, flip, t, **k)
+_tx = Frame.text
+def _text(s, x, y, txt, size=48, a=1.0, col=B.CREAM, font="play", *r, **k):      # small labels are read on a phone too
+    if txt == "usually not written down": col = B.CREAM
+    _tx(s, x, y, txt, size * (1.3 if size <= 30 else 1.2 if size <= 40 else 1.12 if font == "gar" and size <= 56 else 1), a, col, font, *r, **k)
+Frame.text = _text
 Frame.sprite = _sprite; S.Day = Day2
 def _held(fn, t0, t1):
     """a shot that is dissolving in or out keeps its own place and layout"""
