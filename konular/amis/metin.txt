@@ -1,0 +1,85 @@
+AMIS - Little Map Stories / UZUN (yatay 1920x1080, ~5 dk)
+Why Do the Amish Live Without Cars?
+----------------------------------------------------------------
+This man won't own a car. But he may pay a neighbor to drive him to work.
+
+There's no telephone in his kitchen. But there may be one in a little wooden hut at the end of the lane.
+
+And his house isn't connected to the power grid. But his workshop is full of power tools.
+
+So what exactly is the rule here?
+
+These are the Old Order Amish. And no, they don't think cars are evil. One big reason is hiding on the map.
+
+Draw a circle around a farm. About as far as a horse can comfortably take you, and bring you home. Inside it: your parents, your cousins, your school, your church, the neighbor who helps when your barn burns down.
+
+Now give everyone a car.
+
+The circle explodes. You can work an hour away. Shop an hour away. Live an hour away from everyone you know.
+
+That is what the Amish were worried about. Not the engine. The distance.
+
+So in the early 1900s, as cars spread across America, their churches drew a line. Riding in one? Usually fine. Owning one? No.
+
+But why would a church decide about cars at all? For that, we have to go back about five hundred years, to Switzerland.
+
+In 1525, a small group in Zurich began baptizing adults. They believed faith had to be a choice, and a baby can't choose. Their enemies called them Anabaptists: the re-baptizers.
+
+It was a crime. Across Europe, many hundreds were executed. Others fled to remote farms and valleys. They learned to stay close together, and a little apart from the world.
+
+Then, in 1693, a disagreement split the group. A leader named Jakob Ammann wanted stricter rules. Simple clothes. Untrimmed beards. And distance from people who broke their promises to the church.
+
+Those who followed Ammann became... the Amish.
+
+Many of them lived here, in Alsace, today in France, and in the Palatinate, in Germany. But across the ocean, Pennsylvania promised religious freedom. And farmland. In the 1700s, Amish families began to cross the Atlantic. More followed in the 1800s, on to Ohio, and Indiana.
+
+And the ones who stayed in Europe? Little by little, they joined other churches. The last Amish congregation there came to an end in 1937. So today, there are no Amish communities left in the place where the Amish began.
+
+But their language made the trip. At home, most Amish speak Pennsylvania Dutch. Which is not Dutch. It's a kind of German, and its closest relatives are here, in the Palatinate. In older English, "Dutch" could simply mean German speakers. The name stuck, and it has confused people ever since.
+
+Now, back to the rules. They have a name: the Ordnung. German for "order". Usually, it isn't even written down.
+
+And there's no Amish headquarters. No Amish president. The rules are set locally, by church districts of about twenty to forty families. Small enough to meet for worship in somebody's home.
+
+When a new machine appears, the question isn't "is it modern?" The question is: "what will it do to us?"
+
+A telephone in the kitchen? It can interrupt dinner. So in many places, it went outside, into a hut, sometimes shared by several families.
+
+Electricity from the grid? That's a wire from the outside world, straight into your living room. And after the wire come the radio, and the television. But a battery? A solar panel? In many communities, that's fine.
+
+Some workshops run their tools on compressed air. People even have a name for it: Amish electricity.
+
+And because every district decides for itself, the answer can change when you cross a road. Here, buggies have electric lights. There, only a lantern. Here, a tractor is fine, if it has steel wheels. Good luck driving that to town.
+
+But what if you grow up Amish... and you want the car?
+
+Remember, faith has to be a choice. At about sixteen, young people get more freedom. It's called rumspringa: "running around". TV shows make it look like one wild party. For most, it's more like singing, volleyball, and finding someone to marry.
+
+And then comes the question. Do you want to be baptized, and promise to keep the rules? Or not?
+
+So how many stay? On average, about eighty-five percent.
+
+But staying close comes at a cost. School usually ends after eighth grade. And if you're baptized, and then you leave, even your own family may keep its distance. For some people, that is a very high price.
+
+But look at the map. Around 1900, there were only a few thousand Amish. Today, there are more than four hundred thousand, and the number doubles about every twenty years. Most live in Pennsylvania, Ohio and Indiana. But there are settlements in more than thirty states, in Canada, and even in Bolivia.
+
+A people without cars... and they're growing much faster than the country around them.
+
+So, why do the Amish live without cars? Because a car can take you anywhere. And they built their whole life around staying near each other.
+
+Now draw your own circle. As far as a horse could take you today, and bring you home.
+
+Who's inside it?
+----------------------------------------------------------------
+KAYNAKLAR
+- Young Center, Amish Studies (groups.etown.edu/amishstudies): technology, frequently-asked-questions, regulations, amish-origins, language, rumspringa, amish-population-profile-2026 (421.200 kisi, 33 eyalet, 3 Kanada eyaleti; Bolivya; Avrupa'da cemaat yok)
+- Telefon kulubesi: amishamerica.com/do-amish-use-telephones · Basincli hava: kk.org/thetechnium/amish-hackers-a · "Dutch": amishamerica.com/where-does-pennsylvania-dutch-really-come-from (Mark Louden) · Ixheim 1937: en.wikipedia.org/wiki/Amish · Otomobil karari 1910'lar: gameo.org/index.php?title=Automobile
+NOTLAR
+- Kaynaklar yasagin yilinda anlasamiyor (1909-1915): metinde "early 1900s". Olu sayisi: "many hundreds".
+- Kontrol: Astra (editor), Neon (bilgi, uc parca).
+- 1525 ve sonrasi baski bolumunde saka ve efekt yok. Gercek kisi cizilmez (Ammann dahil), yalnizca ad yazilir.
+SAHNE FIKIRLERI
+- Ana goruntu: ciftligin cevresindeki "at mesafesi" cemberi. Araba gelince patlar, sonda izleyicinin cemberi olarak geri doner.
+- Harita: Zurih -> Alsas/Palatina -> Atlantik -> Pensilvanya -> Ohio, Indiana; Avrupa'daki isiklar tek tek soner; ABD'de noktalar cogalir.
+KISA VIDEO FIKIRLERI
+- Ozet (yaklasik 80 sn) · "Pennsylvania Dutch Is Not Dutch" · "Why Is the Phone in a Hut?"
