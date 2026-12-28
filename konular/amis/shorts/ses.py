@@ -21,12 +21,10 @@ def lufs(p): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["f
 def amb(n, t0, t1, lv, af="highpass=f=220,lowpass=f=5000,afftdn=nr=14:nf=-50", i=.8, o=1.0):
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{FX}/{n}.mp3", "-af", af, "-ac", "2", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout, np.float32).reshape(-1, 2)
     m = int((t1 - t0) * sr); x = np.concatenate([x] * (m // len(x) + 1))[:m].copy(); x *= 10 ** (lv / 20) / (np.sqrt((x ** 2).mean()) + 1e-9); a, b = int(i * sr), int(o * sr); x[:a] *= np.linspace(0, 1, a)[:, None]; x[-b:] *= np.linspace(1, 0, b)[:, None]; add(x, t0)
-def whoosh(t, d, g=.05):
-    n = int(d * sr); x = rng.normal(0, 1, n); F = np.fft.rfft(x); f = np.fft.rfftfreq(n, 1 / sr); x = np.fft.irfft(F * np.exp(-(f / 420) ** 1.2) * (1 - np.exp(-(f / 60) ** 2)), n); x = x / abs(x).max() * np.sin(np.linspace(0, np.pi, n)) ** 2; add(np.repeat(x[:, None], 2, 1).astype(np.float32), t, g)
+def whoosh(*a, **k): pass      # no low wind and no room tone under the voice (the owner heard them as a hum)
 def tap(t, g=.07):
     n = int(.16 * sr); u = np.arange(n) / sr; x = np.sin(2 * np.pi * 210 * u) * np.exp(-u * 48) + .35 * np.sin(2 * np.pi * 640 * u) * np.exp(-u * 95); x[:96] *= np.linspace(0, 1, 96); add(np.repeat(x[:, None], 2, 1).astype(np.float32), t, g)
 v, _ = sf.read(f"{HERE}/{K}.flac", dtype="float32"); add(np.repeat(v[:, None], 2, 1), 0, 10 ** ((-20 - lufs(f"{HERE}/{K}.flac")) / 20))
-x = rng.normal(0, 1, (N, 2)); F = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(N, 1 / sr)[:, None]; x = np.fft.irfft(F / np.sqrt(np.maximum(f, 90)) * (f > 90) * np.exp(-(f / 1500) ** 2), N, axis=0); add((x * 10 ** (-52 / 20) / np.sqrt((x ** 2).mean())).astype(np.float32), 0)
 tap(.02); amb("koy", .1, M.z2, -44, i=.4); amb("araba", M.dr - .1, M.ru + .3, -38, i=.4); amb("at_arabasi", M.hr - .1, M.ins + .6, -39, i=.4); [tap(t, .06) for t in M.INS]; amb("araba", M.gv, M.ex + 1.2, -37, i=.4); whoosh(M.ex - .1, 1.8, .07); tap(M.ne, .08); tap(M.di, .1)
 amb("eski_araba", M.ow - .1, M.z4 + .1, -40, i=.3); amb("telefon", M.z4 + .1, M.gr, -42, i=.2, o=.5); [tap(t, .06) for t in (M.gr, M.ba)]; whoosh(M.z6 - .2, 1.8, .045); amb("liman", M.oc, M.z7 + .3, -44); whoosh(M.am - .2, 1.6, .05); tap(M.nw, .09); tap(M.p85, .09); whoosh(M.z9 - .2, 1.6, .045); amb("koy", M.z9, M.TOTAL, -43); tap(M.wh, .08)
 e = int(1.2 * sr); X[-e:] *= np.linspace(1, 0, e)[:, None]; raw = f"{M.OUT}/{K}_ham.wav"; sf.write(raw, X, sr); g = -14 - lufs(raw)
