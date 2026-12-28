@@ -20,6 +20,24 @@ def A(l="en", n="A"):
     for q, x, h in (("yuz_ciftci", 296, 806), ("yuz_kadin", 957, 790), ("yuz_yasli", 1612, 800)): f.glow(x, 560, 420, (150, 112, 68), .24); R._sp0(f, q, x, 1082, h, 1, False, 0, shadow=False)
     k = np.clip((np.arange(H) - 860) / 220, 0, 1)[:, None, None]; f.a = (f.a * (1 - .72 * k)).astype(np.uint8); im, w = B.text(s, z, YEL, "play", 0); y = 20 + (200 - z) * .75
     [f.blit(im, W / 2 - w / 2 - B.PAD, y - B.PAD, 1) for _ in (0, 1)]; save(f, n); B.DAY[0] = True
+def studio(l, y0=20, w1=1770, mx=200):
+    B.DAY[0] = False; f = Z.Dark(4.0); f.a = (f.a * .72).astype(np.uint8); s = L1[l]; z = min(mx, int(200 * w1 / B.text(s, 200, YEL, "play", 0)[1])); return f, s, z
+def line(f, s, z, y=20):
+    im, w = B.text(s, z, YEL, "play", 0); y += (200 - z) * .75; [f.blit(im, W / 2 - w / 2 - B.PAD, y - B.PAD, 1) for _ in (0, 1)]
+def put(f, q, x, y, h, flip=False, g=.24): f.glow(x, y - h * .62, h * .55, (150, 112, 68), g); R._sp0(f, q, x, y, h, 1, flip, 0, shadow=False)
+def low(f): k = np.clip((np.arange(H) - 860) / 220, 0, 1)[:, None, None]; f.a = (f.a * (1 - .6 * k)).astype(np.uint8)
+def ban(f, x, y, r, th=40):
+    m = np.zeros((H, W), np.uint8); d = int(r * .707); cv2.circle(m, (x, y), r, 255, th, cv2.LINE_AA); cv2.line(m, (x - d, y - d), (x + d, y + d), 255, th, cv2.LINE_AA)
+    f.over(cv2.GaussianBlur(cv2.dilate(m, np.ones((9, 9))), (0, 0), 9), (10, 8, 8), .6); f.over(m, (222, 36, 26), .97)
+def lit(f, x, y): f.glow(x, y, 620, (255, 226, 176), .50)
+def K1(l="en", n="K1"):          # two faces, the crossed-out car between them
+    f, s, z = studio(l); put(f, "yuz_ciftci", 262, 1082, 790); put(f, "yuz_yasli", 1658, 1082, 790); low(f); lit(f, 960, 700); R._sp0(f, "car_ride0", 960, 850, 262, 1, False, 0); ban(f, 960, 715, 300); line(f, s, z); save(f, n); B.DAY[0] = True
+def K2(l="en", n="K2"):          # three faces behind, the car crosses in front
+    f, s, z = studio(l)
+    for q, x, h in (("yuz_ciftci", 330, 740), ("yuz_kadin", 960, 720), ("yuz_yasli", 1590, 735)): put(f, q, x, 990, h)
+    k = np.clip((np.arange(H) - 700) / 250, 0, 1)[:, None, None]; f.a = (f.a * (1 - .85 * k)).astype(np.uint8); f.glow(960, 930, 520, (255, 226, 176), .4); R._sp0(f, "car_ride0", 960, 1050, 250, 1, False, 0); ban(f, 960, 915, 160, 26); line(f, s, z); save(f, n); B.DAY[0] = True
+def K3(l="en", n="K3"):          # one big face, the car large and crossed out
+    f, s, z = studio(l); put(f, "yuz_ciftci", 400, 1082, 850); low(f); lit(f, 1330, 700); R._sp0(f, "car_ride0", 1330, 890, 380, 1, True, 0); ban(f, 1330, 700, 350, 46); line(f, s, z); save(f, n); B.DAY[0] = True
 def Bk(l="en", n="B"):
     f = R.Day2(S.RI + 2); man(f, "buggy", 500, 1000, 470); man(f, "car_ride", 1470, 990, 330, True); no(f, 1470, 770, 265); big(f, W / 2, 30, "WHO MADE THE RULE?", fit("WHO MADE THE RULE?", 230, 1760), DARK, "m"); save(f, n)
 def C():
@@ -29,4 +47,4 @@ def Dk():
 if sys.argv[1:2] == ["diller"]:
     for l in ("es", "pt-BR", "fr", "de", "tr"): A(l, "kapak_" + l)
 else:
-    for g in (sys.argv[1:] or "ABCD"): {"A": A, "B": Bk, "C": C, "D": Dk}[g]()
+    for g in (sys.argv[1:] or "ABCD"): {"A": A, "B": Bk, "C": C, "D": Dk, "K1": K1, "K2": K2, "K3": K3}[g]()

@@ -5,11 +5,11 @@ import os, sys, math, functools, numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import story as S, lms.belgesel as B, lms.belgesel_sahne as Z
 from lms.belgesel import W, H, Frame, ease
-NOW = [0.0]; B.SPR[0] = os.path.join(HERE, "sprites2")
+NOW = [0.0]; CLK = [0.0]; B.SPR[0] = os.path.join(HERE, "sprites2")
 # a place for every sentence: (start, name, crossfade inside the shot)
 PLACE = [(0, "ciftlik", 0), (S.A2, "yol", 1), (S.A3, "mutfak", 1), (S.A4, "ciftlik", 1), (S.A5, "zemin", 1), (S.A6, "atolye", 1), (S.A7, "ciftlik", 1), (S.RI, "yol", 0), (S.T5, "oda", 0), (S.T8, "koy", 0), (S.T12, "oda", 0),
          (S.TP, "mutfak", 1), (S.HU, "zemin", 0), (S.WS, "atolye", 1), (S.T16, "ciftlik", 0), (S.TV, "duvar", 1), (S.FM, "ciftlik", 1), (S.QU, "aksam", 0), (S.T17, "okul", 0), (S.LEA, "aksam", 1)]
-HAZE = [(S.JA, S.AM, "l", .62), (S.AM, S.T9 + 1, "a", .55), (S.WS, S.T15 + 1, "r", .66), (S.STAY, S.T17 + 1, "a", .5), (S.QU - 1, S.STAY, "t", .6), (S.LEA, S.T18 + 1, "t", .6)]        # a pale veil behind longer texts
+HAZE = [(S.JA, S.AM + .5, "l", .62), (S.AM - .3, S.T9 + 1, "a", .55), (S.WS, S.T15 + 1, "r", .66), (S.STAY, S.T17 + 1, "a", .5), (S.QU - 1, S.STAY, "t", .6), (S.LEA, S.T18 + 1, "t", .6)]        # a pale veil behind longer texts
 xx = np.linspace(0, 1, W, dtype=np.float32)[None, :, None]; VEIL = {"a": np.ones((1, 1, 1), np.float32), "l": np.clip((.70 - xx) / .22, 0, 1), "r": np.clip((xx - .36) / .22, 0, 1), "t": np.clip((.56 - np.linspace(0, 1, H, dtype=np.float32)[:, None, None]) / .28, 0, 1)}
 @functools.lru_cache(12)
 def _p(n):
@@ -41,7 +41,7 @@ def _sp(s, name, x, y, h, a=1.0, flip=False, t=0.0, shadow=True, up=0.0):
 PEOPLE = ("eli_stand", "eli_think", "elder", "ruth", "girl_teen", "boy_teen", "villagers_1525", "couple_1700", "choice", "couple_apart", "family", "eli_kol", "elder2")
 class Day2(Z.Day):
     def __init__(s, t=0.0, kind="day"):
-        s.c, s.t = None, t; j = max(i for i, p in enumerate(PLACE) if t >= p[0] - .1 or not i); a, n, x = PLACE[j]; f = place(n, t, a); u = ease((t - a + .1) / .45)
+        t = CLK[0]; s.c, s.t = None, t; j = max(i for i, p in enumerate(PLACE) if t >= p[0] - .1 - 1e-6 or not i); a, n, x = PLACE[j]; f = place(n, t, a); u = ease((t - a + .1) / .45)
         if x and u < 1: f = f * u + place(PLACE[j - 1][1], t, PLACE[j - 1][0]) * (1 - u)
         for a, b, k, v in HAZE:
             g = v * min(ease((t - a) / .6), ease((b - t) / .5))
@@ -64,9 +64,10 @@ class Day2(Z.Day):
         elif S.RI - 1 < T < S.T5: q, dy = (.68, 60) if name == "car_ride" else (.86, 60)
         elif T < S.T6 and name == "worship": q, dy = 1.0, 60
         elif S.T12 - 1 < T < S.TP + 1 and name == "elder": name = "elder2"
-        elif S.TP - 1 < T < S.HU + 1 and name == "telephone": x, y, h = x - 90, 505, 290
+        elif S.TP - 1 < T < S.HU + 1 and name == "telephone": x, y, h = x - 75, 455, 205
         elif S.HU - 1 < T < S.T14 and name == "farmhouse": dy = -40 if h > 400 else 20
-        elif name == "radio_tv": x, q = 1665, .84
+        elif S.HU - 1 < T < S.T14 and name == "phone_hut": q, dy = .74, 0
+        elif name == "radio_tv": x, y, q = 1700, 915, .56
         elif S.T14 - 1 < T < S.T15 + 1 and name == "workshop": q, dy = 1.12, 90
         elif S.C16 - .5 < T < S.TV + 1 and name in ("boy_teen", "girl_teen") and h < 600:
             if name == "boy_teen": put("genc_cift", 985, 1010, 690, a)
@@ -90,6 +91,7 @@ class Day2(Z.Day):
         elif S.FM - .3 < T < S.QU + .1 and o == 840: y = 250; x = {400: 400, 980: 1060, 1530: 1560}.get(x, x)
         elif S.QU - .1 < T < S.STAY + .1 and x == 880: y -= 130
         elif S.T17 - .1 < T < S.LEA + .1: y = {440: 170, 380: 130, 480: 235}.get(o, o)
+        if o in (240, 340, 500) and x == 880 and a: a = (a[0] * (1 - ease((T - S.STAY + .4) / .3)),) + a[1:]
         super().text(x, y, txt, size, *a, **k)
     def glow(s, x, y, *a, **k): super().glow(x, y + 105 * (S.TV - .2 < s.t < S.FM + .3), *a, **k)      # the light on the television's glass
     def rule(s, x, y, *a, **k):
@@ -97,13 +99,16 @@ class Day2(Z.Day):
         super().rule(x, y - 740 if y > 820 and s.t < S.T1 else y, *a, **k)
 def _sprite(s, name, x, y, h, a=1.0, flip=False, t=0.0, **k):
     if s.c is not None:                       # on the map
-        T = NOW[0]; near = S.T3 - 1 < T < S.T4 or S.T19 - 1 < T < S.T20 + 1
+        T = CLK[0]; near = S.T3 - 1 < T < S.T4 or S.T19 - 1 < T < S.T20 + 1
         if name == "worship" and near: x, y, h = x - 14, y - 6, h * .60
         if name == "worship" and h > 400: x, h = 1185, h * .74
         if name == "car_ride":
             if T < S.T4 and 700 < x < 1220: return      # the third car would slide sideways
             h *= .74
         if name == "buggy": h *= .68 if S.T15 - 1 < T < S.T16 + 1 else .74; x -= 70 * (S.T3 < T < S.T4)
+        if name == "ship":                          # only on the water, not over France or Pennsylvania
+            u = (x - s.c.xy(*S.PHI)[0]) / (s.c.xy(*S.PALA)[0] - s.c.xy(*S.PHI)[0]); a *= ease((u - .15) / .07) * ease((.80 - u) / .05)
+        if name == "lantern": h *= .62; y -= 22
         if name == "family_flee": x, y, h = 1665, 940, 320
         if name == "elder" and flip: name, flip = "elder2", True
         if S.T11 - 1 < T < S.T12 + 1:
@@ -111,5 +116,10 @@ def _sprite(s, name, x, y, h, a=1.0, flip=False, t=0.0, **k):
             if name == "eli_stand": name, x, h = "konusan", 1600, 500
     _sp(s, name, x, y, h, a, flip, t, **k)
 Frame.sprite = _sprite; S.Day = Day2
+def _held(fn, t0, t1):
+    """a shot that is dissolving in or out keeps its own place and layout"""
+    def g(t): CLK[0] = min(max(t, t0), t1 - 1e-3); return fn(t)
+    return g
+S.SHOTS[:] = [(a, _held(fn, a, S.SHOTS[i + 1][0] if i + 1 < len(S.SHOTS) else 1e9)) for i, (a, fn) in enumerate(S.SHOTS)]
 def frame(t): NOW[0] = t; return S.frame(t)
 if __name__ == "__main__": Z.main(__file__, S.OUT, frame, S.load, S.TOTAL)
