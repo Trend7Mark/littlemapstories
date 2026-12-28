@@ -11,8 +11,9 @@ def fit(s, size, w): return min(size, int(size * w / B.text(s, size, DARK, "play
 def no(f, x, y, r):                                          # a plain red "not allowed" ring over the car
     m = np.zeros((H, W), np.uint8); cv2.circle(m, (x, y), r, 255, 34, cv2.LINE_AA); d = int(r * .7); cv2.line(m, (x - d, y - d), (x + d, y + d), 255, 34, cv2.LINE_AA); f.over(m, (200, 30, 22), .95)
 TA = {"en": ("WHY NO", "CARS?"), "es": ("¿POR QUÉ SIN", "COCHES?"), "pt-BR": ("POR QUE SEM", "CARROS?"), "fr": ("POURQUOI", "SANS VOITURE ?"), "de": ("WARUM", "OHNE AUTO?"), "tr": ("NEDEN", "ARABASIZ?")}
+YZ = {"1": ("WHY WON'T", "THEY DRIVE?"), "2": ("WHY DO THEY", "REFUSE CARS?"), "3": ("THEY SAID NO", "TO CARS. WHY?"), "4": ("THEY REFUSE", "CARS")}      # wording options: riding is allowed, so never "refuse to ride"
 def A(l="en", n="A"):
-    f = Day(4, "morning"); a, b = TA[l]; za, zb = fit(a, 230, 1130), fit(b, 330, 1130); man(f, "eli_think", 380, 1060, 980); man(f, "car_old", 1290, 1050, 390); big(f, 1290, 10, a, za, DARK, "m"); big(f, 1290, 10 + za * 1.02, b, zb, RED, "m"); save(f, n)
+    f = Day(4, "morning"); a, b = YZ.get(l) or TA[l]; za, zb = fit(a, 230, 1130), fit(b, 330, 1130); man(f, "eli_think", 380, 1060, 980); man(f, "car_old", 1290, 1050, 390); big(f, 1290, 10, a, za, DARK, "m"); big(f, 1290, 10 + za * 1.02, b, zb, RED, "m"); save(f, n)
 def Bk(l="en", n="B"):
     f = Day(4, "day"); man(f, "buggy", 520, 1010, 560); man(f, "car_ride", 1470, 1010, 470, True); no(f, 1470, 770, 265); big(f, W / 2, 30, "WHO MADE THE RULE?", fit("WHO MADE THE RULE?", 230, 1760), DARK, "m"); save(f, n)
 def C():
@@ -22,4 +23,4 @@ def Dk():
 if sys.argv[1:2] == ["diller"]:
     for l in ("es", "pt-BR", "fr", "de", "tr"): A(l, "kapak_" + l)
 else:
-    for g in (sys.argv[1:] or "ABCD"): {"A": A, "B": Bk, "C": C, "D": Dk}[g]()
+    for g in (sys.argv[1:] or "ABCD"): A(g, "Y" + g) if g in YZ else {"A": A, "B": Bk, "C": C, "D": Dk}[g]()
