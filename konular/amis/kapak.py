@@ -75,4 +75,4 @@ def Dk():
 if sys.argv[1:2] == ["diller"]:
     for l in ("es", "pt-BR", "fr", "de", "tr"): A(l, "kapak_" + l)
 else:
-    for g in (sys.argv[1:] or "ABCD"): {"A": A, "B": Bk, "C": C, "D": Dk, "K1": K1, "K2": K2, "K3": K3, "H1": H1, "H2": H2, "M1": M, "M2": lambda: M(n="M2", dark=True), "M3": lambda: M(n="M3", man_=False)}[g]()
+    for g in ((sys.argv[1:] or "ABCD") if __name__ == "__main__" else ()): {"A": A, "B": Bk, "C": C, "D": Dk, "K1": K1, "K2": K2, "K3": K3, "H1": H1, "H2": H2, "M1": M, "M2": lambda: M(n="M2", dark=True), "M3": lambda: M(n="M3", man_=False)}[g]()

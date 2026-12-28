@@ -18,4 +18,5 @@ def yuz(l):
 def yol(l):
     s = pic("yol"); d = 150; a = np.zeros_like(s); a[d:] = s[:H - d]; t = cv2.GaussianBlur(cv2.resize(s[:60], (W, d + 60)), (0, 0), 25); k = np.clip((np.arange(d + 60) - d) / 60, 0, 1)[:, None, None]; a[:d + 60] = t * (1 - k) + a[:d + 60] * k
     a = np.clip(a * 1.18 + 4, 0, 255); u = np.clip(1 - np.arange(H) / 330, 0, 1)[:, None, None] * .55; a = a * (1 - u) + np.float32((10, 13, 20)) * u; p = " ".join(TA[l]); f = fit(p, 1800, 210); a = words(a, p, f, W / 2, 34 + int(f.size * .78), anchor="ms"); save(a, "sahne_yol_" + l)
-for l in sys.argv[1:] or ["en"]: yuz(l); yol(l)
+if __name__ == "__main__":
+    for l in sys.argv[1:] or ["en"]: yuz(l); yol(l)
