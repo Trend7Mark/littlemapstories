@@ -5,7 +5,7 @@ import os, sys, math, functools, numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import story as S, lms.belgesel as B, lms.belgesel_sahne as Z
 from lms.belgesel import W, H, Frame, ease
-B.SPR[0] = os.path.join(HERE, "sprites2")
+NOW = [0.0]; B.SPR[0] = os.path.join(HERE, "sprites2")
 # a place for every sentence: (start, name, crossfade inside the shot)
 PLACE = [(0, "ciftlik", 0), (S.A2, "yol", 1), (S.A3, "mutfak", 1), (S.A4, "ciftlik", 1), (S.A5, "zemin", 1), (S.A6, "atolye", 1), (S.A7, "ciftlik", 1), (S.RI, "yol", 0), (S.T5, "oda", 0), (S.T8, "koy", 0), (S.T12, "oda", 0),
          (S.TP, "mutfak", 1), (S.HU, "zemin", 0), (S.WS, "atolye", 1), (S.T16, "ciftlik", 0), (S.TV, "duvar", 1), (S.FM, "ciftlik", 1), (S.QU, "aksam", 0), (S.T17, "okul", 0), (S.LEA, "aksam", 1)]
@@ -25,7 +25,19 @@ def place(n, t, t0):
     u = min(max(t - t0, 0), 24); z = 1.0 + .0036 * u; w, h = 2112, 1188; A = np.float32([[z, 0, W / 2 - w / 2 * z - 3.4 * u + 14], [0, z, H / 2 - h / 2 * z]])
     if n != "zemin": return cv2.warpAffine(_p(n), A, (W, H), borderMode=cv2.BORDER_REFLECT)
     a, m, sky = _z(); K = A.copy(); K[0, 2] += -20 + 5 * u; k = cv2.warpAffine(m, A, (W, H))[..., None]; return cv2.warpAffine(a, A, (W, H)) * k + cv2.warpAffine(sky, K, (W, H), borderMode=cv2.BORDER_REFLECT) * (1 - k)
-_sp, _tx = Frame.sprite, Frame.text
+_sp0 = Frame.sprite
+ALIVE = {"eli_stand", "eli_think", "eli_kol", "elder", "elder2", "ruth", "girl_teen", "boy_teen", "genc_cift", "konusan", "choice", "couple_apart", "family", "villagers_1525", "couple_1700", "workshop", "singing", "worship", "leaving", "family_flee"}
+def _sp(s, name, x, y, h, a=1.0, flip=False, t=0.0, shadow=True, up=0.0):
+    """people breathe and shift their weight a little; the feet stay on the ground"""
+    if name not in ALIVE or a <= .004: return _sp0(s, name, x, y, h, a, flip, t, shadow, up)
+    if s.c is not None: h *= .88
+    T = NOW[0]; ph = sum(map(ord, name)) % 7; im = B.sprite(name, int(h), flip); hh, w = im.shape[:2]; walk = name in ("leaving", "family_flee")
+    k = hh * (.0042 * math.sin(T * 1.15 + ph) + .0020 * math.sin(T * .53 + ph * 2)); z = 1 + .0034 * math.sin(T * 1.7 + ph); dy = -abs(math.sin(T * 5.2)) * hh * .008 if walk else 0
+    if name in ("singing", "worship", "workshop"): k *= .4
+    X, Y0 = x - w / 2, y - hh + 3 + up + dy; fx, fy = X - math.floor(X), Y0 - math.floor(Y0); m = 12
+    A = np.float32([[1, -k / hh, k + m + fx], [0, z, hh * (1 - z) + m + fy]]); im = cv2.warpAffine(im, A, (w + 2 * m, hh + m + 2), flags=cv2.INTER_LINEAR)
+    if shadow: q = B._shadow(int(w * .8)); s.blit(q, x - w * .52, y - w * .20, a * .8)
+    s.blit(im, math.floor(X) - m, math.floor(Y0) - m, a)
 PEOPLE = ("eli_stand", "eli_think", "elder", "ruth", "girl_teen", "boy_teen", "villagers_1525", "couple_1700", "choice", "couple_apart", "family", "eli_kol", "elder2")
 class Day2(Z.Day):
     def __init__(s, t=0.0, kind="day"):
@@ -98,6 +110,6 @@ def _sprite(s, name, x, y, h, a=1.0, flip=False, t=0.0, **k):
             if name == "ruth": return
             if name == "eli_stand": name, x, h = "konusan", 1600, 500
     _sp(s, name, x, y, h, a, flip, t, **k)
-Frame.sprite = _sprite; NOW = [0.0]; S.Day = Day2
+Frame.sprite = _sprite; S.Day = Day2
 def frame(t): NOW[0] = t; return S.frame(t)
 if __name__ == "__main__": Z.main(__file__, S.OUT, frame, S.load, S.TOTAL)
