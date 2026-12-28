@@ -31,9 +31,9 @@ def borders(f, a=.5):
     for n in EUR: f.outline(G(n), (36, 33, 29), a, 1)
 def disc(f, lon, lat, km, col, a, w=3, fillk=.16, p=1.0, dash=False):
     """a circle on the ground (tilted with the map)"""
-    if a <= .01: return
+    if a <= .01 or p <= .003: return
     u = np.linspace(-math.pi / 2, -math.pi / 2 + 2 * math.pi * p, 181); c = math.cos(math.radians(lat)); P = np.array([B.N(lon + km / (111.32 * c) * math.cos(x), lat + km / 110.6 * math.sin(-x)) for x in u]); q = np.round(np.clip(f.c.nn(P), -9000, 11000) * 16).astype(np.int32); m = np.zeros((H, W), np.uint8)
-    if fillk and p >= 1: cv2.fillPoly(m, [q], 255, cv2.LINE_AA, 4); f.over(m, (255, 250, 222), a * min(1, fillk * 2.6)); m[:] = 0
+    if fillk and p > .7: z = np.array([B.N(lon + km / (111.32 * c) * math.cos(x), lat + km / 110.6 * math.sin(-x)) for x in np.linspace(0, 2 * math.pi, 181)]); cv2.fillPoly(m, [np.round(np.clip(f.c.nn(z), -9000, 11000) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); f.over(m, (255, 250, 222), a * min(1, fillk * 2.6) * (p - .7) / .3); m[:] = 0
     L = [q[i:i + 4] for i in range(0, 180, 6)] if dash else [q]
     cv2.polylines(m, L, False, 255, w + 4, cv2.LINE_AA, 4); f.over(m, INK, .35 * a); m[:] = 0; cv2.polylines(m, L, False, 255, w, cv2.LINE_AA, 4); f.over(m, col, a)
 def strike(f, x0, x1, y, k, col=RUST, th=9):
@@ -57,7 +57,7 @@ def sA(t):
     f = Day(t, "morning"); k = lambda a, b: fade(t, a, b, .35, .35)
     chapter(f, t, .3, A3, "Lancaster County", "PENNSYLVANIA, USA", 110, 860)
     if t < A3 + .4:
-        u = ease((t - A2) / .6); move(f, "eli_stand", 800 - 260 * u, 840, 620, 1 - ease((t - A3) / .35), t=t); x = 2200 - 900 * eout((t - A2 - .1) / 1.6); move(f, "car_ride", x, 850, 400, ease((t - A2) / .3) * (1 - ease((t - A3) / .35)), True, t)
+        u = ease((t - A2) / .6); move(f, "eli_stand", 800 - 260 * u, 840, 620, 1 - ease((t - A2 - .35) / .4), t=t); x = 2200 - 1120 * eout((t - A2 - .1) / 1.6); move(f, "car_ride", x, 850, 400, ease((t - A2) / .3) * (1 - ease((t - A3) / .35)), True, t)
         big(f, 1330, 190, "Won't own one.", 78, k(.7, A2 + .1)); big(f, 1310, 190, "Will ride in one.", 78, k(A2 + .5, A3), GOLD)
     if A3 - .1 < t < A5 + .4:
         who(f, t, "eli_think", 540, 840, 600, A3, A5 - .1); a = k(A3 + .1, A4 + .2); f.sprite("telephone", 1310, 790, 430, a, t=t, shadow=False); big(f, 1310, 190, "Not in the kitchen.", 78, a); who(f, t, "phone_hut", 1310, 850, 560, A4 + .1, A5 - .1); big(f, 1310, 190, "At the end of the lane.", 78, k(A4 + .3, A5), GOLD)
@@ -124,7 +124,7 @@ PHI = (-75.15, 39.95)
 CH = Track((T9 - .5, (7.7, 48.6, 5.6, 26)), (OC - .2, (7.8, 48.8, 4.9, 26)), (OC + 2.4, (-35, 46, 102, 16)), (C8 - .3, (-36, 46, 100, 16)), (C8 + 1.7, (-80.6, 40.4, 13.5, 24)), (T10 + .5, (-80.8, 40.4, 12.6, 24)))
 def sH(t):
     f = Frame(CH(t), sat=.95); w = f.c.span; eu = 1 - ease((w - 14) / 22) if t < C7 else 0; us = ease((t - C8 - .6) / .8); borders(f, .5 * eu); states(f, .5 * us)
-    for n, p, a, s in (("ALS", ALS, at("in Alsace"), "TODAY IN FRANCE"), ("PAL", PALA, PL + .3, "GERMANY")): k = eu * ease((t - a) / .5); f.fill(G(n), (196, 158, 96), .42 * k, .9, 2, 2); x, y = f.c.xy(*p); f.text(x, y - 46, "Alsace" if n == "ALS" else "Palatinate", 56, k, CREAM, "play", "m"); f.text(x, y + 26, s, 28, k, CREAM, "osw", "m", 2)
+    for n, p, a, s in (("ALS", ALS, at("in Alsace"), "TODAY IN FRANCE"), ("PAL", PALA, PL + .3, "GERMANY")): k = eu * ease((t - a) / .5); f.fill(G(n), (196, 158, 96), .42 * k, .9, 2, 2); x, y = f.c.xy(*p); k *= 1 - ease((t - OC + .3) / .35); f.text(x, y - 46, "Alsace" if n == "ALS" else "Palatinate", 56, k, CREAM, "play", "m"); f.text(x, y + 26, s, 28, k, CREAM, "osw", "m", 2)
     who(f, t, "couple_1700", 1560, 900, 430, T9 + .4, OC); k = fade(t, at("Pennsylvania promised"), C7 + .1); f.band(fade(t, OC + .6, C8)); f.text(110, 850, "Religious freedom.", 74, k); f.text(113, 948, "And farmland.", 54, k * ease((t - at("And farmland")) / .35), GOLD, "gar")
     g = ease((w - 30) / 30)
     if t > OC and t < C8 + 1.8:
@@ -161,20 +161,22 @@ def sK2(t):
     f.band(1.0); chapter(f, t, DS + .2, HM + .1, "One church district", "ABOUT 20 TO 40 FAMILIES"); who(f, t, "worship", W / 2, 900, 520, HM); note(f, t, HM + .4, T13, "Worship in somebody's home", W / 2, 955, 58, GOLD); return f
 def sL(t):
     f = Day(t, "room"); k = 1 - ease((t - TP + .1) / .4); who(f, t, "elder", 420, 920, 620, T13 + .1, TP); m = at("is it modern"); big(f, 1180, 300, "“Is it modern?”", 100, k * ease((t - m) / .3) * (1 - .55 * ease((t - Q2) / .4))); strike(f, 850, 1510, 372, (t - Q2 + .1) / .4 if t < TP - .1 else 0); big(f, 1180, 500, "“What will it do to us?”", 100, k * ease((t - at("what will it do")) / .3), GOLD)
-    q = 1 - ease((t - HU - .1) / .4); f.sprite("family", 560, 920, 560, q * ease((t - TP) / .4), t=t); r = 3 * math.sin(t * 34) * (t < HU); f.sprite("telephone", 1330 + r, 820, 470, q * ease((t - TP - .1) / .4), t=0, shadow=False); note(f, t, at("It can interrupt"), HU + .1, "It can interrupt dinner", 1330, 880, 58, GOLD); return f
+    q = 1 - ease((t - HU - .1) / .4); f.sprite("family", 560, 920, 560, q * ease((t - TP) / .4), t=t); r = 3 * math.sin(t * 34) * (t < HU); f.sprite("telephone", 1330 + r, 820, 470, q * ease((t - TP - .1) / .4), t=0, shadow=False); note(f, t, at("It can interrupt"), HU + .1, "It can interrupt dinner", W / 2, 110, 84, GOLD, "play"); return f
 CM = Track((HU - .5, (-76.10, 40.05, .24, 34)), (T14 + .5, (-76.095, 40.05, .21, 34)))
 def sL2(t):
     f = Day(t, "day"); q = ease((t - HU - .2) / .5); f.sprite("farmhouse", 430, 780, 470, q, t=0); sh = at("into a hut"); f.sprite("farmhouse", 1530, 706, 170, ease((t - at("sometimes shared")) / .4), t=0); f.sprite("farmhouse", 1740, 850, 280, ease((t - at("sometimes shared") - .2) / .4), True, t=0)
     for i in range(11): u = i / 10; x, y = 640 + 330 * u, 800 + 40 * math.sin(u * 2); k = ease((t - HU - .6 - i * .09) / .3); m = np.zeros((H, W), np.uint8); cv2.circle(m, (int(x * 16), int(y * 16)), 7 * 16, 255, -1, cv2.LINE_AA, 4); f.over(m, CREAM, .85 * k)
     f.sprite("phone_hut", 1130, 880, 470, ease((t - sh + .1) / .4), t=0); f.band(1.0); note(f, t, HU + .3, sh + 1.0, "Outside, at the end of the lane", W / 2, 965, 58); note(f, t, at("sometimes shared"), T14 + .3, "Sometimes shared by several families", W / 2, 965, 58, GOLD); return f
 def sM(t):
-    f = Day(t, "day"); q = 1 - ease((t - BT + .1) / .4)
+    f = Day(t, "day"); ro = ease((t - WS + .15) / .35)
+    if ro > 0: f.a = cv2.addWeighted(f.a, 1 - ro, Day(t, "room").a, ro, 0)      # the workshop stands indoors
+    q = 1 - ease((t - BT + .1) / .4)
     if t < BT + .4:
         f.sprite("power_pole", 300, 900, 660, q * ease((t - T14) / .4), t=0); f.sprite("farmhouse", 1040, 900, 540, q * ease((t - T14 - .2) / .4), t=0); p = ease((t - WI) / 1.6); u = np.linspace(0, p, 60); P = np.stack([408 + 452 * u, 336 + 139 * u + 130 * np.sin(np.pi * u) * .8], -1); m = np.zeros((H, W), np.uint8)
         if p > .01: cv2.polylines(m, [np.round(P * 16).astype(np.int32)], False, 255, 7, cv2.LINE_AA, 4); f.over(m, (18, 16, 15), .95 * q); f.glow(*P[-1], 60, (255, 214, 120), .8 * q)
         note(f, t, WI + .2, RA, "A wire from the outside world", W / 2, 110, 74, CREAM, "play"); f.sprite("radio_tv", 1620, 900, 290, q * ease((t - at("the radio and")) / .4), t=0); note(f, t, RA + .1, BT, "Then the radio. Then the television.", W / 2, 110, 74, CREAM, "play")
     who(f, t, "solar", W / 2, 860, 520, BT, WS + .1); note(f, t, BT + .1, WS, "A battery? A solar panel?", W / 2, 130, 80, CREAM, "play"); note(f, t, at("In many communities"), WS, "In many communities, that's fine", W / 2, 920, 60, GOLD)
-    who(f, t, "workshop", 620, 940, 700, WS + .1); k = ease((t - WS - .3) / .4); f.text(1080, 330, "Compressed air", 88, k); f.text(1084, 450, "runs the tools", 56, k, GOLD, "gar"); f.text(1080, 600, "“Amish electricity”", 78, ease((t - at("Amish electricity")) / .3), GOLD); return f
+    who(f, t, "workshop", 620, 940, 700, WS + .1); k = ease((t - WS - .3) / .4); f.text(930, 330, "Compressed air", 88, k); f.text(934, 450, "runs the tools", 56, k, GOLD, "gar"); f.text(930, 600, "“Amish electricity”", 78, ease((t - at("Amish electricity")) / .3), GOLD); return f
 CN = Track((T15 - .5, (-76.11, 40.05, .42, 32)), (T16 + .5, (-76.10, 40.05, .36, 32)))
 def sN(t):
     f = Frame(CN(t), dim=.05); y = np.linspace(-20, H + 20, 40); x = 960 + 26 * np.sin(y / 210); m = np.zeros((H, W), np.uint8); q = [np.round(np.stack([x, y], -1) * 16).astype(np.int32)]; k = ease((t - T15 - .2) / .6); cv2.polylines(m, q, False, 255, 46, cv2.LINE_AA, 4); m[:200] = 0; f.over(m, (58, 54, 50), .85 * k); m[:] = 0; [cv2.polylines(m, [q[0][i:i + 2]], False, 255, 4, cv2.LINE_AA, 4) for i in range(0, 38, 3)]; m[:200] = 0; f.over(m, (226, 200, 130), .8 * k)
@@ -229,12 +231,12 @@ def sR(t):
 CT = Track((T19 - .5, (-76.105, 40.046, .76, 30)), (T20 + .5, (-76.105, 40.046, .67, 30)))
 def sS(t):
     f = Frame(CT(t), dim=.2, sat=.95); g = ease((t - BU) / .6); disc(f, *FARM, R0, GOLD, 1, 4, .14 + .10 * g); circle_life(f, t, 1, T19 - .1); note(f, t, T19 + .2, CAN, "Why do the Amish live without cars?", W / 2, 60, 70, CREAM, "play")
-    u = ease((t - CAN - .1) / 2.4); X, Y = f.c.xy(FARM[0] + .06 + .34 * u, FARM[1] + .01 + .05 * u); f.sprite("car_ride", X, Y, 125, ease((t - CAN) / .3), t=0); note(f, t, CAN + .1, BU, "A car can take you anywhere", W / 2, 60, 70, CREAM, "play"); note(f, t, BU + .1, T20 + .2, "They built their life around staying near", W / 2, 60, 70, GOLD, "play"); return f
+    u = ease((t - CAN - .1) / 2.4); X, Y = f.c.xy(FARM[0] + .175 + .24 * u, FARM[1] + .01 + .05 * u); f.sprite("car_ride", X, Y, 125, ease((t - CAN) / .3), t=0); note(f, t, CAN + .1, BU, "A car can take you anywhere", W / 2, 60, 70, CREAM, "play"); note(f, t, BU + .1, T20 + .2, "They built their life around staying near", W / 2, 60, 70, GOLD, "play"); return f
 CV = Track((T20 - .5, (-76.10, 40.05, .60, 0)), (TE + .8, (-76.10, 40.05, .52, 0)))
 def sT(t):
     f = Frame(CV(t), dim=.22, sat=.95); k = ease((t - T20 - .3) / .5); p = ease((t - T20 - .3) / 2.0); m = np.zeros((H, W), np.uint8)
     for i in range(0, int(90 * p), 3): cv2.ellipse(m, (960, 500), (370, 370), 0, i * 4 - 90, i * 4 - 82, 255, 6, cv2.LINE_AA)
-    f.glow(960, 500, 560, (255, 252, 238), .85 * k); f.over(m, GOLD, k); f.sprite("buggy", 960, 590, 170, fade(t, HD - .2, WHO - .1), t=0); note(f, t, T20 + .2, WHO + .1, "Now draw your own circle", W / 2, 930, 64)
+    f.glow(960, 500, 560, (255, 252, 238), .85 * k); f.over(m, GOLD, k); f.sprite("buggy", 960, 590, 170, fade(t, HD - .2, WHO - .1), t=0); note(f, t, T20 + .2, WHO + .1, "Now draw your own circle", W / 2, 910, 84, CREAM, "play")
     a = ease((t - WHO) / .3); f.text(960, 390, "Who's", 118, a, CREAM, "play", "m"); f.text(960, 505, "inside it?", 118, a, GOLD, "play", "m"); return f
 CU = Track((TE - .5, (-79.5, 40.4, 19, 22)), (TOTAL + 1, (-79.5, 40.6, 16.5, 22)))
 def sU(t):
