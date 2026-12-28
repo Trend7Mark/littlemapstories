@@ -1,354 +1,706 @@
 [
 {
 "en": "This man won't own a car.",
+"es": "Este hombre no quiere tener coche.",
+"pt-BR": "Este homem não quer ter carro.",
+"fr": "Cet homme refuse de posséder une voiture.",
+"de": "Dieser Mann will kein Auto besitzen.",
 "tr": "Bu adam asla araba sahibi olmaz."
 },
 {
 "en": "But he may pay a neighbor to drive him to work.",
+"es": "Pero puede pagar a un vecino para que lo lleve al trabajo.",
+"pt-BR": "Mas pode pagar um vizinho para levá-lo ao trabalho.",
+"fr": "Mais il peut payer un voisin pour le conduire au travail.",
+"de": "Aber er darf einen Nachbarn bezahlen, der ihn zur Arbeit fährt.",
 "tr": "Ama işe gitmek için komşusuna para verip onun arabasına binebilir."
 },
 {
 "en": "There's no telephone in his kitchen.",
+"es": "En su cocina no hay teléfono.",
+"pt-BR": "Na cozinha dele não há telefone.",
+"fr": "Il n'y a pas de téléphone dans sa cuisine.",
+"de": "In seiner Küche gibt es kein Telefon.",
 "tr": "Mutfağında telefon yok."
 },
 {
 "en": "But there may be one in a little wooden hut at the end of the lane.",
+"es": "Pero puede haber uno en una caseta de madera al final del camino.",
+"pt-BR": "Mas pode haver um numa casinha de madeira no fim do caminho.",
+"fr": "Mais il y en a peut-être un dans une cabane en bois au bout du chemin.",
+"de": "Aber vielleicht steht eins in einem Holzhäuschen am Ende des Weges.",
 "tr": "Ama yolun sonundaki küçük tahta kulübede bir tane olabilir."
 },
 {
 "en": "And his house isn't connected to the power grid.",
+"es": "Y su casa no está conectada a la red eléctrica.",
+"pt-BR": "E a casa dele não está ligada à rede elétrica.",
+"fr": "Et sa maison n'est pas reliée au réseau électrique.",
+"de": "Und sein Haus hängt nicht am Stromnetz.",
 "tr": "Evi elektrik şebekesine bağlı değil."
 },
 {
 "en": "But his workshop is full of power tools.",
+"es": "Pero su taller está lleno de herramientas a motor.",
+"pt-BR": "Mas a oficina dele está cheia de ferramentas motorizadas.",
+"fr": "Mais son atelier est plein d'outils motorisés.",
+"de": "Aber seine Werkstatt ist voller angetriebener Werkzeuge.",
 "tr": "Ama atölyesi motorlu aletlerle dolu."
 },
 {
 "en": "So what exactly is the rule here?",
+"es": "Entonces, ¿cuál es exactamente la regla?",
+"pt-BR": "Então, qual é exatamente a regra?",
+"fr": "Alors, quelle est exactement la règle ?",
+"de": "Wie lautet hier also genau die Regel?",
 "tr": "Peki buradaki kural tam olarak ne?"
 },
 {
 "en": "These are the Old Order Amish.",
+"es": "Son los amish del Viejo Orden.",
+"pt-BR": "Estes são os amish da Velha Ordem.",
+"fr": "Voici les amish du Vieil Ordre.",
+"de": "Das sind die Amischen Alter Ordnung.",
 "tr": "Bunlar Eski Düzen Amişler."
 },
 {
 "en": "And no, they don't think cars are evil.",
+"es": "Y no, no creen que los coches sean malvados.",
+"pt-BR": "E não, eles não acham que carros sejam malignos.",
+"fr": "Et non, ils ne pensent pas que les voitures soient maléfiques.",
+"de": "Und nein, sie halten Autos nicht für böse.",
 "tr": "Ve hayır, arabaların kötü olduğunu düşünmüyorlar."
 },
 {
 "en": "One big reason is hiding on the map.",
+"es": "Una de las grandes razones se esconde en el mapa.",
+"pt-BR": "Um dos grandes motivos está escondido no mapa.",
+"fr": "L'une des grandes raisons se cache sur la carte.",
+"de": "Ein wichtiger Grund versteckt sich auf der Karte.",
 "tr": "Asıl nedenlerden biri haritada saklı."
 },
 {
 "en": "Draw a circle around a farm.",
+"es": "Dibuja un círculo alrededor de una granja.",
+"pt-BR": "Desenhe um círculo em volta de uma fazenda.",
+"fr": "Tracez un cercle autour d'une ferme.",
+"de": "Zieh einen Kreis um einen Bauernhof.",
 "tr": "Bir çiftliğin çevresine daire çizin."
 },
 {
 "en": "About as far as a horse can comfortably take you, and bring you home.",
+"es": "Más o menos hasta donde un caballo puede llevarte cómodamente, y traerte de vuelta.",
+"pt-BR": "Mais ou menos até onde um cavalo pode levar você com conforto, e trazer de volta.",
+"fr": "À peu près aussi loin qu'un cheval peut vous emmener sans peine, et vous ramener.",
+"de": "Etwa so weit, wie dich ein Pferd bequem bringen kann, und wieder nach Hause.",
 "tr": "Bir atın sizi rahatça götürüp eve geri getirebileceği kadar."
 },
 {
 "en": "Inside it: your parents, your cousins, your school, your church,",
+"es": "Dentro: tus padres, tus primos, tu escuela, tu iglesia,",
+"pt-BR": "Dentro dele: seus pais, seus primos, sua escola, sua igreja,",
+"fr": "À l'intérieur : vos parents, vos cousins, votre école, votre église,",
+"de": "Darin: deine Eltern, deine Cousins, deine Schule, deine Kirche,",
 "tr": "İçinde anne babanız, kuzenleriniz, okulunuz, kiliseniz,"
 },
 {
 "en": "the neighbor who helps when your barn burns down.",
+"es": "el vecino que ayuda cuando se quema tu granero.",
+"pt-BR": "o vizinho que ajuda quando o seu celeiro pega fogo.",
+"fr": "le voisin qui aide quand votre grange brûle.",
+"de": "der Nachbar, der hilft, wenn deine Scheune abbrennt.",
 "tr": "ahırınız yanınca yardıma koşan komşunuz var."
 },
 {
 "en": "Now give everyone a car.",
+"es": "Ahora dale un coche a cada uno.",
+"pt-BR": "Agora dê um carro a cada um.",
+"fr": "Maintenant, donnez une voiture à chacun.",
+"de": "Jetzt gib jedem ein Auto.",
 "tr": "Şimdi herkese bir araba verin."
 },
 {
 "en": "The circle explodes.",
+"es": "El círculo estalla.",
+"pt-BR": "O círculo explode.",
+"fr": "Le cercle explose.",
+"de": "Der Kreis explodiert.",
 "tr": "Daire patlar."
 },
 {
 "en": "You can work an hour away. Shop an hour away.",
+"es": "Puedes trabajar a una hora. Comprar a una hora.",
+"pt-BR": "Você pode trabalhar a uma hora dali. Fazer compras a uma hora dali.",
+"fr": "On peut travailler à une heure de là. Faire ses courses à une heure de là.",
+"de": "Du kannst eine Stunde entfernt arbeiten. Eine Stunde entfernt einkaufen.",
 "tr": "Bir saat uzakta çalışır, bir saat uzakta alışveriş yaparsınız."
 },
 {
 "en": "Live an hour away from everyone you know.",
+"es": "Vivir a una hora de toda la gente que conoces.",
+"pt-BR": "Morar a uma hora de todos que você conhece.",
+"fr": "Vivre à une heure de tous ceux que l'on connaît.",
+"de": "Eine Stunde entfernt von allen leben, die du kennst.",
 "tr": "Tanıdığınız herkesten bir saat uzakta yaşarsınız."
 },
 {
 "en": "That is what the Amish were worried about.",
+"es": "Eso es lo que preocupaba a los amish.",
+"pt-BR": "Era isso que preocupava os amish.",
+"fr": "C'est cela qui inquiétait les amish.",
+"de": "Genau das machte den Amischen Sorgen.",
 "tr": "Amişleri kaygılandıran buydu."
 },
 {
 "en": "Not the engine. The distance.",
+"es": "No el motor. La distancia.",
+"pt-BR": "Não o motor. A distância.",
+"fr": "Pas le moteur. La distance.",
+"de": "Nicht der Motor. Die Entfernung.",
 "tr": "Motor değil. Mesafe."
 },
 {
 "en": "So in the early 1900s, as cars spread across America, their churches drew a line.",
+"es": "Así que a principios del siglo XX, cuando los coches se extendían por Estados Unidos, sus iglesias trazaron una línea.",
+"pt-BR": "Então, no início do século XX, quando os carros se espalhavam pelos Estados Unidos, as igrejas deles traçaram um limite.",
+"fr": "Alors, au début du XXe siècle, quand la voiture gagnait l'Amérique, leurs Églises ont tracé une limite.",
+"de": "Also zogen ihre Gemeinden Anfang des 20. Jahrhunderts, als sich Autos in Amerika verbreiteten, eine Grenze.",
 "tr": "Yirminci yüzyılın başında arabalar Amerika'ya yayılırken, kiliseleri bir çizgi çekti."
 },
 {
 "en": "Riding in one? Usually fine. Owning one? No.",
+"es": "¿Viajar en uno? Normalmente, sí. ¿Tener uno? No.",
+"pt-BR": "Andar em um? Geralmente, tudo bem. Ter um? Não.",
+"fr": "Monter dans une voiture ? En général, oui. En posséder une ? Non.",
+"de": "Mitfahren? Meistens in Ordnung. Eins besitzen? Nein.",
 "tr": "Binmek mi? Genellikle olur. Sahip olmak mı? Hayır."
 },
 {
 "en": "But why would a church decide about cars at all?",
+"es": "Pero ¿por qué decide una iglesia sobre los coches?",
+"pt-BR": "Mas por que uma igreja decidiria sobre carros?",
+"fr": "Mais pourquoi une Église déciderait-elle au sujet des voitures ?",
+"de": "Aber warum entscheidet eine Kirche überhaupt über Autos?",
 "tr": "Peki bir kilise neden arabalara karar versin?"
 },
 {
 "en": "For that, we have to go back about five hundred years, to Switzerland.",
+"es": "Para eso hay que volver unos quinientos años atrás, a Suiza.",
+"pt-BR": "Para isso, temos de voltar uns quinhentos anos, até a Suíça.",
+"fr": "Pour le comprendre, il faut remonter d'environ cinq cents ans, en Suisse.",
+"de": "Dafür müssen wir rund fünfhundert Jahre zurück, in die Schweiz.",
 "tr": "Bunun için yaklaşık beş yüz yıl geriye, İsviçre'ye gidiyoruz."
 },
 {
 "en": "In 1525, a small group in Zurich began baptizing adults.",
+"es": "En 1525, un pequeño grupo de Zúrich empezó a bautizar a adultos.",
+"pt-BR": "Em 1525, um pequeno grupo em Zurique começou a batizar adultos.",
+"fr": "En 1525, un petit groupe de Zurich commença à baptiser des adultes.",
+"de": "1525 begann eine kleine Gruppe in Zürich, Erwachsene zu taufen.",
 "tr": "Bin beş yüz yirmi beşte, Zürih'te küçük bir grup yetişkinleri vaftiz etmeye başladı."
 },
 {
 "en": "They believed faith had to be a choice, and a baby can't choose.",
+"es": "Creían que la fe debía ser una elección, y un bebé no puede elegir.",
+"pt-BR": "Eles acreditavam que a fé tinha de ser uma escolha, e um bebê não pode escolher.",
+"fr": "Pour eux, la foi devait être un choix, et un bébé ne peut pas choisir.",
+"de": "Sie glaubten, Glaube müsse eine Entscheidung sein, und ein Baby kann nicht entscheiden.",
 "tr": "Onlara göre inanç bir seçim olmalıydı. Bir bebek ise seçemezdi."
 },
 {
 "en": "Their enemies called them Anabaptists: the re-baptizers.",
+"es": "Sus enemigos los llamaron anabaptistas: los que bautizan de nuevo.",
+"pt-BR": "Seus inimigos os chamaram de anabatistas: os que batizam de novo.",
+"fr": "Leurs ennemis les appelèrent anabaptistes : ceux qui rebaptisent.",
+"de": "Ihre Gegner nannten sie Anabaptisten: die Wiedertäufer.",
 "tr": "Düşmanları onlara Anabaptist dedi: yeniden vaftiz edenler."
 },
 {
 "en": "It was a crime. Across Europe, many hundreds were executed.",
+"es": "Era un delito. En toda Europa, muchos cientos fueron ejecutados.",
+"pt-BR": "Era crime. Por toda a Europa, muitas centenas foram executadas.",
+"fr": "C'était un crime. À travers l'Europe, plusieurs centaines furent exécutés.",
+"de": "Es war ein Verbrechen. In ganz Europa wurden viele Hundert hingerichtet.",
 "tr": "Bu bir suçtu. Avrupa'da yüzlercesi idam edildi."
 },
 {
 "en": "Others fled to remote farms and valleys.",
+"es": "Otros huyeron a granjas y valles remotos.",
+"pt-BR": "Outros fugiram para fazendas e vales remotos.",
+"fr": "D'autres s'enfuirent vers des fermes et des vallées isolées.",
+"de": "Andere flohen auf abgelegene Höfe und in entlegene Täler.",
 "tr": "Diğerleri uzak çiftliklere, vadilere kaçtı."
 },
 {
 "en": "They learned to stay close together, and a little apart from the world.",
+"es": "Aprendieron a mantenerse unidos, y un poco apartados del mundo.",
+"pt-BR": "Aprenderam a ficar unidos, e um pouco afastados do mundo.",
+"fr": "Ils apprirent à rester soudés, et un peu à l'écart du monde.",
+"de": "Sie lernten, eng zusammenzubleiben, und ein wenig abseits der Welt.",
 "tr": "Birbirlerine yakın, dünyadan biraz ayrı durmayı öğrendiler."
 },
 {
 "en": "Then, in 1693, a disagreement split the group.",
+"es": "Luego, en 1693, un desacuerdo dividió al grupo.",
+"pt-BR": "Depois, em 1693, um desacordo dividiu o grupo.",
+"fr": "Puis, en 1693, un désaccord divisa le groupe.",
+"de": "Dann, 1693, spaltete ein Streit die Gruppe.",
 "tr": "Sonra, bin altı yüz doksan üçte, bir anlaşmazlık grubu böldü."
 },
 {
 "en": "A leader named Jakob Ammann wanted stricter rules.",
+"es": "Un líder llamado Jakob Ammann quería reglas más estrictas.",
+"pt-BR": "Um líder chamado Jakob Ammann queria regras mais rígidas.",
+"fr": "Un chef nommé Jakob Ammann voulait des règles plus strictes.",
+"de": "Ein Anführer namens Jakob Ammann wollte strengere Regeln.",
 "tr": "Yakob Amman adlı bir önder daha sıkı kurallar istedi."
 },
 {
 "en": "Simple clothes. Untrimmed beards.",
+"es": "Ropa sencilla. Barbas sin recortar.",
+"pt-BR": "Roupas simples. Barbas sem aparar.",
+"fr": "Des vêtements simples. Des barbes non taillées.",
+"de": "Einfache Kleidung. Ungestutzte Bärte.",
 "tr": "Sade giysiler. Kesilmemiş sakallar."
 },
 {
 "en": "And distance from people who broke their promises to the church.",
+"es": "Y distancia de quienes rompían sus promesas a la iglesia.",
+"pt-BR": "E distância de quem quebrava suas promessas à igreja.",
+"fr": "Et une distance envers ceux qui rompaient leurs promesses à l'Église.",
+"de": "Und Abstand zu Menschen, die ihr Versprechen gegenüber der Kirche brachen.",
 "tr": "Ve kiliseye verdiği sözü bozanlarla araya mesafe."
 },
 {
 "en": "Those who followed Ammann became... the Amish.",
+"es": "Los que siguieron a Ammann se convirtieron en... los amish.",
+"pt-BR": "Os que seguiram Ammann se tornaram... os amish.",
+"fr": "Ceux qui suivirent Ammann devinrent... les amish.",
+"de": "Wer Ammann folgte, wurde... amisch.",
 "tr": "Amman'ın ardından gidenler... Amişler oldu."
 },
 {
 "en": "Many of them lived here, in Alsace, today in France, and in the Palatinate, in Germany.",
+"es": "Muchos vivían aquí, en Alsacia, hoy en Francia, y en el Palatinado, en Alemania.",
+"pt-BR": "Muitos viviam aqui, na Alsácia, hoje na França, e no Palatinado, na Alemanha.",
+"fr": "Beaucoup vivaient ici, en Alsace, aujourd'hui en France, et dans le Palatinat, en Allemagne.",
+"de": "Viele von ihnen lebten hier, im Elsass, heute in Frankreich, und in der Pfalz in Deutschland.",
 "tr": "Birçoğu bugün Fransa'da olan Alsas'ta ve Almanya'daki Palatina'da yaşıyordu."
 },
 {
 "en": "But across the ocean, Pennsylvania promised religious freedom. And farmland.",
+"es": "Pero al otro lado del océano, Pensilvania prometía libertad religiosa. Y tierras de cultivo.",
+"pt-BR": "Mas do outro lado do oceano, a Pensilvânia prometia liberdade religiosa. E terras para plantar.",
+"fr": "Mais de l'autre côté de l'océan, la Pennsylvanie promettait la liberté religieuse. Et des terres.",
+"de": "Doch jenseits des Ozeans versprach Pennsylvania Religionsfreiheit. Und Ackerland.",
 "tr": "Ama okyanusun ötesinde Pensilvanya din özgürlüğü vaat ediyordu. Bir de tarla."
 },
 {
 "en": "In the 1700s, Amish families began to cross the Atlantic.",
+"es": "En el siglo XVIII, familias amish empezaron a cruzar el Atlántico.",
+"pt-BR": "No século XVIII, famílias amish começaram a cruzar o Atlântico.",
+"fr": "Au XVIIIe siècle, des familles amish commencèrent à traverser l'Atlantique.",
+"de": "Im 18. Jahrhundert begannen amische Familien, den Atlantik zu überqueren.",
 "tr": "Bin yedi yüzlerde Amiş aileler Atlantik'i geçmeye başladı."
 },
 {
 "en": "More followed in the 1800s, on to Ohio, and Indiana.",
+"es": "Más familias llegaron en el siglo XIX, y siguieron hasta Ohio e Indiana.",
+"pt-BR": "Mais famílias vieram no século XIX, seguindo até Ohio e Indiana.",
+"fr": "D'autres suivirent au XIXe siècle, jusque dans l'Ohio et l'Indiana.",
+"de": "Im 19. Jahrhundert folgten weitere, bis nach Ohio und Indiana.",
 "tr": "Bin sekiz yüzlerde yenileri geldi, Ohayo'ya ve İndiana'ya gitti."
 },
 {
 "en": "And the ones who stayed in Europe? Little by little, they joined other churches.",
+"es": "¿Y los que se quedaron en Europa? Poco a poco se unieron a otras iglesias.",
+"pt-BR": "E os que ficaram na Europa? Aos poucos, entraram em outras igrejas.",
+"fr": "Et ceux qui restèrent en Europe ? Peu à peu, ils rejoignirent d'autres Églises.",
+"de": "Und die, die in Europa blieben? Nach und nach schlossen sie sich anderen Kirchen an.",
 "tr": "Avrupa'da kalanlar mı? Yavaş yavaş başka kiliselere katıldılar."
 },
 {
 "en": "The last Amish congregation there came to an end in 1937.",
+"es": "La última congregación amish de allí llegó a su fin en 1937.",
+"pt-BR": "A última congregação amish de lá chegou ao fim em 1937.",
+"fr": "La dernière assemblée amish d'Europe prit fin en 1937.",
+"de": "Die letzte amische Gemeinde dort endete 1937.",
 "tr": "Oradaki son Amiş cemaati bin dokuz yüz otuz yedide sona erdi."
 },
 {
 "en": "So today, there are no Amish communities left in the place where the Amish began.",
+"es": "Así que hoy no quedan comunidades amish en el lugar donde nacieron los amish.",
+"pt-BR": "Por isso, hoje não restam comunidades amish no lugar onde os amish surgiram.",
+"fr": "Aujourd'hui, il ne reste donc aucune communauté amish là où les amish sont nés.",
+"de": "Heute gibt es also keine amischen Gemeinden mehr an dem Ort, wo die Amischen entstanden.",
 "tr": "Yani bugün Amişlerin doğduğu yerde hiç Amiş topluluğu yok."
 },
 {
 "en": "But their language made the trip.",
+"es": "Pero su idioma sí hizo el viaje.",
+"pt-BR": "Mas a língua deles fez a viagem.",
+"fr": "Mais leur langue, elle, a fait le voyage.",
+"de": "Aber ihre Sprache hat die Reise mitgemacht.",
 "tr": "Ama dilleri yolculuğu tamamladı."
 },
 {
 "en": "At home, most Amish speak Pennsylvania Dutch. Which is not Dutch.",
+"es": "En casa, la mayoría de los amish habla «Pennsylvania Dutch». Que no es neerlandés.",
+"pt-BR": "Em casa, a maioria dos amish fala “Pennsylvania Dutch”. Que não é holandês.",
+"fr": "À la maison, la plupart des amish parlent le « Pennsylvania Dutch ». Qui n'est pas du néerlandais.",
+"de": "Zu Hause sprechen die meisten Amischen „Pennsylvania Dutch“. Das ist kein Niederländisch.",
 "tr": "Evde çoğu \"Pensilvanya Daç\" konuşur. Adı Felemenkçe demek, ama değil."
 },
 {
 "en": "It's a kind of German, and its closest relatives are here, in the Palatinate.",
+"es": "Es un tipo de alemán, y sus parientes más cercanos están aquí, en el Palatinado.",
+"pt-BR": "É um tipo de alemão, e seus parentes mais próximos estão aqui, no Palatinado.",
+"fr": "C'est une forme d'allemand, et ses plus proches parents sont ici, dans le Palatinat.",
+"de": "Es ist eine Form des Deutschen, und die nächsten Verwandten sind hier, in der Pfalz.",
 "tr": "Bir tür Almanca. En yakın akrabaları burada, Palatina'da."
 },
 {
 "en": "In older English, \"Dutch\" could simply mean German speakers.",
+"es": "En el inglés antiguo, «Dutch» podía significar simplemente hablantes de alemán.",
+"pt-BR": "No inglês mais antigo, “Dutch” podia significar simplesmente falantes de alemão.",
+"fr": "En anglais plus ancien, « Dutch » pouvait simplement désigner les germanophones.",
+"de": "Im älteren Englisch konnte „Dutch“ einfach Deutschsprachige bedeuten.",
 "tr": "Eski İngilizcede \"Daç\", Almanca konuşanlar için de kullanılırdı."
 },
 {
 "en": "The name stuck, and it has confused people ever since.",
+"es": "El nombre se quedó, y desde entonces confunde a la gente.",
+"pt-BR": "O nome ficou, e confunde as pessoas desde então.",
+"fr": "Le nom est resté, et il sème la confusion depuis.",
+"de": "Der Name blieb, und er verwirrt die Leute bis heute.",
 "tr": "Ad öyle kaldı ve o gün bugündür kafa karıştırıyor."
 },
 {
 "en": "Now, back to the rules. They have a name: the Ordnung. German for \"order\".",
+"es": "Volvamos a las reglas. Tienen un nombre: la Ordnung. «Orden», en alemán.",
+"pt-BR": "Voltando às regras. Elas têm um nome: a Ordnung. “Ordem”, em alemão.",
+"fr": "Revenons aux règles. Elles ont un nom : l'Ordnung. « Ordre », en allemand.",
+"de": "Zurück zu den Regeln. Sie haben einen Namen: die Ordnung.",
 "tr": "Şimdi kurallara dönelim. Bir adları var: Ordnung. Almanca \"düzen\"."
 },
 {
 "en": "Usually, it isn't even written down.",
+"es": "Normalmente, ni siquiera está escrita.",
+"pt-BR": "Geralmente, ela nem está escrita.",
+"fr": "D'habitude, elle n'est même pas écrite.",
+"de": "Meistens ist sie nicht einmal aufgeschrieben.",
 "tr": "Genellikle yazılı bile değildir."
 },
 {
 "en": "And there's no Amish headquarters. No Amish president.",
+"es": "Y no hay una sede amish. Ni un presidente amish.",
+"pt-BR": "E não existe uma sede amish. Nem um presidente amish.",
+"fr": "Et il n'y a pas de siège amish. Pas de président amish.",
+"de": "Und es gibt keine amische Zentrale. Keinen amischen Präsidenten.",
 "tr": "Amişlerin bir genel merkezi yok. Başkanı da yok."
 },
 {
 "en": "The rules are set locally, by church districts of about twenty to forty families.",
+"es": "Las reglas se fijan localmente, en distritos de unas veinte a cuarenta familias.",
+"pt-BR": "As regras são definidas localmente, em distritos de cerca de vinte a quarenta famílias.",
+"fr": "Les règles sont fixées localement, par des districts d'environ vingt à quarante familles.",
+"de": "Die Regeln werden vor Ort festgelegt, von Bezirken mit etwa zwanzig bis vierzig Familien.",
 "tr": "Kuralları yirmi ila kırk ailelik kilise bölgeleri kendileri koyar."
 },
 {
 "en": "Small enough to meet for worship in somebody's home.",
+"es": "Tan pequeños que el culto cabe en la casa de alguien.",
+"pt-BR": "Pequenos o bastante para o culto caber na casa de alguém.",
+"fr": "Assez petits pour se réunir au culte chez quelqu'un.",
+"de": "Klein genug für einen Gottesdienst bei jemandem zu Hause.",
 "tr": "Birinin evinde ibadet edebilecek kadar küçükler."
 },
 {
 "en": "When a new machine appears, the question isn't \"is it modern?\"",
+"es": "Cuando aparece una máquina nueva, la pregunta no es «¿es moderna?».",
+"pt-BR": "Quando surge uma máquina nova, a pergunta não é “ela é moderna?”.",
+"fr": "Quand une nouvelle machine apparaît, la question n'est pas « est-ce moderne ? ».",
+"de": "Taucht eine neue Maschine auf, lautet die Frage nicht: „Ist sie modern?“",
 "tr": "Yeni bir makine çıkınca soru \"modern mi?\" değildir."
 },
 {
 "en": "The question is: \"what will it do to us?\"",
+"es": "La pregunta es: «¿qué nos va a hacer a nosotros?».",
+"pt-BR": "A pergunta é: “o que ela vai fazer conosco?”.",
+"fr": "La question est : « qu'est-ce que cela va nous faire ? ».",
+"de": "Die Frage lautet: „Was macht sie mit uns?“",
 "tr": "Soru şudur: \"Bize ne yapacak?\""
 },
 {
 "en": "A telephone in the kitchen? It can interrupt dinner.",
+"es": "¿Un teléfono en la cocina? Puede interrumpir la cena.",
+"pt-BR": "Um telefone na cozinha? Pode interromper o jantar.",
+"fr": "Un téléphone dans la cuisine ? Il peut interrompre le dîner.",
+"de": "Ein Telefon in der Küche? Es kann das Abendessen stören.",
 "tr": "Mutfakta telefon mu? Yemeği bölebilir."
 },
 {
 "en": "So in many places, it went outside, into a hut, sometimes shared by several families.",
+"es": "Así que en muchos lugares se fue afuera, a una caseta, a veces compartida por varias familias.",
+"pt-BR": "Então, em muitos lugares, ele foi para fora, para uma casinha, às vezes dividida por várias famílias.",
+"fr": "Alors, en bien des endroits, il est parti dehors, dans une cabane, parfois partagée par plusieurs familles.",
+"de": "Also kam es vielerorts nach draußen, in ein Häuschen, das sich manchmal mehrere Familien teilen.",
 "tr": "Bu yüzden birçok yerde dışarıya, bazen birkaç ailenin paylaştığı bir kulübeye taşındı."
 },
 {
 "en": "Electricity from the grid? That's a wire from the outside world, straight into your living room.",
+"es": "¿Electricidad de la red? Es un cable del mundo exterior, directo a tu sala.",
+"pt-BR": "Eletricidade da rede? É um fio do mundo lá fora, direto para a sua sala.",
+"fr": "L'électricité du réseau ? C'est un fil venu du monde extérieur, droit dans votre salon.",
+"de": "Strom aus dem Netz? Das ist ein Draht aus der Außenwelt, direkt in dein Wohnzimmer.",
 "tr": "Şebeke elektriği mi? Dış dünyadan doğruca oturma odanıza gelen bir tel."
 },
 {
 "en": "And after the wire come the radio, and the television.",
+"es": "Y después del cable llegan la radio y la televisión.",
+"pt-BR": "E depois do fio vêm o rádio e a televisão.",
+"fr": "Et après le fil viennent la radio et la télévision.",
+"de": "Und nach dem Draht kommen das Radio und der Fernseher.",
 "tr": "Telin ardından radyo gelir, televizyon gelir."
 },
 {
 "en": "But a battery? A solar panel? In many communities, that's fine.",
+"es": "¿Y una batería? ¿Un panel solar? En muchas comunidades, no hay problema.",
+"pt-BR": "Mas uma bateria? Um painel solar? Em muitas comunidades, tudo bem.",
+"fr": "Mais une batterie ? Un panneau solaire ? Dans beaucoup de communautés, pas de problème.",
+"de": "Aber eine Batterie? Ein Solarpanel? In vielen Gemeinden ist das in Ordnung.",
 "tr": "Peki pil? Güneş paneli? Birçok toplulukta sorun değil."
 },
 {
 "en": "Some workshops run their tools on compressed air.",
+"es": "Algunos talleres mueven sus herramientas con aire comprimido.",
+"pt-BR": "Algumas oficinas movem suas ferramentas com ar comprimido.",
+"fr": "Certains ateliers font tourner leurs outils à l'air comprimé.",
+"de": "Manche Werkstätten betreiben ihr Werkzeug mit Druckluft.",
 "tr": "Bazı atölyelerde aletler basınçlı havayla çalışır."
 },
 {
 "en": "People even have a name for it: Amish electricity.",
+"es": "La gente incluso le puso nombre: electricidad amish.",
+"pt-BR": "As pessoas até deram um nome a isso: eletricidade amish.",
+"fr": "On lui a même donné un nom : l'électricité amish.",
+"de": "Dafür gibt es sogar einen Namen: amische Elektrizität.",
 "tr": "Buna bir ad bile takılmış: Amiş elektriği."
 },
 {
 "en": "And because every district decides for itself, the answer can change when you cross a road.",
+"es": "Y como cada distrito decide por sí mismo, la respuesta puede cambiar al cruzar una carretera.",
+"pt-BR": "E como cada distrito decide por si, a resposta pode mudar quando você atravessa uma estrada.",
+"fr": "Et comme chaque district décide pour lui-même, la réponse peut changer quand on traverse une route.",
+"de": "Und weil jeder Bezirk selbst entscheidet, kann sich die Antwort auf der anderen Straßenseite ändern.",
 "tr": "Her bölge kendi karar verdiği için, cevap yolun karşısına geçince değişebilir."
 },
 {
 "en": "Here, buggies have electric lights. There, only a lantern.",
+"es": "Aquí, los carruajes llevan luces eléctricas. Allí, solo un farol.",
+"pt-BR": "Aqui, as charretes têm luzes elétricas. Ali, só um lampião.",
+"fr": "Ici, les carrioles ont des feux électriques. Là, seulement une lanterne.",
+"de": "Hier haben die Kutschen elektrisches Licht. Dort nur eine Laterne.",
 "tr": "Burada at arabalarının elektrikli lambası var. Orada yalnızca fener."
 },
 {
 "en": "Here, a tractor is fine, if it has steel wheels. Good luck driving that to town.",
+"es": "Aquí, un tractor está bien, si tiene ruedas de acero. Suerte llevándolo hasta el pueblo.",
+"pt-BR": "Aqui, um trator é permitido, se tiver rodas de aço. Boa sorte indo à cidade com ele.",
+"fr": "Ici, un tracteur est permis, s'il a des roues en acier. Bonne chance pour aller en ville avec.",
+"de": "Hier ist ein Traktor in Ordnung, wenn er Stahlräder hat. Viel Glück auf der Fahrt in die Stadt.",
 "tr": "Burada traktör serbest, tekerlekleri çelikse. Onunla şehre inmek mi? Kolay gelsin."
 },
 {
 "en": "But what if you grow up Amish... and you want the car?",
+"es": "Pero ¿y si creces siendo amish... y quieres el coche?",
+"pt-BR": "Mas e se você cresce amish... e quer o carro?",
+"fr": "Mais si vous grandissez amish... et que vous voulez la voiture ?",
+"de": "Aber was, wenn du amisch aufwächst... und das Auto willst?",
 "tr": "Peki ya Amiş olarak büyüdüyseniz... ve arabayı istiyorsanız?"
 },
 {
 "en": "Remember, faith has to be a choice.",
+"es": "Recuerda: la fe tiene que ser una elección.",
+"pt-BR": "Lembre-se: a fé tem de ser uma escolha.",
+"fr": "Rappelez-vous : la foi doit être un choix.",
+"de": "Denk daran: Glaube muss eine Entscheidung sein.",
 "tr": "Hatırlayın, inanç bir seçim olmalı."
 },
 {
 "en": "At about sixteen, young people get more freedom.",
+"es": "Hacia los dieciséis años, los jóvenes tienen más libertad.",
+"pt-BR": "Por volta dos dezesseis anos, os jovens ganham mais liberdade.",
+"fr": "Vers seize ans, les jeunes ont plus de liberté.",
+"de": "Mit etwa sechzehn bekommen junge Leute mehr Freiheit.",
 "tr": "On altı yaş civarında gençler daha özgür olur."
 },
 {
 "en": "It's called rumspringa: \"running around\".",
+"es": "Se llama rumspringa: «correr de un lado a otro».",
+"pt-BR": "Chama-se rumspringa: “correr por aí”.",
+"fr": "Cela s'appelle le rumspringa : « courir çà et là ».",
+"de": "Das heißt Rumspringa: „herumspringen“.",
 "tr": "Buna \"rumşpringa\" denir: \"etrafta koşturmak\"."
 },
 {
 "en": "TV shows make it look like one wild party.",
+"es": "Los programas de TV lo muestran como una fiesta desenfrenada.",
+"pt-BR": "Programas de TV fazem parecer uma grande festa sem limites.",
+"fr": "À la télé, on dirait une immense fête débridée.",
+"de": "TV-Shows lassen es aussehen wie eine einzige wilde Party.",
 "tr": "Televizyon bunu çılgın bir parti gibi gösterir."
 },
 {
 "en": "For most, it's more like singing, volleyball, and finding someone to marry.",
+"es": "Para la mayoría es más bien cantar, jugar al voleibol y encontrar con quién casarse.",
+"pt-BR": "Para a maioria, é mais cantar, jogar vôlei e encontrar alguém para casar.",
+"fr": "Pour la plupart, c'est plutôt chanter, jouer au volley et trouver quelqu'un à épouser.",
+"de": "Für die meisten ist es eher Singen, Volleyball und die Suche nach jemandem zum Heiraten.",
 "tr": "Çoğu içinse şarkı, voleybol ve evlenecek birini bulmaktır."
 },
 {
 "en": "And then comes the question.",
+"es": "Y entonces llega la pregunta.",
+"pt-BR": "E então vem a pergunta.",
+"fr": "Puis vient la question.",
+"de": "Und dann kommt die Frage.",
 "tr": "Sonra o soru gelir."
 },
 {
 "en": "Do you want to be baptized, and promise to keep the rules? Or not?",
+"es": "¿Quieres bautizarte y prometer cumplir las reglas? ¿O no?",
+"pt-BR": "Você quer ser batizado e prometer cumprir as regras? Ou não?",
+"fr": "Voulez-vous être baptisé et promettre de suivre les règles ? Ou non ?",
+"de": "Willst du dich taufen lassen und versprechen, die Regeln zu halten? Oder nicht?",
 "tr": "Vaftiz olup kurallara uyacağına söz vermek istiyor musun? İstemiyor musun?"
 },
 {
 "en": "So how many stay? On average, about eighty-five percent.",
+"es": "¿Cuántos se quedan? En promedio, alrededor del ochenta y cinco por ciento.",
+"pt-BR": "Quantos ficam? Em média, cerca de oitenta e cinco por cento.",
+"fr": "Alors, combien restent ? En moyenne, environ quatre-vingt-cinq pour cent.",
+"de": "Wie viele bleiben also? Im Schnitt etwa fünfundachtzig Prozent.",
 "tr": "Peki kaçı kalıyor? Ortalama yüzde seksen beşi."
 },
 {
 "en": "But staying close comes at a cost.",
+"es": "Pero mantenerse unidos tiene un costo.",
+"pt-BR": "Mas ficar unidos tem um custo.",
+"fr": "Mais rester proches a un prix.",
+"de": "Aber eng zusammenzubleiben hat seinen Preis.",
 "tr": "Ama yakın kalmanın bir bedeli var."
 },
 {
 "en": "School usually ends after eighth grade.",
+"es": "La escuela suele terminar después del octavo grado.",
+"pt-BR": "A escola geralmente termina depois do oitavo ano.",
+"fr": "L'école s'arrête en général après huit années de classe.",
+"de": "Die Schule endet meist nach der achten Klasse.",
 "tr": "Okul genellikle sekizinci sınıfta biter."
 },
 {
 "en": "And if you're baptized, and then you leave, even your own family may keep its distance.",
+"es": "Y si te bautizas y luego te vas, hasta tu propia familia puede mantener distancia.",
+"pt-BR": "E se você é batizado e depois sai, até a sua própria família pode manter distância.",
+"fr": "Et si vous êtes baptisé, puis que vous partez, même votre famille peut garder ses distances.",
+"de": "Und wenn du getauft bist und dann gehst, hält vielleicht sogar deine eigene Familie Abstand.",
 "tr": "Vaftiz olup sonra ayrılırsanız, kendi aileniz bile araya mesafe koyabilir."
 },
 {
 "en": "For some people, that is a very high price.",
+"es": "Para algunas personas, es un precio muy alto.",
+"pt-BR": "Para algumas pessoas, é um preço muito alto.",
+"fr": "Pour certains, c'est un prix très élevé.",
+"de": "Für manche Menschen ist das ein sehr hoher Preis.",
 "tr": "Bazıları için bu çok ağır bir bedel."
 },
 {
 "en": "But look at the map. Around 1900, there were only a few thousand Amish.",
+"es": "Pero mira el mapa. Hacia 1900, había solo unos pocos miles de amish.",
+"pt-BR": "Mas olhe o mapa. Por volta de 1900, havia só alguns milhares de amish.",
+"fr": "Mais regardez la carte. Vers 1900, il n'y avait que quelques milliers d'amish.",
+"de": "Aber sieh auf die Karte. Um 1900 gab es nur ein paar Tausend Amische.",
 "tr": "Ama haritaya bakın. Bin dokuz yüz civarında yalnızca birkaç bin Amiş vardı."
 },
 {
 "en": "Today, there are more than four hundred thousand,",
+"es": "Hoy son más de cuatrocientos mil,",
+"pt-BR": "Hoje são mais de quatrocentos mil,",
+"fr": "Aujourd'hui, ils sont plus de quatre cent mille,",
+"de": "Heute sind es mehr als vierhunderttausend,",
 "tr": "Bugün dört yüz binden fazlalar"
 },
 {
 "en": "and the number doubles about every twenty years.",
+"es": "y el número se duplica cada veinte años, más o menos.",
+"pt-BR": "e o número dobra a cada vinte anos, mais ou menos.",
+"fr": "et leur nombre double tous les vingt ans environ.",
+"de": "und die Zahl verdoppelt sich etwa alle zwanzig Jahre.",
 "tr": "ve sayıları yaklaşık yirmi yılda bir ikiye katlanıyor."
 },
 {
 "en": "Most live in Pennsylvania, Ohio and Indiana.",
+"es": "La mayoría vive en Pensilvania, Ohio e Indiana.",
+"pt-BR": "A maioria vive na Pensilvânia, em Ohio e em Indiana.",
+"fr": "La plupart vivent en Pennsylvanie, dans l'Ohio et dans l'Indiana.",
+"de": "Die meisten leben in Pennsylvania, Ohio und Indiana.",
 "tr": "Çoğu Pensilvanya, Ohayo ve İndiana'da yaşıyor."
 },
 {
 "en": "But there are settlements in more than thirty states, in Canada, and even in Bolivia.",
+"es": "Pero hay asentamientos en más de treinta estados, en Canadá, e incluso en Bolivia.",
+"pt-BR": "Mas há povoados em mais de trinta estados, no Canadá e até na Bolívia.",
+"fr": "Mais il existe des colonies dans plus de trente États, au Canada, et même en Bolivie.",
+"de": "Aber es gibt Siedlungen in mehr als dreißig Bundesstaaten, in Kanada und sogar in Bolivien.",
 "tr": "Ama otuzdan fazla eyalette, Kanada'da, hatta Bolivya'da bile yerleşimleri var."
 },
 {
 "en": "A people without cars... and they're growing much faster than the country around them.",
+"es": "Un pueblo sin coches... que crece mucho más rápido que el país que lo rodea.",
+"pt-BR": "Um povo sem carros... que cresce muito mais rápido que o país ao redor.",
+"fr": "Un peuple sans voitures... qui grandit bien plus vite que le pays qui l'entoure.",
+"de": "Ein Volk ohne Autos... und es wächst viel schneller als das Land ringsum.",
 "tr": "Arabasız bir halk... ve çevrelerindeki ülkeden çok daha hızlı büyüyorlar."
 },
 {
 "en": "So, why do the Amish live without cars?",
+"es": "Entonces, ¿por qué los amish viven sin coches?",
+"pt-BR": "Então, por que os amish vivem sem carros?",
+"fr": "Alors, pourquoi les amish vivent-ils sans voiture ?",
+"de": "Also, warum leben die Amischen ohne Autos?",
 "tr": "Peki Amişler neden arabasız yaşıyor?"
 },
 {
 "en": "Because a car can take you anywhere.",
+"es": "Porque un coche puede llevarte a cualquier parte.",
+"pt-BR": "Porque um carro pode levar você a qualquer lugar.",
+"fr": "Parce qu'une voiture peut vous emmener n'importe où.",
+"de": "Weil ein Auto dich überallhin bringen kann.",
 "tr": "Çünkü araba sizi her yere götürebilir."
 },
 {
 "en": "And they built their whole life around staying near each other.",
+"es": "Y ellos construyeron toda su vida en torno a quedarse cerca unos de otros.",
+"pt-BR": "E eles construíram a vida inteira em torno de ficar perto uns dos outros.",
+"fr": "Et eux ont bâti toute leur vie autour de l'idée de rester proches les uns des autres.",
+"de": "Und sie haben ihr ganzes Leben darauf gebaut, nah beieinander zu bleiben.",
 "tr": "Onlar ise bütün hayatlarını birbirlerine yakın kalmak üzerine kurdu."
 },
 {
 "en": "Now draw your own circle. As far as a horse could take you today, and bring you home.",
+"es": "Ahora dibuja tu propio círculo. Hasta donde un caballo pudiera llevarte hoy, y traerte a casa.",
+"pt-BR": "Agora desenhe o seu próprio círculo. Até onde um cavalo poderia levar você hoje, e trazer para casa.",
+"fr": "Maintenant, tracez votre propre cercle. Aussi loin qu'un cheval pourrait vous emmener aujourd'hui, et vous ramener.",
+"de": "Zieh jetzt deinen eigenen Kreis. So weit, wie dich ein Pferd heute bringen könnte, und wieder nach Hause.",
 "tr": "Şimdi kendi dairenizi çizin. Bir atın bugün sizi götürüp eve getirebileceği kadar."
 },
 {
 "en": "Who's inside it?",
+"es": "¿Quién está dentro?",
+"pt-BR": "Quem está dentro dele?",
+"fr": "Qui est à l'intérieur ?",
+"de": "Wer ist darin?",
 "tr": "İçinde kim var?"
 }
 ]
