@@ -47,6 +47,25 @@ def H1(l="en", n="H1"):          # the Hasidic cover: three cheerful faces, the 
     dim(f); full(f, "sevimli_araba", 960, 1062, 165, 1, False, 0); ban(f, 960, 972, 104, 20); line(f, s, z); save(f, n); B.DAY[0] = True
 def H2(l="en", n="H2"):          # the crossed-out car takes the middle seat
     f, s, z = studio(l); [(f.glow(x, 640, 430, (150, 112, 68), .24), full(f, q, x, 1085, 770, 1, False, 0)) for q, x in ((FC[0], 330), (FC[2], 1590))]; dim(f); f.glow(960, 690, 520, (255, 226, 176), .4); full(f, "sevimli_araba", 960, 815, 245, 1, False, 0); ban(f, 960, 690, 285, 42); line(f, s, z); save(f, n); B.DAY[0] = True
+def spr(f, q, x, y, h, flip=False, sh=True): c, f.c = f.c, None; R._sp0(f, q, x, y, h, 1, flip, 0, shadow=sh); f.c = c
+def head2(f, l, dark):
+    s = L1[l]; z = min(200, int(200 * 1780 / B.text(s, 200, DARK, "play", 0)[1])); y = 14 + (200 - z) * .7
+    if dark: B.DAY[0] = False; im, w = B.text(s, z, YEL, "play", 0); [f.blit(im, W / 2 - w / 2 - B.PAD, y - B.PAD, 1) for _ in (0, 1)]; B.DAY[0] = True
+    else: big(f, W / 2, y, s, z, RED, "m")
+def M(l="en", n="M1", dark=False, man_=True):
+    """the film's own picture: the field map, the circle a horse can cover, the cars outside it"""
+    f = Frame(Cam(FARM[0] + (.045 if man_ else 0), FARM[1] + .028, .66, 24), sat=1.05); cx, cy = f.c.xy(*FARM)
+    if dark: f.a = np.clip(f.a.astype(np.float32) * np.float32((.40, .42, .46)), 0, 255).astype(np.uint8)
+    P = np.stack([870 + 455 * np.cos(np.linspace(0, 2 * np.pi, 241)), 655 + 385 * np.sin(np.linspace(0, 2 * np.pi, 241))], -1); q = [np.round(P * 16).astype(np.int32)]; m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, q, 255, cv2.LINE_AA, 4)
+    if dark: f.a = np.clip(f.a * (1 + 1.75 * (cv2.GaussianBlur(m, (0, 0), 4).astype(np.float32) / 255)[..., None] + .35 * (cv2.GaussianBlur(m, (0, 0), 60).astype(np.float32) / 255)[..., None]), 0, 255).astype(np.uint8)
+    else: f.over(m, (255, 252, 236), .42)
+    m[:] = 0; cv2.polylines(m, q, True, 255, 15, cv2.LINE_AA, 4); f.over(m, (242, 192, 92) if dark else RED, 1)
+    spr(f, "farmhouse", 735, 520, 205); spr(f, "barn", 1035, 520, 190); spr(f, "buggy", 895, 890, 300)
+    if dark: B.DAY[0] = False; f.glow(1610, 760, 430, (120, 150, 190), .38); B.DAY[0] = True
+    spr(f, "beyaz_araba", 1622, 960, 325)
+    if dark: B.DAY[0] = False; [f.glow(x, y, r, (225, 238, 255), .75) for x, y, r in ((1358, 782, 70), (1582, 786, 105))]; f.glow(300, 520, 520, (150, 112, 68), .30); B.DAY[0] = True
+    spr(f, "eli_think", 262, 1362, 1130)
+    head2(f, l, dark); save(f, n)
 def Bk(l="en", n="B"):
     f = R.Day2(S.RI + 2); man(f, "buggy", 500, 1000, 470); man(f, "car_ride", 1470, 990, 330, True); no(f, 1470, 770, 265); big(f, W / 2, 30, "WHO MADE THE RULE?", fit("WHO MADE THE RULE?", 230, 1760), DARK, "m"); save(f, n)
 def C():
@@ -56,4 +75,4 @@ def Dk():
 if sys.argv[1:2] == ["diller"]:
     for l in ("es", "pt-BR", "fr", "de", "tr"): A(l, "kapak_" + l)
 else:
-    for g in (sys.argv[1:] or "ABCD"): {"A": A, "B": Bk, "C": C, "D": Dk, "K1": K1, "K2": K2, "K3": K3, "H1": H1, "H2": H2}[g]()
+    for g in (sys.argv[1:] or "ABCD"): {"A": A, "B": Bk, "C": C, "D": Dk, "K1": K1, "K2": K2, "K3": K3, "H1": H1, "H2": H2, "M1": M, "M2": lambda: M(n="M2", dark=True), "M3": lambda: M(n="M3", man_=False)}[g]()
