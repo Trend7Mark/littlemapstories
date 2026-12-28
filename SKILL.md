@@ -53,6 +53,7 @@ The user approved this style with Bir Tawil v3 ("Bu tarzı çok beğendim artık
   - Alex Wright (`GzE4TcXfh9rYCU9gVgPp`) was the English voice until then; the videos already finished keep it.
   - Turkish dub of a finished English video: write a spoken Turkish text line by line for `altyazi.json` (`metin_tr.txt`, numbers in words), then fit it to the picture like `konular/hasidik/ses_yeni.py tr`.
   - If the user sends an own recording, use that.
+- **No hum under the narration** (user, 28 Dec 2026): no constant room tone, no low-wind whooshes, no engine lows; only short scene sounds with the lows cut, silence between them.
 - **Uploads:** texts in EN plus ES, PT-BR, FR and DE, and SRTs in the same 5 languages. **No Turkish translation.**
 - **Check before rendering:** always build a stills sheet and look at it before the full render. Report problems with assets or characters to the user; don't hide them.
 - **Length:** up to about 1:50. The user uploads Reels from the Instagram app (up to 3 min), so no shortened 90 s versions.

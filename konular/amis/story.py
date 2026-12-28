@@ -113,7 +113,7 @@ def sF(t):
     k = fade(t, AN + .1, T_CR, .4, .3); f.text(110, 850, "Anabaptists", 84, k * ease((t - at("Anabaptists")) / .3)); f.text(113, 955, "“the re-baptizers”", 54, k * ease((t - at("the re-baptizers")) / .3), GOLD, "gar")
     f.text(W / 2, 520, "Many hundreds were executed", 70, fade(t, at("Across Europe"), T_FL - .1, .8, .6), CREAM, "play", "m")
     for i, q in enumerate(((7.75, 46.93), (7.05, 47.22), (7.0, 48.1), (7.55, 49.2), (9.6, 48.4))): u = ease((t - T_FL - .1 - .25 * i) / 2.2); f.route(ZUR, q, u, bend=.07, w=4, col=CREAM, al=.85); X, Y = f.c.xy(*q); f.glow(X, Y, 34, (255, 214, 140), .8 * ease((u - .9) / .1)); f.glow(X, Y, 8, (255, 244, 214), ease((u - .9) / .1))
-    who(f, t, "family_flee", 1690, 900, 400, T_FL + .3, CL + 5.5, True); k = fade(t, CL + .1, T8 + .3); f.band(k); f.text(110, 850, "Close together.", 74, k); f.text(113, 948, "A little apart from the world.", 52, k * ease((t - at("and a little apart")) / .4), GOLD, "gar"); return f
+    who(f, t, "family_flee", 1690, 900, 400, T_FL + .3, CL + 5.5, False); k = fade(t, CL + .1, T8 + .3); f.band(k); f.text(110, 850, "Close together.", 74, k); f.text(113, 948, "A little apart from the world.", 52, k * ease((t - at("and a little apart")) / .4), GOLD, "gar"); return f
 def sG(t):
     f = Day(t, "grey"); k = fade(t, T8 + .1, JA, .4, .3); big(f, W / 2, 240, "1693", 220, k, GOLD); s = ease((t - T8 - 1.0) / 1.0); q = 1 - ease((t - JA) / .4)
     move(f, "villagers_1525", 760 - 210 * s, 900, 400, q * ease((t - T8) / .4), t=t); j = ease((t - JA + .1) / .9); move(f, "couple_1700", (1160 + 210 * s) * (1 - j) + 1560 * j, 900, 400 + 160 * j, ease((t - T8) / .4) * (1 - ease((t - AM + .1) / .4)), t=t); f.rule(959, 520, 3, .8 * s * q, GOLD, 380)
@@ -121,6 +121,24 @@ def sG(t):
     for w, a, y in (("Simple clothes", SC, 370), ("Untrimmed beards", UB, 460), ("Distance from promise-breakers", AD, 550)): u = k * ease((t - a) / .35); f.rule(156, y + 38, 36, u, GOLD, 4); f.text(214, y, w, 52, u)
     k = ease((t - AM - .1) / .4); z = at("the Amish", 4) if False else at("Those who followed Ammann became the Amish", end=True) - .55; big(f, W / 2, 330, "Ammann", 150, k * (1 - .65 * ease((t - z) / .4))); f.rule(W / 2 - 60, 560, 120, ease((t - z) / .4), GOLD, 4); big(f, W / 2, 610, "Amish", 210, ease((t - z) / .35), GOLD); return f
 PHI = (-75.15, 39.95)
+SEA = [PALA, (6.8, 51.2), (4.2, 51.95), (1.6, 51.0), (-1.5, 50.1), (-6.5, 49.0), (-18, 48.6), (-32, 46.8), (-46, 43.6), (-58, 41.2), (-68, 39.6), (-73.6, 38.5), (-75.05, 38.9), (-75.45, 39.5), PHI]      # down the Rhine, through the Channel, up the Delaware
+@functools.lru_cache(1)
+def sea_path():                                # evenly spaced points of a smooth curve through SEA (projected)
+    from scipy.interpolate import PchipInterpolator
+    P = np.array([B.N(*q) for q in SEA]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; u = np.linspace(0, d[-1], 400); return np.stack([PchipInterpolator(d, P[:, i])(u) for i in (0, 1)], 1)
+_route = Frame.route
+def route(s, a, b, p, col=GOLD, al=1.0, bend=.18, w=4, head=True, trail=None):
+    if a != PALA or b != PHI: return _route(s, a, b, p, col, al, bend, w, head, trail)
+    if p <= 0 or al <= 0: return
+    w = max(2, round(w * .7)); Q = np.clip(s.c.nn(sea_path()[:max(2, round(min(p, 1) * 400))]), -4000, 6000); q = [np.round(Q * 16).astype(np.int32)]; m = np.zeros((B.H, B.W), np.uint8); cv2.polylines(m, q, False, 255, w + 3, cv2.LINE_AA, 4); s.over(m, INK, .35 * al); m[:] = 0; cv2.polylines(m, q, False, 255, w, cv2.LINE_AA, 4); s.over(m, col, .95 * al); return tuple(Q[-1])
+Frame.route = route
+@functools.lru_cache(4)
+def lane_mask(x0, y0, x1, y1, w0, w1):         # a worn dirt lane on the grass, wider toward the viewer
+    u = np.linspace(0, 1, 60); x = x0 + (x1 - x0) * u ** 1.25 - (x1 - x0) * .17 * np.sin(u * math.pi); y = y0 + (y1 - y0) * u; w = w0 + (w1 - w0) * u; m = np.zeros((B.H, B.W), np.uint8); cv2.fillPoly(m, [np.int32(np.r_[np.c_[x, y - w * .45], np.c_[x, y + w * .45][::-1]])], 255, cv2.LINE_AA)
+    m = cv2.GaussianBlur(m, (0, 0), 3).astype(np.float32); n = cv2.GaussianBlur(np.random.default_rng(3).normal(0, 1, (B.H, B.W)).astype(np.float32), (0, 0), 3); return (m * np.clip(.92 + n * 1.2, .6, 1)).astype(np.uint8)
+@functools.lru_cache(4)
+def lane_soft(p): x = np.arange(B.W, dtype=np.float32)[None]; return (lane_mask(*p) * np.clip((p[2] - x) / ((p[2] - p[0]) * .3), 0, 1) ** .7).astype(np.uint8)      # the far end melts into the grass
+def lane(f, p, a=1.0, soft=False): a > .01 and f.over(lane_soft(p) if soft else lane_mask(*p), (206, 182, 142), a)
 CH = Track((T9 - .5, (7.7, 48.6, 5.6, 26)), (OC - .2, (7.8, 48.8, 4.9, 26)), (OC + 2.4, (-35, 46, 102, 16)), (C8 - .3, (-36, 46, 100, 16)), (C8 + 1.7, (-80.6, 40.4, 13.5, 24)), (T10 + .5, (-80.8, 40.4, 12.6, 24)))
 def sH(t):
     f = Frame(CH(t), sat=.95); w = f.c.span; eu = 1 - ease((w - 14) / 22) if t < C7 else 0; us = ease((t - C8 - .6) / .8); borders(f, .5 * eu); states(f, .5 * us)
@@ -129,7 +147,7 @@ def sH(t):
     g = ease((w - 30) / 30)
     if t > OC and t < C8 + 1.8:
         k = 1 - ease((t - C8 - .9) / .6); f.route(PALA, PHI, ease((t - OC - 1.4) / 2.6), bend=.16, w=4, al=.45 * k); q = f.route(PALA, PHI, ease((t - C7) / (C8 - C7 + .1)), bend=.16, w=5, al=k); X, Y = f.c.xy(*PHI); f.pin(*PHI, t, at("Pennsylvania promised"), "Pennsylvania", "", "d", g, 50)
-        if q: f.sprite("ship", q[0], q[1] + 50, 150, g * fade(t, C7 - .2, C8 + .5), t=t)
+        if q: f.sprite("ship", q[0], q[1] + 50, 150, g * fade(t, C7 + .35, C8 - .1), t=t)
     chapter(f, t, C7 + .1, C8 + .1, "The 1700s", "AMISH FAMILIES CROSS THE ATLANTIC")
     for n, p, l, a in (("PA", (-77.6, 41.45), "Pennsylvania", C8 + .5), ("OH", (-82.7, 40.35), "Ohio", at("to Ohio")), ("IN", (-86.2, 40.1), "Indiana", at("and Indiana"))): k = ease((t - a) / .5) * us; f.fill(G(n), (196, 158, 96), .36 * k, .9, 2); x, y = f.c.xy(*p); f.text(x, y - 34, l, 48, k, CREAM, "play", "m")
     f.route((-76.2, 40.2), (-81.6, 40.5), ease((t - at("to Ohio") + .4) / .8), bend=.2, w=5, al=us); f.route((-81.6, 40.5), (-85.2, 40.7), ease((t - at("and Indiana") + .2) / .8), bend=.2, w=5, al=us); chapter(f, t, C8 + .9, T10, "The 1800s", "MORE FAMILIES, FARTHER WEST"); return f
@@ -165,7 +183,7 @@ def sL(t):
 CM = Track((HU - .5, (-76.10, 40.05, .24, 34)), (T14 + .5, (-76.095, 40.05, .21, 34)))
 def sL2(t):
     f = Day(t, "day"); q = ease((t - HU - .2) / .5); f.sprite("farmhouse", 430, 780, 470, q, t=0); sh = at("into a hut"); f.sprite("farmhouse", 1530, 706, 170, ease((t - at("sometimes shared")) / .4), t=0); f.sprite("farmhouse", 1740, 850, 280, ease((t - at("sometimes shared") - .2) / .4), True, t=0)
-    for i in range(11): u = i / 10; x, y = 640 + 330 * u, 800 + 40 * math.sin(u * 2); k = ease((t - HU - .6 - i * .09) / .3); m = np.zeros((H, W), np.uint8); cv2.circle(m, (int(x * 16), int(y * 16)), 7 * 16, 255, -1, cv2.LINE_AA, 4); f.over(m, CREAM, .85 * k)
+    lane(f, (560, 744, 1100, 872, 16, 74), ease((t - HU - .6) / .8), True)
     f.sprite("phone_hut", 1130, 880, 470, ease((t - sh + .1) / .4), t=0); f.band(1.0); note(f, t, HU + .3, sh + 1.0, "Outside, at the end of the lane", W / 2, 965, 58); note(f, t, at("sometimes shared"), T14 + .3, "Sometimes shared by several families", W / 2, 965, 58, GOLD); return f
 def sM(t):
     f = Day(t, "day"); ro = ease((t - WS + .15) / .35)
@@ -204,7 +222,7 @@ def sP(t):
     return f
 def sQ(t):
     f = Day(t, "grey"); note(f, t, T17 + .1, SCH, "Staying close comes at a cost", W / 2, 440, 90, CREAM, "play"); k = fade(t, SCH, LEA, .4, .3); f.sprite("school", 620, 880, 520, k, t=0); f.text(1060, 380, "School usually ends", 72, k); f.text(1060, 480, "after eighth grade", 72, k, GOLD)
-    lv = at("and then you leave"); u = eout((t - lv) / 5.5); who(f, t, "couple_apart", 480, 900, 560, LEA + .1); f.sprite("leaving", 860 + 640 * u, 900, 520, ease((t - LEA - .2) / .5), t=t); d = ease((t - at("even your own family")) / .8); f.rule(700, 930, (820 + 640 * u - 700) * d, .6 * d, GOLD, 3); note(f, t, at("even your own family"), HP, "Even your own family may keep its distance", W / 2, 140, 66, CREAM, "play"); note(f, t, HP + .1, T18 + .2, "For some, a very high price", W / 2, 140, 70, GOLD, "play"); return f
+    lv = at("and then you leave"); u = eout((t - lv) / 5.5); who(f, t, "couple_apart", 480, 900, 560, LEA + .1); f.sprite("leaving", 860 + 640 * u, 900, 520, ease((t - LEA - .2) / .5), t=t); d = ease((t - at("even your own family")) / .8); note(f, t, at("even your own family"), HP, "Even your own family may keep its distance", W / 2, 140, 66, CREAM, "play"); note(f, t, HP + .1, T18 + .2, "For some, a very high price", W / 2, 140, 70, GOLD, "play"); return f
 @functools.lru_cache(1)
 def dots():
     r = np.random.default_rng(3); o = []; 

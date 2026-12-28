@@ -8,5 +8,5 @@ def yukle(n):
     g["SHOTS"] = sorted((v, k) for k, v in T.items())
 def sesler(amb, tap):
     t = T
-    if NAME == "kulube": amb("koy", .1, t["bc"], -44, i=.4); amb("telefon", t["ki"] + .3, t["so"], -42, i=.1, o=.4); amb("koy", t["so"], t["en"], -44); [tap(t[k], .07) for k in ("op", "sv", "iw", "jn", "tw", "en")]
-    else: amb("koy", t["hm"], t["hw"] + .2, -44, i=.4, o=.6); amb("liman", t["ce"], t["fr"] + .4, -44); [tap(t[k], .07) for k in ("nd", "kg", "al", "pl", "gs", "ns", "am", "oh", "ind", "en")]; amb("koy", t["en"], TOTAL, -44)
+    if NAME == "kulube": amb("koy", .1, t["bc"] + .3, -44, i=.4, o=1.2); amb("telefon", t["ki"] + .3, t["so"], -42, i=.1, o=.4); amb("koy", t["so"], t["en"] + .3, -44, i=.4, o=1.2); [tap(t[k], .07) for k in ("op", "sv", "iw", "jn", "tw", "en")]
+    else: amb("koy", t["hm"], t["hw"] + .2, -44, i=.4, o=.6); amb("liman", t["ce"], t["fr"] + .4, -44); [tap(t[k], .07) for k in ("nd", "kg", "al", "pl", "gs", "ns", "am", "oh", "ind", "en")]

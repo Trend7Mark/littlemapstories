@@ -1,0 +1,104 @@
+AMISH TELEFON KULUBESI (dikey, 32 sn) - YUKLEME METINLERI (EN + 5 dil: ES, PT-BR, FR, DE, TR)
+=====================================================================
+
+Dosyalar
+- YouTube Shorts: amis_kulube_youtube.mp4 (sonunda "Full documentary on the channel")
+- Instagram Reels: amis_kulube_instagram.mp4 (sonunda "Full documentary on YouTube"; Claude yayinlar)
+- Kapak: ilk karede hazir; ayrica kapak.jpg
+- Altyazilar: amis_kulube_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt, _tr.srt
+SES: ElevenLabs, Adam - Calm, Relaxing and Informative.
+Sahneler: konular/amis/shorts/kisa.py kulube.
+
+YAYIN: henuz planlanmadi (belgeselden sonra).
+
+YUKLEME (YouTube Studio)
+1. amis_kulube_youtube.mp4 yukle; ENGLISH baslik ve aciklama; etiketler.
+2. "Ilgili video" (Related video): Amish belgeselini sec. (Belgesel yayinda olmali.)
+3. Altyazilar ve diger dillerin baslik/aciklamalari: belgeseldeki adimlarla.
+4. Kitle: cocuklar icin degil. Kategori: Egitim. Altered content: Hayir.
+
+
+ENGLISH
+BASLIK
+Why Do the Amish Keep the Phone in a Hut? ☎️ #shorts
+
+ACIKLAMA
+It looks like a garden shed. There's a telephone inside.
+
+Watch the full documentary on the channel.
+
+So, where does your phone sit at dinner?
+
+
+ESPANOL
+BASLIK
+¿Por qué los amish tienen el teléfono en una caseta? ☎️ #shorts
+
+ACIKLAMA
+Parece un cobertizo. Dentro hay un teléfono.
+
+El documental completo está en el canal.
+
+Y tu teléfono, ¿dónde está durante la cena?
+
+
+PORTUGUES (BRASIL)
+BASLIK
+Por que os amish deixam o telefone numa cabana? ☎️ #shorts
+
+ACIKLAMA
+Parece um galpão de jardim. Lá dentro há um telefone.
+
+O documentário completo está no canal.
+
+E o seu telefone, onde fica na hora do jantar?
+
+
+FRANCAIS
+BASLIK
+Pourquoi le téléphone des amish est-il dans une cabane ? ☎️ #shorts
+
+ACIKLAMA
+On dirait un abri de jardin. À l'intérieur, il y a un téléphone.
+
+Le documentaire complet est sur la chaîne.
+
+Et votre téléphone, où est-il pendant le dîner ?
+
+
+DEUTSCH
+BASLIK
+Warum steht das Telefon der Amischen in einer Hütte? ☎️ #shorts
+
+ACIKLAMA
+Es sieht aus wie ein Gartenschuppen. Darin steht ein Telefon.
+
+Die ganze Doku gibt es auf dem Kanal.
+
+Und wo liegt dein Handy beim Abendessen?
+
+
+TURKCE
+BASLIK
+Amishler Telefonu Neden Kulübede Tutuyor? ☎️ #shorts
+
+ACIKLAMA
+Bahçe kulübesine benziyor. İçinden telefon çıkıyor.
+
+Belgeselin tamamı kanalda.
+
+Peki akşam yemeğinde senin telefonun nerede duruyor?
+
+
+ETIKETLER
+Amish, Amish phone, phone shanty, Old Order Amish, Pennsylvania, technology, history, documentary, Little Map Stories
+
+INSTAGRAM REELS (@littlemapstories)
+It looks like a garden shed. Open the door, and there's a telephone inside. ☎️
+In many Amish communities the phone stayed. Just not in the house.
+Where does your phone sit at dinner? 👇
+Full documentary on YouTube: Little Map Stories.
+#amish #history #pennsylvania #technology #documentary #reels
+
+SABIT YORUM
+Be honest: where was your phone at dinner today? 👇

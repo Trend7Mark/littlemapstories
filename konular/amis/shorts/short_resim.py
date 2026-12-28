@@ -14,9 +14,10 @@ def pic(n):
     cx, h, y = CROP[n]; a = cv2.imread(os.path.join(R.HERE, "sprites2", n + ".jpg")); w = round(a.shape[1] * h / a.shape[0]); a = cv2.resize(a, (w, h), interpolation=cv2.INTER_CUBIC)[..., ::-1]; x = int(np.clip(cx * w - W / 2 - 40, 0, w - W - 80)); return a[-y:-y + H, x:x + W + 80].astype(np.float32)
 def place(n, t, t0): u = min(max(t - t0, 0), 9); z = 1 + .005 * u; a = pic(n); return cv2.warpAffine(a, np.float32([[z, 0, -40 - 3.5 * u + (1 - z) * W / 2], [0, z, (1 - z) * H / 2]]), (W, H), borderMode=cv2.BORDER_REFLECT)
 V = np.clip((.36 - np.linspace(0, 1, H, dtype=np.float32)[:, None, None]) / .16, 0, 1) * .5 + np.exp(-((np.linspace(0, 1, H, dtype=np.float32)[:, None, None] - .755) / .035) ** 2) * .42      # light behind the headline and the captions
+SPAN = [0, 1e9]                        # the shot being drawn: in a dissolve each shot keeps its own place
 class Day(Z.Day):
     def __init__(s, t=0.0, kind="day"):
-        s.c, s.t = None, t; j = max(i for i, p in enumerate(PL2) if t >= p[0] - .3 or not i); a, n, x = PL2[j]; a -= .15 * x; f = place(n, t, a); u = ease((t - a) / .35)
+        s.c, s.t = None, t; q = min(max(t, SPAN[0]), SPAN[1]); j = max(i for i, p in enumerate(PL2) if q >= p[0] - .3 or not i); a, n, x = PL2[j]; a -= .15 * x; f = place(n, t, a); u = ease((t - a) / .35)
         if x and u < 1: f = f * u + place(PL2[j - 1][1], t, PL2[j - 1][0]) * (1 - u)
         g = .55 * ease((t - st) / .4); f = f * (1 - g) + np.float32((250, 244, 232)) * g if g > .01 else f
         s.a = np.clip(f * (1 - V) + np.float32((250, 247, 238)) * V + 3, 0, 255).astype(np.uint8)
@@ -45,7 +46,13 @@ def s3(t):
 Q.s1, Q.s3 = s1, s3; Q.SHOTS = [(a, {"s1": s1, "s3": s3}.get(g.__name__, g)) for a, g in Q.SHOTS]
 def cover():                          # the chosen cover (kapak_sahne/uclu.py dikey): farmer and horse on dark stone
     return cv2.imread(os.path.join(R.HERE, "out", "kapak", "uclu_dikey_en.jpg"))[..., ::-1].copy()
-Q.cover = cover; _f = Q.frame
+def spans(sh):
+    def wrap(i):
+        a, g = sh[i]; b = sh[i + 1][0] if i + 1 < len(sh) else 1e9
+        def h(t): SPAN[:] = [a + .09, b - .25]; r = g(t); SPAN[:] = [0, 1e9]; return r
+        return a, h
+    return [wrap(i) for i in range(len(sh))]
+Q.SHOTS = spans(Q.SHOTS); Q.cover = cover; _f = Q.frame
 def frame(t): R.NOW[0] = t; return _f(t)
 if __name__ == "__main__":
     Q.frame = frame; src = open(os.path.join(HERE, "short.py")).read().split('if __name__ == "__main__":')[1]; Q.__dict__["__file__"] = os.path.abspath(__file__); import textwrap; exec(compile(textwrap.dedent(src), "short_main", "exec"), Q.__dict__)

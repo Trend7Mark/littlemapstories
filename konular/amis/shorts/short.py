@@ -48,7 +48,7 @@ def s2(t):
     if near > .01:
         x, y = c.xy(FARM[0], FARM[1] - .022); f.sprite("farmhouse", x, y, 230, near * ease((t - z2 - .5) / .5), t=0)
         for n, dx, dy, h, a, w in PL: X, Y = c.xy(FARM[0] + dx, FARM[1] + dy); k = near * ease((t - a + .05) / .35); f.sprite(n, X, Y + 90, h, k, t=t); f.text(X, Y + 96, w, 46, k, CREAM, "play", "m")
-        u = (t - hr) / 3.4; a = -1.2 + 2.2 * u; X, Y = c.xy(FARM[0] + .150 * math.cos(a) * .86, FARM[1] + .112 * math.sin(a) * .86); f.sprite("buggy", X, Y + 20, 150, fade(t, hr, ins + 1.2) * near, False, 0)
+        u = (t - hr) / 3.4; a = -2.3 + 2.25 * u; X, Y = c.xy(FARM[0] + .150 * math.cos(a) * .86, FARM[1] + .112 * math.sin(a) * .86); f.sprite("buggy", X, Y + 20, 150, fade(t, hr, ins + 1.2) * near, False, 0)
         for a, d in ((.35, 0), (2.8, .15), (1.57, .3)): u = ease((t - gv - .1 - d) / 1.6); X, Y = c.xy(FARM[0] + (.150 + .06 * u) * math.cos(a), FARM[1] + (.112 + .07 * u) * math.sin(a)); f.sprite("car_ride", X, Y + 40, 135, near * ease((t - gv - d) / .3), math.cos(a) < 0, 0)
     dm = ease((t - ne + .1) / .4); dm > 0 and f.grade(1 - .3 * dm, .5 * dm); head(f, t, wo, ne, "What were they", "worried about?", 230, 108); f.text(W / 2, 760, "Not the engine.", 112, ease((t - ne) / .3), CREAM, "play", "m"); f.text(W / 2, 910, "The distance.", 138, ease((t - di) / .3), GOLD, "play", "m"); return f
 def s3(t):
@@ -63,7 +63,7 @@ C6 = Track((z6 - .5, (8.4, 47.6, 4.6, 20)), (pe, (8.3, 47.5, 3.6, 20)), (oc - .1
 def s6(t):
     d = ease((t - pe) / .5) * (1 - ease((t - oc) / .8)); c = C6(t); f = Frame(c, dim=.45 * d, sat=1 - .6 * d); g = 1 - ease((t - oc) / .7); borders(f, .55 * g); f.outline(G("Switzerland"), GOLD, .85 * g * (1 - .6 * d), 3); head(f, t, z6, pe + .1, "Switzerland", "about 500 years ago", 230, 100); f.pin(*ZUR, t, z6 + .4, "Zurich", "", "r", g * (1 - .7 * d), 64); who(f, t, "villagers_1525", 300, 1330, 430, z6 + .2, pe + .1); f.text(W / 2, 560, "Persecuted", 116, fade(t, pe + .1, oc + .2, .5, .3), CREAM, "play", "m")
     s = ease((c.span - 20) / 40)
-    if s > 0: q = f.route(PALA, PHI, ease((t - oc - .4) / 1.6), bend=.14, w=6, al=s); f.pin(*PHI, t, oc + .8, "", "", "r", s, 56); px, py = c.xy(*PHI); f.text(max(px, 190), py + 34, "Pennsylvania", 54, s * ease((t - oc - .8) / .3), CREAM, "play", "m"); q and f.sprite("ship", q[0], q[1] + 60, 210, s * ease((t - oc - .5) / .3), t=t); head(f, t, oc + .5, z7, "Across", "the ocean", 230, 120)
+    if s > 0: q = f.route(PALA, PHI, ease((t - oc - .4) / 1.6), bend=.14, w=6, al=s); f.pin(*PHI, t, oc + 1.1, "", "", "r", s, 56); px, py = c.xy(*PHI); f.text(max(px, 190), py + 34, "Pennsylvania", 54, s * (px > -40) * ease((t - oc - 1.1) / .3), CREAM, "play", "m"); q and f.sprite("ship", q[0], q[1] + 60, 210, s * fade(t, oc + .65, z7 - .5), t=t); head(f, t, oc + .5, z7, "Across", "the ocean", 230, 120)
     return f
 C7 = Track((z7 - .5, (8.6, 48.6, 9.5, 14)), (am - .2, (8.6, 48.6, 8.4, 14)), (am + 1.3, (-81.3, 40.6, 13.8, 14)), (z8 + .5, (-81.3, 40.6, 13.0, 14)))
 def s7(t):
@@ -72,7 +72,7 @@ def s7(t):
     for i, (p, _) in enumerate(D):
         k = a * cl(n - i)
         if k > 0: x, y = c.xy(*p); f.glow(x, y, 17, (255, 206, 130), .75 * k); f.glow(x, y, 6, (255, 244, 214), k)
-    for p, l in (((-77.6, 42.6), "Pennsylvania"), ((-82.7, 38.95), "Ohio"), ((-85.6, 38.6), "Indiana")): x, y = c.xy(*p); f.text(x, y, l, 46, a, CREAM, "play", "m")
+    for p, l in (((-77.7, 41.95), "Pennsylvania"), ((-82.9, 39.55), "Ohio"), ((-86.25, 39.55), "Indiana")): x, y = c.xy(*p); f.text(x, y, l, 46, a, CREAM, "play", "m")
     head(f, t, k19, nw, "Around 1900:", "a few thousand", 230, 108); head(f, t, nw, z8 + .3, "Today:", "400,000+", 230, 132); return f
 def s8(t):
     f = Day(t, "evening"); q = st - .05; who(f, t, "choice", 540, 1335, 760, z8, q + .1); head(f, t, z8, at("join the church"), "Then they", "choose", 200, 124); head(f, t, at("join the church"), at("or leave"), "Join the church", "", 230, 112); head(f, t, at("or leave"), q + .1, "Or leave", "", 230, 124); p = ease((t - p85) / .3); f.text(W / 2, 180, "How many stay?", 100, ease((t - st) / .3), CREAM, "play", "m")
