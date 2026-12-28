@@ -38,6 +38,15 @@ def K2(l="en", n="K2"):          # three faces behind, the car crosses in front
     k = np.clip((np.arange(H) - 700) / 250, 0, 1)[:, None, None]; f.a = (f.a * (1 - .85 * k)).astype(np.uint8); f.glow(960, 930, 520, (255, 226, 176), .4); R._sp0(f, "car_ride0", 960, 1050, 250, 1, False, 0); ban(f, 960, 915, 160, 26); line(f, s, z); save(f, n); B.DAY[0] = True
 def K3(l="en", n="K3"):          # one big face, the car large and crossed out
     f, s, z = studio(l); put(f, "yuz_ciftci", 400, 1082, 850); low(f); lit(f, 1330, 700); R._sp0(f, "car_ride0", 1330, 890, 380, 1, True, 0); ban(f, 1330, 700, 350, 46); line(f, s, z); save(f, n); B.DAY[0] = True
+FC = ("sevimli_ciftci", "sevimli_kadin", "sevimli_yasli")
+def dim(f): k = np.clip((np.arange(H) - 900) / 180, 0, 1)[:, None, None]; f.a = (f.a * (1 - .45 * k)).astype(np.uint8)
+def full(f, *a): B.DAY[0] = True; R._sp0(f, *a, shadow=False); B.DAY[0] = False      # full colour
+def H1(l="en", n="H1"):          # the Hasidic cover: three cheerful faces, the crossed-out car in front of the middle one
+    f, s, z = studio(l)
+    for q, x in zip(FC, (318, 960, 1602)): f.glow(x, 640, 430, (150, 112, 68), .24); full(f, q, x, 1085, 770, 1, False, 0)
+    dim(f); full(f, "sevimli_araba", 960, 1062, 165, 1, False, 0); ban(f, 960, 972, 104, 20); line(f, s, z); save(f, n); B.DAY[0] = True
+def H2(l="en", n="H2"):          # the crossed-out car takes the middle seat
+    f, s, z = studio(l); [(f.glow(x, 640, 430, (150, 112, 68), .24), full(f, q, x, 1085, 770, 1, False, 0)) for q, x in ((FC[0], 330), (FC[2], 1590))]; dim(f); f.glow(960, 690, 520, (255, 226, 176), .4); full(f, "sevimli_araba", 960, 815, 245, 1, False, 0); ban(f, 960, 690, 285, 42); line(f, s, z); save(f, n); B.DAY[0] = True
 def Bk(l="en", n="B"):
     f = R.Day2(S.RI + 2); man(f, "buggy", 500, 1000, 470); man(f, "car_ride", 1470, 990, 330, True); no(f, 1470, 770, 265); big(f, W / 2, 30, "WHO MADE THE RULE?", fit("WHO MADE THE RULE?", 230, 1760), DARK, "m"); save(f, n)
 def C():
@@ -47,4 +56,4 @@ def Dk():
 if sys.argv[1:2] == ["diller"]:
     for l in ("es", "pt-BR", "fr", "de", "tr"): A(l, "kapak_" + l)
 else:
-    for g in (sys.argv[1:] or "ABCD"): {"A": A, "B": Bk, "C": C, "D": Dk, "K1": K1, "K2": K2, "K3": K3}[g]()
+    for g in (sys.argv[1:] or "ABCD"): {"A": A, "B": Bk, "C": C, "D": Dk, "K1": K1, "K2": K2, "K3": K3, "H1": H1, "H2": H2}[g]()
