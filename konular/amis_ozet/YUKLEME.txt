@@ -1,0 +1,104 @@
+AMISH BELGESEL OZETI (dikey, 73 sn) - YUKLEME METINLERI (EN + 5 dil: ES, PT-BR, FR, DE, TR)
+=====================================================================
+
+Dosyalar
+- YouTube Shorts: amis_ozet_youtube.mp4 (sonunda "Full documentary on the channel")
+- Instagram Reels: amis_ozet_instagram.mp4 (sonunda "Full documentary on YouTube"; Claude yayinlar)
+- Kapak: ilk karede hazir; ayrica kapak_ozet.jpg
+- Altyazilar: amis_ozet_en.srt, _es.srt, _pt-BR.srt, _fr.srt, _de.srt, _tr.srt
+SES: ElevenLabs, Adam - Calm, Relaxing and Informative.
+Sahneler: konular/amis/shorts/short.py ozet.
+
+YAYIN: henuz planlanmadi (belgeselle ayni gun ya da sonra).
+
+YUKLEME (YouTube Studio)
+1. amis_ozet_youtube.mp4 yukle; ENGLISH baslik ve aciklama; etiketler.
+2. "Ilgili video" (Related video): Amish belgeselini sec. (Belgesel yayinda olmali.)
+3. Altyazilar ve diger dillerin baslik/aciklamalari: belgeseldeki adimlarla.
+4. Kitle: cocuklar icin degil. Kategori: Egitim. Altered content: Hayir.
+
+
+ENGLISH
+BASLIK
+Why Won't the Amish Own Cars? 🐎 #shorts
+
+ACIKLAMA
+He can ride in a car. He won't own one. The reason is a circle on the map.
+
+Watch the full documentary on the channel.
+
+Who's inside your circle?
+
+
+ESPANOL
+BASLIK
+¿Por qué los amish no tienen coche? 🐎 #shorts
+
+ACIKLAMA
+Puede viajar en coche. Pero no quiere tener uno. La razón es un círculo en el mapa.
+
+El documental completo está en el canal.
+
+¿Quién está dentro de tu círculo?
+
+
+PORTUGUES (BRASIL)
+BASLIK
+Por que os amish não têm carro? 🐎 #shorts
+
+ACIKLAMA
+Ele pode andar de carro. Mas não quer ter um. O motivo é um círculo no mapa.
+
+O documentário completo está no canal.
+
+Quem está dentro do seu círculo?
+
+
+FRANCAIS
+BASLIK
+Pourquoi les amish n'ont-ils pas de voiture ? 🐎 #shorts
+
+ACIKLAMA
+Il peut monter dans une voiture. Mais il refuse d'en posséder une. La raison est un cercle sur la carte.
+
+Le documentaire complet est sur la chaîne.
+
+Qui est dans votre cercle ?
+
+
+DEUTSCH
+BASLIK
+Warum besitzen Amische keine Autos? 🐎 #shorts
+
+ACIKLAMA
+Er darf im Auto mitfahren. Besitzen will er keins. Der Grund ist ein Kreis auf der Karte.
+
+Die ganze Doku gibt es auf dem Kanal.
+
+Wer ist in deinem Kreis?
+
+
+TURKCE
+BASLIK
+Amishler Neden Araba Sahibi Olmuyor? 🐎 #shorts
+
+ACIKLAMA
+Arabaya binebilir ama araba sahibi olmaz. Sebebi haritadaki bir daire.
+
+Belgeselin tamamı kanalda.
+
+Sizin dairenizin içinde kim var?
+
+
+ETIKETLER
+Amish, Amish cars, Old Order Amish, Pennsylvania, horse and buggy, rumspringa, Amish history, map, history, documentary, Little Map Stories
+
+INSTAGRAM REELS (@littlemapstories)
+He can ride in a car. He won't own one. 🐎
+The Amish rule makes sense once you see it on a map: a circle as far as a horse can take you, and bring you home.
+Who's inside your circle? 👇
+Full documentary on YouTube: Little Map Stories.
+#amish #maps #history #pennsylvania #documentary #geography #reels
+
+SABIT YORUM
+Draw your own circle, as far as a horse could take you today. Who's inside it? 👇
