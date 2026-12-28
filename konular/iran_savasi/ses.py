@@ -9,8 +9,9 @@ sr = 48000; VO = A[0] if A else HERE + ("/ozet.flac" if KISA else "/voice.flac")
 N = int((S.TOTAL + .1) * sr); fx = np.zeros((N, 2), np.float32); at = S.at; R = np.random.default_rng(3)
 CUT = {"jet": 170, "fuze": 150, "patlama": 48, "patlama2": 60, "bombardiman": 70, "siren": 260, "zirhli": 130, "yangin": 260, "deniz": 200, "dalga": 220}
 def snd(n):
-    f = f"highpass=f={CUT[n]},highpass=f={CUT[n]}" + (",afftdn=nr=16:nf=-48" if n in ("siren", "yangin", "deniz", "dalga") else "") + (",lowpass=f=5200" if n == "zirhli" else "")
+    f = f"highpass=f={CUT[n]},highpass=f={CUT[n]}" + (",afftdn=nr=16:nf=-48" if n in ("siren", "yangin", "deniz", "dalga") else "") + {"zirhli": ",lowpass=f=5200", "yangin": ",lowpass=f=2600,lowpass=f=2600"}.get(n, "")
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{HERE}/sfx/{n}.mp3", "-af", f, "-ac", "2", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
+    if n == "yangin": q = 1.6 * np.sqrt(np.median((x ** 2).mean(1)[::7].reshape(-1)[: len(x) // 7])  + 1e-12) * 2; x = np.tanh(x / q) * q      # the sharp crackles sounded like metal clicks
     w = sr // 10; e = np.sqrt(np.convolve((x ** 2).mean(1), np.ones(w) / w, "same")); return x / max(np.percentile(e, 97), 1e-6)       # loud part = 0 dB RMS
 C = {n: snd(n) for n in CUT if os.path.exists(f"{HERE}/sfx/{n}.mp3")}
 def put(n, t, db, d=9e9, ss=0.0, pan=0.0, i=.02, o=.6, speed=1.0):
