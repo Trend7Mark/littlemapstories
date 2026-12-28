@@ -108,8 +108,8 @@ def sE(t):
 CE = Track((T6 - .5, (-60, 41, 82, 18)), (T6 + 3.2, (8.35, 47.55, 5.6, 26)), (T_CR, (8.35, 47.45, 4.4, 28)), (T_FL + 1.2, (7.75, 47.5, 5.2, 26)), (T8 + .5, (7.75, 47.6, 4.9, 26)))
 def sF(t):
     d = ease((t - T_CR) / 1.0) * (1 - ease((t - T_FL) / 1.2)); f = Frame(CE(t), dim=.45 * d, sat=1 - .6 * d); borders(f, .55); f.outline(G("Switzerland"), GOLD, .8 * ease((t - T6 - 2.6) / .6) * (1 - .6 * d), 2)
-    chapter(f, t, T6 + .3, T7 - .5, "About 500 years back", "TO SWITZERLAND"); f.pin(*ZUR, t, T7 + .3, "Zurich", "SWITZERLAND", "r", 1 - .7 * d, 60); k = fade(t, T7 + .1, FC, .5, .4); f.band(fade(t, T7, T_CR)); f.text(110, 800, "1525", 170, k, GOLD); f.text(116, 965, "A SMALL GROUP BEGINS BAPTIZING ADULTS", 30, k, CREAM, "osw", "l", 2)
-    x, y = f.c.xy(*ZUR); who(f, t, "villagers_1525", 520, 720, 440, T7 + .5, T_CR - .1); k = fade(t, FC + .1, AN, .4, .3); f.text(110, 850, "Faith had to be a choice.", 74, k); f.text(113, 950, "And a baby can't choose.", 50, k * ease((t - at("and a baby")) / .4), GOLD, "gar")
+    chapter(f, t, T6 + .3, T7 - .5, "About 500 years back", "TO SWITZERLAND"); f.pin(*ZUR, t, T7 + .3, "Zurich", "SWITZERLAND", "r", 1 - d, 60); k = fade(t, T7 + .1, FC, .5, .4); f.band(fade(t, T7, T_CR)); f.text(110, 800, "1525", 170, k, GOLD); f.text(116, 965, "A SMALL GROUP BEGINS BAPTIZING ADULTS", 30, k, CREAM, "osw", "l", 2)
+    x, y = f.c.xy(*ZUR); who(f, t, "villagers_1525", 520, 720, 440, T7 + .5, T_CR - .1); k = fade(t, FC + .1, AN, .4, .3); f.text(110, 850, "Faith had to be a choice.", 74, k); f.text(113, 950, "And a baby can't choose.", 58, k * ease((t - at("and a baby")) / .4), GOLD, "play")
     k = fade(t, AN + .1, T_CR, .4, .3); f.text(110, 850, "Anabaptists", 84, k * ease((t - at("Anabaptists")) / .3)); f.text(113, 955, "“the re-baptizers”", 54, k * ease((t - at("the re-baptizers")) / .3), GOLD, "gar")
     f.text(W / 2, 520, "Many hundreds were executed", 70, fade(t, at("Across Europe"), T_FL - .1, .8, .6), CREAM, "play", "m")
     for i, q in enumerate(((7.75, 46.93), (7.05, 47.22), (7.0, 48.1), (7.55, 49.2), (9.6, 48.4))): u = ease((t - T_FL - .1 - .25 * i) / 2.2); f.route(ZUR, q, u, bend=.07, w=4, col=CREAM, al=.85); X, Y = f.c.xy(*q); f.glow(X, Y, 34, (255, 214, 140), .8 * ease((u - .9) / .1)); f.glow(X, Y, 8, (255, 244, 214), ease((u - .9) / .1))
@@ -128,7 +128,7 @@ def sH(t):
     who(f, t, "couple_1700", 1560, 900, 430, T9 + .4, OC); k = fade(t, at("Pennsylvania promised"), C7 + .1); f.band(fade(t, OC + .6, C8)); f.text(110, 850, "Religious freedom.", 74, k); f.text(113, 948, "And farmland.", 54, k * ease((t - at("And farmland")) / .35), GOLD, "gar")
     g = ease((w - 30) / 30)
     if t > OC and t < C8 + 1.8:
-        k = 1 - ease((t - C8 - .9) / .6); f.route(PALA, PHI, ease((t - OC - 1.4) / 2.6), bend=.16, w=4, al=.45 * k); q = f.route(PALA, PHI, ease((t - C7) / (C8 - C7 + .1)), bend=.16, w=5, al=k); X, Y = f.c.xy(*PHI); f.pin(*PHI, t, at("Pennsylvania promised"), "Pennsylvania", "", "r", g, 50)
+        k = 1 - ease((t - C8 - .9) / .6); f.route(PALA, PHI, ease((t - OC - 1.4) / 2.6), bend=.16, w=4, al=.45 * k); q = f.route(PALA, PHI, ease((t - C7) / (C8 - C7 + .1)), bend=.16, w=5, al=k); X, Y = f.c.xy(*PHI); f.pin(*PHI, t, at("Pennsylvania promised"), "Pennsylvania", "", "d", g, 50)
         if q: f.sprite("ship", q[0], q[1] + 50, 150, g * fade(t, C7 - .2, C8 + .5), t=t)
     chapter(f, t, C7 + .1, C8 + .1, "The 1700s", "AMISH FAMILIES CROSS THE ATLANTIC")
     for n, p, l, a in (("PA", (-77.6, 41.45), "Pennsylvania", C8 + .5), ("OH", (-82.7, 40.35), "Ohio", at("to Ohio")), ("IN", (-86.2, 40.1), "Indiana", at("and Indiana"))): k = ease((t - a) / .5) * us; f.fill(G(n), (196, 158, 96), .36 * k, .9, 2); x, y = f.c.xy(*p); f.text(x, y - 34, l, 48, k, CREAM, "play", "m")
