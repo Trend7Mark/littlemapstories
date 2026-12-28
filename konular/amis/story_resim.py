@@ -8,7 +8,7 @@ from lms.belgesel import W, H, Frame, ease
 NOW = [0.0]; CLK = [0.0]; B.SPR[0] = os.path.join(HERE, "sprites2")
 # a place for every sentence: (start, name, crossfade inside the shot)
 PLACE = [(0, "ciftlik", 0), (S.A2, "yol", 1), (S.A3, "mutfak", 1), (S.A4, "ciftlik", 1), (S.A5, "zemin", 1), (S.A6, "atolye", 1), (S.A7, "ciftlik", 1), (S.RI, "yol", 0), (S.T5, "oda", 0), (S.T8, "koy", 0), (S.T12, "oda", 0),
-         (S.TP, "mutfak", 1), (S.HU, "zemin", 0), (S.WS, "atolye", 1), (S.T16, "ciftlik", 0), (S.TV, "duvar", 1), (S.FM, "ciftlik", 1), (S.QU, "aksam", 0), (S.T17, "okul", 0), (S.LEA, "aksam", 1)]
+         (S.TP, "mutfak", 1), (S.HU, "zemin", 0), (S.RA, "mutfak", 1), (S.BT, "zemin", 1), (S.WS, "atolye", 1), (S.T16, "ciftlik", 0), (S.TV, "duvar", 1), (S.FM, "ciftlik", 1), (S.QU, "aksam", 0), (S.T17, "okul", 0), (S.LEA, "aksam", 1)]
 HAZE = [(S.JA, S.AM + .5, "l", .62), (S.AM - .3, S.T9 + 1, "a", .55), (S.WS, S.T15 + 1, "r", .66), (S.STAY, S.T17 + 1, "a", .5), (S.QU - 1, S.STAY, "t", .6), (S.LEA, S.T18 + 1, "t", .6)]        # a pale veil behind longer texts
 xx = np.linspace(0, 1, W, dtype=np.float32)[None, :, None]; VEIL = {"a": np.ones((1, 1, 1), np.float32), "l": np.clip((.70 - xx) / .22, 0, 1), "r": np.clip((xx - .36) / .22, 0, 1), "t": np.clip((.56 - np.linspace(0, 1, H, dtype=np.float32)[:, None, None]) / .28, 0, 1)}
 @functools.lru_cache(12)
@@ -67,7 +67,7 @@ class Day2(Z.Day):
         elif S.TP - 1 < T < S.HU + 1 and name == "telephone": x, y, h = x - 75, 455, 205
         elif S.HU - 1 < T < S.T14 and name == "farmhouse": dy = -40 if h > 400 else 20 if x < 1700 else -95; h = 215 if x > 1700 else h
         elif S.HU - 1 < T < S.T14 and name == "phone_hut": q, dy = .74, 0
-        elif name == "radio_tv": x, y, q = 1700, 915, .56
+        elif name == "radio_tv": x, y, h, q, dy = 1172, 512, 205, 1, 0
         elif S.T14 - 1 < T < S.T15 + 1 and name == "workshop": q, dy = 1.12, 90
         elif S.C16 - .5 < T < S.TV + 1 and name in ("boy_teen", "girl_teen") and h < 600:
             if name == "boy_teen": put("genc_cift", 985, 1010, 690, a)
@@ -118,6 +118,7 @@ def _sprite(s, name, x, y, h, a=1.0, flip=False, t=0.0, **k):
 _tx = Frame.text
 def _text(s, x, y, txt, size=48, a=1.0, col=B.CREAM, font="play", *r, **k):      # small labels are read on a phone too
     if txt == "usually not written down": col = B.CREAM
+    if txt.startswith("Then the radio"): x, y, size = 1306, y + 34, 52      # clear of the window and the lamp
     _tx(s, x, y, txt, size * (1.3 if size <= 30 else 1.2 if size <= 40 else 1.12 if font == "gar" and size <= 56 else 1), a, col, font, *r, **k)
 Frame.text = _text
 Frame.sprite = _sprite; S.Day = Day2

@@ -118,7 +118,7 @@ def sG(t):
     f = Day(t, "grey"); k = fade(t, T8 + .1, JA, .4, .3); big(f, W / 2, 240, "1693", 220, k, GOLD); s = ease((t - T8 - 1.0) / 1.0); q = 1 - ease((t - JA) / .4)
     move(f, "villagers_1525", 760 - 210 * s, 900, 400, q * ease((t - T8) / .4), t=t); j = ease((t - JA + .1) / .9); move(f, "couple_1700", (1160 + 210 * s) * (1 - j) + 1560 * j, 900, 400 + 160 * j, ease((t - T8) / .4) * (1 - ease((t - AM + .1) / .4)), t=t); f.rule(959, 520, 3, .8 * s * q, GOLD, 380)
     k = fade(t, JA + .1, AM, .5, .3); f.text(150, 120, "Jakob Ammann", 104, k); f.text(154, 258, "wanted stricter rules", 56, k, GOLD, "gar"); f.text(1560, 940, "HIS FOLLOWERS", 30, k, GOLD, "osw", "m", 4)
-    for w, a, y in (("Simple clothes", SC, 370), ("Untrimmed beards", UB, 460), ("Distance from those who broke their promises", AD, 550)): u = k * ease((t - a) / .35); f.rule(156, y + 38, 36, u, GOLD, 4); f.text(214, y, w, 52 if a != AD else 46, u)
+    for w, a, y in (("Simple clothes", SC, 370), ("Untrimmed beards", UB, 460), ("Distance from promise-breakers", AD, 550)): u = k * ease((t - a) / .35); f.rule(156, y + 38, 36, u, GOLD, 4); f.text(214, y, w, 52, u)
     k = ease((t - AM - .1) / .4); z = at("the Amish", 4) if False else at("Those who followed Ammann became the Amish", end=True) - .55; big(f, W / 2, 330, "Ammann", 150, k * (1 - .65 * ease((t - z) / .4))); f.rule(W / 2 - 60, 560, 120, ease((t - z) / .4), GOLD, 4); big(f, W / 2, 610, "Amish", 210, ease((t - z) / .35), GOLD); return f
 PHI = (-75.15, 39.95)
 CH = Track((T9 - .5, (7.7, 48.6, 5.6, 26)), (OC - .2, (7.8, 48.8, 4.9, 26)), (OC + 2.4, (-35, 46, 102, 16)), (C8 - .3, (-36, 46, 100, 16)), (C8 + 1.7, (-80.6, 40.4, 13.5, 24)), (T10 + .5, (-80.8, 40.4, 12.6, 24)))
@@ -132,7 +132,7 @@ def sH(t):
         if q: f.sprite("ship", q[0], q[1] + 50, 150, g * fade(t, C7 - .2, C8 + .5), t=t)
     chapter(f, t, C7 + .1, C8 + .1, "The 1700s", "AMISH FAMILIES CROSS THE ATLANTIC")
     for n, p, l, a in (("PA", (-77.6, 41.45), "Pennsylvania", C8 + .5), ("OH", (-82.7, 40.35), "Ohio", at("to Ohio")), ("IN", (-86.2, 40.1), "Indiana", at("and Indiana"))): k = ease((t - a) / .5) * us; f.fill(G(n), (196, 158, 96), .36 * k, .9, 2); x, y = f.c.xy(*p); f.text(x, y - 34, l, 48, k, CREAM, "play", "m")
-    f.route((-76.2, 40.2), (-81.6, 40.5), ease((t - at("to Ohio") + .4) / .8), bend=.2, w=5, al=us); f.route((-81.8, 40.6), (-85.2, 40.7), ease((t - at("and Indiana") + .2) / .8), bend=.2, w=5, al=us); chapter(f, t, C8 + .9, T10, "The 1800s", "MORE FAMILIES, FARTHER WEST"); return f
+    f.route((-76.2, 40.2), (-81.6, 40.5), ease((t - at("to Ohio") + .4) / .8), bend=.2, w=5, al=us); f.route((-81.6, 40.5), (-85.2, 40.7), ease((t - at("and Indiana") + .2) / .8), bend=.2, w=5, al=us); chapter(f, t, C8 + .9, T10, "The 1800s", "MORE FAMILIES, FARTHER WEST"); return f
 LAMP = [(7.2, 47.0), (7.1, 47.3), (6.9, 47.6), (7.35, 48.1), (7.5, 48.5), (7.25, 48.75), (7.7, 48.9), (7.9, 49.2), (8.3, 49.35), (8.7, 49.8), (8.9, 50.4), (9.2, 50.7), (10.6, 48.9), (11.6, 48.4), (6.3, 48.6), (8.0, 49.6)]
 CJ = Track((T10 - .5, (8.6, 48.8, 9.5, 22)), (T11 + .5, (8.3, 49.0, 7.4, 22)))
 def sI(t):
@@ -170,11 +170,11 @@ def sL2(t):
 def sM(t):
     f = Day(t, "day"); ro = ease((t - WS + .15) / .35)
     if ro > 0: f.a = cv2.addWeighted(f.a, 1 - ro, Day(t, "room").a, ro, 0)      # the workshop stands indoors
-    q = 1 - ease((t - BT + .1) / .4)
+    q = 1 - ease((t - BT + .1) / .4); q0, q = q, q * (1 - ease((t - RA + .1) / .35))      # the wire leads indoors: radio and television stand in the room
     if t < BT + .4:
         f.sprite("power_pole", 300, 900, 660, q * ease((t - T14) / .4), t=0); f.sprite("farmhouse", 1040, 900, 540, q * ease((t - T14 - .2) / .4), t=0); p = ease((t - WI) / 1.6); u = np.linspace(0, p, 60); P = np.stack([408 + 452 * u, 336 + 139 * u + 130 * np.sin(np.pi * u) * .8], -1); m = np.zeros((H, W), np.uint8)
         if p > .01: cv2.polylines(m, [np.round(P * 16).astype(np.int32)], False, 255, 7, cv2.LINE_AA, 4); f.over(m, (18, 16, 15), .95 * q); f.glow(*P[-1], 60, (255, 214, 120), .8 * q)
-        note(f, t, WI + .2, RA, "A wire from the outside world", W / 2, 110, 74, CREAM, "play"); f.sprite("radio_tv", 1620, 900, 290, q * ease((t - at("the radio and")) / .4), t=0); note(f, t, RA + .1, BT, "Then the radio. Then the television.", W / 2, 110, 74, CREAM, "play")
+        note(f, t, WI + .2, RA, "A wire from the outside world", W / 2, 110, 74, CREAM, "play"); f.sprite("radio_tv", 1620, 900, 290, q0 * ease((t - at("the radio and")) / .4), t=0); note(f, t, RA + .1, BT, "Then the radio. Then the television.", W / 2, 110, 74, CREAM, "play")
     who(f, t, "solar", W / 2, 860, 520, BT, WS + .1); note(f, t, BT + .1, WS, "A battery? A solar panel?", W / 2, 130, 80, CREAM, "play"); note(f, t, at("In many communities"), WS, "In many communities, that's fine", W / 2, 920, 60, GOLD)
     who(f, t, "workshop", 620, 940, 700, WS + .1); k = ease((t - WS - .3) / .4); f.text(930, 330, "Compressed air", 88, k); f.text(934, 450, "runs the tools", 56, k, GOLD, "gar"); f.text(930, 600, "“Amish electricity”", 78, ease((t - at("Amish electricity")) / .3), GOLD); return f
 CN = Track((T15 - .5, (-76.11, 40.05, .42, 32)), (T16 + .5, (-76.10, 40.05, .36, 32)))
