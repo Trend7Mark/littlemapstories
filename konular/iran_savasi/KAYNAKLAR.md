@@ -17,3 +17,9 @@ Durum: E = haber/kurum sayfası okundu; Ö = arama özeti; W = Vikipedi.
 | 28 Aralık durumu: ABD önerisi, İran'ın koşulları | moderndiplomacy.eu/2026/12/28/..., aljazeera.com liveblog 28 Aralık | Ö, E |
 
 Yayından önce: [9 SON] bölümü, can kaybı sayıları ve Ö/W satırları yeniden kontrol edilecek.
+
+## 28 Aralık, seslendirmeden önceki kontrol
+- Minab: 156-157 ölü, 120'den fazlası çocuk; BM: "reasonable grounds"; Beyaz Saray raporu reddetti (aljazeera.com/news/2026/9/18/..., E).
+- Mutabakat 17 Haziran; gemi saldırıları haziran sonunda yeniden başladı, 25-27 Haziran'da ABD karşılık verdi; 7-8 Temmuz'da ateşkes bitti (aljazeera.com/news/2026/8/17/..., E). Metin buna göre düzeltildi.
+- İsrail kaybı 69-73: "about seventy". İran: bakanlık 3.528, Hengaw 7.650.
+- Hürmüz: dünya petrol tüketiminin yaklaşık %20'si (EIA, Ö).
