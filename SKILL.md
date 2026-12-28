@@ -12,6 +12,12 @@ description: Make a vertical (1080x1920) history-on-a-map Short/Reel for the "Li
 > `_tr` vertical versions are only sent to the user, never published. Burned captions: plain letters with a light shadow, never a dark box behind them (the
 > user found it disturbing, 27 Dec). Screens are approved before the render. The canlı look below stays for the videos already made.
 
+> **Documentaries look REAL (the user's rule since 28 Dec 2026, "belgesel tarzı videolarımızda çocuksu tarzı istemiyorum ... karakterlerde ve haritalarda
+> gerçeğe yakın olsun"):** no cartoon or big-head characters, no toy-like maps, icons or painted cartoon stages. People and places are true to life
+> (realistic proportions, fictional and anonymous, often from behind or in half shadow), maps are real satellite imagery (NASA Blue Marble / GIBS worldwide,
+> USGS imagery for the US; both public domain, credit them) with thin lines and serif names. The narration (Adam) stays as it is: the user likes it.
+> The exact image style is approved on sample screens first. The big-head characters stay only in the light, funny map Shorts.
+
 > **Render: canlı Python (the standard since Pheasant Island, Dec 2026).** The user chose the Python engine with the
 > living look over Remotion ("python ile devam edelim, standart bu olsun"): Remotion on this cloud machine (software
 > GL, no GPU) was slow and some frames caught other frames' stickers. `lms/core.py` now draws the living look itself
