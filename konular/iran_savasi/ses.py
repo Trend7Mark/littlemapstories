@@ -2,10 +2,11 @@
 Every jet, missile and blast is read from story.py itself, so it sounds exactly when it is seen.  No music, no room tone, no low hum:
 between two events there is only the voice.  The school (sH), the losses (sX) and the refugees (sY) have the voice alone."""
 import os, sys, re, subprocess, numpy as np, soundfile as sf
-HERE = os.path.dirname(os.path.abspath(__file__)); KISA = "kisa" in sys.argv[1:]; A = [a for a in sys.argv[1:] if a != "kisa"]
-if KISA: sys.path.insert(0, HERE + "/shorts"); import short as S
+HERE = os.path.dirname(os.path.abspath(__file__)); KISA = "kisa" in sys.argv[1:]; KONU = next((a[5:] for a in sys.argv[1:] if a.startswith("konu=")), ""); A = [a for a in sys.argv[1:] if a != "kisa" and a[:5] != "konu="]
+if KONU: sys.path.insert(0, os.path.abspath(KONU)); import short as S      # another vertical film with its own beds(put)
+elif KISA: sys.path.insert(0, HERE + "/shorts"); import short as S
 else: import story as S
-sr = 48000; VO = A[0] if A else HERE + ("/ozet.flac" if KISA else "/voice.flac"); O = A[1] if len(A) > 1 else f"{S.OUT}/ses.wav"
+sr = 48000; VO = A[0] if A else KONU + "/voice.flac" if KONU else HERE + ("/ozet.flac" if KISA else "/voice.flac"); O = A[1] if len(A) > 1 else f"{S.OUT}/ses.wav"
 N = int((S.TOTAL + .1) * sr); fx = np.zeros((N, 2), np.float32); at = S.at; R = np.random.default_rng(3)
 CUT = {"jet": 170, "fuze": 150, "patlama": 48, "patlama2": 60, "bombardiman": 70, "siren": 260, "zirhli": 130, "yangin": 260, "deniz": 200, "dalga": 220}
 def snd(n):
@@ -32,7 +33,7 @@ def strike(f, t, a, b, t0, dur=1.6, col=S.RED, thing="missile", *r, **k):
 def blast(f, t, x, y, t0, *r, **k):
     if t >= t0: EV.setdefault(("blast", round(t0, 2)), x)
 S.Frame = S.Dark = Fake; S.strike, S.blast = strike, blast; END = [a for a, _ in S.SHOTS[1:]] + [S.TOTAL]
-for (a, fn), b in list(zip(S.SHOTS, END))[:None if KISA else -1]:                       # the closing card has no war sounds
+for (a, fn), b in list(zip(S.SHOTS, END))[:None if KISA or KONU else -1]:                       # the closing card has no war sounds
     old = set(EV)
     for t in np.arange(a, b, .1): fn(float(t))
     for k in set(EV) - old:
@@ -47,7 +48,8 @@ for (n, t), x in sorted(EV.items(), key=lambda e: e[0][1]):
     elif n == "missile": put("fuze", t - .05, -32, 2.6, pan=p, o=1.4, speed=R.uniform(.86, 1.14))
 print(len(EV), "events"); [print(f"{t:6.1f} {n}", end="; ") for (n, t) in sorted(EV, key=lambda e: e[1])]; print()
 # ---- far war beds, sirens, sea, fire
-if KISA:
+if KONU: QUIET = S.beds(put)
+elif KISA:
     put("siren", S.a1 + .4, -33, 6.5, 1.5, i=1.2, o=2.5); put("siren", S.a5 + .1, -34, 5.5, 2, pan=-.3, i=.8, o=2); put("bombardiman", S.at("attacked Iran") + 1.6, -32, 3.6, o=1.6)
     for t, d in ((0, S.a1 + .4), (S.a6, S.a9 - S.a6), (S.b2, S.b4 - S.b2), (S.c3, S.TOTAL - S.c3)): put("dalga", t, -36, min(d, 14), i=.6, o=1.4)
     put("deniz", 1.0, -35, 3.4, 4.2, i=.3, o=1.0); put("deniz", S.at("Two locks") - .2, -37, 3.4, 4.2, i=.3, o=1.0, speed=.93); put("yangin", S.c3 + 1.0, -34, 5, 1.5, i=.8, o=1.5); QUIET = [(S.c1 - .1, S.c3 - .1)]
@@ -55,8 +57,9 @@ else:
     put("siren", .2, -33, 6.5, 1.5, i=1.5, o=2.5); put("siren", S.at("Israel attacked first") - .2, -34, 8, 1, pan=-.4, i=1.5, o=2.5); put("siren", S.MO + 1.2, -33, 9, 1, i=1.5, o=2.5); put("siren", S.T7 - .1, -34, 8, 1, pan=-.4, i=1, o=2.5); put("siren", S.NXT + .2, -36, 5, 2, i=.8, o=2)
     for t, db in ((S.D1 + 2.6, -31), (S.TC + 2.0, -33), (S.LBN + 2.0, -32)): put("bombardiman", t, db, 3.6, i=.02, o=1.6)
     put("zirhli", S.at("and sent troops") - .3, -32, S.MJ - S.at("and sent troops") + .2, .6, i=.7, o=1.0, pan=-.2)
-    for t, d in ((S.D2 + .8, S.T2 - S.D2 - 1), (S.HZ1 + .6, S.OIL - S.HZ1 - .8), (S.SAI, S.GAS - S.SAI - .1), (S.B13, S.T11 - S.B13 - .3), (S.T14, S.WP - S.T14 + 1), (S.MU + .8, S.TE + 8 - S.MU)):
+    for t, d in ((S.D2 + .8, S.T2 - S.D2 - 1), (S.HZ1 + .6, S.OIL - S.HZ1 - .8), (S.SAI, S.GAS - S.SAI - .1), (S.B13, S.T11 - S.B13 - .3), (S.T14, S.WP - S.T14 + 1), (S.MU + .8, S.T16 + 1.5 - S.MU)):
         for k in range(int(d // 11) + 1): put("dalga", t + 11 * k, -37, min(14, d - 11 * k), i=1.5 if k == 0 else 3, o=3 if d - 11 * k > 14 else 2)
+    for k in range(2): put("dalga", S.T16 + .5 + 9 * k, -43, 12, i=3, o=3.5)          # very soft waves under the closing card
     put("deniz", S.HZ1 + .9, -36, 3.6, 4.2, i=.3, o=1.0); put("deniz", S.SAI + .4, -36, 3.6, 4.2, i=.3, o=1.0, speed=.93)          # one far ship horn
     for t, d in ((S.SHA + .5, 6), (S.T12 + 1.4, 6), (S.TK + .6, 5)): put("yangin", t, -34, d, 1.5, i=.8, o=1.5, pan=.1)
     QUIET = [(S.T6 - .1, S.T7 - .1), (S.T13 - .1, S.T14 - .1)]

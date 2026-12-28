@@ -27,6 +27,18 @@ def borders(f, a=.5, col=(48, 30, 20)):
     for n in NEAR: f.outline(G(n), col, a, 2 if f.c.span < 30 else 1)
 def iran(f, a, col=(206, 74, 48)): f.fill(G("Iran"), col, a, .9, 3)
 # ------------------------------------------------------------------ helpers
+def pins_on_top(fn):
+    """place names are drawn last in a shot, so that no blast or smoke hides a letter"""
+    @functools.wraps(fn)
+    def g(t):
+        global LATER
+        LATER = []; f = fn(t); L, LATER = LATER, None
+        for h, a, k in L: B.Frame.pin(h, *a, **k)
+        return f
+    return g
+LATER = None
+class Frame(B.Frame):
+    def pin(s, *a, **k): LATER.append((s, a, k)) if LATER is not None else B.Frame.pin(s, *a, **k)
 class Track:
     def __init__(s, *k): s.k = k
     def __call__(s, t):
@@ -44,7 +56,7 @@ MOTE = np.random.default_rng(8).random((40, 5))
 class Dark(Frame):
     """quiet studio backdrop: the same relief in deep petrol blue, drifting under a pool of light"""
     def __init__(s, t=0.0):
-        s.c = None; u = (t % 40) / 40; s.a = np.clip(cv2.warpAffine(_dark(), np.float32([[1, 0, -40 - 220 * u], [0, 1, -60 - 60 * u]]), (W, H)) * _pool(), 0, 255).astype(np.uint8)
+        s.c = None; u = .5 - .5 * math.cos(t * math.pi / 45); s.a = np.clip(cv2.warpAffine(_dark(), np.float32([[1, 0, -40 - 220 * u], [0, 1, -60 - 60 * u]]), (W, H)) * _pool(), 0, 255).astype(np.uint8)
         for a, b, c, d, e in MOTE: s.glow((a * W + t * (8 + 14 * c)) % W, (b * H - t * (5 + 9 * d)) % H, 3 + 5 * e, (255, 220, 160), .14 + .2 * e * (.5 + .5 * math.sin(t * .9 + a * 20)))
 def chapter(f, t, t0, t1, big, small="", x=110, y=838, size=74):
     k = fade(t, t0, t1, .6, .45)
@@ -83,8 +95,8 @@ def line(f, a, b, col, w, al):
     if al > .01: m = np.zeros((H, W), np.uint8); P = f.c.nn([N(*a), N(*b)]); cv2.polylines(m, [np.round(P * 16).astype(np.int32)], False, 255, w, cv2.LINE_AA, 4); f.over(m, col, al)
 def label(f, p, s, size, a, col=(150, 208, 222), track=4): x, y = f.c.xy(*p); f.text(x, y - size * .7, s, size, a, col, "gar", "m", track)
 def country(f, p, s, size, a): x, y = f.c.xy(*p); f.text(x, y - size * .7, s, size, a, CREAM, "play", "m", 1)
-def key(f, t, t0, t1):      # who strikes in which colour
-    k = fade(t, t0, t1, .5, .4); [(f.rule(1500, 72 + i * 44, 56, k, c, 5), f.text(1574, 52 + i * 44, s, 27, k, CREAM, "osw", "l", 1)) for i, (c, s) in enumerate(((BLUE, "UNITED STATES AND ISRAEL"), (RED, "IRAN AND ALLIES")))]
+def key(f, t, t0, t1, n=2):      # who strikes in which colour
+    k = fade(t, t0, t1, .5, .4); [(f.rule(1500, 72 + i * 44, 56, k, c, 5), f.text(1574, 52 + i * 44, s, 27, k, CREAM, "osw", "l", 1)) for i, (c, s) in enumerate(((BLUE, "UNITED STATES AND ISRAEL"), (RED, "IRAN AND ALLIES"))[:n])]
 # ------------------------------------------------------------------ shots
 D1 = at("Within days"); D2 = at("And a strip of water"); D3 = at("How did it start"); T2 = at("Iran and the United States were"); RV = at("That ended with"); NP = at("For more than twenty"); SY = at("Iran says it is"); US = at("The United States and Israel say")
 T3 = at("In June 2025"); U25 = at("The United States then"); L12 = at("It lasted twelve"); T4 = at("In early 2026"); SP = at("Oman spoke"); AP = at("Washington and Tehran were"); T5 = at("Two days later")
@@ -95,7 +107,7 @@ def sA(t):
     country(f, (56.6, 31.2), "Iran", 92 if c.span < 34 else 70, q); chapter(f, t, .3, D1 - .1, "28 February 2026", "THE FIRST DAY OF THE WAR")
     for i, b in enumerate((TEH, ISF)): strike(f, t, (TLV, SEA_US)[i], b, D1 + .3 + i * .3, 1.2, BLUE, "jet_top", t1=D2 + 1)
     for i, (a, b) in enumerate(HIT): strike(f, t, a, b, D1 + .8 + i * .28, 1.2, RED, t1=D2 + 1)
-    near = ease((9 - c.span) / 3); country(f, (56.9, 27.42), "Iran", 58, near); country(f, (56.32, 25.72), "Oman", 48, near); label(f, (55.2, 25.95), "Strait of Hormuz", 46, near * ease((t - D2 - 1.6) / .5), (190, 236, 244), 1)
+    near = ease((9 - c.span) / 3); country(f, (56.9, 27.42), "Iran", 58, near); country(f, (56.27, 26.02), "Oman", 48, near); label(f, (55.2, 25.95), "Strait of Hormuz", 46, near * ease((t - D2 - 1.6) / .5), (190, 236, 244), 1)
     k = near * ease((t - at("about thirty-four")) / .6); a, b = (56.51, 26.50), (56.39, 26.81); line(f, a, b, INK, 11, k * .6); line(f, a, b, (255, 224, 150), 6, k); x, y = c.xy(56.62, 26.68); f.text(x + 10, y - 60, "34 km", 84, k, GOLD)
     for i in range(4): u = .30 + .14 * i + .012 * (t - D2); ship(f, t, "tanker", lane(u), 78, near * ease((t - D2 - 1.9 - i * .15) / .5))
     return f
@@ -123,11 +135,11 @@ def sE(t):
 MO = at("On the morning"); KH = at("Iran's supreme leader"); L89 = at("He had led"); TR = at("President Donald Trump"); T6 = at("And in the southern"); C28 = [at(x) for x in ("Tehran Isfahan", "Isfahan Qom", "Qom Kermanshah", "Kermanshah Iran's")]
 CF = Track((T5 - .5, (49, 31.6, 30, 22)), (MO, (49, 31.4, 28, 22)), (C28[0], (50.6, 32.8, 18, 26)), (KH + .3, (50.9, 32.9, 16, 26)), (KH + 2.0, (52.6, 34.7, 10, 28)), (TR + .5, (52.6, 34.7, 9.3, 28)))
 def sF(t):
-    f = Frame(CF(t), dim=.12 * ease((t - T5) / .8) + .16 * ease((t - KH) / .8)); borders(f, .45); iran(f, .22); chapter(f, t, T5 + .2, C28[0] - .1, "28 February 2026", "TWO DAYS AFTER THE TALKS", size=84); far = ease((f.c.span - 17) / 4); key(f, t, MO + .2, C28[0])
+    f = Frame(CF(t), dim=.12 * ease((t - T5) / .8) + .16 * ease((t - KH) / .8)); borders(f, .45); iran(f, .22); chapter(f, t, T5 + .2, C28[0] - .1, "28 February 2026", "TWO DAYS AFTER THE TALKS", size=84); far = ease((f.c.span - 17) / 4); key(f, t, MO + .2, C28[0], 1)
     f.pin(*TLV, t, MO, "Israel", "", "l", far, 44, BLUE); S = [(TLV, TEH), (SEA_US, ISF), (TLV, KER), (SEA_US, QOM), (TLV, ISF)]
     for i, (a, b) in enumerate(S): strike(f, t, a, b, MO + 2.2 + i * .3, 1.7, BLUE, "jet_top", .12 + .02 * i, t1=KH + .4)
-    for (p, n, s), t0 in zip(((TEH, "Tehran", "r"), (ISF, "Isfahan", "r"), (QOM, "Qom", "l"), (KER, "Kermanshah", "l")), C28): f.pin(*p, t, t0, n, "", s if t < KH else "l", 1, 54, RED, t1=KH + (99 if n == "Tehran" else .3)); blast(f, t, *f.c.xy(*p), t0 + .1, 120, t1=KH + .6, smoke=110)
-    who(f, t, "ali_khamenei", 1430, 940, 620, KH + .3); wide(f, 1230, 300, ("Ali Khamenei",), t, KH + .5, size=70, anchor="r"); f.text(1228, 400, "IRAN'S SUPREME LEADER", 28, ease((t - KH - .7) / .5), GOLD, "osw", "r", 2.5); f.text(1230, 448, "1989 – 2026", 58, ease((t - at("since 1989")) / .5), CREAM, "gar", "r"); return f
+    for (p, n, s), t0 in zip(((TEH, "Tehran", "l"), (ISF, "Isfahan", "r"), (QOM, "Qom", "l"), (KER, "Kermanshah", "l")), C28): f.pin(*p, t, t0, n, "", s, 1, 54, RED, t1=KH + (99 if n == "Tehran" else .3)); blast(f, t, *f.c.xy(*p), t0 + .1, 120, t1=KH + .6, smoke=110)
+    who(f, t, "ali_khamenei", 1430, 940, 620, KH + .3); wide(f, 1230, 440, ("Ali Khamenei",), t, KH + .5, size=70, anchor="r"); f.text(1228, 540, "IRAN'S SUPREME LEADER", 28, ease((t - KH - .7) / .5), GOLD, "osw", "r", 2.5); f.text(1230, 588, "1989 – 2026", 58, ease((t - at("since 1989")) / .5), CREAM, "gar", "r"); return f
 CO, IS2, IR2, PRM = at("He also called"), at("Israel called it"), at("Iran said it was"), at("and promised to answer")
 def sG(t):
     f = Dark(t); X = (330, 960, 1590); f.text(W / 2, 60, "What each side said", 66, ease((t - TR - .1) / .6), CREAM, "play", "m")
@@ -139,23 +151,23 @@ CH = Track((T6 - .5, (54.6, 29.6, 14, 26)), (T6 + 2.6, (57.0, 27.2, 5.2, 30)), (
 def sH(t):
     f = Frame(CH(t), dim=.24 + .20 * ease((t - T6 - 2) / 1.5), sat=1 - .45 * ease((t - T6 - 2) / 1.5)); borders(f, .3); X, Y = f.c.xy(*MIN); f.pin(*MIN, t, at("Minab"), "Minab", "SOUTHERN IRAN", "r", 1, 56, RED)
     who(f, t, "school_damaged", 470, 700, 430, at("a missile hit") + .3, UNI + .1); who(f, t, "memorial", 470, 930, 230, MT, UNI + .1); k = fade(t, MT, UNI, .7, .5); f.text(1810, 720, "More than 150 people were killed.", 60, k, CREAM, "play", "r"); f.text(1810, 806, "Most of them were children.", 60, k * ease((t - at("Most of them")) / .6), CREAM, "play", "r")
-    who(f, t, "un_investigator", 360, 950, 600, UNI); f.text(560, 640, "UN INVESTIGATORS", 30, ease((t - UNI - .2) / .5), GOLD, "osw", "l", 3); wide(f, 558, 690, ("An American strike,", "possibly a war crime."), t, UNI + 1.5, size=60); k = ease((t - WHR) / .5); f.text(1810, 880, "THE WHITE HOUSE", 30, k, GOLD, "osw", "r", 3); f.text(1810, 926, "rejected the report.", 60, k, CREAM, "play", "r"); return f
+    who(f, t, "un_investigator", 360, 950, 600, UNI); f.text(560, 640, "UN INVESTIGATORS", 30, ease((t - UNI - .2) / .5), GOLD, "osw", "l", 3); f.text(558, 690, "An American strike,", 60, ease((t - UNI - 1.5) / .5)); f.text(558, 767, "possibly a war crime.", 60, ease((t - at("war crime") + .5) / .5)); k = ease((t - WHR) / .5); f.text(1810, 880, "THE WHITE HOUSE", 30, k, GOLD, "osw", "r", 3); f.text(1810, 926, "rejected the report.", 60, k, CREAM, "play", "r"); return f
 FI, TC, SQ, HZ, LBN = at("First Israel"), at("Then countries around"), at("This is why the war"), at("On March 2"), at("Israel bombed Beirut"); BA = at("American bases stand"); MJ = at("In Iran a new")
 CI = Track((T7 - .5, (47.4, 30.0, 34, 22)), (TC, (47.4, 29.8, 32, 22)), (TC + 1.6, (50.2, 27.3, 17.5, 26)), (SQ + 1, (50.4, 27.3, 16.5, 26)), (HZ + .5, (50.6, 27.4, 15, 26)))
 GULF = [(MAN, "Bahrain", "Bahrain", at("Bahrain Qatar"), "l"), (DOH, "Qatar", "Qatar", at("Qatar Kuwait"), "d"), (KWT, "Kuwait", "Kuwait", at("Kuwait The"), "l"), (ABU, "United Arab Emirates", "United Arab Emirates", at("The United Arab"), "d"), (RUH, "Saudi Arabia", "Saudi Arabia", at("Saudi Arabia This"), "l")]
 BASE = [(51.32, 25.12), (50.61, 26.21), (48.08, 28.93), (54.55, 24.25), (47.58, 24.06)]; FROM = [(51.0, 28.9), (52.6, 28.0), (49.4, 31.0), (55.4, 27.4), (50.6, 29.9)]
 def sI(t):
-    f = Frame(CI(t)); borders(f, .5); iran(f, .34); far = ease((f.c.span - 22) / 6); near = 1 - far; country(f, (53.8, 32.6 if far > .5 else 29.9), "Iran", 80, 1); chapter(f, t, T7 + .1, TC, "Within hours", "IRAN ANSWERS"); f.pin(*TLV, t, FI - .1, "Israel", "", "l", 1, 60, t1=TC + .8)
+    f = Frame(CI(t)); borders(f, .5); iran(f, .34); far = ease((f.c.span - 22) / 6); near = 1 - far; country(f, (53.8, 32.6 if far > .5 else 29.9), "Iran", 80, ease(abs(2 * far - 1))); chapter(f, t, T7 + .1, TC, "Within hours", "IRAN ANSWERS"); f.pin(*TLV, t, FI - .1, "Israel", "", "l", 1, 60, t1=TC + .8)
     for i, a in enumerate((KER, TEH, ISF)): strike(f, t, a, TLV, FI - .7 + i * .3, 1.1, RED, bend=.12 + .05 * i, t1=TC + 1)
     for (p, g, n, t0, s), a in zip(GULF, FROM): f.fill(G(g), (238, 178, 88), .42 * ease((t - t0) / .5), .9, 2); strike(f, t, a, p, t0 - .5, .9, RED, h=30, keep=.35); f.pin(*p, t, t0, n, "", s, near, 46 if len(n) < 15 else 40, RED)
     k = ease((t - BA) / .6)
     for i, p in enumerate(BASE): x, y = f.c.xy(*p); j = ease((t - BA - i * .13) / .4); f.glow(x, y, 46, BLUE, .7 * j); f.rule(x - 11, y - 11, 22, j, INK, 22); f.rule(x - 8, y - 8, 16, j, BLUE, 16)
-    f.rule(112, 122, 24, k, BLUE, 24); f.text(156, 102, "American bases (examples)", 46, k, CREAM, "gar"); label(f, (51.2, 27.35), "The Gulf", 42, near * .9, (196, 238, 246), 2); f.text(110, 176, "Within reach of Iran's missiles", 52, ease((t - at("and many are within")) / .5)); return f
+    f.rule(112, 122, 24, k, BLUE, 24); f.text(156, 102, "American bases (examples)", 44, k, CREAM, "play"); label(f, (51.2, 27.35), "The Gulf", 42, near * .9, (196, 238, 246), 2); f.text(110, 176, "Within reach of Iran's missiles", 52, ease((t - at("and many are within")) / .5)); return f
 CJ = Track((HZ - .5, (36.4, 33.0, 9.5, 28)), (HZ + 2, (35.9, 33.2, 5.4, 30)), (MJ + .5, (35.9, 33.25, 4.9, 30)))
 def sJ(t):
-    f = Frame(CJ(t)); borders(f, .6); f.fill(G("Lebanon"), (226, 150, 78), .34, .9, 3); country(f, (35.25, 32.45), "Israel", 52, ease((t - HZ) / .6)); x, y = f.c.xy(35.9, 34.12); f.text(x + 60, y - 30, "Lebanon", 56, ease((t - HZ) / .6)); chapter(f, t, HZ + .1, LBN, "2 March", "HEZBOLLAH FIRES ON ISRAEL", 1250); [strike(f, t, (35.45, 33.25), (35.05 + .12 * i, 32.75 - .05 * i), at("fired on Israel") - .5 + i * .25, .9, RED, bend=.25) for i in range(3)]
+    f = Frame(CJ(t)); borders(f, .6); f.fill(G("Lebanon"), (226, 150, 78), .34, .9, 3); country(f, (35.25, 32.45), "Israel", 52, ease((t - HZ) / .6)); x, y = f.c.xy(34.95, 34.30); f.text(x, y - 30, "Lebanon", 60, ease((t - HZ) / .6), anchor="m"); chapter(f, t, HZ + .1, LBN, "2 March", "HEZBOLLAH FIRES ON ISRAEL", 1250); [strike(f, t, (35.45, 33.25), (35.05 + .12 * i, 32.75 - .05 * i), at("fired on Israel") - .5 + i * .25, .9, RED, bend=.25) for i in range(3)]
     f.pin(*BEY, t, LBN - .2, "Beirut", "", "l", 1, 64, RED); [strike(f, t, (34.75, 32.35), (35.50 + .02 * i, 33.86 - .03 * i), LBN - .2 + i * .35, 1.1, BLUE, "jet_top", .10 + .06 * i, 84) for i in range(2)]; onmap(f, t, "beirut_block", BEY, 330, LBN + .5, dx=700, dy=110); S = at("and sent troops"); x, y = f.c.xy(35.35, 33.22)
-    u = ease((t - S - .1) / 2.2); who(f, t, "armored_vehicle", x - 40 + 46 * u, y + 150 - 60 * u, 120, S, flip=True); who(f, t, "soldier", x + 150 + 26 * u, y + 170 - 50 * u, 200, S + .3); who(f, t, "lebanon_family", 1560, 940, 400, S + .4); f.text(1560, 950, "southern Lebanon", 48, ease((t - at("southern Lebanon")) / .5), GOLD, "gar", "m"); return f
+    u = ease((t - S - .1) / 2.2); who(f, t, "armored_vehicle", x - 40 + 46 * u, y + 150 - 60 * u, 120, S, flip=True); who(f, t, "soldier", x + 150 + 26 * u, y + 170 - 50 * u, 200, S + .3); who(f, t, "lebanon_family", 1560, 940, 400, S + .4); f.text(1560, 950, "southern Lebanon", 56, ease((t - S - .5) / .5), CREAM, "play", "m"); return f
 T8 = at("But Iran had something")
 CK = Track((MJ - .5, (52.6, 34.6, 11, 28)), (T8 + .5, (52.6, 34.6, 9.6, 28)))
 def sK(t):
@@ -165,7 +177,7 @@ HZ1, FIF, NOW, CLS = at("This is the Strait"), at("about a fifth of"), at("For m
 CL = Track((T8 - .5, (52.6, 29.5, 22, 24)), (HZ1 - .2, (55.0, 27.0, 11, 28)), (HZ1 + 1.6, (56.2, 26.45, 5.6, 32)), (at("Before the war"), (56.2, 26.45, 5.3, 32)), (FIF + .4, (54.2, 26.7, 13.5, 28)), (CLS - .4, (54.2, 26.7, 12.6, 28)), (CLS + 1.6, (56.2, 26.4, 5.8, 32)), (OIL + .5, (56.2, 26.4, 5.2, 32)))
 def sL(t):
     f = Frame(CL(t)); borders(f, .5); s = f.c.span; near = ease((8.5 - s) / 2); mid = 1 - near; iran(f, .20); K = ease((t - CLS) / 1.0); chapter(f, t, T8 + .1, HZ1 - .1, "Geography", "IRAN'S OTHER WEAPON", size=96)
-    country(f, (56.9, 27.42), "Iran", 64, near * ease((t - at("Iran on one")) / .4)); country(f, (56.32, 25.62), "Oman", 54, near * ease((t - at("Oman on the")) / .4)); label(f, (55.15, 26.0), "Strait of Hormuz", 50, near * ease((t - HZ1 - .5) / .5) * (1 - K), (200, 240, 246), 1)
+    country(f, (56.9, 27.42), "Iran", 64, near * ease((t - at("Iran on one")) / .4)); country(f, (56.27, 26.0), "Oman", 54, near * ease((t - at("Oman on the")) / .4)); label(f, (55.15, 26.0), "Strait of Hormuz", 50, near * ease((t - HZ1 - .5) / .5) * (1 - K), (200, 240, 246), 1)
     laneline(f, .85 * ease((t - at("Before the war")) / .6) * (1 - ease((t - TRF) / 1.2)), 0, ease((t - at("Before the war")) / 2.2)); go = min(t, CLS + .6) - T8; halt = ease((t - TRF) / 1.0)
     for i in range(11):
         u = (i / 11 + .016 * go + .004) % 1; h = 62 if s > 8.5 else 92; a = ease((t - HZ1 - 1.2 - .08 * i) / .5) * ease(u / .05) * ease((1 - u) / .05); burn = i in (4, 6) and t > SHA + .1 + .3 * (i == 6); gone = halt * (0 if burn or i % 4 == 0 else 1); ship(f, t, "tanker_smoke" if burn else ("cargo_ship" if i % 3 == 1 else "tanker"), lane(u), h * (1.5 if burn else 1), a * (1 - gone))
@@ -194,7 +206,7 @@ def sQ(t):
     who(f, t, "netanyahu", 1270, 800, 480, NOT); who(f, t, "us_delegate", 1590, 800, 480, NOT + .3); f.text(1430, 830, "Israel and the United States", 48, ease((t - NOT) / .5), CREAM, "play", "m"); f.text(1430, 906, "It does not.", 64, ease((t - at("it did not")) / .4), GOLD, "gar", "m"); return f
 CR = Track((NXT - .5, (35.9, 33.3, 5.2, 30)), (T10 + .5, (35.9, 33.35, 4.8, 30)))
 def sR(t):
-    f = Frame(CR(t), dim=.12); borders(f, .6); f.fill(G("Lebanon"), (226, 150, 78), .30, .9, 3); x, y = f.c.xy(35.9, 34.12); f.text(x + 330, y - 10, "Lebanon", 56, 1); f.pin(*BEY, t, NXT, "Beirut", "", "l", 1, 58, RED); chapter(f, t, NXT + .1, T10, "The next day", "ISRAEL STRIKES LEBANON", 1240)
+    f = Frame(CR(t), dim=.12); borders(f, .6); f.fill(G("Lebanon"), (226, 150, 78), .30, .9, 3); x, y = f.c.xy(34.95, 34.30); f.text(x, y - 30, "Lebanon", 60, 1, anchor="m"); f.pin(*BEY, t, NXT, "Beirut", "", "l", 1, 58, RED); chapter(f, t, NXT + .1, T10, "The next day", "ISRAEL STRIKES LEBANON", 1240)
     for i, p in enumerate((BEY, (35.58, 33.55), (36.15, 33.95), (35.45, 33.3))): strike(f, t, (34.75, 32.35), p, NXT + .5 + i * .3, 1.2, BLUE, "jet_top", .1 + .03 * i, 84); X, Y = f.c.xy(*p); blast(f, t, X + 16, Y, NXT + 1.7 + i * .3, 100, smoke=118)
     return f
 B13, LK2, T11 = at("On April 13"), at("So now there were"), at("On June 17"); HR21 = at("After about twenty-one"); IH, AH = at("Iran was holding back"), at("And America was holding")
@@ -205,8 +217,8 @@ CT = Track((B13 - .5, (57.0, 26.0, 14, 26)), (LK2 - .3, (57.4, 25.6, 11, 28)), (
 def locks(f, t, a, b, o=0.0, h=150):
     for p, q, dx in ((HRM, a, 0), ((58.95, 24.55), b, 0)): x, y = f.c.xy(*p); f.glow(x, y - h / 2, h, GOLD, .35 * q); f.sprite("lock_closed", x, y + h * .4, h, q * (1 - o), t=t, shadow=False); f.sprite("lock_open", x, y + h * .4, h * 1.08, q * o, t=t, shadow=False)
 def sU(t):
-    f = Frame(CT(t)); borders(f, .5); iran(f, .24); country(f, (57.6, 28.0), "Iran", 66, 1); country(f, (57.0, 22.9), "Oman", 54, .9); chapter(f, t, B13 + .1, LK2, "13 April: the blockade", "UNITED STATES NAVY, IRAN'S PORTS"); q = 1 - ease((t - LK2) / .5) * .35
-    for i, p in enumerate(((58.0, 24.75), (59.1, 24.3), (60.2, 24.15), (61.2, 24.3))): ship(f, t, "destroyer", p, 84, ease((t - B13 - .3 - i * .2) / .5) * q, i % 2 == 0)
+    f = Frame(CT(t)); borders(f, .5); iran(f, .24); country(f, (57.6, 28.0), "Iran", 66, 1); country(f, (57.3, 23.5), "Oman", 54, .9 * (1 - ease((t - LK2 + .6) / .5))); chapter(f, t, B13 + .1, LK2, "13 April: the blockade", "UNITED STATES NAVY, IRAN'S PORTS"); q = 1 - ease((t - LK2) / .5) * .35
+    for i, p in enumerate(((58.0, 24.75), (59.7, 23.9), (60.3, 24.45), (61.2, 24.2))): ship(f, t, "destroyer", p, 84, ease((t - B13 - .3 - i * .2) / .5) * q, i % 2 == 0)
     [ship(f, t, "tanker", p, 62, ease((t - B13) / .5) * q) for p in ((56.62, 26.97), (57.3, 25.35), (54.6, 26.35), (53.6, 25.9), (54.2, 25.4))]; line(f, (57.2, 24.9), (61.6, 24.95), BLUE, 5, .85 * ease((t - at("began to blockade")) / .7)); locks(f, t, ease((t - LK2 - .2) / .5), ease((t - LK2 - .7) / .5))
     f.band(ease((t - LK2) / .5)); f.text(110, 850, "Two locks, one water", 84, fade(t, LK2 + .1, IH, .5, .3)); x, y = f.c.xy(*HRM); k = ease((t - IH) / .5); f.text(110, 830, "Iran holds back the Gulf's ships.", 60, k); k = ease((t - AH) / .5); f.text(110, 920, "America holds back Iran's.", 60, k, (170, 214, 242)); return f
 DL = [at("Stop fighting"), at("End the blockade"), at("Open the strait"), at("And take sixty")]; L3, T12 = at("It lasted three weeks"), at("Before June was over")
@@ -221,10 +233,10 @@ TG = [(56.3, 27.2), (54.9, 26.95), (52.5, 27.6), (50.9, 28.95), (56.0, 27.0), (5
 def sW(t):
     f = Frame(CW(t)); borders(f, .5); iran(f, .24); chapter(f, t, T12 + .1, EJ, "Late June", "SHIPS ATTACKED AGAIN"); chapter(f, t, EJ + .1, TO, "Early July", "THE AGREEMENT BREAKS")
     for i, u in enumerate((.42, .50, .60)): p = lane(u); b = i != 1; ship(f, t, "tanker_smoke" if b and t > T12 + .9 + .3 * i else "tanker", p, 130 if b and t > T12 + .9 + .3 * i else 84, 1 - ease((t - EJ - .4) / .6)); b and blast(f, t, *f.c.xy(*p), T12 + .9 + .3 * i, 120, t1=EJ + .5)
-    [strike(f, t, (59.6, 24.0), p, at("and struck back") - .2 + i * .25, .9, BLUE, "missile", t1=EJ + .6, h=30) for i, p in enumerate(TG[:2])]; k = fade(t, IA, EJ, .5, .4); f.text(1810, 860, "Iran: America broke the agreement.", 50, k, CREAM, "gar", "r"); k = fade(t, UB, IA, .4, .3); f.text(1810, 860, "United States: Iran is to blame.", 50, k, CREAM, "gar", "r")
+    [strike(f, t, (59.6, 24.0), p, at("and struck back") - .2 + i * .25, .9, BLUE, "missile", t1=EJ + .6, h=30) for i, p in enumerate(TG[:2])]; k = fade(t, IA, EJ, .5, .4); f.text(110, 110, "Iran: America broke the agreement.", 52, k, CREAM, "play"); k = fade(t, UB, IA, .4, .3); f.text(110, 110, "United States: Iran is to blame.", 52, k, CREAM, "play")
     for i, p in enumerate(TG): blast(f, t, *f.c.xy(*p), E80 + .1 + i * .13, 104, t1=TO + .8, smoke=84 if i % 2 else 0)
     f.text(1810, 800, "80+ targets hit", 80, fade(t, at("more than eighty"), IF2, .4, .3), (170, 214, 242), "play", "r"); [strike(f, t, a, b, IF2 + .2 + i * .3, 1.1, RED, t1=TO + .6, h=30) for i, (a, b) in enumerate((((51.0, 28.9), MAN), ((49.4, 31.0), KWT)))]; f.pin(*MAN, t, IF2 + .8, "Bahrain", "", "l", 1, 46, RED, t1=TO + .5); f.pin(*KWT, t, IF2 + 1.2, "Kuwait", "", "l", 1, 46, RED, t1=TO + .5)
-    who(f, t, "trump", 330, 960, 520, TO, T13 + .2); f.text(520, 800, "Trump: the ceasefire is over.", 50, ease((t - TO - .2) / .5)); [ship(f, t, "destroyer", p, 84, ease((t - BB - .2 - i * .15) / .5), i % 2 == 0) for i, p in enumerate(((58.6, 24.3), (59.9, 24.1), (61.0, 24.35)))]; locks(f, t, ease((t - BB) / .5), ease((t - BB - .3) / .5)); f.text(521, 876, "Days later, the blockade was back.", 46, ease((t - BB) / .5), GOLD, "gar"); return f
+    f.band(ease((t - TO) / .5)); who(f, t, "trump", 330, 960, 520, TO, T13 + .2); f.text(520, 800, "Trump: the ceasefire is over.", 50, ease((t - TO - .2) / .5)); [ship(f, t, "destroyer", p, 84, ease((t - BB - .2 - i * .15) / .5), i % 2 == 0) for i, p in enumerate(((57.95, 24.65), (59.9, 24.1), (61.0, 24.35)))]; locks(f, t, ease((t - BB) / .5), ease((t - BB - .3) / .5)); f.text(521, 876, "Days later, the blockade was back.", 48, ease((t - BB) / .5), CREAM, "play"); return f
 C1, C2, C3, C4, C5, C6, C7, T14 = at("In Iran the health"), at("One human rights"), at("In Lebanon the health"), at("Israel has lost"), at("and the United States more than"), at("People have also"), at("And in the first weeks"), at("As of December")
 def sX(t):
     f = Dark(t); f.a = (f.a * .78).astype(np.uint8); f.text(1180, 74, "No one agrees on the full number", 62, ease((t - T13 - .1) / .7), CREAM, "play", "m"); who(f, t, "candle_woman", 270, 940, 560, T13 + .1)
@@ -232,13 +244,13 @@ def sX(t):
     f.text(1180, 880, "Also: the Gulf countries, Iraq, and ships at sea", 50, ease((t - C6) / .6), CREAM, "gar", "m"); return f
 CY = Track((C7 - .5, (44.5, 33.2, 27, 22)), (T14 + .5, (44.6, 33.2, 25, 22)))
 def sY(t):
-    f = Frame(CY(t), dim=.10); borders(f, .5); iran(f, .22, (214, 132, 76)); f.fill(G("Lebanon"), (226, 150, 78), .5, .9, 3); x, y = f.c.xy(*TEH); u = t - C7; who(f, t, "iran_family", x + 110 - 9 * u, y + 330, 430, C7 + .2); x, y = f.c.xy(*BEY); who(f, t, "lebanon_family", x - 90 + 8 * u, y + 330, 410, C7 + .4, flip=True); a = f.c.xy(*TEH); f.text(a[0] + 150, a[1] + 336, "Iran", 54, ease((t - C7 - .2) / .5), anchor="m"); f.text(x - 40, y + 336, "Lebanon", 54, ease((t - C7 - .4) / .5), anchor="m"); f.band(1); f.text(W / 2, 920, "Millions had to leave their homes", 74, ease((t - at("millions of people") + .1) / .6), CREAM, "play", "m"); return f
+    f = Frame(CY(t), dim=.10); borders(f, .5); iran(f, .22, (214, 132, 76)); f.fill(G("Lebanon"), (226, 150, 78), .5, .9, 3); x, y = f.c.xy(*TEH); u = t - C7; who(f, t, "iran_family", x + 110 - 9 * u, y + 330, 430, C7 + .2); x, y = f.c.xy(*BEY); who(f, t, "lebanon_family", x - 40 + 5 * u, y - 14, 370, C7 + .4, flip=True); f.pin(*BEY, t, C7 + .4, "Lebanon", "", "r", 1, 54); a = f.c.xy(*TEH); f.text(a[0] + 150, a[1] + 336, "Iran", 54, ease((t - C7 - .2) / .5), anchor="m"); f.band(1); f.text(W / 2, 920, "Millions had to leave their homes", 74, ease((t - at("millions of people") + .1) / .6), CREAM, "play", "m"); return f
 TK, BL, WP, IQ, T15, MU, WHO, T16 = at("Tankers are still"), at("The American blockade is"), at("Washington has proposed"), at("Iran says the blockade"), at("Ten months ago"), at("Today much of it"), at("And on who gets"), at("This story is still")
 CZ = Track((T14 - .5, (57.4, 25.9, 12, 28)), (WP, (57.4, 25.9, 11, 28)), (T15 + .5, (57.4, 25.9, 10.6, 28)))
 def sZ(t):
     g = ease((t - WP) / .6); f = Frame(CZ(t), dim=.40 * g); borders(f, .5); iran(f, .22); chapter(f, t, T14 + .1, WP - .1, "28 December 2026", "THE WAR IS NOT OVER", size=90)
-    for i, u in enumerate((.40, .54)): p = lane(u); b = t > TK + .1 + .4 * i; ship(f, t, "tanker_smoke" if b else "tanker", p, 140 if b else 88, 1 - .5 * g); blast(f, t, *f.c.xy(*p), TK + .1 + .4 * i, 120, t1=WP + .4)
-    [ship(f, t, "destroyer", p, 88, ease((t - BL + .1 - i * .12) / .5) * (1 - .5 * g), i % 2 == 0) for i, p in enumerate(((58.6, 24.3), (59.9, 24.1), (61.0, 24.35)))]
+    for i, u in enumerate((.40, .62)): p = lane(u); b = t > TK + .1 + .4 * i; ship(f, t, "tanker_smoke" if b else "tanker", p, 140 if b else 88, 1 - .5 * g); blast(f, t, *f.c.xy(*p), TK + .1 + .4 * i, 120, t1=WP + .4)
+    [ship(f, t, "destroyer", p, 88, ease((t - BL + .1 - i * .12) / .5) * (1 - .5 * g), i % 2 == 0) for i, p in enumerate(((57.95, 24.65), (59.9, 24.1), (61.0, 24.35)))]
     who(f, t, "us_delegate", 330, 960, 580, WP); wide(f, 520, 330, ("Washington:", "direct talks."), t, WP + .2, size=62); who(f, t, "iran_delegate", 1590, 960, 580, IQ); wide(f, 1400, 600, ("Iran:", "first, end the blockade", "and the sanctions."), t, IQ + .1, size=56, anchor="r"); return f
 CV = Track((T15 - .5, (52.4, 33.2, 16, 26)), (MU - .6, (52.6, 33.0, 14.5, 26)), (MU + 2.0, (56.6, 26.4, 7.5, 30)), (T16 - .2, (56.8, 26.2, 7.0, 30)), (T16 + 2.4, (51, 30.2, 34, 22)), (TOTAL + 1, (51, 30.2, 30, 22)))
 def sLast(t):
@@ -253,6 +265,7 @@ def sEnd(t):
     f = Frame(CV(t), dim=.45, sat=.85); borders(f, .25); a = ease((t - TE - .3) / .8); f.text(130, 92, "Thank you for watching", 76, a); f.rule(133, 204, 170 * eout((t - TE - .4) / .9), a); b = ease((t - TE - .8) / .8); f.text(130, 262, "WATCH NEXT", 38, b, GOLD, "osw", "l", 5); panel(f, 130, 330, 896, 504, b); f.text(1450, 262, "SUBSCRIBE", 38, b, GOLD, "osw", "m", 5); slot(f, 1450, 560, 190, b)
     f.text(W / 2, 915, "Sources and dates are in the description.", 50, ease((t - TE - 1.6) / .7), CREAM, "gar", "m"); return f
 SHOTS = [(0, sA), (D3 - .1, sT), (T2 - .1, sB), (NP - .1, sC), (T3 - .1, sD), (T4 - .1, sE), (T5 - .15, sF), (TR - .15, sG), (T6 - .15, sH), (T7 - .1, sI), (HZ - .15, sJ), (MJ - .15, sK), (T8 - .15, sL), (OIL - .1, sM), (SAI - .1, sN), (GAS - .1, sO), (T9 - .15, sP), (PB - .1, sQ), (NXT - .1, sR), (T10 - .15, sS), (B13 - .1, sU), (T11 - .15, sV), (T12 - .15, sW), (T13 - .15, sX), (C7 - .1, sY), (T14 - .15, sZ), (T15 - .15, sLast), (TE - .1, sEnd)]
+SHOTS = [(a, pins_on_top(s)) for a, s in SHOTS]
 DIS = .30
 def frame(t):
     i = max(k for k, (a, _) in enumerate(SHOTS) if a <= t + 1e-6); a = SHOTS[i][0]; f = SHOTS[i][1](t)
