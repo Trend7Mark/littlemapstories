@@ -7,7 +7,7 @@ import numpy as np, cv2, shapely
 from shapely.geometry import Polygon
 import lms.belgesel as B, lms.belgesel_sahne as Z
 from lms.belgesel_sahne import *
-B.SPR[0] = os.path.join(HERE, "sprites"); OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True); Z.DARK[:] = [-77.4, 40.9, 7.5]
+B.SPR[0] = os.path.join(HERE, "sprites"); OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True); B.DAY[0] = True      # daylight look: painted farmland, sky and rooms instead of the dark studio
 PLAKA = os.environ.get("PLAKA", os.path.join(OUT, "plaka")); at = finder(json.load(open(os.path.join(HERE, "words.json"))))
 WHO = at("Who's inside it"); TE = WHO + 3.6; TOTAL = TE + 14.6
 # ------------------------------------------------------------------ places and shapes
@@ -33,7 +33,7 @@ def disc(f, lon, lat, km, col, a, w=3, fillk=.16, p=1.0, dash=False):
     """a circle on the ground (tilted with the map)"""
     if a <= .01: return
     u = np.linspace(-math.pi / 2, -math.pi / 2 + 2 * math.pi * p, 181); c = math.cos(math.radians(lat)); P = np.array([B.N(lon + km / (111.32 * c) * math.cos(x), lat + km / 110.6 * math.sin(-x)) for x in u]); q = np.round(np.clip(f.c.nn(P), -9000, 11000) * 16).astype(np.int32); m = np.zeros((H, W), np.uint8)
-    if fillk and p >= 1: cv2.fillPoly(m, [q], 255, cv2.LINE_AA, 4); f.over(m, col, a * fillk); m[:] = 0
+    if fillk and p >= 1: cv2.fillPoly(m, [q], 255, cv2.LINE_AA, 4); f.over(m, (255, 250, 222), a * min(1, fillk * 2.6)); m[:] = 0
     L = [q[i:i + 4] for i in range(0, 180, 6)] if dash else [q]
     cv2.polylines(m, L, False, 255, w + 4, cv2.LINE_AA, 4); f.over(m, INK, .35 * a); m[:] = 0; cv2.polylines(m, L, False, 255, w, cv2.LINE_AA, 4); f.over(m, col, a)
 def strike(f, x0, x1, y, k, col=RUST, th=9):
@@ -54,18 +54,18 @@ NEAR = (-76.105, 40.046, .66, 30)
 # ------------------------------------------------------------------ shots
 CA0 = Track((-1, (-76.12, 40.055, .60, 34)), (T1 + .5, (-76.10, 40.055, .50, 34)))
 def sA(t):
-    f = Frame(CA0(t), dim=.28, sat=.9); k = lambda a, b: fade(t, a, b, .35, .35)
+    f = Day(t, "morning"); k = lambda a, b: fade(t, a, b, .35, .35)
     chapter(f, t, .3, A3, "Lancaster County", "PENNSYLVANIA, USA", 110, 860)
     if t < A3 + .4:
-        u = ease((t - A2) / .6); move(f, "eli_stand", 960 - 420 * u, 840, 620, 1 - ease((t - A3) / .35), t=t); x = 2200 - 900 * eout((t - A2 - .1) / 1.6); move(f, "car_ride", x, 850, 400, ease((t - A2) / .3) * (1 - ease((t - A3) / .35)), True, t)
-        big(f, 1310, 190, "Won't own one.", 78, k(.7, A2 + .1)); big(f, 1310, 190, "Will ride in one.", 78, k(A2 + .5, A3), GOLD)
+        u = ease((t - A2) / .6); move(f, "eli_stand", 800 - 260 * u, 840, 620, 1 - ease((t - A3) / .35), t=t); x = 2200 - 900 * eout((t - A2 - .1) / 1.6); move(f, "car_ride", x, 850, 400, ease((t - A2) / .3) * (1 - ease((t - A3) / .35)), True, t)
+        big(f, 1330, 190, "Won't own one.", 78, k(.7, A2 + .1)); big(f, 1310, 190, "Will ride in one.", 78, k(A2 + .5, A3), GOLD)
     if A3 - .1 < t < A5 + .4:
         who(f, t, "eli_think", 540, 840, 600, A3, A5 - .1); a = k(A3 + .1, A4 + .2); f.sprite("telephone", 1310, 790, 430, a, t=t, shadow=False); big(f, 1310, 190, "Not in the kitchen.", 78, a); who(f, t, "phone_hut", 1310, 850, 560, A4 + .1, A5 - .1); big(f, 1310, 190, "At the end of the lane.", 78, k(A4 + .3, A5), GOLD)
     if t > A5 - .1:
         who(f, t, "farmhouse", 560, 840, 520, A5, A7 + .1); a = k(A5 + .3, A6 + .2); f.sprite("power_pole", 1310, 850, 560, a, t=0); big(f, 1310, 170, "Not connected.", 78, a); who(f, t, "workshop", 1310, 850, 560, A6 + .1, A7 + .1); big(f, 1310, 170, "Full of power tools.", 78, k(A6 + .3, A7 + .1), GOLD)
     who(f, t, "eli_think", 560, 900, 700, A7 + .1); big(f, 1290, 440, "So what is", 104, ease((t - A7 - .2) / .5)); big(f, 1290, 560, "the rule?", 104, ease((t - A7 - .5) / .5), GOLD); return f
 def sB(t):
-    f = Dark(t)
+    f = Day(t, "morning")
     for i, (n, h, x) in enumerate((("elder", 590, 300), ("ruth", 560, 640), ("eli_stand", 590, 975), ("girl_teen", 520, 1290), ("boy_teen", 540, 1600))): who(f, t, n, x, 860, h, T1 + .05 + .12 * i)
     note(f, t, T1 + .5, T1b, "The Old Order Amish", W / 2, 110, 84, CREAM, "play"); note(f, t, T1b + .1, T2 + .3, "They don't think cars are evil", W / 2, 120, 70, GOLD, "gar"); return f
 CB = Track((T2 - .5, (-79.5, 40.4, 19, 22)), (T3 + .5, (-78.6, 40.3, 15, 24)))
@@ -91,7 +91,7 @@ def sC(t):
     far = ease((t - EX - 1.0) / .7) * (1 - ease((t - T4) / .4)); d0 = c.xy(*FARM); far > 0 and f.dot(*d0, far)
     for q, w, a, side in ((PHL, "work", WK, "r"), (HAR, "shop", SHP, "l"), (BAL, "live", LV, "l")): u = ease((t - a - .1) / 1.1); f.route(FARM, q, u, bend=.06, al=far, w=5); f.pin(*q, t, a + .7, w, "AN HOUR AWAY", side, far * (1 - .92 * ease((t - WO) / .5)), 66)
     dm = ease((t - WO - .1) / .7) * (1 - ease((t - T4) / .4))
-    if dm > 0: f.grade(1 - .5 * dm, .45 * dm); big(f, W / 2, 400, "Not the engine.", 110, ease((t - NE) / .35) * dm); big(f, W / 2, 545, "The distance.", 130, ease((t - DI) / .35) * dm, GOLD); big(f, W / 2, 440, "What were they worried about?", 84, fade(t, WO + .1, NE - .05, .4, .3))
+    if dm > 0: f.grade(1 - .3 * dm, .62 * dm); big(f, W / 2, 400, "Not the engine.", 110, ease((t - NE) / .35) * dm); big(f, W / 2, 545, "The distance.", 130, ease((t - DI) / .35) * dm, GOLD); big(f, W / 2, 440, "What were they worried about?", 84, fade(t, WO + .1, NE - .05, .4, .3))
     return f
 CITY = [(-74.0, 40.7), (-87.6, 41.9), (-75.16, 39.95), (-81.7, 41.5), (-80.0, 40.44), (-84.5, 39.1), (-86.16, 39.77), (-78.9, 42.9), (-77.0, 38.9), (-71.06, 42.36), (-90.2, 38.63), (-76.6, 39.3), (-82.99, 39.96)]
 CD = Track((T4 - .5, (-80.5, 40.3, 21, 22)), (RI + .5, (-80.3, 40.3, 18.5, 22)))
@@ -101,10 +101,10 @@ def sD(t):
     chapter(f, t, T4 + .2, LN, "Early 1900s", "CARS SPREAD ACROSS AMERICA"); u = cl((t - T4) / 7.5); f.sprite("car_old", 1050 + 700 * u, 960, 230, fade(t, T4 + .2, LN + .2), t=t * 6)
     k = fade(t, LN, RI + .3); f.fill(G("LANC"), GOLD, .6 * k, 1, 3); X, Y = f.c.xy(*FARM); f.glow(X, Y, 150, GOLD, .5 * k); f.band(k); f.text(110, 850, "Their churches drew a line.", 74, k); f.rule(112, 836, 760 * eout((t - LN - .2) / .9), k, RUST, 6); return f
 def sD2(t):
-    f = Dark(t); a, b = RI, OW; who(f, t, "car_ride", 520, 800, 430, a - .1); big(f, 520, 850, "Riding in one", 60, ease((t - a) / .4)); big(f, 520, 200, "Usually fine", 84, ease((t - at("Usually fine")) / .3), GOLD)
+    f = Day(t, "day"); a, b = RI, OW; who(f, t, "car_ride", 520, 800, 430, a - .1); big(f, 520, 850, "Riding in one", 60, ease((t - a) / .4)); big(f, 520, 200, "Usually fine", 84, ease((t - at("Usually fine")) / .3), GOLD)
     f.rule(958, 260, 4, ease((t - b + .2) / .4) * .7, GOLD, 520); who(f, t, "car_old", 1400, 800, 380, b - .1); big(f, 1400, 850, "Owning one", 60, ease((t - b) / .4)); big(f, 1400, 200, "No", 84, ease((t - at("Owning one No") - .75) / .25), (214, 110, 84)); return f
 def sE(t):
-    f = Dark(t); who(f, t, "worship", W / 2, 960, 640, T5 + .1); note(f, t, T5 + .2, T6 + .4, "Why would a church decide about cars?", W / 2, 140, 74, CREAM, "play"); return f
+    f = Day(t, "room"); who(f, t, "worship", W / 2, 960, 640, T5 + .1); note(f, t, T5 + .2, T6 + .4, "Why would a church decide about cars?", W / 2, 140, 74, CREAM, "play"); return f
 CE = Track((T6 - .5, (-60, 41, 82, 18)), (T6 + 3.2, (8.35, 47.55, 5.6, 26)), (T_CR, (8.35, 47.45, 4.4, 28)), (T_FL + 1.2, (7.75, 47.5, 5.2, 26)), (T8 + .5, (7.75, 47.6, 4.9, 26)))
 def sF(t):
     d = ease((t - T_CR) / 1.0) * (1 - ease((t - T_FL) / 1.2)); f = Frame(CE(t), dim=.45 * d, sat=1 - .6 * d); borders(f, .55); f.outline(G("Switzerland"), GOLD, .8 * ease((t - T6 - 2.6) / .6) * (1 - .6 * d), 2)
@@ -115,10 +115,10 @@ def sF(t):
     for i, q in enumerate(((7.75, 46.93), (7.05, 47.22), (7.0, 48.1), (7.55, 49.2), (9.6, 48.4))): u = ease((t - T_FL - .1 - .25 * i) / 2.2); f.route(ZUR, q, u, bend=.07, w=4, col=CREAM, al=.85); X, Y = f.c.xy(*q); f.glow(X, Y, 34, (255, 214, 140), .8 * ease((u - .9) / .1)); f.glow(X, Y, 8, (255, 244, 214), ease((u - .9) / .1))
     who(f, t, "family_flee", 1690, 900, 400, T_FL + .3, CL + 5.5, True); k = fade(t, CL + .1, T8 + .3); f.band(k); f.text(110, 850, "Close together.", 74, k); f.text(113, 948, "A little apart from the world.", 52, k * ease((t - at("and a little apart")) / .4), GOLD, "gar"); return f
 def sG(t):
-    f = Dark(t); k = fade(t, T8 + .1, JA, .4, .3); big(f, W / 2, 240, "1693", 220, k, GOLD); s = ease((t - T8 - 1.0) / 1.0); q = 1 - ease((t - JA) / .4)
+    f = Day(t, "grey"); k = fade(t, T8 + .1, JA, .4, .3); big(f, W / 2, 240, "1693", 220, k, GOLD); s = ease((t - T8 - 1.0) / 1.0); q = 1 - ease((t - JA) / .4)
     move(f, "villagers_1525", 760 - 210 * s, 900, 400, q * ease((t - T8) / .4), t=t); move(f, "couple_1700", 1160 + 210 * s, 900, 400, q * ease((t - T8) / .4), t=t); f.rule(959, 520, 3, .8 * s * q, GOLD, 380)
-    k = fade(t, JA + .1, AM, .5, .3); f.text(150, 230, "Jakob Ammann", 104, k); f.text(154, 370, "wanted stricter rules", 56, k, GOLD, "gar"); f.text(1560, 940, "HIS FOLLOWERS", 30, k, GOLD, "osw", "m", 4); who(f, t, "couple_1700", 1560, 900, 560, JA + .4, AM)
-    for w, a, y in (("Simple clothes", SC, 500), ("Untrimmed beards", UB, 600), ("Distance from those who broke their promises", AD, 700)): u = k * ease((t - a) / .35); f.rule(156, y + 38, 36, u, GOLD, 4); f.text(214, y, w, 52 if a != AD else 46, u)
+    k = fade(t, JA + .1, AM, .5, .3); f.text(150, 120, "Jakob Ammann", 104, k); f.text(154, 258, "wanted stricter rules", 56, k, GOLD, "gar"); f.text(1560, 940, "HIS FOLLOWERS", 30, k, GOLD, "osw", "m", 4); who(f, t, "couple_1700", 1560, 900, 560, JA + .4, AM)
+    for w, a, y in (("Simple clothes", SC, 370), ("Untrimmed beards", UB, 460), ("Distance from those who broke their promises", AD, 550)): u = k * ease((t - a) / .35); f.rule(156, y + 38, 36, u, GOLD, 4); f.text(214, y, w, 52 if a != AD else 46, u)
     k = ease((t - AM - .1) / .4); z = at("the Amish", 4) if False else at("Those who followed Ammann became the Amish", end=True) - .55; big(f, W / 2, 330, "Ammann", 150, k * (1 - .65 * ease((t - z) / .4))); f.rule(W / 2 - 60, 560, 120, ease((t - z) / .4), GOLD, 4); big(f, W / 2, 610, "Amish", 210, ease((t - z) / .35), GOLD); return f
 PHI = (-75.15, 39.95)
 CH = Track((T9 - .5, (7.7, 48.6, 5.6, 26)), (OC - .2, (7.8, 48.8, 4.9, 26)), (OC + 2.4, (-35, 46, 102, 16)), (C8 - .3, (-36, 46, 100, 16)), (C8 + 1.7, (-80.6, 40.4, 13.5, 24)), (T10 + .5, (-80.8, 40.4, 12.6, 24)))
@@ -153,24 +153,24 @@ for h in HOMES:
 HOMES = sorted(_k[:30], key=lambda h: -h[1])
 CL2 = Track((DS - .5, (-76.145, 40.045, .37, 32)), (T13 + .5, (-76.145, 40.045, .34, 32)))
 def sK(t):
-    f = Dark(t); a = at("the Ordnung"); note(f, t, T12 + .1, a, "Back to the rules", W / 2, 440, 90, CREAM, "play"); k = fade(t, a, HQ + .1, .4, .3); f.text(900, 300, "Ordnung", 170, k); f.rule(908, 540, 200 * eout((t - a - .3) / .8), k); f.text(905, 560, "“order”", 74, k * ease((t - at("German for order") - .3) / .4), GOLD, "gar"); f.text(905, 690, "usually not written down", 50, k * ease((t - UW) / .4), CREAM, "gar"); who(f, t, "elder", 520, 930, 660, a - .1, HQ + .1)
+    f = Day(t, "room"); a = at("the Ordnung"); note(f, t, T12 + .1, a, "Back to the rules", W / 2, 440, 90, CREAM, "play"); k = fade(t, a, HQ + .1, .4, .3); f.text(900, 300, "Ordnung", 170, k); f.rule(908, 540, 200 * eout((t - a - .3) / .8), k); f.text(905, 560, "“order”", 74, k * ease((t - at("German for order") - .3) / .4), GOLD, "gar"); f.text(905, 690, "usually not written down", 50, k * ease((t - UW) / .4), CREAM, "gar"); who(f, t, "elder", 520, 930, 660, a - .1, HQ + .1)
     big(f, W / 2, 360, "No headquarters.", 110, ease((t - HQ - .3) / .35)); big(f, W / 2, 510, "No president.", 110, ease((t - at("No Amish president")) / .35), GOLD); return f
 def sK2(t):
     f = Frame(CL2(t), sat=.95); disc(f, *FARM, 6.6, GOLD, .9 * ease((t - DS) / .6), 3, .10); f.outline(G("LANC"), CREAM, .2, 1); m = 1 - ease((t - HM) / .4)
     for i, h in enumerate(HOMES): X, Y = f.c.xy(FARM[0] + h[0] * .070, FARM[1] + h[1] * .053); f.sprite("farmhouse", X, Y + 40, 88, ease((t - DS - .6 - i * .07) / .3) * (.45 + .55 * m), t=0)
     f.band(1.0); chapter(f, t, DS + .2, HM + .1, "One church district", "ABOUT 20 TO 40 FAMILIES"); who(f, t, "worship", W / 2, 900, 520, HM); note(f, t, HM + .4, T13, "Worship in somebody's home", W / 2, 955, 58, GOLD); return f
 def sL(t):
-    f = Dark(t); k = 1 - ease((t - TP + .1) / .4); who(f, t, "elder", 420, 920, 620, T13 + .1, TP); m = at("is it modern"); big(f, 1180, 300, "“Is it modern?”", 100, k * ease((t - m) / .3) * (1 - .55 * ease((t - Q2) / .4))); strike(f, 850, 1510, 372, (t - Q2 + .1) / .4 if t < TP - .1 else 0); big(f, 1180, 500, "“What will it do to us?”", 100, k * ease((t - at("what will it do")) / .3), GOLD)
+    f = Day(t, "room"); k = 1 - ease((t - TP + .1) / .4); who(f, t, "elder", 420, 920, 620, T13 + .1, TP); m = at("is it modern"); big(f, 1180, 300, "“Is it modern?”", 100, k * ease((t - m) / .3) * (1 - .55 * ease((t - Q2) / .4))); strike(f, 850, 1510, 372, (t - Q2 + .1) / .4 if t < TP - .1 else 0); big(f, 1180, 500, "“What will it do to us?”", 100, k * ease((t - at("what will it do")) / .3), GOLD)
     q = 1 - ease((t - HU - .1) / .4); f.sprite("family", 560, 920, 560, q * ease((t - TP) / .4), t=t); r = 3 * math.sin(t * 34) * (t < HU); f.sprite("telephone", 1330 + r, 820, 470, q * ease((t - TP - .1) / .4), t=0, shadow=False); note(f, t, at("It can interrupt"), HU + .1, "It can interrupt dinner", 1330, 880, 58, GOLD); return f
 CM = Track((HU - .5, (-76.10, 40.05, .24, 34)), (T14 + .5, (-76.095, 40.05, .21, 34)))
 def sL2(t):
-    f = Frame(CM(t), dim=.06); q = ease((t - HU - .2) / .5); f.sprite("farmhouse", 430, 780, 470, q, t=0); sh = at("into a hut"); f.sprite("farmhouse", 1560, 540, 230, ease((t - at("sometimes shared")) / .4), t=0); f.sprite("farmhouse", 1760, 820, 280, ease((t - at("sometimes shared") - .2) / .4), True, t=0)
+    f = Day(t, "day"); q = ease((t - HU - .2) / .5); f.sprite("farmhouse", 430, 780, 470, q, t=0); sh = at("into a hut"); f.sprite("farmhouse", 1530, 706, 170, ease((t - at("sometimes shared")) / .4), t=0); f.sprite("farmhouse", 1740, 850, 280, ease((t - at("sometimes shared") - .2) / .4), True, t=0)
     for i in range(11): u = i / 10; x, y = 640 + 330 * u, 800 + 40 * math.sin(u * 2); k = ease((t - HU - .6 - i * .09) / .3); m = np.zeros((H, W), np.uint8); cv2.circle(m, (int(x * 16), int(y * 16)), 7 * 16, 255, -1, cv2.LINE_AA, 4); f.over(m, CREAM, .85 * k)
     f.sprite("phone_hut", 1130, 880, 470, ease((t - sh + .1) / .4), t=0); f.band(1.0); note(f, t, HU + .3, sh + 1.0, "Outside, at the end of the lane", W / 2, 965, 58); note(f, t, at("sometimes shared"), T14 + .3, "Sometimes shared by several families", W / 2, 965, 58, GOLD); return f
 def sM(t):
-    f = Dark(t); q = 1 - ease((t - BT + .1) / .4)
+    f = Day(t, "day"); q = 1 - ease((t - BT + .1) / .4)
     if t < BT + .4:
-        f.sprite("power_pole", 300, 900, 660, q * ease((t - T14) / .4), t=0); f.sprite("farmhouse", 1040, 900, 540, q * ease((t - T14 - .2) / .4), t=0); p = ease((t - WI) / 1.6); u = np.linspace(0, p, 60); P = np.stack([430 + 430 * u, 345 + 130 * u + 130 * np.sin(np.pi * u) * .8], -1); m = np.zeros((H, W), np.uint8)
+        f.sprite("power_pole", 300, 900, 660, q * ease((t - T14) / .4), t=0); f.sprite("farmhouse", 1040, 900, 540, q * ease((t - T14 - .2) / .4), t=0); p = ease((t - WI) / 1.6); u = np.linspace(0, p, 60); P = np.stack([408 + 452 * u, 336 + 139 * u + 130 * np.sin(np.pi * u) * .8], -1); m = np.zeros((H, W), np.uint8)
         if p > .01: cv2.polylines(m, [np.round(P * 16).astype(np.int32)], False, 255, 7, cv2.LINE_AA, 4); f.over(m, (18, 16, 15), .95 * q); f.glow(*P[-1], 60, (255, 214, 120), .8 * q)
         note(f, t, WI + .2, RA, "A wire from the outside world", W / 2, 110, 74, CREAM, "play"); f.sprite("radio_tv", 1620, 900, 290, q * ease((t - at("the radio and")) / .4), t=0); note(f, t, RA + .1, BT, "Then the radio. Then the television.", W / 2, 110, 74, CREAM, "play")
     who(f, t, "solar", W / 2, 860, 520, BT, WS + .1); note(f, t, BT + .1, WS, "A battery? A solar panel?", W / 2, 130, 80, CREAM, "play"); note(f, t, at("In many communities"), WS, "In many communities, that's fine", W / 2, 920, 60, GOLD)
@@ -180,10 +180,10 @@ def sN(t):
     f = Frame(CN(t), dim=.05); y = np.linspace(-20, H + 20, 40); x = 960 + 26 * np.sin(y / 210); m = np.zeros((H, W), np.uint8); q = [np.round(np.stack([x, y], -1) * 16).astype(np.int32)]; k = ease((t - T15 - .2) / .6); cv2.polylines(m, q, False, 255, 46, cv2.LINE_AA, 4); m[:200] = 0; f.over(m, (58, 54, 50), .85 * k); m[:] = 0; [cv2.polylines(m, [q[0][i:i + 2]], False, 255, 4, cv2.LINE_AA, 4) for i in range(0, 38, 3)]; m[:200] = 0; f.over(m, (226, 200, 130), .8 * k)
     s = 1 - ease((t - TRC + .1) / .4); note(f, t, T15 + .3, B1 - .1, "Every district decides for itself", W / 2, 110, 78, CREAM, "play"); f.sprite("elder", 480, 820, 400, k * (1 - ease((t - B1) / .4)), t=t); f.sprite("elder", 1440, 820, 400, k * (1 - ease((t - B1) / .4)), True, t=t); f.band(1.0)
     f.text(480, 110, "HERE", 40, ease((t - B1) / .3), GOLD, "osw", "m", 6); f.text(1440, 110, "ACROSS THE ROAD", 40, ease((t - B2) / .3) * s, GOLD, "osw", "m", 6)
-    a, b = s * ease((t - B1) / .4), s * ease((t - B2) / .4); f.sprite("buggy", 480, 760, 370, a, t=0); f.glow(745, 640, 70, (255, 240, 190), .0); f.glow(222, 640, 90, (255, 90, 70), .9 * a); big(f, 480, 850, "electric lights", 60, a); f.sprite("buggy", 1420, 760, 370, b, t=0); f.sprite("lantern", 1130, 700, 170, b, t=0, shadow=False); f.glow(1130, 640, 130, (255, 190, 90), .55 * b); big(f, 1420, 850, "only a lantern", 60, b)
+    a, b = s * ease((t - B1) / .4), s * ease((t - B2) / .4); f.sprite("buggy", 480, 760, 370, a, t=0); f.glow(745, 640, 70, (255, 240, 190), .0); f.glow(236, 640, 80, (255, 90, 70), .9 * a); m[:] = 0; cv2.circle(m, (236, 640), 13, 255, -1, cv2.LINE_AA); f.over(m, (60, 26, 22), a); m[:] = 0; cv2.circle(m, (236, 640), 9, 255, -1, cv2.LINE_AA); f.over(m, (255, 74, 54), a); big(f, 480, 850, "electric lights", 60, a); f.sprite("buggy", 1420, 760, 370, b, t=0); f.sprite("lantern", 1150, 700, 165, b, t=0, shadow=False); f.glow(1150, 640, 120, (255, 190, 90), .55 * b); big(f, 1420, 850, "only a lantern", 60, b)
     c = ease((t - TRC) / .4); jig = 5 * abs(math.sin(t * 13)) * ease((t - TW) / .3); f.sprite("tractor", 480, 780 - jig, 400, c, t=0); big(f, 480, 850, "a tractor is fine", 60, c); big(f, 480, 930, "with steel wheels", 50, ease((t - at("if it has")) / .4), GOLD, "gar"); big(f, 1440, 420, "Good luck", 84, ease((t - TW) / .3)); big(f, 1440, 530, "driving that to town.", 60, ease((t - TW - .3) / .3), GOLD, "gar"); return f
 def sO(t):
-    f = Dark(t); y = at("and you want the"); who(f, t, "boy_teen", 640, 930, 640, T16 + .1, y); who(f, t, "choice", 640, 930, 650, y, C16 + .1); f.text(980, 330, "What if you grow up Amish", 66, fade(t, T16 + .2, RM, .4, .3)); f.text(980, 440, "and you want the car?", 66, fade(t, y, RM, .3, .3), GOLD); k = fade(t, RM + .1, C16, .4, .3); f.text(980, 380, "Faith has to be", 92, k); f.text(980, 500, "a choice.", 92, k, GOLD)
+    f = Day(t, "day"); y = at("and you want the"); who(f, t, "boy_teen", 640, 930, 640, T16 + .1, y); who(f, t, "choice", 640, 930, 650, y, C16 + .1); f.text(980, 330, "What if you grow up Amish", 66, fade(t, T16 + .2, RM, .4, .3)); f.text(980, 440, "and you want the car?", 66, fade(t, y, RM, .3, .3), GOLD); k = fade(t, RM + .1, C16, .4, .3); f.text(980, 380, "Faith has to be", 92, k); f.text(980, 500, "a choice.", 92, k, GOLD)
     k = fade(t, C16 + .1, TV, .4, .3); f.text(960, 160, "Age 16", 60, k * (1 - ease((t - RS) / .3)), GOLD, "play", "m"); rs = at("rumspringa"); big(f, W / 2, 110, "rumspringa", 120, k * ease((t - rs) / .3)); big(f, W / 2, 262, "“running around”", 58, k * ease((t - at("running around")) / .3), GOLD, "gar"); who(f, t, "girl_teen", 1210, 950, 560, C16 + .2, TV); who(f, t, "boy_teen", 760, 950, 590, C16 + .1, TV)
     w = fade(t, TV, FM, .3, .3); f.sprite("tv", W / 2, 920, 580, w, t=0); X, Y = W / 2 - 45, 530
     if w > .02:
@@ -196,12 +196,12 @@ def sO(t):
         f.text(x, 840, l, 54, fade(t, a, e, .35, .3), GOLD, "gar", "m")
     return f
 def sP(t):
-    f = Dark(t); q = 1 - ease((t - STAY + .1) / .4); who(f, t, "choice", 480, 930, 680, QU + .05, STAY); f.text(880, 240, "Do you want to be baptized,", 66, q * ease((t - DO) / .4)); f.text(880, 340, "and promise to keep the rules?", 66, q * ease((t - at("and promise to")) / .4)); f.text(880, 500, "Or not?", 100, q * ease((t - at("Or not")) / .25), GOLD)
+    f = Day(t, "evening"); q = 1 - ease((t - STAY + .1) / .4); who(f, t, "choice", 480, 930, 680, QU + .05, STAY); f.text(880, 240, "Do you want to be baptized,", 66, q * ease((t - DO) / .4)); f.text(880, 340, "and promise to keep the rules?", 66, q * ease((t - at("and promise to")) / .4)); f.text(880, 500, "Or not?", 100, q * ease((t - at("Or not")) / .25), GOLD)
     k = ease((t - STAY) / .4); big(f, W / 2, 110, "How many stay?", 80, k); p = ease((t - P85) / .4); big(f, W / 2, 690, "about 85%", 190, p, GOLD); big(f, W / 2, 925, "on average", 50, p, CREAM, "gar")
     for i in range(20): a = ease((t - STAY - .2 - i * .03) / .3); g = i < 17; f.sprite("boy_teen" if i % 2 else "girl_teen", 270 + (i % 10) * 153, 450 + (i // 10) * 215, 190, a * (1 if g else 1 - .72 * p), t=t)
     return f
 def sQ(t):
-    f = Dark(t); note(f, t, T17 + .1, SCH, "Staying close comes at a cost", W / 2, 440, 90, CREAM, "play"); k = fade(t, SCH, LEA, .4, .3); f.sprite("school", 620, 880, 520, k, t=0); f.text(1060, 380, "School usually ends", 72, k); f.text(1060, 480, "after eighth grade", 72, k, GOLD)
+    f = Day(t, "grey"); note(f, t, T17 + .1, SCH, "Staying close comes at a cost", W / 2, 440, 90, CREAM, "play"); k = fade(t, SCH, LEA, .4, .3); f.sprite("school", 620, 880, 520, k, t=0); f.text(1060, 380, "School usually ends", 72, k); f.text(1060, 480, "after eighth grade", 72, k, GOLD)
     lv = at("and then you leave"); u = eout((t - lv) / 5.5); who(f, t, "couple_apart", 480, 900, 560, LEA + .1); f.sprite("leaving", 860 + 640 * u, 900, 520, ease((t - LEA - .2) / .5), t=t); d = ease((t - at("even your own family")) / .8); f.rule(700, 930, (820 + 640 * u - 700) * d, .6 * d, GOLD, 3); note(f, t, at("even your own family"), HP, "Even your own family may keep its distance", W / 2, 140, 66, CREAM, "play"); note(f, t, HP + .1, T18 + .2, "For some, a very high price", W / 2, 140, 70, GOLD, "play"); return f
 @functools.lru_cache(1)
 def dots():
@@ -212,7 +212,7 @@ def dots():
             p = (r.normal(c[0], sd), r.normal(c[1], sd * .55))
             if shapely.contains_xy(g, *p): o.append((p, r.random())); k += 1
     return sorted(o, key=lambda q: q[1])
-FAR = [(-75.2, 44.6), (-77.0, 42.8), (-79.0, 42.3), (-90.7, 43.7), (-89.5, 44.4), (-85.4, 41.9), (-84.9, 43.6), (-92.6, 39.8), (-93.4, 37.4), (-87.3, 36.8), (-85.0, 37.4), (-87.4, 35.2), (-91.9, 43.5), (-91.7, 42.6), (-92.0, 40.8), (-95.2, 38.0), (-88.5, 39.7), (-81.0, 38.0), (-78.6, 37.2), (-69.5, 45.6), (-80.9, 42.8), (-80.9, 43.6)]   # New York, Wisconsin, Michigan, Missouri, Kentucky, Tennessee, Minnesota, Iowa, Kansas, Illinois, West Virginia, Virginia, Maine, Ontario
+FAR = [(-63.2, -17.4), (-75.2, 44.6), (-77.0, 42.8), (-79.0, 42.3), (-90.7, 43.7), (-89.5, 44.4), (-85.4, 41.9), (-84.9, 43.6), (-92.6, 39.8), (-93.4, 37.4), (-87.3, 36.8), (-85.0, 37.4), (-87.4, 35.2), (-91.9, 43.5), (-91.7, 42.6), (-92.0, 40.8), (-95.2, 38.0), (-88.5, 39.7), (-81.0, 38.0), (-78.6, 37.2), (-69.5, 45.6), (-80.9, 42.8), (-80.9, 43.6)]   # New York, Wisconsin, Michigan, Missouri, Kentucky, Tennessee, Minnesota, Iowa, Kansas, Illinois, West Virginia, Virginia, Maine, Ontario
 CS = Track((T18 - .5, (-81.0, 40.7, 15, 22)), (SE - .2, (-81.0, 40.7, 13.6, 22)), (CA + .5, (-82, 17, 158, 0)), (PC + .5, (-82, 17, 156, 0)), (PC + 2.2, (-81.0, 40.8, 14, 22)), (T19 + .5, (-81.0, 40.8, 13.4, 22)))
 def sR(t):
     f = Frame(CS(t), dim=.12, sat=.85); w = f.c.span; states(f, .5); far = ease((w - 18) / 14)
@@ -223,18 +223,18 @@ def sR(t):
         if k > 0: x, y = f.c.xy(*p); f.glow(x, y, 20 - 10 * far, (255, 206, 130), .75 * k); f.glow(x, y, 5, (255, 244, 214), k)
     for i, p in enumerate(FAR):
         k = ease((t - SE - .3 - i * .07) / .5) * far; x, y = f.c.xy(*p); f.glow(x, y, 13, (255, 206, 130), .8 * k); f.glow(x, y, 5, (255, 244, 214), k)
-    f.band(1.0); g = 1 - ease((t - SE + .1) / .4); k = fade(t, K19, K4 + .1); f.text(110, 790, "Around 1900", 60, k, GOLD, "gar"); f.text(110, 860, "a few thousand", 110, k); k = fade(t, K4 + .1, MO, .4, .3); f.text(110, 790, "Today", 60, k, GOLD, "gar"); f.text(110, 860, "more than 400,000", 110, k); f.text(1810, 905, "doubles about every 20 years", 50, k * ease((t - DB) / .4), GOLD, "gar", "r"); f.text(1810, 1030, "LIGHTS ARE ILLUSTRATIVE", 18, .7 * a * (1 - far), CREAM, "osw", "r", 1)
+    f.band(1.0); g = 1 - ease((t - SE + .1) / .4); k = fade(t, K19, K4 + .1); f.text(110, 790, "Around 1900", 60, k, GOLD, "gar"); f.text(110, 860, "a few thousand", 110, k); k = fade(t, K4 + .1, MO, .4, .3); f.text(110, 790, "Today", 60, k, GOLD, "gar"); f.text(110, 860, "more than 400,000", 110, k); f.text(1810, 905, "doubles about every 20 years", 50, k * ease((t - DB) / .4), GOLD, "gar", "r"); f.text(1810, 1020, "DOTS ARE ILLUSTRATIVE", 26, .9 * a * (1 - far), CREAM, "osw", "r", 1)
     k = fade(t, SE + .1, PC, .5, .4); f.text(110, 850, "More than 30 states", 84, k); f.text(113, 955, "Canada, and even Bolivia", 54, k * ease((t - CA) / .4), GOLD, "gar"); x, y = f.c.xy(-97, 56); f.text(x, y - 30, "Canada", 52, k * ease((t - CA) / .4), CREAM, "play", "m"); f.fill(G("Bolivia"), (196, 158, 96), .6 * ease((t - BO) / .5), 1, 2); x, y = f.c.xy(-64.7, -16.7); f.text(x + 60, y - 26, "Bolivia", 48, k * ease((t - BO - .3) / .4), CREAM, "play", "l")
     f.sprite("buggy", 300 + 1250 * cl((t - PC - 1.0) / (T19 - PC)), 960, 250, ease((t - PC - 1.0) / .5), t=0); note(f, t, at("and they're growing"), T19, "Growing much faster than the country around them", W / 2, 90, 60, CREAM, "play"); return f
 CT = Track((T19 - .5, (-76.105, 40.046, .76, 30)), (T20 + .5, (-76.105, 40.046, .67, 30)))
 def sS(t):
     f = Frame(CT(t), dim=.2, sat=.95); g = ease((t - BU) / .6); disc(f, *FARM, R0, GOLD, 1, 4, .14 + .10 * g); circle_life(f, t, 1, T19 - .1); note(f, t, T19 + .2, CAN, "Why do the Amish live without cars?", W / 2, 60, 70, CREAM, "play")
     u = ease((t - CAN - .1) / 2.4); X, Y = f.c.xy(FARM[0] + .06 + .34 * u, FARM[1] + .01 + .05 * u); f.sprite("car_ride", X, Y, 125, ease((t - CAN) / .3), t=0); note(f, t, CAN + .1, BU, "A car can take you anywhere", W / 2, 60, 70, CREAM, "play"); note(f, t, BU + .1, T20 + .2, "They built their life around staying near", W / 2, 60, 70, GOLD, "play"); return f
-CV = Track((T20 - .5, (-60, 30, 150, 0)), (TE + .8, (-52, 32, 128, 0)))
+CV = Track((T20 - .5, (-76.10, 40.05, .60, 0)), (TE + .8, (-76.10, 40.05, .52, 0)))
 def sT(t):
-    f = Frame(CV(t), dim=.55, sat=.5); k = ease((t - T20 - .3) / .5); p = ease((t - T20 - .3) / 2.0); m = np.zeros((H, W), np.uint8)
+    f = Frame(CV(t), dim=.22, sat=.95); k = ease((t - T20 - .3) / .5); p = ease((t - T20 - .3) / 2.0); m = np.zeros((H, W), np.uint8)
     for i in range(0, int(90 * p), 3): cv2.ellipse(m, (960, 500), (370, 370), 0, i * 4 - 90, i * 4 - 82, 255, 6, cv2.LINE_AA)
-    f.glow(960, 500, 520, GOLD, .20 * k); f.over(m, GOLD, k); f.sprite("buggy", 960, 590, 170, fade(t, HD - .2, WHO - .1), t=0); note(f, t, T20 + .2, WHO + .1, "Now draw your own circle", W / 2, 930, 64)
+    f.glow(960, 500, 560, (255, 252, 238), .85 * k); f.over(m, GOLD, k); f.sprite("buggy", 960, 590, 170, fade(t, HD - .2, WHO - .1), t=0); note(f, t, T20 + .2, WHO + .1, "Now draw your own circle", W / 2, 930, 64)
     a = ease((t - WHO) / .3); f.text(960, 390, "Who's", 118, a, CREAM, "play", "m"); f.text(960, 505, "inside it?", 118, a, GOLD, "play", "m"); return f
 CU = Track((TE - .5, (-79.5, 40.4, 19, 22)), (TOTAL + 1, (-79.5, 40.6, 16.5, 22)))
 def sU(t):
