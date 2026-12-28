@@ -79,7 +79,7 @@ def v4(t):
 def oil(a, b, u): return a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u
 KE = Track((a9 - .5, (-77.6, 17.2, 28, 18)), (b2 + .4, (-77.6, 17.4, 26.5, 18)))
 def v5(t):
-    f = Frame(KE(t)); borders(f, .5); cuba(f); usa(f, .3); title(f, t, a9 + .1, b1 + .05, "A tariff threat", "FOR ANY COUNTRY SENDING OIL", s=116, sb=46); title(f, t, b1 + .15, b2 + .3, "Almost no oil", "TANKERS STOP COMING", s=120, sb=46); x, y = f.c.xy(-79.2, 22.1); f.text(x + 30, y + 40, "Cuba", 58, 1, CREAM, "play", "m"); country(f, (-68.3, 8.4), "Venezuela", 46, 1); f.text(120, f.c.xy(-90, 19.4)[1], "Mexico", 50, 1, CREAM, "play", "m"); f.text(*f.c.xy(-85.2, 30.7), "United States", 52, 1, CREAM, "play", "m")
+    f = Frame(KE(t)); borders(f, .5); cuba(f); usa(f, .3); title(f, t, a9 + .1, b1 + .05, "A tariff threat", "FOR ANY COUNTRY SENDING OIL", s=116, sb=46); title(f, t, b1 + .15, b2 + .3, "Almost no oil", "TANKERS STOP COMING", s=120, sb=46); x, y = f.c.xy(-79.2, 22.1); f.text(x - 60, y - 108, "Cuba", 58, 1, CREAM, "play", "m"); country(f, (-68.3, 8.4), "Venezuela", 46, 1); f.text(120, f.c.xy(-90, 19.4)[1], "Mexico", 50, 1, CREAM, "play", "m"); f.text(*f.c.xy(-85.2, 30.7), "United States", 52, 1, CREAM, "play", "m")
     s = ease((t - b1 + .1) / 1.2)
     for i, (p, q) in enumerate((((-89.6, 22.2), (-85.4, 22.9)), ((-68.5, 12.4), (-79.4, 21.2)), ((-66.2, 22.8), (-73.4, 21.6)))):
         u = min(1, .25 + (t - a9) / 7); u = u * (1 - s) + .02 * s; P = (p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u); line(f, p, q, GOLD, 5, .7 * (1 - s)); ship(f, t, "tanker", P, 84, 1 - .75 * s, (q[0] < p[0]) != (t > b1))
