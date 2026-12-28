@@ -69,7 +69,7 @@ def v4(t):
 KE = Track((a6 - .5, (53.6, 27.4, 15, 22)), (a7 - .2, (55.6, 26.6, 6.5, 28)), (a7 + 1.0, (56.35, 26.4, 3.9, 30)), (a8 - .1, (56.35, 26.4, 3.7, 30)), (a8 + 1.3, (54.4, 26.7, 9.6, 24)), (a9 + .4, (54.4, 26.7, 9.0, 24)))
 def v5(t):
     f = Frame(KE(t)); borders(f, .5); iran(f, .22); s = f.c.span; near = ease((6.5 - s) / 2); K = at("closed") - .1; title(f, t, a6 + .05, a7 + .1, "The map", "IRAN'S OTHER WEAPON", s=130); title(f, t, a7 + .3, a8, "Closed", "THE STRAIT OF HORMUZ, EARLY MARCH", s=130, sb=42); title(f, t, a8 + .1, a9 + .3, "1/5 of the world's oil", "USED TO PASS HERE", s=100)
-    laneline(f, .85 * ease((t - a8) / .5), 0, ease((t - a8) / 1.8), w=5); country(f, (57.0, 27.35), "Iran", 76, near); country(f, (56.27, 25.98), "Oman", 60, near)
+    laneline(f, .85 * ease((t - a8) / .5), 0, ease((t - a8) / 1.8), w=5); country(f, (57.0, 27.35), "Iran", 76, near); country(f, (56.27, 25.98), "Oman", 60, near * (1 - ease((t - K + .3) / .3)))
     for i in range(9): u = (i / 9 + .02) % 1; p = lane(u); ship(f, t, ("tanker", "cargo_ship")[i % 3 == 1], p, 92 if s < 6.5 else 66, 1 - (ease((t - K) / .35) if abs(p[0] - 56.5) < .55 else 0))
     x, y = f.c.xy(56.5, 26.55); q = ease((t - K) / .35); h = 300 if s < 6 else 190; f.glow(x, y, 220, GOLD, .35 * q); f.sprite("lock_closed", x, y + h * .45, h, q, t=t, shadow=False); return f
 def v6(t): f = Dark(t); title(f, t, a9 + .05, b1 + .3, "Prices jumped", "AROUND THE WORLD", s=120, band=False); who(f, t, "driver_pump", W / 2, 1340, 860, a9 - .1); return f
@@ -88,7 +88,7 @@ def v10(t): f = Dark(t); f.a = (f.a * .78).astype(np.uint8); who(f, t, "candle_w
 KH = Track((c2 - .5, (43.0, 32.4, 24, 16)), (c3 + .4, (43.0, 32.4, 23, 16)))
 def v11(t):
     f = Frame(KH(t), dim=.14); borders(f, .5); iran(f, .22, (214, 132, 76)); f.fill(G("Lebanon"), (226, 150, 78), .5, .9, 3); top(f, 1); k = fade(t, c2 + .1, c3 + .3, .5, .3); f.text(W / 2, 240, "Millions", 130, k, CREAM, "play", "m"); f.text(W / 2, 400, "left their homes", 88, k, CREAM, "play", "m")
-    u = t - c2; x, y = f.c.xy(*BEY); who(f, t, "lebanon_family", x + 20 + 5 * u, y - 14, 400, c2 + .1, flip=True); f.pin(*BEY, t, c2 + .1, "Lebanon", "", "r", 1, 60); who(f, t, "iran_family", 850 - 8 * u, 1240, 480, c2 - .1); f.text(880, 1250, "Iran", 60, ease((t - c2) / .4), anchor="m"); return f
+    u = t - c2; x, y = f.c.xy(*BEY); who(f, t, "lebanon_family", x + 20 + 5 * u, y - 14, 400, c2 + .1, flip=True); f.pin(*BEY, t, c2 + .1, "Lebanon", "", "r", 1, 60); x, y = f.c.xy(50.4, 31.6); who(f, t, "iran_family", x - 8 * u, y, 400, c2 - .1); f.text(x + 20, y + 8, "Iran", 60, ease((t - c2) / .4), anchor="m"); return f
 KI = Track((c3 - .5, (56.5, 26.2, 7.5, 24)), (TOTAL + 1, (56.6, 26.2, 6.4, 24)))
 def v12(t):
     f = Frame(KI(t)); borders(f, .5); iran(f, .24); title(f, t, c3 + .05, 99, "The war is not over", "AS OF 28 DECEMBER 2026", s=100); label(f, (54.7, 25.35), "Strait of Hormuz", 50, 1, (200, 240, 246), 1)
