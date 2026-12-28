@@ -50,7 +50,7 @@ class Day2(Z.Day):
     def band(s, *a, **k): pass
     def sprite(s, name, x, y, h, a=1.0, flip=False, t=0.0, **k):
         T = s.t; q, dy = (1.2, 80) if name in PEOPLE else (1.0, 0); put = lambda n, X, Y, h, a: a > .01 and _sp(s, n, X, Y, h, a, flip, t, **k)
-        if name == "school": name, x, y, h, q, dy = "genc_cift", 850, 930, 400, 1, 0      # the school is painted into the place
+        if name == "school": put("girl_teen", 790, 925, 318, a); name, x, y, h, q, dy = "boy_teen", 925, 932, 338, 1, 0      # two pupils; the school is painted into the place
         if T < S.T1:
             if name == "telephone": return                                             # the empty kitchen says it
             if name in ("farmhouse", "power_pole"): a *= 1 - ease((T - S.A6 + .1) / .35)
