@@ -13,4 +13,15 @@ S={'p2':(('eli_think',30,180,60,480),('workshop',225,445,60,480),('car_ride',462
 for p,L in S.items():
     k=key(p)
     for n,x0,x1,y0,y1 in L: save(n,k[int(y0*1.6):int(y1*1.6),int(x0*1.6):int(x1*1.6)].copy(),n=='car_ride')
-m=cv2.imread(Y+'/lanc.png').astype(np.float32); m=np.float32((140,196,180))*.22+m*.78; m=cv2.GaussianBlur(m,(0,0),1.1); cv2.imwrite(P+'/lanc.png',np.clip(m,0,255).astype(np.uint8))
+if P!='-': m=cv2.imread(Y+'/lanc.png').astype(np.float32); m=np.float32((140,196,180))*.22+m*.78; m=cv2.GaussianBlur(m,(0,0),1.1); cv2.imwrite(P+'/lanc.png',np.clip(m,0,255).astype(np.uint8))
+# ---- second set (28 Dec): history, youth, objects, poses. q1, q3, q4 come with alpha; q2 is keyed with a softer rule because of the plum shirts
+def cut(p, L, soft=False):
+    a=cv2.imread(f'{Y}/{p}.png',-1)
+    if soft:
+        f=a[...,:3].astype(np.float32); bg=np.median(f[:6].reshape(-1,3),0); M=min(bg[0],bg[2])-bg[1]; m=np.minimum(f[...,0],f[...,2])-f[...,1]; al=1-np.clip((m-85)/(M*.9-85),0,1); near=cv2.dilate((al<.5).astype(np.uint8),np.ones((5,5)))>0
+        c=(f-bg*(1-al[...,None]))/np.maximum(al[...,None],.1); ex=np.clip(np.minimum(c[...,0],c[...,2])-c[...,1]-8,0,None)*(near&(al<.97)); c[...,0]-=ex; c[...,2]-=ex; a=np.dstack([np.clip(c,0,255),al*255]).astype(np.uint8)
+    for n,x0,x1,y0,y1 in L: save(n,a[y0:y1,x0:x1].copy())
+cut('q1',(('villagers_1525',165,612,0,420),('couple_1700',918,1340,0,420),('family_flee',95,685,425,840),('ship',795,1490,424,850)))
+cut('q2',(('choice',232,444,0,452),('leaving',590,925,0,452),('couple_apart',1072,1330,0,450),('singing',12,812,470,835),('volleyball',860,1520,445,864)),True)
+cut('q3',(('car_old',0,636,40,385),('radio_tv',652,1125,95,372),('tv',1170,1515,95,372),('solar',60,490,436,830),('lantern',645,870,410,825),('tractor',955,1510,450,828)))
+cut('q4',(('elder2',20,332,90,750),('konusan',360,772,90,745),('genc_cift',835,1204,135,745),('eli_kol',1288,1508,90,748)))
