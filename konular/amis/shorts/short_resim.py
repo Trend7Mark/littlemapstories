@@ -31,7 +31,7 @@ def _sprite(s, name, x, y, h, a=1.0, flip=False, t=0.0, **k):
         if name == "buggy" and T < z3: h *= .78
         if name == "farmhouse": h *= .76; y += 14
         if name == "villagers_1525": h *= 1.15
-    elif name == "elder": name, h = "elder2", h * 1.18
+    elif name == "elder": name, h = "elder2", h * 1.03
     elif name == "choice": h *= 1.12
     elif name == "farmhouse": y -= 60
     R._sp(s, name, x, y, h, a, flip, t, **k)
