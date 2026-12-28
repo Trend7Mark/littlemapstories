@@ -2,6 +2,7 @@
 import os, sys, cv2, numpy as np
 import story as S
 from story import *
+import lms.belgesel_sahne as Z
 import story_resim as R      # the approved painted look
 S.load(); D = os.path.join(OUT, "kapak"); os.makedirs(D, exist_ok=True); DARK, RED = (34, 24, 18), (178, 30, 20)
 def big(f, x, y, s, size, col=DARK, anchor="l"):
@@ -12,8 +13,13 @@ def fit(s, size, w): return min(size, int(size * w / B.text(s, size, DARK, "play
 def no(f, x, y, r):                                          # a plain red "not allowed" ring over the car
     m = np.zeros((H, W), np.uint8); cv2.circle(m, (x, y), r, 255, 34, cv2.LINE_AA); d = int(r * .7); cv2.line(m, (x - d, y - d), (x + d, y + d), 255, 34, cv2.LINE_AA); f.over(m, (200, 30, 22), .95)
 TA = {"en": ("WHY WON'T", "THEY DRIVE?"), "es": ("¿POR QUÉ NO", "CONDUCEN?"), "pt-BR": ("POR QUE NÃO", "DIRIGEM?"), "fr": ("POURQUOI PAS", "DE VOITURE ?"), "de": ("WARUM KEIN", "EIGENES AUTO?"), "tr": ("NEDEN ARABA", "KULLANMIYORLAR?")}   # chosen: WHY WON'T THEY DRIVE?  (de: "fahren" would also mean riding)
+YEL = (242, 196, 104); L1 = {"en": "WHY WON'T THEY DRIVE?", "es": "¿POR QUÉ NO CONDUCEN?", "pt-BR": "POR QUE NÃO DIRIGEM?", "fr": "POURQUOI PAS DE VOITURE ?", "de": "WARUM KEIN EIGENES AUTO?", "tr": "NEDEN ARABA KULLANMIYORLAR?"}
 def A(l="en", n="A"):
-    f = R.Day2(S.RI + 2); a, b = TA[l]; za, zb = fit(a, 230, 1130), fit(b, 330, 1130); man(f, "car_old", 1290, 975, 440); man(f, "eli_think", 330, 1070, 970); big(f, 1290, 10, a, za, DARK, "m"); big(f, 1290, 10 + za * 1.02, b, zb, RED, "m"); save(f, n)
+    """like the Hasidic cover (the user's choice): dark studio, three faces, one golden line"""
+    B.DAY[0] = False; f = Z.Dark(4.0); f.a = (f.a * .72).astype(np.uint8); s = L1[l]; z = min(200, int(200 * 1770 / B.text(s, 200, YEL, "play", 0)[1]))
+    for q, x, h in (("yuz_ciftci", 296, 806), ("yuz_kadin", 957, 790), ("yuz_yasli", 1612, 800)): f.glow(x, 560, 420, (150, 112, 68), .24); R._sp0(f, q, x, 1082, h, 1, False, 0, shadow=False)
+    k = np.clip((np.arange(H) - 860) / 220, 0, 1)[:, None, None]; f.a = (f.a * (1 - .72 * k)).astype(np.uint8); im, w = B.text(s, z, YEL, "play", 0); y = 20 + (200 - z) * .75
+    [f.blit(im, W / 2 - w / 2 - B.PAD, y - B.PAD, 1) for _ in (0, 1)]; save(f, n); B.DAY[0] = True
 def Bk(l="en", n="B"):
     f = R.Day2(S.RI + 2); man(f, "buggy", 500, 1000, 470); man(f, "car_ride", 1470, 990, 330, True); no(f, 1470, 770, 265); big(f, W / 2, 30, "WHO MADE THE RULE?", fit("WHO MADE THE RULE?", 230, 1760), DARK, "m"); save(f, n)
 def C():
