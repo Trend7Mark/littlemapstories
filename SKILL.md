@@ -21,6 +21,9 @@ description: Make a vertical (1080x1920) history-on-a-map Short/Reel for the "Li
 > approved by the user on 28 Dec 2026), and the light map painted from the real field pattern.
 > The exact image style is approved on sample screens first. The big-head characters stay only in the light, funny map Shorts.
 
+> **Long-video covers (28 Dec 2026):** follow the skill `thumbnail-prompt-studio-ozan-sihay` the user installed: three covers with three different triggers,
+> 1-3 words that don't repeat the title, one painted scene in the film's look with empty space for the headline (Figma, 1 credit each), text set by us so
+> it can be translated. Example: `konular/amis/kapak_sahne/uc_kapak.py`. No collages of cut-out figures.
 > **Render: canlı Python (the standard since Pheasant Island, Dec 2026).** The user chose the Python engine with the
 > living look over Remotion ("python ile devam edelim, standart bu olsun"): Remotion on this cloud machine (software
 > GL, no GPU) was slow and some frames caught other frames' stickers. `lms/core.py` now draws the living look itself

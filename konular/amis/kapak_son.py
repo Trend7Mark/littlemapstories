@@ -24,5 +24,13 @@ def cover(l):
     p, q = TA[l]; w = 1000; f, g = fit(p, w, 215), fit(q, w, 215); y = 70 + int(f.size * .74); a = words(a, p, f, 70, y, (255, 255, 255), (226, 224, 218)); a = words(a, q, g, 70, y + 40 + int(g.size * .76))
     sh = np.zeros((H, W), np.float32); cv2.ellipse(sh, (548, 974), (440, 24), 0, 0, 360, 1, -1); a = a * (1 - .7 * cv2.GaussianBlur(sh, (0, 0), 14)[..., None])
     a = lay(a, "buggy", 548, 985, 402, 1.08, glow=.30); cv2.imwrite(f"out/kapak/son_{l}.jpg", cv2.resize(np.clip(a, 0, 255).astype(np.uint8), (1280, 720), interpolation=cv2.INTER_AREA)[..., ::-1], [1, 95])
+def dikey(l="en"):
+    """the Short's vertical cover, 1080x1920; everything that matters stays inside the 3:4 Instagram grid (y 240-1680)"""
+    global W, H, words
+    import kapak_sahne.kapak_sahne as KS
+    a = ground(); a = cv2.resize(a[:, 420:1028], (1080, 1920), interpolation=cv2.INTER_CUBIC); W, H = 1080, 1920; KS.W, KS.H = W, H
+    a = lay(np.clip(a, 0, 255), "yuz_ciftci", 540, 1700, 1090, 1.04, glow=.34, bust=True); k = np.clip((np.arange(H) - 1180) / 330, 0, 1)[:, None, None]; a = a * (1 - .93 * k) + np.float32((20, 19, 17)) * .93 * k
+    p, q = TA[l]; f, g = fit(p, 960, 215), fit(q, 960, 215); y = 270 + int(f.size * .74); a = words(a, p, f, 540, y, (255, 255, 255), (226, 224, 218), "ms"); a = words(a, q, g, 540, y + 40 + int(g.size * .76), anchor="ms")
+    a = lay(a, "buggy", 540, 1650, 372, 1.08, glow=.30); cv2.imwrite(f"out/kapak/son_dikey_{l}.jpg", np.clip(a, 0, 255).astype(np.uint8)[..., ::-1], [1, 95])
 if __name__ == "__main__":
-    for l in sys.argv[1:] or ["en"]: cover(l)
+    for l in sys.argv[1:] or ["en"]: dikey() if l == "dikey" else cover(l)

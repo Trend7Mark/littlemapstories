@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "thumbnail-prompt-studio-ozan-sihay": {
+      "commit": "2314e9a510d698479f1d737fcc19dc3d40d19afe",
+      "computedHash": "f2d96ec9a07391908c0d1ee2a5d7d11b00739300ae5a32a9090929bd1ca74366",
+      "skillPath": "skills/thumbnail-prompt-studio-ozan-sihay/SKILL.md",
+      "source": "ozansihay/thumbnail-prompt-studio",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
