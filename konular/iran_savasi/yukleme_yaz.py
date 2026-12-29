@@ -63,7 +63,7 @@ YUKLEME SIRASI (YouTube Studio)
 6. Para kazanma aciksa: savas konusu reklami sinirlayabilir; "silahli catisma" sorusuna Evet de.
 7. Diller: Altyazilar > videoyu sec > dil ekle > .srt yukle + o dilin baslik/aciklamasi. Kapaklar: Diller > Kucuk resim > Ekle.
 8. Zamanla: 31 Aralik 19:00. SABIT YORUM'u yayindan sonra yaz ve sabitle.
-Turkce ve Farsca sesli videolar yuklenmez.
+Turkce ses: iran_turkce_ses.m4a, ayni videoya ikinci ses parcasi (Studio > Diller > video > Turkce > Dublaj > Ekle). Farsca surum yuklenmez.
 
 """
 for k,(b,a,c,n) in D.items(): o+=f"\n{BAR}\n{k}\nBASLIK\n{b}\n\nACIKLAMA\n{a}\n\n"+"\n".join(f"{t} {x}" for t,x in zip(T,c))+f"\n\n{n}\n\n"
