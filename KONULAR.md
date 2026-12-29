@@ -6,6 +6,19 @@ Tüm konular bu dosyada. Eski 16 liste `arsiv/konular_eski/` klasöründe durur,
 
 **Tarz (29 Aralık 2026):** Aksi söylenmedikçe her konudan tek video çıkar: İran özeti tarzında, yaklaşık 1 dakikalık dikey belgesel (Reels ve Short). Kurallar `SKILL.md` dosyasında, örnek `konular/kuba/`. Bu listede yazan eski biçim ve süre notları geçersizdir.
 
+## 0. Güncel olaylar (İran tarzı dikey özet)
+
+29 Aralık 2026 taraması. Haberler hızlı değişir: senaryo yazılırken ve yayından hemen önce yeniden doğrulanır, "as of <tarih>" yazılır.
+
+| Sıra | Başlık | Neden |
+|---|---|---|
+| 1 | The Other Strait: Who Controls the Red Sea? | Husiler ve Suudi Arabistan, Babülmendep. İran videosunun doğrudan devamı. |
+| 2 | How Do You Surround an Island? (Taiwan) | Çin 23-26 Aralık'ta Tayvan'ın doğusunda gemi denetimi yaptı. |
+| 3 | Why Does a Country Without a Coast Want This Port? (Assab) | Etiyopya ile Eritre arasında savaş riski. Bizde az bilinen, haritada çok net. |
+| 4 | Why Did America Want Greenland? | Eylül 2026 savunma anlaşması, Arktik haritası. |
+| 5 | Why Won't the Ukraine War End? One Region (Donbas) | Görüşmeler toprakta tıkanıyor. Çok işlenmiş konu. |
+| 6 | The War the World Forgot (Sudan) | Dünyanın en büyük yerinden edilme krizlerinden. Çok ağır, sakin anlatım ister. |
+
 ## 1. Sıradakiler: alışılmadık topluluklar
 
 Kanal sahibinin asıl istediği tür (28 Aralık 2026): Hasidikler gibi, bizden bambaşka yaşayan, kendi kuralları olan topluluklar. Yeni belgeseller önce buradan seçilir.
