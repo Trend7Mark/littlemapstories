@@ -1,0 +1,41 @@
+KULLANIM (Türkçe)
+1. ChatGPT'de yeni sohbet aç, stil_ornek.jpg dosyasını ekle, MESAJ 1'i yapıştır.
+2. Aynı sohbette MESAJ 2'yi gönder (gerçek kişiler). Reddedilen kişiyi atla.
+3. Çıkan resimleri ya da zip'i buraya at.
+
+================ MESAJ 1 ================
+You are the art department for Little Map Stories, "The Other Strait: Who Controls the Red Sea?": a serious, neutral one-minute map documentary about Yemen, Saudi Arabia and the Bab el-Mandeb strait in 2026. The film shows a large relief map, and your drawings stand on it as separate cut-out figures.
+I attached a STYLE REFERENCE image with characters and objects from our previous documentary. Match its exact illustration style, proportions, outline weight, colors and shading. Invent original characters and do not copy the reference cast. In this message nobody may resemble a real person.
+
+Generate TWO separate 1920 × 1080 transparent RGBA PNG sprite sheets: sheet1.png and sheet2.png. Each sheet has exactly FOUR isolated sprites in ONE horizontal row. Center one in each equal quarter at x = 240, 720, 1200, 1680. Leave generous clear gutters: nothing may touch the next sprite or the edge, and every figure is complete from head to shoes. Real alpha transparency. No ground, cast shadows, checkerboard, panels, borders, scenery, maps, lettering, letters of any alphabet, numbers, logos, flags, emblems, insignia, stars or religious symbols anywhere. Names are export metadata only.
+
+STYLE: large heads on small bodies as in the reference, dark oval eyes with white highlights, heavy even dark brown outlines, clean two-tone cel shading, soft diagonal sheen. Buildings and objects use the same outlines and shading. Each silhouette must be easy to read at phone size.
+COLOR: rich and saturated: deep teal, warm ochre, brick red, strong navy, bright orange, clean white. No pale, dusty or greyish colors.
+TONE: these are real events. No jokes, no funny poses, no smiling. Faces are serious, calm, worried or tired. Everyone is dignified and nobody looks like a villain, whatever their country. No blood, no wounds, no bodies, no weapons.
+
+Left to right in the exact order below.
+
+SHEET 1 — sheet1.png — places
+sanaa_houses | three tall old tower houses of Sanaa in brick red and ochre with white plaster window patterns, no people
+runway_damaged | small airport seen from the side: low white terminal, plain control tower, a piece of dark runway in front with one broken crater and thin dark smoke, no aircraft, no people
+pipeline | long steel oil pipeline on low supports, exact side view running from the left edge to the right edge of its quarter, one pump station with a round valve in the middle, a little orange sand under the supports
+oil_terminal | Red Sea oil terminal: two large white round storage tanks, a short jetty with loading arms, no ships, no people
+
+SHEET 2 — sheet2.png — people
+yemen_family | Yemeni mother in a dark abaya and headscarf, father and small daughter walking to the right with bundles and one suitcase, tired and worried
+yemen_fighter | Yemeni man of about thirty, short beard, brown jacket over a long shirt, checked shawl around the shoulders, standing calmly with empty hands, no weapon, no belt dagger
+yemen_delegate | Yemeni government official of about fifty, dark navy suit, tie, grey hair, holding a plain closed folder
+port_worker | Saudi port worker in orange overalls and a white helmet, holding a clipboard, looking out to sea, serious
+
+Before delivering, check: two files, four sprites each, real transparency, no text, no flags, nobody smiling.
+
+================ MESAJ 2 (gerçek kişiler) ================
+Same style reference, same rules, same serious tone. These are respectful editorial drawings of public figures for a neutral news documentary. Draw recognizable but restrained likenesses: natural features, no exaggeration, no caricature, standing calmly with neutral faces, hands at the sides or folded, no props, no flags, no text, complete from head to shoes.
+
+SHEET 3 — sheet3.png (four sprites, same layout)
+abdul_malik_al_houthi | Abdul-Malik al-Houthi, leader of the Houthi movement in Yemen, dark beard, dark jacket over a long light shirt, patterned shawl over the shoulders, no weapon, no belt dagger
+mohammed_bin_salman | Mohammed bin Salman, Crown Prince of Saudi Arabia, white thobe, dark brown cloak, red and white checked headscarf with a black cord, dark beard
+rashad_al_alimi | Rashad al-Alimi, head of Yemen's Presidential Leadership Council, dark suit, tie, grey hair, glasses, grey mustache
+mahdi_al_mashat | Mahdi al-Mashat, senior political leader of the Houthi movement, dark suit jacket over a light shirt, short dark beard
+
+If you cannot draw one of them, leave that quarter empty and draw the others.
