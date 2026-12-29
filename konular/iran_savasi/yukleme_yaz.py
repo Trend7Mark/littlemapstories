@@ -46,7 +46,7 @@ Haritada sizi en çok ne şaşırttı? Yorumlara yazın, lütfen saygılı olal�
 "Bilgiler 28 Aralık 2026 tarihlidir. Bu hikâye hâlâ değişiyor ve kaynaklar bazı sayılarda anlaşamıyor; bu yüzden sayıyı kimin verdiğini söylüyoruz. Haritalardaki oklar, patlamalar ve gemiler temsilîdir; kesin güzergâh ya da hedef göstermez. Liderler çizimdir; gerçek görüntü değildir.\nKaynaklar: Al Jazeera, NPR, TIME, ABC News, Just Security, UNHCR.\nHarita verisi: Natural Earth, Mapzen/AWS Terrain Tiles.")}
 o=f"""IRAN SAVASI BELGESELI (yatay, 5:53) - YUKLEME METINLERI (EN + 5 dil: ES, PT-BR, FR, DE, TR)
 {BAR}
-YAYIN: 31 Aralik 2026 Persembe 19:00 (YouTube). Ozet ayni gun 21:00 (Reels: Claude, Short: sen).
+YAYIN: 31 Aralik 2026 Persembe 19:00 (YouTube). Ozet Short ayni gun 21:00 (sen); Reels 29 Aralik yayinlandi.
 DIKKAT: Videodaki ve asagidaki bilgi tarihi yayin gunu guncellenir.
 
 Dosyalar
@@ -84,7 +84,7 @@ S={"ENGLISH":("Why Won't the Iran War Stop? 🗺️ #shorts","Two locks on the s
 "TURKCE":("İran Savaşı Neden Bitmiyor? 🗺️ #shorts","Aynı suyun üzerinde iki kilit. 2026 İran savaşını durdurmanın bu kadar zor olmasının bir nedeni bu.\n\nBelgeselin tamamı kanalda.\n\nBilgiler 28 Aralık 2026 tarihlidir.")}
 p=f"""IRAN SAVASI OZETI (dikey, 68 sn) - YUKLEME METINLERI (EN + 5 dil: ES, PT-BR, FR, DE, TR)
 {BAR}
-YAYIN: 31 Aralik 2026 Persembe 21:00. Reels: Claude. YouTube Short: sen.
+YAYIN: Reels 29 Aralik 2026 yayinlandi (instagram.com/reel/Dhh4nnWBPUc). YouTube Short: 31 Aralik Persembe 21:00, sen.
 DIKKAT: Bilgi tarihi yayin gunu guncellenir.
 Reels komutu: python3 araclar/instagram.py yukle konular/iran_ozet konular/iran_savasi/out/iran_ozet.mp4
 
@@ -104,7 +104,7 @@ Two locks on the same water. That is one reason this war is so hard to stop.
 
 On February 28, 2026, the United States and Israel attacked Iran. Iran fired back across the region, then declared the Strait of Hormuz closed. In April, America blockaded Iran's ports.
 
-Full documentary on YouTube: Little Map Stories.
+Full documentary on YouTube on December 31: Little Map Stories.
 
 Information as of 28 December 2026. This story is still changing. Drawings and maps, not real footage.
 
