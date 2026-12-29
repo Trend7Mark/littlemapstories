@@ -4,7 +4,6 @@ __pycache__/
 
 *.pyc
 .streamlit/secrets.toml
-canli_harita/out/
 konular/sulun_adasi/ses/
 konular/tarafsiz_bolge/ses/
 konular/ucak_rotasi/ses/
@@ -20,7 +19,6 @@ konular/ayi_penguen/ses/
 konular/ayi_penguen/sheets_raw/
 konular/yeni_yil/ses/
 konular/yeni_yil/sheets_raw/
-mekanik/*/out/
 _cizim.py
 konular/*/shorts/out/
 _cizim_*.py

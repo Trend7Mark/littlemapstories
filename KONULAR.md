@@ -4,7 +4,7 @@ Tüm konular bu dosyada. Eski 16 liste `arsiv/konular_eski/` klasöründe durur,
 
 **Nasıl kullanılır:** Yeni video için önce bölüm 1'e bak. Video yayımlanınca konuyu bölüm 5'e taşı. Bilgiler senaryo yazılırken yeniden doğrulanır; kaynaklar anlaşamıyorsa kesin sayı ya da tarih verilmez.
 
-**Tarz:** Yeni konular belgesel görünümünde hazırlanır (`konular/hasidik/`, `lms/belgesel.py`). Her büyük konudan 1 belgesel (yaklaşık 5 dakika), 1 özet Short ve 1-2 kısa Short çıkar.
+**Tarz (29 Aralık 2026):** Aksi söylenmedikçe her konudan tek video çıkar: İran özeti tarzında, yaklaşık 1 dakikalık dikey belgesel (Reels ve Short). Kurallar `SKILL.md` dosyasında, örnek `konular/kuba/`. Bu listede yazan eski biçim ve süre notları geçersizdir.
 
 ## 1. Sıradakiler: alışılmadık topluluklar
 
@@ -783,7 +783,7 @@ Eski listelerden kalanlar. Tekrarlar birleştirildi. ⭐ eski listelerde öne ç
 
 **Planlı:** Asansör (28 Aralık) · Vennbahn (29 Aralık) · Hasidik özet (30 Aralık) · Hindi/turkey (1 Ocak) · Casus (2 Ocak) · New Square yazım hatası (4 Ocak) · Hasidik şapkalar (6 Ocak)
 
-**Hazırlandı ama yayımlanmadı:** Who Says Happy New Year First? (`konular/yeni_yil`) · Why Did Napoleon's Army Shrink on the Map? (`konular/moskova`) · Denmark Sold Islands to America for Gold (`konular/danimarka_adalar`)
+**Eski tarzda hazırlandı, yayımlanmadı (dosyaları git geçmişinde, `8026e11`):** Who Says Happy New Year First? (`konular/yeni_yil`) · Why Did Napoleon's Army Shrink on the Map? (`konular/moskova`) · Denmark Sold Islands to America for Gold (`konular/danimarka_adalar`)
 
 ## 6. Kanal sahibinin örnek konuları (21 Aralık 2026)
 
