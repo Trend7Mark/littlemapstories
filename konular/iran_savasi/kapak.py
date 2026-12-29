@@ -3,7 +3,7 @@ PLAKA=<plates> python kapak.py A B C [lang ...]  -> out/kapak/<A>_<lang>.jpg, 12
 import os, sys, glob, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 import story as S; from story import B, Cam
-HERE = os.path.dirname(os.path.abspath(__file__)); W, H = 1920, 1080; R = np.random.default_rng(4)
+HERE = os.path.dirname(os.path.abspath(__file__)); W, H = B.W, B.H; R = np.random.default_rng(4)
 FONT = next(iter(glob.glob(f"{HERE}/../../**/PlayfairDisplay-Bold.ttf", recursive=True)))
 T = {"A": {"en": "WHY WON'T IT STOP?"}, "B": {"en": "WHO HOLDS THE KEY?"}, "C": {"en": "HOW DID IT START?"}}
 CAST = {"A": [("trump", 350, 1290), ("mojtaba_khamenei", 960, 1290), ("netanyahu", 1570, 1290)],
@@ -22,7 +22,10 @@ def lay(a, n, x, h):
 def words(a, t, box=1660, y=196):
     s = 230
     while ImageFont.truetype(FONT, s).getlength(t) > box or s > 196: s -= 2
-    f = ImageFont.truetype(FONT, s); m = Image.new("L", (W, H)); ImageDraw.Draw(m).text((W / 2, y), t, font=f, fill=255, anchor="ms"); m = np.asarray(m).astype(np.float32)[..., None] / 255; yy = np.arange(H, dtype=np.float32)[:, None, None]
+    f = ImageFont.truetype(FONT, s); m = Image.new("L", (W, H)); d = ImageDraw.Draw(m); q = t.replace("İ", "I"); d.text((W / 2, y), q, font=f, fill=255, anchor="ms"); x0 = W / 2 - f.getlength(q) / 2
+    for i, c in enumerate(t):                 # the font has no dotted capital I
+        if c == "İ": cx = x0 + f.getlength(q[:i]) + f.getlength("I") / 2; d.ellipse((cx - .075 * s, y - .915 * s, cx + .075 * s, y - .765 * s), fill=255)
+    m = np.asarray(m).astype(np.float32)[..., None] / 255; yy = np.arange(H, dtype=np.float32)[:, None, None]
     u = np.clip((yy - (y - .72 * s)) / (.72 * s), 0, 1); g = np.float32((250, 214, 128)) * (1 - u) + np.float32((206, 152, 62)) * u; sh = np.roll(cv2.GaussianBlur(m, (0, 0), 9), (6, 0), (0, 1))[..., None]; return a * (1 - .8 * sh) * (1 - m) + g * m
 def cover(k, l="en"):
     a = ground()

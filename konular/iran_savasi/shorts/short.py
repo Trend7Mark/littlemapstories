@@ -96,7 +96,7 @@ def v12(t):
     [ship(f, t, "destroyer", p, 88, 1, i % 2 == 0) for i, p in enumerate(((57.6, 24.4), (58.7, 24.2)))]; f.band(ease((t - c4) / .5), 1380); more(f, t, c4); return f
 SHOTS = [(0, v0), (a1, v1), (a2, v2), (a3, v3), (a5, v4), (a6, v5), (a9, v6), (b1, v7), (b2, v8), (b4, v9), (c1, v10), (c2, v11), (c3, v12)]; SHOTS = [(a, S.pins_on_top(s)) for a, s in SHOTS]; DIS = .18
 def cover():
-    f = v0(1.2, True); top(f, 1, 760); [f.sprite(n, x, 1610, h, 1, t=0) for n, x, h in (("trump", 215, 640), ("netanyahu", 865, 640), ("ali_khamenei", W / 2, 700))]; [f.text(W / 2, 250 + i * 150, l, 128, 1, c, "play", "m") for i, (l, c) in enumerate((("How Did the", CREAM), ("2026 Iran War", GOLD), ("Start?", CREAM)))]; return f.finish(1.2)
+    import kapak_savas; return kapak_savas.cover("dikey")          # the approved battle map cover, upright
 def frame(t):
     if t < .09: return cover()                    # three frames: YouTube and Instagram take the cover from the video
     i = max(k for k, (a, _) in enumerate(SHOTS) if a <= t + 1e-6); a = SHOTS[i][0]; f = SHOTS[i][1](t)
