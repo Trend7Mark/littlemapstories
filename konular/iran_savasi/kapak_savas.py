@@ -45,7 +45,7 @@ def cover(k, l="en"):
     a = np.clip(a, 0, 255); a = a * (1 - .72 * np.clip(((340 if H == 1080 else 720) - yy) / 260, 0, 1) ** .8)                   # quiet sky for the title
     for n, x, top, h in v["bust"]:
         s = sprite(n, h); f = place(s, x - s.shape[1] / 2, top); m = f[..., 3:] / 255; a = a * (1 - .6 * cv2.GaussianBlur(m, (0, 0), 30)[..., None]) + cv2.GaussianBlur(m, (0, 0), 9)[..., None] * OR * .42; f[..., :3] *= .97 - .32 * np.clip((yy - (820 if H == 1080 else 1560)) / 260, 0, 1); a = over(a, f)
-    if k == "dikey": a = K.words(np.clip(a, 0, 255), "WHY WON'T", 900, 430); return np.clip(K.words(a, "IT STOP?", 900, 610), 0, 255).astype(np.uint8)
+    if k == "dikey": p, q = ("NEDEN", "BİTMİYOR?") if l == "tr" else ("WHY WON'T", "IT STOP?"); a = K.words(np.clip(a, 0, 255), p, 900, 430); return np.clip(K.words(a, q, 900, 610), 0, 255).astype(np.uint8)
     a = K.words(np.clip(a, 0, 255), T[l]); cv2.imwrite(f"{HERE}/out/kapak/{k}_{l}.jpg", cv2.resize(np.clip(a, 0, 255).astype(np.uint8), (1280, 720), interpolation=cv2.INTER_AREA)[..., ::-1], [1, 95])
 if __name__ == "__main__":
     S.load()

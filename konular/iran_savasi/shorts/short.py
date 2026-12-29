@@ -4,6 +4,19 @@ import os, sys, json, functools, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(HERE); sys.path.insert(0, UP); sys.path.insert(0, os.path.dirname(os.path.dirname(UP)))
 import numpy as np, cv2, lms.belgesel as B
 B.W, B.H = 1080, 1920
+TR = os.environ.get("DIL") == "tr"            # private Turkish version (never published): Turkish captions and screen texts, same picture
+if TR:
+    B.FONTS.update(play="PlayfairDisplay-Bold-TR", osw="Oswald-Medium-TR", gar="EBGaramond-Italic-TR"); _text = B.text; CEV = {
+        "Iran": "İran", "Oman": "Umman", "Israel": "İsrail", "Lebanon": "Lübnan", "Tehran": "Tahran", "Strait of": "Hürmüz", "Hormuz": "Boğazı", "Strait of Hormuz": "Hürmüz Boğazı", "Bahrain": "Bahreyn", "Qatar": "Katar", "Kuwait": "Kuveyt", "UAE": "BAE", "Saudi Arabia": "Suudi Arabistan", "Islamabad": "İslamabad", "PAKISTAN": "PAKİSTAN",
+        "One strait,": "Tek boğaz,", "one war": "tek savaş", "28 February 2026": "28 Şubat 2026", "TWO DAYS AFTER THE TALKS": "GÖRÜŞMELERDEN İKİ GÜN SONRA", "Ali Khamenei": "Ali Hamaney", "IRAN'S SUPREME LEADER, 1989 – 2026": "İRAN'IN DİNÎ LİDERİ, 1989 – 2026",
+        "The US and Israel say:": "ABD ve İsrail:", "no nuclear weapon for Iran.": "İran'a nükleer silah yok.", "Iran says:": "İran:", "we are not seeking one.": "peşinde değiliz.", "Iran fires back": "İran'dan karşılık", "WITHIN HOURS": "SAATLER İÇİNDE", "The map": "Harita", "IRAN'S OTHER WEAPON": "İRAN'IN DİĞER SİLAHI",
+        "Closed": "Kapalı", "THE STRAIT OF HORMUZ, EARLY MARCH": "HÜRMÜZ BOĞAZI, MART BAŞI", "1/5 of the world's oil": "Dünya petrolünün", "USED TO PASS HERE": "BEŞTE BİRİ BURADAN GEÇİYORDU", "Prices jumped": "Fiyatlar fırladı", "AROUND THE WORLD": "BÜTÜN DÜNYADA", "April: a ceasefire": "Nisan: ateşkes", "PAKISTAN IN THE MIDDLE": "ARABULUCU PAKİSTAN",
+        "Shehbaz Sharif": "Şahbaz Şerif", "PRIME MINISTER, PAKISTAN": "PAKİSTAN BAŞBAKANI", "Talks fail": "Görüşme sonuçsuz", "AMERICA BLOCKADES IRAN'S PORTS": "AMERİKA İRAN LİMANLARINI ABLUKAYA ALIYOR", "Two locks,": "İki kilit,", "one water": "tek su", "June: a deal": "Haziran: anlaşma", "SIGNED BY BOTH PRESIDENTS": "İKİ CUMHURBAŞKANI İMZALADI",
+        "Masoud Pezeshkian": "Mesud Pezeşkiyan", "Three weeks": "Üç hafta", "THEN IT FELL APART": "SONRA DAĞILDI", "Thousands were killed": "Binlerce insan öldü", "Millions": "Milyonlar", "left their homes": "evini terk etti", "The war is not over": "Savaş bitmedi", "AS OF 28 DECEMBER 2026": "28 ARALIK 2026 İTİBARIYLA", "FULL DOCUMENTARY ON THE CHANNEL": "BELGESELİN TAMAMI KANALDA"}
+    def text(txt, *a, **k):
+        if txt not in CEV and txt not in ("Donald Trump", "Pakistan", "Katar") and any(c.isalpha() for c in txt) and txt not in SEEN: SEEN.add(txt)
+        return _text(CEV.get(txt, txt), *a, **k)
+    SEEN = set(); B.text = text
 import story as S
 from story import Track, who, onmap, ship, strike, blast, line, laneline, lane, label, country, borders, iran, G, Frame, Cam, ease, eout, fade, GOLD, CREAM, BLUE, RED, TEH, ISF, QOM, KER, NAT, TLV, DOH, MAN, KWT, ABU, RUH, ISB, BEY, SEA_US, HRM, GULF, FROM, WAITS
 W, H, FPS = 1080, 1920, 30; OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
@@ -17,7 +30,7 @@ WD = json.load(open(os.path.join(UP, "ozet.json"))); S.WD = WD; S.LOW = ["".join
 # ---------------------------------------------------------------- captions, as in the Hasidic summary
 def phrases():
     o, c = [], []
-    for w in WD:
+    for w in json.load(open(os.path.join(UP, "ozet_tr.json"))) if TR else WD:
         c.append(w)
         if w[2][-1] in ".,?!" or len(c) >= 4 or sum(len(x[2]) + 1 for x in c) > 20: o.append(c); c = []
     return o + ([c] if c else [])
@@ -96,7 +109,7 @@ def v12(t):
     [ship(f, t, "destroyer", p, 88, 1, i % 2 == 0) for i, p in enumerate(((57.6, 24.4), (58.7, 24.2)))]; f.band(ease((t - c4) / .5), 1380); more(f, t, c4); return f
 SHOTS = [(0, v0), (a1, v1), (a2, v2), (a3, v3), (a5, v4), (a6, v5), (a9, v6), (b1, v7), (b2, v8), (b4, v9), (c1, v10), (c2, v11), (c3, v12)]; SHOTS = [(a, S.pins_on_top(s)) for a, s in SHOTS]; DIS = .18
 def cover():
-    import kapak_savas; return kapak_savas.cover("dikey")          # the approved battle map cover, upright
+    import kapak_savas; return kapak_savas.cover("dikey", "tr" if TR else "en")          # the approved battle map cover, upright
 def frame(t):
     if t < .09: return cover()                    # three frames: YouTube and Instagram take the cover from the video
     i = max(k for k, (a, _) in enumerate(SHOTS) if a <= t + 1e-6); a = SHOTS[i][0]; f = SHOTS[i][1](t)
