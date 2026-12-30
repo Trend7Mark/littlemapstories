@@ -12,8 +12,8 @@ Tüm konular bu dosyada. Eski 16 liste `arsiv/konular_eski/` klasöründe durur,
 
 | Sıra | Başlık | Neden |
 |---|---|---|
-| 1 | The Other Strait: Who Controls the Red Sea? | Husiler ve Suudi Arabistan, Babülmendep. İran videosunun doğrudan devamı. |
-| 2 | How Do You Surround an Island? (Taiwan) | Çin 23-26 Aralık'ta Tayvan'ın doğusunda gemi denetimi yaptı. |
+| 1 | The Other Strait: Who Controls the Red Sea? | HAZIR, 4 Ocak 21:00 (`konular/kizildeniz`). |
+| 2 | How Do You Surround an Island? (Taiwan) | Senaryo yazıldı, onay bekliyor (`konular/tayvan`). |
 | 3 | Why Does a Country Without a Coast Want This Port? (Assab) | Etiyopya ile Eritre arasında savaş riski. Bizde az bilinen, haritada çok net. |
 | 4 | Why Did America Want Greenland? | Eylül 2026 savunma anlaşması, Arktik haritası. |
 | 5 | Why Won't the Ukraine War End? One Region (Donbas) | Görüşmeler toprakta tıkanıyor. Çok işlenmiş konu. |
