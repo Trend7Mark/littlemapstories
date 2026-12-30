@@ -794,7 +794,7 @@ Eski listelerden kalanlar. Tekrarlar birleştirildi. ⭐ eski listelerde öne ç
 
 **Yayında (YouTube, 28 Aralık 2026 itibarıyla):** Hasidik belgeseli · Hitler Declared War on America · Brezilya neden Portekizce (uzun ve kısa) · Fiji · Kilit · D-Day · Detroit · Louisiana'daki Filipinli köy · Van Gölü feribotu · Batı cephesi siperleri · Osmanlı · Atlantik kablosu · Avustralya'da Noel · Hazar · Harbin · Kutup ayısı ve penguen · Grönland · Tarafsız bölge elması · Mısır'ın ışık çizgisi · Uçak rotaları · Sülün Adası · Panama Kanalı · Surinam · Ekvator Ginesi · Kore · Bir Tawil · İstanbul 1453 · Güney Afrika · Diomede · Orta Doğu sınırları · Domates · Kahve
 
-**Planlı:** Asansör (28 Aralık) · Vennbahn (29 Aralık) · Hasidik özet (30 Aralık) · Hindi/turkey (1 Ocak) · Casus (2 Ocak) · New Square yazım hatası (4 Ocak) · Hasidik şapkalar (6 Ocak)
+**Planlı:** Asansör (28 Aralık) · Vennbahn (29 Aralık) · Hasidik özet (30 Aralık) · Hindi/turkey (1 Ocak) · Casus (2 Ocak) · Kızıldeniz (3 Ocak) · Amish özet (4 Ocak) · Donbas (5 Ocak)
 
 **Eski tarzda hazırlandı, yayımlanmadı (dosyaları git geçmişinde, `8026e11`):** Who Says Happy New Year First? (`konular/yeni_yil`) · Why Did Napoleon's Army Shrink on the Map? (`konular/moskova`) · Denmark Sold Islands to America for Gold (`konular/danimarka_adalar`)
 

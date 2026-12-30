@@ -9,7 +9,7 @@ Dosyalar
 SES: ElevenLabs, Adam - Calm, Relaxing and Informative.
 Sahneler: konular/amis/shorts/short.py ozet.
 
-YAYIN: 3 Ocak 2027 Pazar: Reels 19:00 (Claude), YouTube 21:00.
+YAYIN: 4 Ocak 2027 Pazartesi 21:00, Turkiye saati (Reels: Claude; YouTube Short: elle).
 
 YUKLEME (YouTube Studio)
 1. amis_ozet_youtube.mp4 yukle; ENGLISH baslik ve aciklama; etiketler.
