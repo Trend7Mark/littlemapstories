@@ -6,11 +6,11 @@ import lms.belgesel as B
 B.FONTS.update(play="PlayfairDisplay-Bold-TR", osw="Oswald-Medium-TR", gar="EBGaramond-Italic-TR"); _text = B.text
 CEV = {
     "American jets": "Amerikan jetleri", "bomb Havana": "Havana'yı vurdu", "bombed Havana": "Havana'yı vurdu", "Cuba": "Küba", "Mexico": "Meksika", "United States": "ABD", "The target": "Hedef", "A NAVAL SHIPYARD IN HAVANA HARBOR": "HAVANA LİMANINDA ASKERÎ TERSANE",
-    "About 90 miles": "Yaklaşık 145 km", "FROM FLORIDA TO CUBA (145 KM)": "FLORIDA'DAN KÜBA'YA", "90 miles": "145 km", "Trump:": "Trump:", "Cuba built drones and missiles.": "Küba dron ve füze üretti.", "Reporters:": "Gazeteciler:", "could not verify his images.": "görüntüleri doğrulayamadık.", "Cuba:": "Küba:", "no weapons to attack America.": "Amerika'ya saldıracak silah yok.",
+    "About 90 miles": "Yaklaşık 145 km", "FROM FLORIDA TO CUBA (145 KM)": "FLORİDA'DAN KÜBA'YA", "90 miles": "145 km", "Trump:": "Trump:", "Cuba built drones and missiles.": "Küba dron ve füze üretti.", "Reporters:": "Gazeteciler:", "could not verify his images.": "Görüntüleri doğrulayamadık.", "Cuba:": "Küba:", "no weapons to attack America.": "Amerika'ya saldıracak silah yok.",
     "How did it": "Buraya", "come to this?": "nasıl gelindi?", "January 2026": "Ocak 2026", "US FORCES CAPTURE VENEZUELA'S PRESIDENT": "ABD GÜÇLERİ VENEZUELA LİDERİNİ YAKALADI", "Cuba's oil": "Küba'nın petrolü", "VENEZUELA WAS A MAIN SOURCE": "VENEZUELA ANA KAYNAKLARDANDI",
     "A tariff threat": "Vergi tehdidi", "FOR ANY COUNTRY SENDING OIL": "PETROL GÖNDEREN HER ÜLKEYE", "Almost no oil": "Petrol kesildi", "TANKERS STOP COMING": "TANKERLER GELMEZ OLDU", "May: no fuel": "Mayıs: yakıt bitti", "CUBA RUNS OUT OF DIESEL AND FUEL OIL": "KÜBA'DA MAZOT VE AKARYAKIT KALMADI",
     "Talks": "Görüşmeler", "BUT NO DEAL": "AMA ANLAŞMA YOK", "The strike": "Saldırı", "28 DECEMBER 2026, BEFORE DAWN": "28 ARALIK 2026, ŞAFAKTAN ÖNCE", "One person injured": "Bir kişi yaralandı", "SAYS CUBA'S PRESIDENT": "KÜBA DEVLET BAŞKANINA GÖRE", "Ties cut": "İlişkiler kesildi", "CUBA ENDS DIPLOMATIC RELATIONS WITH THE US": "KÜBA, ABD İLE DİPLOMATİK İLİŞKİSİNİ BİTİRDİ", "CUBA'S FOREIGN MINISTER": "KÜBA DIŞİŞLERİ BAKANI",
-    "“We're not finished.”": "“İşimiz bitmedi.”", "we will defend ourselves.": "kendimizi savunacağız.", "What we know": "Bildiklerimiz", "AS OF 28 DECEMBER 2026": "28 ARALIK 2026 İTİBARIYLA", "Still changing": "Gelişmeler sürüyor", "FOLLOW FOR MORE MAP STORIES": "DAHA FAZLA HARİTA HİKÂYESİ İÇİN TAKİP EDİN", "Why Did America": "ABD Küba'ya", "Attack Cuba?": "neden saldırdı?"}
+    "“We're not finished.”": "“İşimiz bitmedi.”", "we will defend ourselves.": "Kendimizi savunacağız.", "What we know": "Bildiklerimiz", "AS OF 28 DECEMBER 2026": "28 ARALIK 2026 İTİBARIYLA", "Still changing": "Gelişmeler sürüyor", "FOLLOW FOR MORE MAP STORIES": "DAHA FAZLA HARİTA HİKÂYESİ İÇİN TAKİP EDİN", "Why Did America": "ABD Küba'ya", "Attack Cuba?": "neden saldırdı?"}
 SEEN = set()
 def text(s, *a, **k):
     if s not in CEV and s not in ("Florida", "Havana", "Venezuela", "Donald Trump", "Miguel Díaz-Canel", "Nicolás Maduro", "Nicolás", "Maduro", "Bruno Rodríguez") and any(c.isalpha() for c in s): SEEN.add(s)
@@ -18,7 +18,12 @@ def text(s, *a, **k):
 B.text = text
 import short as Z
 from short import W, H, OUT, TOTAL, cv2, subprocess
-TW = json.load(open(HR + "/ozet_tr.json")) if os.path.exists(HR + "/ozet_tr.json") else Z.WD; EN = Z.WD; Z.WD = TW; Z.PH = Z.phrases(); Z.WD = EN
+TW = json.load(open(HR + "/ozet_tr.json")) if os.path.exists(HR + "/ozet_tr.json") else Z.WD; EN = Z.WD; Z.WD = TW
+def split(p):                       # long Turkish words: never wider than the screen
+    n = lambda q: sum(len(w[2]) + 1 for w in q)
+    if n(p) <= 27 or len(p) < 2: return [p]
+    k = min(range(1, len(p)), key=lambda i: max(n(p[:i]), n(p[i:]))); return split(p[:k]) + split(p[k:])
+Z.PH = [q for p in Z.phrases() for q in split(p)]; Z.WD = EN
 if __name__ == "__main__":
     m = sys.argv[1]
     if m != "video": Z.load()
