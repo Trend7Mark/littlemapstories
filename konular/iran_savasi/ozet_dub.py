@@ -1,9 +1,10 @@
 """Private Turkish narration for the finished vertical summary: each sentence on its picture.  Never published.
-python ozet_dub.py -> ozet_tr.flac + ozet_tr.json (words for the captions); then  python ses.py kisa ozet_tr.flac out/ses_ozet_tr.wav"""
+python ozet_dub.py -> ozet_tr.flac + ozet_tr.json (words for the captions); then  python ses.py kisa ozet_tr.flac out/ses_ozet_tr.wav
+other topics: python ozet_dub.py konu=<folder> tk=<take>   (English paragraphs from metin.txt, line by line with ozet_tr.txt)"""
 import os, re, json, difflib, subprocess, numpy as np, soundfile as sf
-H = os.path.dirname(os.path.abspath(__file__)); sr = 48000; MAXT = 1.14; TK = "oztr_b"
-sent = lambda p: re.findall(r"\S.*?[.!?,](?=\s*$)|\S.*?[.!?](?=\s)", p)
-C = [c["en"] for c in json.load(open(f"{H}/../iran_ozet/altyazi.json"))]; L = [l.strip() for l in open(f"{H}/ozet_tr.txt", encoding="utf-8") if l.strip()]; EW = json.load(open(f"{H}/ozet.json")); assert len(C) == len(L)
+K = next((a[5:] for a in __import__("sys").argv[1:] if a.startswith("konu=")), ""); H = os.path.abspath(K) if K else os.path.dirname(os.path.abspath(__file__)); sr = 48000; MAXT = 1.14; TK = next((a[3:] for a in __import__("sys").argv[1:] if a.startswith("tk=")), "oztr_b")
+sent = lambda p: re.split(r"(?<=[.!?])\s+", p) if K else re.findall(r"\S.*?[.!?,](?=\s*$)|\S.*?[.!?](?=\s)", p)
+C = [l.strip() for l in open(f"{H}/metin.txt").read().split("-" * 64)[1].split("\n") if l.strip()] if K else [c["en"] for c in json.load(open(f"{H}/../iran_ozet/altyazi.json"))]; L = [l.strip() for l in open(f"{H}/ozet_tr.txt", encoding="utf-8") if l.strip()]; EW = json.load(open(f"{H}/{'words' if K else 'ozet'}.json")); assert len(C) == len(L)
 U = []; k = 0
 for e, l in zip(C, L):
     a, b = sent(e), sent(l); assert len(a) == len(b), (a, b)
@@ -30,7 +31,7 @@ cut.append(len(e)); seg = []
 for i in range(len(U)): s = e[cut[i]:cut[i + 1]]; on = np.where(s > max(s.max() * .02, .0012))[0]; seg.append(((cut[i] + max(0, on[0] - 4)) * h, (cut[i] + min(len(s), on[-1] + 9)) * h))
 D = [(b - a) / sr for a, b in seg]; S0 = [s for _, s in U]; END = EW[-1][1] + .5; n = len(U); X = np.zeros(int((EW[-1][1] + 2.4) * sr), np.float32); t = 0.0; W = []; f = int(.012 * sr); late = []
 for i in range(n):
-    t = max(t, S0[i] - (0 if i == 0 else .1)); need, acc = 1.0, 0
+    t = max(t + (.3 if K and i >= n - 2 else 0), S0[i] - (0 if i == 0 else .1)); need, acc = 1.0, 0
     for j in range(i, min(n, i + 5)): acc += D[j]; r = acc / max(.1, (S0[j + 1] if j + 1 < n else END) + .25 - t - .12 * (j - i + 1)); need = max(need, min(r, MAXT) if j == i else min(r, 1.10))
     a, b = seg[i]; s = x[a:b].copy(); p = min(need, MAXT)
     if p > 1.004: s = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", f"rubberband=tempo={p:.4f}:pitchq=quality:formant=preserved", "-f", "f32le", "-"], input=s.tobytes(), capture_output=True).stdout, np.float32).copy()
