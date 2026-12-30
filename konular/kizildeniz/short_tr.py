@@ -22,7 +22,7 @@ def text(s, *a, **k):
 B.text = text
 import short as Z, kapak as K
 from short import W, H, OUT, TOTAL, cv2, subprocess
-_words = K.words; K.words = lambda a, t, *r: _words(a, {"WHO SHUT": "KAPIYI KİM", "THE GATE?": "KAPATTI?"}.get(t, t), *r)
+_words = K.words; K.words = lambda a, t, *r: _words(a, {"WHO CONTROLS": "KIZILDENİZ", "THE RED SEA?": "KİMİN ELİNDE?"}.get(t, t), *r)
 TW = json.load(open(HR + "/ozet_tr.json")) if os.path.exists(HR + "/ozet_tr.json") else Z.WD; EN = Z.WD; Z.WD = TW; Z.PH = Z.phrases(); Z.WD = EN
 if __name__ == "__main__":
     m = sys.argv[1]

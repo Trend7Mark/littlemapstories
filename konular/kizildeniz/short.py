@@ -128,7 +128,7 @@ def beds(put):
 def cover(k="B"):
     """approved Iran cover style: the glowing land on the map, two large busts face to face, a short gold question"""
     import kapak_savas as KS, kapak as K
-    KS.HERE = HERE; KS.S.iran = lambda f, a, col: (f.fill(G("Yemen"), col, a, .9, 3), S.borders(f, .35)); p, q, lo, thing = {"A": ("THE NEXT", "HORMUZ?", "lock_closed", 330), "B": ("WHO SHUT", "THE GATE?", "tanker_smoke", 330)}[k]
+    KS.HERE = HERE; KS.S.iran = lambda f, a, col: (f.fill(G("Yemen"), col, a, .9, 3), S.borders(f, .35)); p, q, lo, thing = {"A": ("THE NEXT", "HORMUZ?", "lock_closed", 330), "B": ("WHO CONTROLS", "THE RED SEA?", "tanker_smoke", 330)}[k]
     a, c = KS.ground((44.6, 13.6, 13.5)); x, y = c.xy(*BAB)
     for g, h, z in ((43.9, 15.9, 190), (46.6, 15.2, 150)): X, Y = c.xy(g, h); a = KS.glow(a, X, Y, z * .8, .42); e = KS.sprite("smoke_column", z * 1.25); a = KS.over(a, KS.place(e, X - e.shape[1] / 2 + z * .2, Y - e.shape[0]), .8)
     a = KS.missile(a, c, (45.6, 17.4), (39.6, 20.0), -.12, .8); a = KS.missile(a, c, (50.4, 18.6), (47.0, 16.0), .12, .85)
