@@ -16,7 +16,7 @@ Tüm konular bu dosyada. Eski 16 liste `arsiv/konular_eski/` klasöründe durur,
 | 2 | How Do You Surround an Island? (Taiwan) | Senaryo taslağı hazır, Donbas'tan sonraya kaldı (`konular/tayvan`). |
 | 3 | Why Does a Country Without a Coast Want This Port? (Assab) | Etiyopya ile Eritre arasında savaş riski. Bizde az bilinen, haritada çok net. |
 | 4 | Why Did America Want Greenland? | Eylül 2026 savunma anlaşması, Arktik haritası. |
-| 5 | Why Won't the Ukraine War End? One Region (Donbas) | SIRADA: senaryo onaylı, sesler ve Figma çizimleri hazır, ekran ve kapak onayı bekleniyor (`konular/donbas`). |
+| 5 | Why Won't the Ukraine War End? One Region (Donbas) | SIRADA: senaryo onaylı, ekranlar onaylı, render ediliyor, yayın tarihi bekleniyor (`konular/donbas`). |
 | 6 | The War the World Forgot (Sudan) | Dünyanın en büyük yerinden edilme krizlerinden. Çok ağır, sakin anlatım ister. |
 
 ## 1. Sıradakiler: alışılmadık topluluklar

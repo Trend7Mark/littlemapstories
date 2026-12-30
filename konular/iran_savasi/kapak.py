@@ -22,10 +22,11 @@ def lay(a, n, x, h):
 def words(a, t, box=1660, y=196):
     s = 230
     while ImageFont.truetype(FONT, s).getlength(t) > box or s > 196: s -= 2
-    f = ImageFont.truetype(FONT, s); m = Image.new("L", (W, H)); d = ImageDraw.Draw(m); q = t.replace("İ", "I").replace("Ğ", "G"); d.text((W / 2, y), q, font=f, fill=255, anchor="ms"); x0 = W / 2 - f.getlength(q) / 2
+    f = ImageFont.truetype(FONT, s); m = Image.new("L", (W, H)); d = ImageDraw.Draw(m); q = t.replace("İ", "I").replace("Ğ", "G").replace("Ş", "S"); d.text((W / 2, y), q, font=f, fill=255, anchor="ms"); x0 = W / 2 - f.getlength(q) / 2
     for i, c in enumerate(t):                 # the font has no dotted capital I
         if c == "İ": cx = x0 + f.getlength(q[:i]) + f.getlength("I") / 2; d.ellipse((cx - .075 * s, y - .915 * s, cx + .075 * s, y - .765 * s), fill=255)
         if c == "Ğ": cx = x0 + f.getlength(q[:i]) + f.getlength("G") / 2; d.arc((cx - .15 * s, y - 1.02 * s, cx + .15 * s, y - .78 * s), 15, 165, fill=255, width=max(3, round(.05 * s)))      # nor a breve
+        if c == "Ş": cx = x0 + f.getlength(q[:i]) + f.getlength("S") / 2; w = max(3, round(.05 * s)); d.line((cx, y - .01 * s, cx, y + .06 * s), fill=255, width=w); d.arc((cx - .1 * s, y + .03 * s, cx + .09 * s, y + .19 * s), -90, 140, fill=255, width=w)      # nor a cedilla
     m = np.asarray(m).astype(np.float32)[..., None] / 255; yy = np.arange(H, dtype=np.float32)[:, None, None]
     u = np.clip((yy - (y - .72 * s)) / (.72 * s), 0, 1); g = np.float32((250, 214, 128)) * (1 - u) + np.float32((206, 152, 62)) * u; sh = np.roll(cv2.GaussianBlur(m, (0, 0), 9), (6, 0), (0, 1))[..., None]; return a * (1 - .8 * sh) * (1 - m) + g * m
 def cover(k, l="en"):

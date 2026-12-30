@@ -20,7 +20,7 @@ def text(s, *a, **k):
     return r if r[1] <= 980 or not a else _text(s, int(a[0] * 980 / r[1]), *a[1:], **k)      # long Turkish titles shrink to the screen
 B.text = text
 import short as Z, kapak as K
-_words = K.words; K.words = lambda a, t, *r: _words(a, {"WHY WON'T": "NEDEN", "IT END?": "BİTMİYOR?", "ONE REGION": "TEK BÖLGE", "NO PEACE": "BARIŞ YOK"}.get(t, t), *r)
+_words = K.words; K.words = lambda a, t, *r: _words(a, {"WHY WON'T THE": "UKRAYNA SAVAŞI", "UKRAINE WAR END?": "NEDEN BİTMİYOR?"}.get(t, t), *r)
 from short import W, H, OUT, TOTAL, cv2, subprocess
 TW = json.load(open(HR + "/ozet_tr.json")) if os.path.exists(HR + "/ozet_tr.json") else Z.WD; EN = Z.WD; Z.WD = TW
 def split(p):                       # long Turkish words: never wider than the screen
@@ -34,6 +34,7 @@ if __name__ == "__main__":
     if m == "kare":
         for s in sys.argv[2:]: cv2.imwrite(f"{OUT}/tr_{float(s):05.2f}.jpg", Z.frame(float(s))[..., ::-1])
         print("cevrilmeyen:", sorted(SEEN))
+    if m == "kapak": cv2.imwrite(OUT + "/kapak_tr.jpg", Z.cover()[..., ::-1], [1, 94])
     if m == "parca":
         a, b, o = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]; p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x1920", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M", "-threads", "1", "-pix_fmt", "yuv420p", o], stdin=subprocess.PIPE)
         for i in range(a, b): p.stdin.write(Z.frame(i / 30).tobytes())

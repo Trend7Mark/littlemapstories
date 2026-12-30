@@ -139,16 +139,23 @@ SHOTS = [(0, v0), (a1, v1), (a2, v2), (a4, v3), (a6, v4), (b1, v5), (b3, v6), (b
 def beds(put):
     """quiet war beds for ses.py; returns the stretches where the voice is alone"""
     put("siren", c6, -34, 4.0, 2, pan=-.3, i=.6, o=1.5); put("zirhli", a3 + .3, -36, 3.2, i=.5, o=1.2); return [(c1 - .1, c5 - .1)]
-def cover(k="A"):
-    """approved Iran cover style: the glowing region on the map, two large busts face to face, a short gold question"""
+def cover(k="C"):
+    """approved Iran cover style with a battle scene: burning block, armour from both sides, missiles, two leaders on their own side of the map"""
     import kapak_savas as KS, kapak as K
-    KS.HERE = HERE; KS.S.iran = lambda f, a, col: (f.fill(G("Ukraine"), UA, a * .5, .9, 3), f.fill(G("Donbas"), col, a, .95, 4), S.borders(f, .35)); p, q = {"A": ("WHY WON'T", "IT END?"), "B": ("ONE REGION", "NO PEACE")}[k]
-    a, c = KS.ground((38.0, 47.9, 9.5)); x, y = c.xy(38.0, 48.6)
-    for g, h, z in ((36.9, 48.0, 180), (39.3, 48.4, 160)): X, Y = c.xy(g, h); a = KS.glow(a, X, Y, z * .8, .42); e = KS.sprite("smoke_column", z * 1.25); a = KS.over(a, KS.place(e, X - e.shape[1] / 2 + z * .2, Y - e.shape[0]), .8); e = KS.sprite("blast_flash", z * .8); a = KS.over(a, KS.place(e, X - e.shape[1] / 2, Y - e.shape[0] * .6), 1.05)
-    a = KS.glow(a, x, y, 190, .6); e = KS.sprite("fortress_tower", 330); a = KS.over(a, KS.place(e, x - e.shape[1] / 2, y - e.shape[0] * .62)); yy = np.arange(H, dtype=np.float32)[:, None, None]; a = np.clip(a, 0, 255) * (1 - .72 * np.clip((720 - yy) / 260, 0, 1) ** .8)
-    for n, X, flip in (("vladimir_putin", 265, 0), ("volodymyr_zelensky", 815, 0)):
+    KS.HERE = HERE; KS.S.iran = lambda f, a, col: (f.fill(G("Ukraine"), UA, a * .5, .9, 3), f.fill(G("Donbas"), col, a, .95, 4), S.borders(f, .35))
+    a, c = KS.ground((38.0, 47.5, 8.4)); yy = np.arange(H, dtype=np.float32)[:, None, None]
+    def put(n, x, y, h, flip=0, tint=None, k=1.0):
+        nonlocal a; e = KS.sprite(n, h).copy(); e = e[:, ::-1] if flip else e
+        if tint: e = np.dstack([e[..., :3] * np.float32(tint), e[..., 3:]])
+        a = KS.over(a, KS.place(e, x - e.shape[1] / 2, y - e.shape[0]), k)
+    def boom(x, y, z): nonlocal a; a = KS.glow(a, x, y - z * .4, z * .85, .5); put("smoke_column", x + z * .2, y - z * .3, z * 1.3, k=.85); put("blast_flash", x, y, z, k=1.05)
+    boom(215, 905, 210); boom(880, 890, 230); a = KS.glow(a, 540, 900, 260, .5); put("smoke_column", 610, 800, 260, k=.8); put("apartment_damaged", 540, 1105, 430); boom(640, 860, 150)
+    for p, q, b, u in (((33.6, 49.9), (37.0, 48.7), .14, .82), ((42.5, 50.0), (39.3, 48.8), -.14, .80)): a = KS.missile(a, c, p, q, b, u)
+    put("armored_vehicle", 205, 1135, 205, 1); put("armored_vehicle", 875, 1135, 205, 0, (1.0, .74, .62)); boom(405, 1120, 120); boom(690, 1125, 105)
+    a = np.clip(a, 0, 255) * (1 - .74 * np.clip((740 - yy) / 260, 0, 1) ** .8)
+    for n, X in (("volodymyr_zelensky", 265), ("vladimir_putin", 815)):
         e = KS.sprite(n, 1230); g = KS.place(e, X - e.shape[1] / 2, 1130); m = g[..., 3:] / 255; a = a * (1 - .6 * cv2.GaussianBlur(m, (0, 0), 30)[..., None]) + cv2.GaussianBlur(m, (0, 0), 9)[..., None] * KS.OR * .42; g[..., :3] *= .97 - .32 * np.clip((yy - 1600) / 260, 0, 1); a = KS.over(a, g)
-    a = K.words(np.clip(a, 0, 255), p, 900, 430); return np.clip(K.words(a, q, 900, 610), 0, 255).astype(np.uint8)
+    a = K.words(np.clip(a, 0, 255), "WHY WON'T THE", 930, 372); return np.clip(K.words(a, "UKRAINE WAR END?", 930, 512), 0, 255).astype(np.uint8)
 def frame(t):
     if t < .09: return cover()                    # three frames: YouTube and Instagram take the cover from the video
     i = max(k for k, (a, _) in enumerate(SHOTS) if a <= t + 1e-6); a = SHOTS[i][0]; f = SHOTS[i][1](t)
@@ -160,7 +167,7 @@ if __name__ == "__main__":
     if m == "sure": print(round(TOTAL, 1), [round(a, 1) for a, _ in SHOTS]); sys.exit()
     if m != "video": load()
     if m == "kapak":
-        for k in sys.argv[2:] or ["A"]: cv2.imwrite(f"{OUT}/kapak_{k}.jpg", cover(k)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 94])
+        for k in sys.argv[2:] or ["C"]: cv2.imwrite(f"{OUT}/kapak_{k}.jpg", cover(k)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 94])
     if m == "kare":
         for s in sys.argv[2:]: t = float(s); cv2.imwrite(f"{OUT}/s_{t:05.2f}.jpg", frame(t)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 92])
     if m == "parca":
