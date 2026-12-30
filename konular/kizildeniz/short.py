@@ -87,7 +87,7 @@ def says(f, t, rows):
     for y, h, l, t0 in rows: k = ease((t - t0) / .4); f.text(W / 2, y, h, 56, k, GOLD, "play", "m"); f.text(W / 2, y + 78, l, 64, k, CREAM, "play", "m")
 def cap2(f, t, x, y, n, s, t0): k = ease((t - t0) / .4); f.text(x, y - 6, n, 45, k, CREAM, "play", "m"); f.text(x, y + 52, s, 33, k, GOLD, "osw", "m", 2)
 def v4(t):
-    f = Dark(t); title(f, t, a8 + .05, b1 + .1, "July 2026", "SANAA AIRPORT IS BOMBED", s=128, sb=48, band=False); X = at("was bombed"); m = b1 - .05; who(f, t, "sanaa_houses", W / 2, 1230, 520, a8 - .1, X - .2); who(f, t, "runway_damaged", W / 2, 1230, 620, X - .12, m + .3); t < m + .3 and blast(f, t, W / 2 - 10, 1160, X - .28, 460, m + .3)
+    f = Dark(t); title(f, t, a8 + .05, b1 + .1, "July 2026", "SANAA AIRPORT IS BOMBED", s=128, sb=48, band=False); X = at("was bombed"); m = b1 - .05; who(f, t, "runway", W / 2, 1230, 620, a8 - .1, X + .1); who(f, t, "runway_damaged", W / 2, 1230, 620, X - .12, m + .3); t < m + .3 and blast(f, t, W / 2 - 10, 1160, X - .28, 460, m + .3)
     who(f, t, "mahdi_al_mashat", 290, 1290, 600, b1 - .05); who(f, t, "rashad_al_alimi", 800, 1290, 600, b2 - .05); says(f, t, ((190, "The Houthis:", "Saudi Arabia did it.", b1 + .1), (400, "Yemen's government:", "we did it, to stop", b2 + .1))); f.text(W / 2, 558, "an Iranian plane.", 64, ease((t - b2 - .3) / .4), CREAM, "play", "m"); cap2(f, t, 290, 1296, "Mahdi al-Mashat", "HOUTHI OFFICIAL", b1 + .2); cap2(f, t, 800, 1296, "Rashad al-Alimi", "YEMEN'S GOVERNMENT", b2 + .2); return f
 KF = Track((b3 - .5, (43.1, 13.5, 6.4, 24)), (b4 + .4, (43.2, 13.2, 4.8, 24)))
 def v5(t):
