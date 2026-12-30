@@ -69,7 +69,7 @@ def send(video, *fields):
     size = os.path.getsize(video)
     c = ok(curl("-X", "POST", f"{API}/{account()}/media", "--form-string", "upload_type=resumable", *fields))["id"]
     print("container", c, flush=True)
-    for attempt in range(1, 6):   # the first send is usually refused (ProcessingFailedError); sending the file again to the same container works
+    for attempt in range(1, 21):   # the first send is usually refused (ProcessingFailedError); sending the file again to the same container works; on slow days (30 Dec 2026) it took over ten sends, and a copy under 18 MB passed first
         r = curl("-X", "POST", f"https://rupload.facebook.com/ig-api-upload/{V}/{c}", "-H", "offset: 0", "-H", f"file_size: {size}",
                  "-H", "Content-Type: application/octet-stream", "--data-binary", "@" + video, limit=300)
         print(f"send {attempt}:", json.dumps(r)[:160], flush=True)
