@@ -1,0 +1,41 @@
+KULLANIM (Türkçe)
+1. ChatGPT'de yeni sohbet aç, stil_ornek.jpg dosyasını ekle, MESAJ 1'i yapıştır.
+2. Aynı sohbette MESAJ 2'yi gönder (gerçek kişiler). Reddedilen kişiyi atla.
+3. Çıkan resimleri ya da zip'i buraya at.
+
+================ MESAJ 1 ================
+You are the art department for Little Map Stories, "Why Won't the Ukraine War End? One Region": a serious, neutral one-minute map documentary about the Donbas region of eastern Ukraine in 2026. The film shows a large relief map, and your drawings stand on it as separate cut-out figures.
+I attached a STYLE REFERENCE image with characters and objects from our previous documentary. Match its exact illustration style, proportions, outline weight, colors and shading. Invent original characters and do not copy the reference cast. In this message nobody may resemble a real person.
+
+Generate TWO separate 1920 × 1080 transparent RGBA PNG sprite sheets: sheet1.png and sheet2.png. Each sheet has exactly FOUR isolated sprites in ONE horizontal row. Center one in each equal quarter at x = 240, 720, 1200, 1680. Leave generous clear gutters: nothing may touch the next sprite or the edge, and every figure is complete from head to shoes. Real alpha transparency. No ground, cast shadows, checkerboard, panels, borders, scenery, maps, lettering, letters of any alphabet, numbers, logos, flags, emblems, insignia, stars or religious symbols anywhere. Names are export metadata only.
+
+STYLE: large heads on small bodies as in the reference, dark oval eyes with white highlights, heavy even dark brown outlines, clean two-tone cel shading, soft diagonal sheen. Buildings and objects use the same outlines and shading. Each silhouette must be easy to read at phone size.
+COLOR: rich and saturated: deep teal, warm ochre, brick red, strong navy, bright orange, clean white. No pale, dusty or greyish colors.
+TONE: these are real events. No jokes, no funny poses, no smiling. Faces are serious, calm, worried or tired. Everyone is dignified and nobody looks like a villain, whatever their country. No blood, no wounds, no bodies, no weapons.
+
+Left to right in the exact order below.
+
+SHEET 1 — sheet1.png — places (it is winter: a little clean snow on roofs and ledges)
+coal_mine | Donbas coal mine: tall steel headframe with two big wheels, a low brick engine house, a dark cone-shaped slag heap behind it, no people
+steel_works | old steel works: two tall brick chimneys, one round blast furnace with pipes, a little white steam, no people
+apartment_damaged | five-storey grey-beige panel apartment block with some broken windows, one damaged corner and boarded-up openings, thin dark smoke, no fire, no people
+fortress_tower | one strong round medieval stone tower with a piece of battlement wall on each side, seen from the front, plain stone, no flag, closed wooden gate
+
+SHEET 2 — sheet2.png — people
+ukrainian_family | mother in a teal winter coat, grandmother with a patterned headscarf and small son walking to the right with bags and one suitcase, a cat carrier in the boy's hand, tired and worried
+donbas_miner | coal miner of about fifty, orange helmet with a lamp, dark work jacket, a little coal dust on his face, tired, hands at his sides
+soldier_green | young soldier standing calmly in plain olive green winter uniform and helmet, empty hands, no weapon, no patches, no armband
+soldier_brown | young soldier standing calmly in plain dark brown-grey winter uniform and fur hat, empty hands, no weapon, no patches, no armband, no badge on the hat
+
+Before delivering, check: two files, four sprites each, real transparency, no text, no flags, nobody smiling.
+
+================ MESAJ 2 (gerçek kişiler) ================
+Same style reference, same rules, same serious tone. These are respectful editorial drawings of public figures for a neutral news documentary. Draw recognizable but restrained likenesses: natural features, no exaggeration, no caricature, standing calmly with neutral faces, hands at the sides or folded, no props, no flags, no text, complete from head to shoes.
+
+SHEET 3 — sheet3.png (four sprites, same layout)
+vladimir_putin | Vladimir Putin, President of Russia, dark navy suit, white shirt, dark red tie, thin light hair
+volodymyr_zelensky | Volodymyr Zelensky, President of Ukraine, plain black long-sleeved military-style shirt without any emblem, dark olive trousers, short dark hair and beard
+steve_witkoff | Steve Witkoff, United States envoy, dark suit, blue tie, grey swept-back hair
+jared_kushner | Jared Kushner, United States envoy, slim, dark suit, dark tie, short brown hair, clean-shaven
+
+If you cannot draw one of them, leave that quarter empty and draw the others.
