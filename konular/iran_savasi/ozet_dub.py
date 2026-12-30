@@ -3,7 +3,7 @@ python ozet_dub.py -> ozet_tr.flac + ozet_tr.json (words for the captions); then
 other topics: python ozet_dub.py konu=<folder> tk=<take>   (English paragraphs from metin.txt, line by line with ozet_tr.txt)"""
 import os, re, json, difflib, subprocess, numpy as np, soundfile as sf
 K = next((a[5:] for a in __import__("sys").argv[1:] if a.startswith("konu=")), ""); H = os.path.abspath(K) if K else os.path.dirname(os.path.abspath(__file__)); sr = 48000; MAXT = 1.14; TK = next((a[3:] for a in __import__("sys").argv[1:] if a.startswith("tk=")), "oztr_b")
-sent = lambda p: re.split(r"(?<=[.!?])\s+", p) if K else re.findall(r"\S.*?[.!?,](?=\s*$)|\S.*?[.!?](?=\s)", p)
+sent = lambda p: re.split(r"(?<=[.!?])\s+|(?<=[.!?][\"”])\s+", p) if K else re.findall(r"\S.*?[.!?,](?=\s*$)|\S.*?[.!?](?=\s)", p)
 C = [l.strip() for l in open(f"{H}/metin.txt").read().split("-" * 64)[1].split("\n") if l.strip()] if K else [c["en"] for c in json.load(open(f"{H}/../iran_ozet/altyazi.json"))]; L = [l.strip() for l in open(f"{H}/ozet_tr.txt", encoding="utf-8") if l.strip()]; EW = json.load(open(f"{H}/{'words' if K else 'ozet'}.json")); assert len(C) == len(L)
 U = []; k = 0
 for e, l in zip(C, L):
