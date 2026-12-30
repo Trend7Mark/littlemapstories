@@ -87,7 +87,7 @@ IN = (((31.0, 53.4), (30.6, 52.0), (30.4, 50.9)), ((37.8, 51.6), (36.8, 50.7), (
 def v2(t):
     f = Frame(KC(t)); borders(f, .5); ukraine(f, .30); f.fill(G("Donbas"), GO, .6, .95, 4); title(f, t, a2 + .05, a3 + .05, "2014", "FIGHTING BEGINS IN THE DONBAS", s=150, sb=48); title(f, t, a3 + .15, a4 + .3, "2022", "RUSSIA'S FULL-SCALE INVASION", s=150, sb=50, col=(248, 176, 140)); n = ease((t - a3 - .6) / .4)
     country(f, (30.4, 48.7), "Ukraine", 80, n); country(f, (40.4, 53.6), "Russia", 76, n); country(f, (38.2, 48.35), "Donbas", 72, 1 - ease((t - a3) / .3))
-    for i, p in enumerate(((37.8, 48.0), (38.6, 48.6), (37.7, 48.8))): blast(f, t, *f.c.xy(*p), a2 + .5 + .5 * i, 170, a3 + .2)
+    for i, p in enumerate(((37.35, 47.6), (39.3, 48.95), (37.75, 49.35))): blast(f, t, *f.c.xy(*p), a2 + .5 + .5 * i, 170, a3 + .2)
     for i, P in enumerate(IN): arrow(f, P, ease((t - at("launched") - .1 * i + .25) / 1.0) if t > a3 else 0, RUS, 15)
     for i, p in enumerate(((30.5, 50.45), (36.23, 49.95), (32.6, 46.65))): blast(f, t, *f.c.xy(*p), at("full-scale") + .35 * i, 120, a4 + .3)
     return f
@@ -115,7 +115,7 @@ def v7(t):
     f = Frame(KI(t)); borders(f, .5); ukraine(f, .2); held(f, 1, .46); front(f); z = at("a demilitarized"); title(f, t, b4 + .05, b5 + .02, "A middle way?", "US IDEA: A DEMILITARIZED ZONE", s=122, sb=48); two(f, t, b5 + .1, c1 + .3, "Ukraine fears", "a forced exit", s=118); hatch(f, GEO["Left"], (255, 214, 96), ease((t - z + .1) / .5), t)
     e = b5 - .05; who(f, t, "steve_witkoff", 215, 1330, 430, b4 - .1, e); who(f, t, "jared_kushner", 425, 1330, 430, b4 + .15, e); k = ease((t - b4 - .3) / .4) * ease((e - t) / .3); f.text(600, 1185, "Steve Witkoff,", 44, k, CREAM, "play", "l"); f.text(600, 1240, "Jared Kushner", 44, k, CREAM, "play", "l"); f.text(600, 1300, "US ENVOYS", 34, k, GOLD, "osw", "l", 2)
     u = ease((t - at("make its") + .2) / 1.4); who(f, t, "volodymyr_zelensky", 215, 1330, 470, b5)
-    for i in range(2): x, y = f.c.xy(37.42 - .22 * i, 48.62); who(f, t, "soldier_green", x - 250 * u, y + 130 + 34 * i, 250, b5 + .1 + .12 * i, flip=True)
+    for i in range(2): x, y = f.c.xy(37.42 - .22 * i, 48.62); who(f, t, "soldier_green", x - 215 * u, y + 130 + 34 * i - 250 * u, 250, b5 + .1 + .12 * i, flip=True)
     return f
 def v8(t):
     f = Dark(t); f.a = (f.a * .82).astype(np.uint8); k = fade(t, c2 + .1, c3 + .05, .5, .3); f.text(W / 2, 220, "More than 18,000", 108, k, CREAM, "play", "m"); f.text(W / 2, 365, "civilians killed", 88, k, CREAM, "play", "m"); f.text(W / 2, 495, "CONFIRMED BY THE UN", 44, k, GOLD, "osw", "m", 4); who(f, t, "candle_woman", W / 2, 1330, 700, c1 - .1, c3 + .1)
@@ -127,6 +127,7 @@ def v9(t):
 def v10(t):
     f = Frame(KK(t)); borders(f, .5); ukraine(f, .3); held(f, 1, .5); two(f, t, c6 + .05, c7 + .3, "Then the attacks", "began again", s=112); country(f, (32.0, 48.75), "Ukraine", 74, 1); country(f, (39.6, 52.6), "Russia", 70, 1); f.pin(*KYI, t, c6 - .2, "", "", "l", 1, 54); country(f, (29.2, 51.0), "Kyiv", 58, 1)
     for i, (a, b, n) in enumerate((((37.6, 52.6), KYI, "missile"), ((38.4, 51.8), KHA, "drone_top"), ((39.2, 52.2), KYI, "drone_top"))): strike(f, t, a, b, c6 - .2 + .3 * i, 1.0, RUS, n, .14, h=60 if n == "drone_top" else 38)
+    strike(f, t, (34.8, 50.5), (36.9, 51.75), c6 + .5, .9, UA, "drone_top", -.14, h=60)      # both sides attack again
     for i, p in enumerate(((37.75, 48.55), (36.4, 47.75), (37.2, 48.3))): blast(f, t, *f.c.xy(*p), c6 + .3 + .4 * i, 90, c7 + .3)
     snow(f, t, .5); return f
 o1 = at("On independent"); KM = Track((c7 - .5, (38.1, 48.5, 6.6, 18)), (c8 - .2, (38.0, 48.5, 6.2, 18)), (c8 + 1.6, (37.45, 48.62, 3.3, 18)), (TOTAL + 1, (37.45, 48.62, 3.0, 18)))
@@ -138,7 +139,7 @@ def v11(t):
 SHOTS = [(0, v0), (a1, v1), (a2, v2), (a4, v3), (a6, v4), (b1, v5), (b3, v6), (b4, v7), (c1, v8), (c5, v9), (c6, v10), (c7, v11)]; SHOTS = [(a, S.pins_on_top(s)) for a, s in SHOTS]; DIS = .18
 def beds(put):
     """quiet war beds for ses.py; returns the stretches where the voice is alone"""
-    put("siren", c6, -34, 4.0, 2, pan=-.3, i=.6, o=1.5); put("zirhli", a3 + .3, -36, 3.2, i=.5, o=1.2); return [(c1 - .1, c5 - .1)]
+    put("siren", c6, -40, 4.0, 2, pan=-.3, i=.6, o=1.5); put("zirhli", a3 + .3, -36, 3.2, i=.5, o=1.2); return [(c1 - .1, c5 - .1)]
 def cover(k="C"):
     """approved Iran cover style with a battle scene: burning block, armour from both sides, missiles, two leaders on their own side of the map"""
     import kapak_savas as KS, kapak as K
@@ -153,8 +154,8 @@ def cover(k="C"):
     for p, q, b, u in (((33.6, 49.9), (37.0, 48.7), .14, .82), ((42.5, 50.0), (39.3, 48.8), -.14, .80)): a = KS.missile(a, c, p, q, b, u)
     put("armored_vehicle", 205, 1135, 205, 1); put("armored_vehicle", 875, 1135, 205, 0, (1.0, .74, .62)); boom(405, 1120, 120); boom(690, 1125, 105)
     a = np.clip(a, 0, 255) * (1 - .74 * np.clip((740 - yy) / 260, 0, 1) ** .8)
-    for n, X in (("volodymyr_zelensky", 265), ("vladimir_putin", 815)):
-        e = KS.sprite(n, 1230); g = KS.place(e, X - e.shape[1] / 2, 1130); m = g[..., 3:] / 255; a = a * (1 - .6 * cv2.GaussianBlur(m, (0, 0), 30)[..., None]) + cv2.GaussianBlur(m, (0, 0), 9)[..., None] * KS.OR * .42; g[..., :3] *= .97 - .32 * np.clip((yy - 1600) / 260, 0, 1); a = KS.over(a, g)
+    for n, X in (("zelensky_angry", 262), ("putin_angry", 818)):       # they stare at each other
+        e = KS.sprite(n, 800); g = KS.place(e, X - e.shape[1] / 2, 1150); m = g[..., 3:] / 255; a = a * (1 - .6 * cv2.GaussianBlur(m, (0, 0), 30)[..., None]) + cv2.GaussianBlur(m, (0, 0), 9)[..., None] * KS.OR * .42; a = KS.over(a, g)
     a = K.words(np.clip(a, 0, 255), "WHY WON'T THE", 930, 372); return np.clip(K.words(a, "UKRAINE WAR END?", 930, 512), 0, 255).astype(np.uint8)
 def frame(t):
     if t < .09: return cover()                    # three frames: YouTube and Instagram take the cover from the video
