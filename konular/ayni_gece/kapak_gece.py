@@ -13,7 +13,10 @@ def over(a, f, rim=None):
     m = f[..., 3:] / 255
     if rim: a = a * (1 - .5 * cv2.GaussianBlur(m, (0, 0), 26)[..., None]) + cv2.GaussianBlur(m, (0, 0), 9)[..., None] * np.float32(rim) * .5
     return a * (1 - m) + f[..., :3]
-def cover(k="A"):
+def ad(a, l):
+    if l == "fa": F0, K.FONT = K.FONT, os.path.join(HERE, "..", "..", "fonts", "Vazirmatn-Bold.ttf"); a = K.words(a, "یک شب", 640, 400); K.FONT = F0; return a
+    return K.words(a, {"tr": "AYNI GECE", "en": "SAME NIGHT"}[l], 940, 410)
+def cover(k="A", dil="tr"):
     v = (Y / H)[..., None]; warm = np.float32((52, 22, 34)) * (1 - v) + np.float32((168, 84, 30)) * v; cold = np.float32((10, 18, 30)) * (1 - v) + np.float32((24, 52, 66)) * v; cut = X < W / 2; a = np.where(cut[..., None], warm, cold).astype(np.float32); C = W / 2; T, F = 1060, 1560
     a = glow(a, 300, 900, 330, (255, 170, 60), .45); q = glow(np.zeros_like(a), 800, 1100, 330, (255, 80, 24), .55); a = a + q
     r = np.random.default_rng(4)
@@ -29,6 +32,7 @@ def cover(k="A"):
     else:
         a = np.broadcast_to(cold, a.shape).astype(np.float32).copy(); a = glow(a, C, 1150, 430, (255, 84, 26), .55); a = over(a, place(sprite("smoke_tree", 1030), C, 1600), (255, 110, 40)); a = over(a, place(sprite("gift_boxes", 330), 175, 1730), (255, 200, 110)); a = over(a, place(sprite("gift_boxes", 330)[:, ::-1], 905, 1730), (255, 200, 110)); a = over(a, place(sprite("gaza_family", 480), C, 1745), (255, 120, 50))
     a = np.clip(a, 0, 255) * (1 - .45 * np.clip((640 - Y) / 300, 0, 1))[..., None]
-    return np.clip(K.words(np.clip(a, 0, 255), "AYNI GECE", 940, 410), 0, 255).astype(np.uint8) if k == "A" else np.clip(K.words(K.words(np.clip(a, 0, 255), "BU AĞACI", 800, 395), "KİM YAKTI?", 880, 545), 0, 255).astype(np.uint8)
+    return np.clip(ad(np.clip(a, 0, 255), dil), 0, 255).astype(np.uint8) if k == "A" else np.clip(K.words(K.words(np.clip(a, 0, 255), "BU AĞACI", 800, 395), "KİM YAKTI?", 880, 545), 0, 255).astype(np.uint8)
 if __name__ == "__main__":
-    for k in sys.argv[1:] or ["A"]: cv2.imwrite(f"{HERE}/out/kapak_{k}.jpg", cover(k)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 94])
+    l = os.environ.get("DIL", "tr")
+    for k in sys.argv[1:] or ["A"]: cv2.imwrite(f"{HERE}/out/kapak_{k}{'' if l == 'tr' else '_' + l}.jpg", cover(k, l)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 94])

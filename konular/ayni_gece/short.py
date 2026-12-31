@@ -7,8 +7,15 @@ import numpy as np, cv2, lms.belgesel as B
 B.W, B.H = 1080, 1920; B.FONTS.update(play="PlayfairDisplay-Bold-TR", osw="Oswald-Medium-TR", gar="EBGaramond-Italic-TR")      # cuts with ğ ş İ
 import story as S
 from story import Track, who, onmap, ship, strike, blast, line, label, country, Frame, Cam, ease, eout, fade, cl, GOLD, CREAM, BLUE, RED
-W, H, FPS = 1080, 1920, 30; OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True); B.SPR[0] = os.path.join(HERE, "sprites"); PLAKA = os.environ.get("PLAKA", os.path.join(OUT, "plaka"))
+W, H, FPS = 1080, 1920, 30; DIL = os.environ.get("DIL", "tr"); EK = "" if DIL == "tr" else "_" + DIL; FA = DIL == "fa"; OUT = os.path.join(HERE, "out", *([DIL] if EK else [])); os.makedirs(OUT, exist_ok=True); B.SPR[0] = os.path.join(HERE, "sprites"); PLAKA = os.environ.get("PLAKA", os.path.join(OUT, "plaka"))
 import shapely
+if EK:                                           # the same film in another language: diller.py turns the Turkish anchors and screen texts into it
+    import diller; AT, TX = diller.tablo(DIL); _text = B.text; TRV = set(TX.values())
+    if FA: B.FONTS.update(play="Vazirmatn-Bold", osw="Vazirmatn-Bold", gar="Vazirmatn-Bold")
+    def text_(txt, size, col, font, track):
+        if txt not in TX and txt not in TRV and any(c.isalpha() for c in txt) and txt not in SPOKEN: raise KeyError("no translation: " + txt)
+        return _text(TX.get(txt, txt), int(size * (.80 if font == "play" else .92)) if FA else size, col, font, 0 if FA else track)
+    B.text = text_
 SPLIT = {"Gaza": lambda: S.shapely_parts("Palestine", lambda q: q.centroid.x < 34.7), "West Bank": lambda: S.shapely_parts("Palestine", lambda q: q.centroid.x >= 34.7), "SOM": lambda: B.geo(shapely.union_all([B.country("Somalia").buffer(.03), B.country("Somaliland").buffer(.03)]).buffer(-.03))}
 S.shapely_parts = lambda n, ok: B.geo(shapely.geometry.MultiPolygon([q for q in getattr(B.country(n), "geoms", [B.country(n)]) if ok(q)]))
 _G = functools.lru_cache(None)(S.G); _P = functools.lru_cache(None)(lambda n: SPLIT[n]()); G = S.G = lambda n: _P(n) if n in SPLIT else _G(n)
@@ -26,17 +33,18 @@ def _dark():
 @functools.lru_cache(1)
 def _pool(): y, x = np.mgrid[0:H, 0:W]; return (.52 + .86 * np.exp(-(((x - W / 2) / 600) ** 2 + ((y - H * .47) / 700) ** 2)))[..., None].astype(np.float32)
 S._dark, S._pool = _dark, _pool; Dark = S.Dark
-WD = json.load(open(os.path.join(HERE, "words.json"))); S.WD = WD; S.LOW = ["".join(c for c in w[2].lower() if c.isalnum()) for w in WD]; at = S.at; TALK = WD[-1][1]; TOTAL = TALK + 3.0
+WD = json.load(open(os.path.join(HERE, f"words{EK}.json"))); SPOKEN = {w[2] for w in WD}; S.WD = WD; S.LOW = ["".join(c for c in w[2].lower() if c.isalnum()) for w in WD]; at = (lambda p, *a: S.at(AT[p], *a)) if EK else S.at; TALK = WD[-1][1]; TOTAL = TALK + 3.0
 # ---------------------------------------------------------------- captions, as in the Hasidic summary
 def phrases():
     o, c = [], []
     for w in WD:
         c.append(w)
-        if (w[2][-1] in ".,?!") or len(c) >= 4 or sum(len(x[2]) + 1 for x in c) > 20: o.append(c); c = []
+        if (w[2][-1] in ".,?!،؟:") or len(c) >= 4 or sum(len(x[2]) + 1 for x in c) > 20: o.append(c); c = []
     return o + ([c] if c else [])
 PH = phrases(); CAPW, CAPG = (252, 249, 240), (246, 200, 96)
 @functools.lru_cache(400)
 def letters(txt, size, col):
+    if FA: a, w = _text(txt, int(size * .92), col, "osw", 0); return a
     from PIL import Image, ImageDraw, ImageFont
     f = ImageFont.truetype(os.path.join(B.ROOT, "fonts", B.FONTS["osw"] + ".ttf"), size); im = Image.new("L", (int(f.getlength(txt, features=B.FT)) + len(txt) + 60, int(size * 1.5) + 48), 0); d = ImageDraw.Draw(im); x = 24
     for ch in txt: d.text((x, 24), ch, font=f, fill=255, features=B.FT); x += f.getlength(ch, features=B.FT) + 1
@@ -46,6 +54,10 @@ def caption(f, t):
         e = min(PH[i + 1][0][0] if i + 1 < len(PH) else p[-1][1] + .5, p[-1][1] + .5)
         if p[0][0] - .04 <= t < e:
             ws = [B.text(w[2], 82, CREAM, "osw", 1)[1] for w in p]; x = W / 2 - (sum(ws) + 20 * (len(p) - 1)) / 2
+            if FA:                               # read from the right
+                x = W / 2 + (sum(ws) + 20 * (len(p) - 1)) / 2
+                for w, l in zip(p, ws): f.blit(letters(w[2], 82, CAPG if w[0] - .03 <= t < w[1] + .12 else CAPW), x - l - B.PAD, 1384 - B.PAD); x -= l + 20
+                return
             for w, l in zip(p, ws): f.blit(letters(w[2], 82, CAPG if w[0] - .03 <= t < w[1] + .12 else CAPW), x - 24, 1400 - 24); x += l + 20
             return
 def top(f, k, h=780):
@@ -159,7 +171,7 @@ def sR(t):
 def sH(t):
     f = Dark(t); title(f, t, h0 + .05, b0 + .3, "Peki yardım?", "İNSANİ YARDIM, 2025'TE BİR YILDAKİ DEĞİŞİM", s=140, sb=42, band=False); who(f, t, "empty_aid_box", W / 2, 1340, 400, h0 + .1); p = at("yarıdan fazla")
     for y, n, v, s, t0 in ((500, "Amerika", 55, "−%55", at("Amerika insani")), (690, "Almanya", 36, "−%36", h1)):
-        k = ease((t - t0 + .1) / .4); u = ease((t - (p if v == 55 else h1 + .3) + .2) / 1.0); f.text(90, y - 6, n, 60, k, CREAM, "play", "l"); f.text(990, y - 14, s, 74, k * u, (248, 176, 140), "play", "r"); f.rule(90, y + 92, 900, .28 * k, CREAM, 26); f.rule(90, y + 92, 900 - 9 * v * u, k, WARM, 26)
+        k = ease((t - t0 + .1) / .4); u = ease((t - (p if v == 55 else h1 + .3) + .2) / 1.0); f.text(990 if FA else 90, y - 6, n, 60, k, CREAM, "play", "r" if FA else "l"); f.text(90 if FA else 990, y - 14, s, 74, k * u, (248, 176, 140), "play", "l" if FA else "r"); f.rule(90, y + 92, 900, .28 * k, CREAM, 26); f.rule(90 + 9 * v * u * FA, y + 92, 900 - 9 * v * u, k, WARM, 26)
     f.text(W / 2, 846, "KAYNAK: GLOBAL HUMANITARIAN ASSISTANCE 2026", 32, ease((t - h0 - .8) / .5), CREAM, "osw", "m", 2); return f
 KB = Track((b0 - .5, (27, 17, 62, 14)), (r0 + .4, (27, 17, 58, 14)))
 def sB(t):
@@ -170,7 +182,7 @@ def sB(t):
     who(f, t, "border_table", W / 2, 1340, 430, b3 - .3); return f
 KR = Track((r0 - .5, (22, 27, 84, 12)), (e0 + .4, (21, 28, 80, 12)))
 def sD(t):
-    f = Frame(KR(t)); edges(f); dim(f, .8); borders(f, .35); [war(f, n, 1, .7) for n in WAR if n != "Cuba"]; k = ease((t - r1 + .1) / .5); west(f, k, .7); lights(f, t, k); title(f, t, r0 + .05, r1 + .02, "Tek sorumlu Batı değil", "YEREL GÜÇLER VE BÖLGE ÜLKELERİ DE VAR", s=106, sb=44); title(f, t, r1 + .08, e0 + .2, "Seyirci de değil", "BATI BU HİKÂYENİN İÇİNDE", s=128)
+    f = Frame(KR(t)); edges(f); dim(f, .8); borders(f, .35); [war(f, n, 1, .7) for n in WAR if n != "Cuba"]; k = ease((t - r1 + .1) / .5); west(f, k, .7); lights(f, t, k); title(f, t, r0 + .05, r1 + .02, "Tek sorumlu Batı değil", "YEREL GÜÇLER VE BÖLGE ÜLKELERİ DE VAR", s=106, sb=44); title(f, t, r1 + .08, e0 + .2, "Seyirci", "BATI, BU HİKÂYENİN SEYİRCİSİ", s=140)
     for i, p in enumerate(((36.0, 32.4), (45, 15.5), (46, 4), (30, 15), (8, 9.5), (53, 33), (38.8, 35))): x, y = f.c.xy(*p); smoke(f, t, x, y, 170, r0 + .1 * i, .85)
     return f
 def sE(t):
@@ -196,7 +208,7 @@ def beds(put):
     put("bombardiman", s0b + .3, -33, 3.0, o=1.2); put("siren", l0 + .2, -36, 4.5, 1.5, i=.8, o=1.8); put("yangin", su0 + .4, -35, 4.5, 1.5, i=.8, o=1.5); put("yangin", n0 + .3, -35, 4.0, 1.5, i=.8, o=1.5); put("bombardiman", sy1 + .6, -33, 3.4, o=1.4); put("zirhli", su1 - .1, -35, 3.2, i=.5, o=1.2)
     return [(h0 - .1, r0 - .1)]
 def frame(t):
-    if t < .09: import kapak_gece as KP; return KP.cover("A")      # three frames: Instagram takes the cover from the video
+    if t < .09: import kapak_gece as KP; return KP.cover("A", DIL)      # three frames: Instagram takes the cover from the video
     i = max(k for k, (a, _) in enumerate(SHOTS) if a <= t + 1e-6); a = SHOTS[i][0]; f = SHOTS[i][1](t)
     if i and t - a < DIS: g_ = SHOTS[i - 1][1](t); f.a = cv2.addWeighted(f.a, .5 + (t - a) / DIS / 2, g_.a, .5 - (t - a) / DIS / 2, 0)
     if i + 1 < len(SHOTS) and SHOTS[i + 1][0] - t < DIS: u = .5 - (SHOTS[i + 1][0] - t) / DIS / 2; g_ = SHOTS[i + 1][1](t); f.a = cv2.addWeighted(f.a, 1 - u, g_.a, u, 0)

@@ -8,3 +8,7 @@
 - Suriye: UNHCR, yaklaşık 4 milyon dönüş. Küba: NBC, 28 Aralık.
 - Silah ihracatı: SIPRI 2021-25: ABD %42; ilk beş ABD, Fransa, Rusya, Almanya, Çin.
 - Yardım: GHA 2026: ABD -%55, Almanya -%36 (2025).
+
+## Diller
+- Türkçe (`voice.flac`, `words.json`): kullanıcının kendi hesabı. İngilizce (`DIL=en`): kanalın Instagram hesabı. Farsça (`DIL=fa`): özel, bir arkadaşa; yayınlanmaz.
+- `DIL=en python3 short.py video out/en/same_night.mp4`; ses: `DIL=en python3 ../iran_savasi/ses.py konu=$PWD $PWD/voice_en.flac`; çeviriler `diller.py`.
