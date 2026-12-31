@@ -55,7 +55,7 @@ Gazze|Gaza|غزه
 1,4 MİLYON İNSAN ÇADIR VE BARINAKLARDA · BM|1.4 MILLION PEOPLE IN TENTS AND SHELTERS · UN|۱٫۴ میلیون نفر در چادر و سرپناه · سازمان ملل
 İsrail'in silahları|Israel's weapons|سلاح‌های اسرائیل
 BÜYÜK SİLAH İTHALATI, 2021-2025|MAJOR ARMS IMPORTS, 2021-2025|واردات سلاح‌های عمده، ۲۰۲۱ تا ۲۰۲۵
-%68 ve %31|68% and 31%|۶۸٪ و ۳۱٪
+%68 ve %31|68% and 31%|۶۸ و ۳۱ درصد
 AMERİKA VE ALMANYA · SIPRI|AMERICA AND GERMANY · SIPRI|آمریکا و آلمان · سیپری
 İsrail|Israel|اسرائیل
 Lübnan|Lebanon|لبنان
