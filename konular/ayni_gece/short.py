@@ -83,8 +83,9 @@ def half(f, t, t0, split):
     """the two halves of the same night: lights above, fire below"""
     y = np.arange(860, dtype=np.float32)[:, None, None] / 860; g = f.a[:860].astype(np.float32).mean(2, keepdims=True) / 60; f.a[:860] = np.clip(g * (np.array((44, 26, 40), np.float32) * (1 - y) + np.array((128, 70, 30), np.float32) * y), 0, 255).astype(np.uint8); k = ease((t - split) / .35); f.a[860:] = (f.a[860:] * (.55 + .35 * k)).astype(np.uint8)
 FW = ((170, 560, (255, 196, 84), 0), (915, 520, (120, 200, 255), .7), (880, 640, (255, 130, 110), 1.5), (200, 690, (190, 230, 130), 1.9))
+def top_works(f, t, t0, r): low_ = f.a[858:].copy(); fireworks(f, t, FW, t0, r); f.a[858:] = low_      # the sparks stay in the upper half
 def sA(t):
-    f = Dark(t); half(f, t, 0, s0b); fireworks(f, t, FW, -.9, 135); f.glow(W / 2, 760, 420, WARM, .38); who(f, t, "new_year_crowd", W / 2, 836, 400, -1); f.rule(60, 858, 960, 1, GOLD, 4); title(f, t, -1, g0 + .3, "Geri sayım", "DÜNYANIN BİR YARISI", y=175, s=120, sb=46, band=False)
+    f = Dark(t); half(f, t, 0, s0b); top_works(f, t, -.9, 135); f.glow(W / 2, 760, 420, WARM, .38); who(f, t, "new_year_crowd", W / 2, 836, 400, -1); f.rule(60, 858, 960, 1, GOLD, 4); title(f, t, -1, g0 + .3, "Geri sayım", "DÜNYANIN BİR YARISI", y=175, s=120, sb=46, band=False)
     k = ease((t - s0b + .15) / .45); smoke(f, t, 180, 1240, 330, -2); smoke(f, t, 900, 1250, 300, -2); who(f, t, "syria_ruins", 250, 1335, 330, -2); who(f, t, "gaza_family", 720, 1340, 400, -2); f.a[862:] = (f.a[862:] * (.42 + .58 * k)).astype(np.uint8)
     [blast(f, t, x, y, s0b + d, 150, g0 + .3) for x, y, d in ((880, 1060, .35), (170, 1020, 1.1), (520, 1010, 1.9))]; return f
 def shot(cam, land, t0, t1, big, sub, body, tilt=18, s=170):
@@ -95,7 +96,7 @@ def shot(cam, land, t0, t1, big, sub, body, tilt=18, s=170):
         return f
     return v
 def fly(a, b, p, q, t0=.0): return Track((a - .5, p), (b + .4, q))
-def bG(f, t): f.fill(G("West Bank"), FIRE, .22, .6, 3); smoke(f, t, 150, 1120, 380, g0 + .3); smoke(f, t, 860, 1080, 420, g0 + .6); who(f, t, "gaza_tents", 320, 1335, 440, g0 + .1); who(f, t, "gaza_family", 790, 1335, 480, g0 + .45); blast(f, t, 520, 900, g0 + 1.0, 130, g1 + .3); blast(f, t, 420, 860, g0 + 3.4, 120, g1 + .3)
+def bG(f, t): f.fill(G("West Bank"), FIRE, .22, .6, 3); smoke(f, t, *f.c.xy(34.44, 31.47), 270, g0 + .3); smoke(f, t, *f.c.xy(34.30, 31.33), 220, g0 + .6); who(f, t, "gaza_tents", 320, 1335, 440, g0 + .1); who(f, t, "gaza_family", 790, 1335, 480, g0 + .45); blast(f, t, *f.c.xy(34.50, 31.53), g0 + 1.0, 130, g1 + .3); blast(f, t, *f.c.xy(34.37, 31.40), g0 + 3.4, 120, g1 + .3)
 sG = shot(fly(g0, g1, (34.62, 31.13, 2.6, 18), (34.52, 31.17, 1.9, 18)), ("Gaza",), g0, g1 + .1, "Gazze", "1,4 MİLYON İNSAN ÇADIR VE BARINAKLARDA · BM", bG)
 KS_ = Track((g1 - .5, (-23, 25, 134, 8)), (l0 + .4, (-22, 26, 128, 8))); ISR = (34.9, 31.6)
 def sS(t):
@@ -106,26 +107,26 @@ def sS(t):
         q = cl((t - s - d) / 2.2)
         if 0 < q < 1: (x, y), an = S.bez(f.c, p, ISR, ease(q), b); S.turned(f, "cargo_plane", x, y, 62, an, ease(q / .1) * ease((1 - q) / .1))
     x, y = f.c.xy(*ISR); f.glow(x, y, 90, (255, 170, 90), .5); f.text(min(x, 900), y + 26, "İsrail", 50, 1, CREAM, "play", "m"); who(f, t, "sealed_crates", 190, 1330, 330, g1 + .1); return f
-def bL(f, t): who(f, t, "beirut_block", 280, 1335, 460, l0 + .05); who(f, t, "lebanon_family", 790, 1335, 460, l0 + .4); smoke(f, t, 300, 960, 330, l0 + .8); [blast(f, t, *f.c.xy(*p), l0 + d, 190, y0 + .3) for p, d in (((35.5, 33.87), .55), ((35.35, 33.35), 1.2), ((35.85, 34.43), 1.9), ((35.45, 33.55), 3.3))]
+def bL(f, t): who(f, t, "beirut_block", 280, 1335, 460, l0 + .05); who(f, t, "lebanon_family", 790, 1335, 460, l0 + .4); smoke(f, t, *f.c.xy(35.56, 33.80), 300, l0 + .8); [blast(f, t, *f.c.xy(*p), l0 + d, 190, y0 + .3) for p, d in (((35.5, 33.87), .55), ((35.35, 33.35), 1.2), ((35.85, 34.43), 1.9), ((35.45, 33.55), 3.3))]
 sL = shot(fly(l0, y0, (35.9, 33.55, 3.6, 18), (35.9, 33.5, 3.1, 18)), ("Lebanon",), l0, y0 + .1, "Lübnan", "290 BİN KİŞİ EVİNDEN UZAKTA · BM, ARALIK 2026", bL)
 def bY(f, t):
     who(f, t, "sanaa_houses", 285, 1335, 440, y0 + .05, y1 + .1); who(f, t, "yemen_family", 790, 1335, 460, y0 + .4, y1 + .1); smoke(f, t, 540, 1000, 330, y0 + .6)
     if t > y1 - .3: onmap(f, t, "destroyer", (48.6, 12.35), 170, y1 - .1, dy=30); [strike(f, t, a, b, y1 + .3 + .75 * i, 1.1, (150, 200, 240), "missile", bd, h=44) for i, (a, b, bd) in enumerate((((48.3, 12.9), (42.95, 15.1), .16), ((48.3, 12.9), (44.2, 15.35), .14), ((48.3, 12.9), (43.75, 16.95), .12), ((48.3, 12.9), (45.3, 14.0), .18)))]
 sY = shot(fly(y0, so0, (46.3, 14.4, 15.5, 18), (45.6, 14.3, 13.2, 18)), ("Yemen",), y0, so0 + .1, [("Yemen", "22 MİLYON İNSAN YARDIMA MUHTAÇ · BM", y0, y1 + .05), ("153 sivil öldü", "2025 ABD SALDIRILARI · PENTAGON RAPORU", y1 + .1, so0 + .1)], "", bY)
 def bSo(f, t):
+    if t > so1 - .3: [strike(f, t, a, b, so1 + .1 + .6 * i, 1.0, (150, 200, 240), "missile", bd, h=44) for i, (a, b, bd) in enumerate((((53.6, 9.5), (49.3, 10.2), .12), ((53.2, 5.5), (46.6, 5.4), .14), ((53.4, 9.0), (48.4, 9.2), .1), ((53.5, 7.2), (47.3, 7.4), .1)))]
     who(f, t, "somali_camp", 300, 1335, 440, so0 + .05); who(f, t, "somali_mother", 810, 1335, 470, so0 + .4)
-    if t > so1 - .3: [strike(f, t, a, b, so1 + .1 + .6 * i, 1.0, (150, 200, 240), "missile", bd, h=44) for i, (a, b, bd) in enumerate((((53.6, 9.5), (49.3, 10.2), .12), ((53.2, 5.5), (46.6, 5.4), .14), ((52.6, 1.5), (44.4, 2.6), .14), ((53.5, 7.2), (47.3, 7.4), .1)))]
 sSo = shot(fly(so0, su0, (46.6, 3.4, 18.5, 16), (46.4, 3.2, 16.5, 16)), ("SOM",), so0, su0 + .1, [("Somali", "3,3 MİLYON İNSAN ÜLKESİNDE EVSİZ · BM", so0, so1 + .05), ("100+ saldırı", "ABD'NİN 2026'DA SOMALİ'YE SALDIRILARI", so1 + .1, su0 + .1)], "", bSo)
 def bSu(f, t):
-    who(f, t, "sudan_houses", 285, 1335, 430, su0 + .05, su1 + .1); smoke(f, t, 220, 1010, 380, su0 + .3); smoke(f, t, 700, 860, 300, su0 + .7); who(f, t, "sudan_family", 740 + 16 * (t - su0), 1335, 470, su0 + .35, su1 + .1); [blast(f, t, *f.c.xy(*p), su0 + d, 120, su1 + .2) for p, d in (((32.5, 15.6), .9), ((25.3, 13.6), 1.9), ((30.2, 13.2), 3.0))]
+    who(f, t, "sudan_houses", 285, 1335, 430, su0 + .05, su1 + .1); smoke(f, t, *f.c.xy(25.4, 14.0), 320, su0 + .3); smoke(f, t, *f.c.xy(32.5, 15.8), 280, su0 + .7); who(f, t, "sudan_family", 740 + 16 * (t - su0), 1335, 470, su0 + .35, su1 + .1); [blast(f, t, *f.c.xy(*p), su0 + d, 120, su1 + .2) for p, d in (((32.5, 15.6), .9), ((25.3, 13.6), 1.9), ((30.2, 13.2), 3.0))]
     if t > su1 - .3: who(f, t, "armored_vehicle", W / 2, 1320, 470, su1 - .05)
 sSu = shot(fly(su0, n0, (30.2, 13.2, 23, 18), (30.0, 13.0, 20, 18)), ("Sudan",), su0, n0 + .1, [("Sudan", "SAVAŞ NİSAN 2023'TEN BERİ SÜRÜYOR", su0, su1 + .05), ("Fransız yapımı", "ZIRHLILARDAKİ SAVUNMA SİSTEMİ · AF ÖRGÜTÜ", su1 + .1, n0 + .1)], "", bSu)
 def bN(f, t):
-    who(f, t, "nigeria_village", 285, 1335, 420, n0 + .05); who(f, t, "nigerian_family", 800, 1335, 470, n0 + .4); smoke(f, t, 180, 1100, 330, n0 + .5); blast(f, t, *f.c.xy(9.2, 9.6), n0 + 1.2, 120, n1 + .2)
-    if t > n1 - .3: [strike(f, t, (4.6, 3.6), b, n1 + .35 + .5 * i, 1.4, (150, 200, 240), "missile", bd, h=46) for i, (b, bd) in enumerate((((5.0, 13.2), -.12), ((4.4, 12.6), -.16), ((5.7, 12.8), -.08)))]
+    who(f, t, "nigeria_village", 285, 1335, 420, n0 + .05, n1 + .15); who(f, t, "nigerian_family", 800, 1335, 470, n0 + .4); (t < n1 + .2) and smoke(f, t, 180, 1100, 330, n0 + .5, .9 * ease((n1 + .15 - t) / .4)); blast(f, t, *f.c.xy(9.2, 9.6), n0 + 1.2, 120, n1 + .2)
+    if t > n1 - .3: onmap(f, t, "destroyer", (4.4, 3.3), 190, n1 + .05, dy=40); [strike(f, t, (4.4, 4.0), b, n1 + .35 + .5 * i, 1.4, (150, 200, 240), "missile", bd, h=46) for i, (b, bd) in enumerate((((5.0, 13.2), -.12), ((4.4, 12.6), -.16), ((5.7, 12.8), -.08)))]
 sN = shot(fly(n0, i0, (8.4, 7.6, 17.5, 16), (8.3, 7.5, 15.5, 16)), ("Nigeria",), n0, i0 + .1, [("Nijerya", "KÖYLERE SİLAHLI SALDIRILAR · ARALIK 2026", n0, n1 + .05), ("Noel günü füzeler", "ABD SALDIRISI, SOKOTO · 25 ARALIK 2025", n1 + .1, i0 + .1)], "", bN)
 def bI(f, t):
-    who(f, t, "azadi_tower", 270, 1335, 400, i0 + .05, i1 + .1); who(f, t, "iran_family", 800, 1335, 460, i0 + .3, i1 + .1); [strike(f, t, a, b, i1 - .55 + .35 * j, 1.1, (150, 200, 240), th, .15, h=h_) for j, (a, b, th, h_) in enumerate((((35.5, 32.3), (51.4, 35.7), "jet_top", 84), ((59.6, 23.2), (51.7, 32.65), "missile", 46), ((36, 31.4), (47.1, 34.3), "missile", 46)))]
+    who(f, t, "azadi_tower", 270, 1335, 400, i0 + .05, i1 + .1); who(f, t, "iran_family", 800, 1335, 460, i0 + .3, i1 + .1); [strike(f, t, a, b, i1 - .55 + .35 * j, 1.1, (150, 200, 240), th, .15, h=h_) for j, (a, b, th, h_) in enumerate((((35.5, 32.3), (51.4, 35.7), "jet_top", 84), ((35.4, 30.2), (51.7, 32.65), "missile", 46), ((36, 31.4), (47.1, 34.3), "missile", 46)))]
     who(f, t, "trump", 300, 1340, 520, i1 - .05); who(f, t, "netanyahu", 780, 1340, 520, i1 + .25); smoke(f, t, 540, 900, 300, i0 + .4)
 sI = shot(fly(i0, sy0, (50.8, 30.6, 31, 18), (50.6, 30.4, 28, 18)), ("Iran",), i0, sy0 + .1, [("İran", "SAVAŞ 10 AYDIR SÜRÜYOR", i0, i1 + .05), ("28 Şubat 2026", "AMERİKA VE İSRAİL SALDIRDI", i1 + .1, sy0 + .1)], "", bI)
 def bSy(f, t):
@@ -134,7 +135,7 @@ def bSy(f, t):
         for i, (a, b) in enumerate((((44.6, 37.6), (34.4, 34.2)), ((33.6, 36.9), (43.4, 34.3)), ((45.0, 35.6), (35.0, 36.4)))):
             q = cl((t - sy1 - .3 - .9 * i) / 2.4)
             if 0 < q < 1: (x, y), an = S.bez(f.c, a, b, q, .06); S.turned(f, "jet_top", x, y, 130, an + 90, ease(q / .1) * ease((1 - q) / .1))
-        [blast(f, t, *f.c.xy(*p), sy1 + d, 130, c0 + .2) for p, d in (((37.2, 36.2), 1.0), ((38.9, 35.9), 1.9), ((40.2, 35.3), 2.8), ((36.7, 34.8), 3.7))]; smoke(f, t, 700, 1050, 380, sy1 + .8)
+        [blast(f, t, *f.c.xy(*p), sy1 + d, 130, c0 + .2) for p, d in (((37.2, 36.2), 1.0), ((38.9, 35.9), 1.9), ((40.2, 35.3), 2.8), ((36.7, 34.8), 3.7))]; smoke(f, t, *f.c.xy(39.6, 35.0), 300, sy1 + .8)
 sSy = shot(fly(sy0, c0, (39.0, 34.0, 10.5, 18), (38.9, 33.9, 9.2, 18)), ("Syria",), sy0, c0 + .1, [("Suriye", "4 MİLYONA YAKIN KİŞİ DÖNDÜ · BM", sy0, sy1 + .05), ("Yıllarca bombalandı", "KENDİ YÖNETİMİ VE YABANCI UÇAKLAR", sy1 + .1, c0 + .1)], "", bSy)
 def bC(f, t): who(f, t, "havana_block", 280, 1335, 420, c0 + .05); who(f, t, "cuban_family", 800, 1335, 460, c0 + .35); smoke(f, t, *f.c.xy(-82.3, 23.0), 330, c0 + 1.6); [strike(f, t, a, (-82.33, 23.1), c0 + d, 1.0, (150, 200, 240), th, b, h=h_) for a, d, th, b, h_ in (((-80.6, 25.2), .35, "jet_top", .1, 96), ((-84.6, 25.2), .9, "missile", -.1, 46))]
 sC = shot(fly(c0, w0, (-81.6, 22.0, 9.6, 18), (-81.7, 22.0, 8.6, 18)), ("Cuba",), c0, w0 + .2, "Küba", "HAVANA'YA ABD SALDIRISI · 28 ARALIK 2026", bC)
@@ -151,10 +152,10 @@ KA = Track((a0 - .5, (-50, 28, 142, 8)), (h0 + .4, (-48, 28, 136, 8)))
 def sR(t):
     f = Frame(KA(t)); edges(f); borders(f, .35); k = ease((t - a1) / .4); f.fill(G("United States of America"), WARM, .72, .95, 4); f.fill(G("France"), WARM, .75 * k, .95, 4); f.fill(G("Germany"), WARM, .75 * ease((t - at("Almanya da var") + .1) / .4), .95, 4)
     title(f, t, a0 + .05, a1 + .02, "%42", "ABD'NİN DÜNYA SİLAH İHRACATINDAKİ PAYI", s=220); title(f, t, a1 + .08, h0 + .1, "İlk beşte üç Batılı", "ABD, FRANSA, ALMANYA · SIPRI 2021-2025", s=118); X, Y = f.c.xy(*USA)
-    for i, b in enumerate(((34, 30), (47, 27), (44, 38), (-60, -6), (19, 50))):
+    for i, b in enumerate(((34, 30), (47, 27), (44, 38), (19, 50))):
         q = cl((t - a0 - .4 - .6 * i) / 3.0); f.route((-80, 37), b, ease((t - a0 - .4 - .6 * i) / 1.8), GOLD, .8, .2, 4)
         if 0 < q < 1: (x, y), an = S.bez(f.c, (-80, 37), b, ease(q), .2); S.turned(f, "cargo_plane", x, y, 66, an if abs(an) < 90 else an, ease(q / .08) * ease((1 - q) / .08))
-    [who(f, t, "sealed_crates", 170 + 175 * i, 1335, 300, a0 + .1 + .22 * i) for i in range(3)]; g_ = lambda n, p, k_: country(f, p, n, 54, k_); g_("Amerika", USA, 1); g_("Fransa", (0.5, 45.2), k); g_("Almanya", (13, 52.4), ease((t - at("Almanya da var") + .1) / .4)); return f
+    [who(f, t, "sealed_crates", 170 + 175 * i, 1335, 300, a0 + .1 + .22 * i) for i in range(3)]; g_ = lambda n, p, k_: country(f, p, n, 54, k_); g_("Amerika", USA, 1); g_("Fransa", (-5.0, 43.0), k); g_("Almanya", (4.5, 56.5), ease((t - at("Almanya da var") + .1) / .4)); return f
 def sH(t):
     f = Dark(t); title(f, t, h0 + .05, b0 + .3, "Peki yardım?", "İNSANİ YARDIM, 2025'TE BİR YILDAKİ DEĞİŞİM", s=140, sb=42, band=False); who(f, t, "empty_aid_box", W / 2, 1340, 400, h0 + .1); p = at("yarıdan fazla")
     for y, n, v, s, t0 in ((500, "Amerika", 55, "−%55", at("Amerika insani")), (690, "Almanya", 36, "−%36", h1)):
@@ -173,8 +174,8 @@ def sD(t):
     for i, p in enumerate(((36.0, 32.4), (45, 15.5), (46, 4), (30, 15), (8, 9.5), (53, 33), (38.8, 35))): x, y = f.c.xy(*p); smoke(f, t, x, y, 170, r0 + .1 * i, .85)
     return f
 def sE(t):
-    f = Dark(t); half(f, t, e0, e0); v, m = at("Birinde havai"), at("Diğerinde bomba"); fireworks(f, t, FW, v - .5, 150); f.glow(W / 2, 760, 420, WARM, .38); who(f, t, "new_year_crowd", W / 2, 836, 400, e0 - .2); f.rule(60, 858, 960, 1, GOLD, 4); title(f, t, e0 + .02, v - .02, "Aynı gece", "AYNI GÖKYÜZÜ", y=175, s=130, band=False); title(f, t, v + .02, t0_ + .2, "Havai fişek", y=175, s=130, band=False)
-    who(f, t, "syria_ruins", 270, 1335, 360, e0 - .2); who(f, t, "nigerian_family", 760, 1340, 390, e0 - .1); smoke(f, t, 180, 1230, 330, e0); k = ease((t - m) / .35); f.text(W / 2, 880, "Bomba", 104, k, (248, 160, 120), "play", "m"); [blast(f, t, x, y, m + d, 210, t0_ + .3) for x, y, d in ((190, 1010, 0), (900, 1040, .35), (520, 1130, .75))]; return f
+    f = Dark(t); half(f, t, e0, e0); v, m = at("Birinde havai"), at("Diğerinde bomba"); top_works(f, t, v - .5, 150); f.glow(W / 2, 760, 420, WARM, .38); who(f, t, "new_year_crowd", W / 2, 836, 400, e0 - .2); f.rule(60, 858, 960, 1, GOLD, 4); title(f, t, e0 + .02, v - .02, "Aynı gece", "AYNI GÖKYÜZÜ", y=175, s=130, band=False); title(f, t, v + .02, t0_ + .2, "Havai fişek", y=175, s=130, band=False)
+    [blast(f, t, x, y, m + d, 210, t0_ + .3) for x, y, d in ((150, 1010, 0), (560, 1190, .35), (440, 1060, .75))]; who(f, t, "syria_ruins", 270, 1335, 360, e0 - .2); who(f, t, "nigerian_family", 830, 1340, 350, e0 - .1); smoke(f, t, 180, 1230, 330, e0); k = ease((t - m) / .35); f.text(W / 2, 880, "Bomba", 104, k, (248, 160, 120), "play", "m"); return f
 NAMES = ("Gazze", "Suriye", "Lübnan", "İran", "Yemen", "Sudan", "Somali", "Nijerya", "Küba"); TH, TY = 930, 1330      # tree height and foot
 def more(f, t, t0): k = ease((t - t0) / .5); f.rule(W / 2 - 120 * k, 1590, 240 * k, k); f.text(W / 2, 1610, "DAHA FAZLA HARİTA HİKÂYESİ İÇİN TAKİP ET", 40, k, CREAM, "osw", "m", 3)
 def low(f, t, a, b, s_): title(f, t, a, b, s_, y=170, s=112, band=False)
