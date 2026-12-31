@@ -191,9 +191,11 @@ def sT(t):
 SHOTS = [(0, sA), (g0, sG), (g1, sS), (l0, sL), (y0, sY), (so0, sSo), (su0, sSu), (n0, sN), (i0, sI), (sy0, sSy), (c0, sC), (w0, sW), (a0, sR), (h0, sH), (b0, sB), (r0, sD), (e0, sE), (t0_, sT)]; SHOTS = [(a, S.pins_on_top(s)) for a, s in SHOTS]; DIS = .18
 def beds(put):
     """quiet war beds for ses.py; returns the stretches where the voice is alone"""
+    v = at("Birinde havai"); put("fisek", .05, -29, s0b + .3, o=1.0); put("fisek", w1 + .1, -31, a0 - w1, i=.4, o=1.4); put("fisek", v - .3, -28, at("Diğerinde bomba") - v + .5, o=.6)
     put("bombardiman", s0b + .3, -33, 3.0, o=1.2); put("siren", l0 + .2, -36, 4.5, 1.5, i=.8, o=1.8); put("yangin", su0 + .4, -35, 4.5, 1.5, i=.8, o=1.5); put("yangin", n0 + .3, -35, 4.0, 1.5, i=.8, o=1.5); put("bombardiman", sy1 + .6, -33, 3.4, o=1.4); put("zirhli", su1 - .1, -35, 3.2, i=.5, o=1.2)
     return [(h0 - .1, r0 - .1)]
 def frame(t):
+    if t < .09: import kapak_gece as KP; return KP.cover("A")      # three frames: Instagram takes the cover from the video
     i = max(k for k, (a, _) in enumerate(SHOTS) if a <= t + 1e-6); a = SHOTS[i][0]; f = SHOTS[i][1](t)
     if i and t - a < DIS: g_ = SHOTS[i - 1][1](t); f.a = cv2.addWeighted(f.a, .5 + (t - a) / DIS / 2, g_.a, .5 - (t - a) / DIS / 2, 0)
     if i + 1 < len(SHOTS) and SHOTS[i + 1][0] - t < DIS: u = .5 - (SHOTS[i + 1][0] - t) / DIS / 2; g_ = SHOTS[i + 1][1](t); f.a = cv2.addWeighted(f.a, 1 - u, g_.a, u, 0)

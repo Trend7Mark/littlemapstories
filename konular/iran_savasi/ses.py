@@ -8,7 +8,7 @@ elif KISA: sys.path.insert(0, HERE + "/shorts"); import short as S
 else: import story as S
 sr = 48000; VO = A[0] if A else KONU + "/voice.flac" if KONU else HERE + ("/ozet.flac" if KISA else "/voice.flac"); O = A[1] if len(A) > 1 else f"{S.OUT}/ses.wav"
 N = int((S.TOTAL + .1) * sr); fx = np.zeros((N, 2), np.float32); at = S.at; R = np.random.default_rng(3)
-CUT = {"jet": 170, "fuze": 150, "patlama": 48, "patlama2": 60, "bombardiman": 70, "siren": 260, "zirhli": 130, "yangin": 260, "deniz": 200, "dalga": 220}
+CUT = {"jet": 170, "fuze": 150, "patlama": 48, "patlama2": 60, "bombardiman": 70, "siren": 260, "zirhli": 130, "yangin": 260, "deniz": 200, "dalga": 220, "fisek": 300}
 def snd(n):
     f = f"highpass=f={CUT[n]},highpass=f={CUT[n]}" + (",afftdn=nr=16:nf=-48" if n in ("siren", "yangin", "deniz", "dalga") else "") + {"zirhli": ",lowpass=f=5200", "yangin": ",lowpass=f=2600,lowpass=f=2600"}.get(n, "")
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{HERE}/sfx/{n}.mp3", "-af", f, "-ac", "2", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
