@@ -14,7 +14,7 @@ if EK:                                           # the same film in another lang
     if FA: B.FONTS.update(play="Vazirmatn-Bold", osw="Vazirmatn-Bold", gar="Vazirmatn-Bold")
     def text_(txt, size, col, font, track):
         if txt not in TX and txt not in TRV and any(c.isalpha() for c in txt) and txt not in SPOKEN: raise KeyError("no translation: " + txt)
-        return _text(TX.get(txt, txt), int(size * (.80 if font == "play" else .92)) if FA else size, col, font, 0 if FA else track)
+        return _text(TX.get(txt, txt), int(size * (.84 if font == "play" else 1.06)) if FA else size, col, font, 0 if FA else track)
     B.text = text_
 SPLIT = {"Gaza": lambda: S.shapely_parts("Palestine", lambda q: q.centroid.x < 34.7), "West Bank": lambda: S.shapely_parts("Palestine", lambda q: q.centroid.x >= 34.7), "SOM": lambda: B.geo(shapely.union_all([B.country("Somalia").buffer(.03), B.country("Somaliland").buffer(.03)]).buffer(-.03))}
 S.shapely_parts = lambda n, ok: B.geo(shapely.geometry.MultiPolygon([q for q in getattr(B.country(n), "geoms", [B.country(n)]) if ok(q)]))
@@ -44,7 +44,7 @@ def phrases():
 PH = phrases(); CAPW, CAPG = (252, 249, 240), (246, 200, 96)
 @functools.lru_cache(400)
 def letters(txt, size, col):
-    if FA: a, w = _text(txt, int(size * .92), col, "osw", 0); return a
+    if FA: a, w = _text(txt, int(size * 1.06), col, "osw", 0); return a
     from PIL import Image, ImageDraw, ImageFont
     f = ImageFont.truetype(os.path.join(B.ROOT, "fonts", B.FONTS["osw"] + ".ttf"), size); im = Image.new("L", (int(f.getlength(txt, features=B.FT)) + len(txt) + 60, int(size * 1.5) + 48), 0); d = ImageDraw.Draw(im); x = 24
     for ch in txt: d.text((x, 24), ch, font=f, fill=255, features=B.FT); x += f.getlength(ch, features=B.FT) + 1

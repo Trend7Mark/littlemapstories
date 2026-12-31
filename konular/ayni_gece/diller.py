@@ -69,7 +69,7 @@ Somali|Somalia|سومالی
 100+ saldırı|100+ strikes|بیش از ۱۰۰ حمله
 ABD'NİN 2026'DA SOMALİ'YE SALDIRILARI|US STRIKES ON SOMALIA IN 2026|حملات آمریکا به سومالی در ۲۰۲۶
 Sudan|Sudan|سودان
-SAVAŞ NİSAN 2023'TEN BERİ SÜRÜYOR|AT WAR SINCE APRIL 2023|در جنگ از آوریل ۲۰۲۳
+SAVAŞ NİSAN 2023'TEN BERİ SÜRÜYOR|AT WAR SINCE APRIL 2023|از آوریل ۲۰۲۳ در جنگ است
 Fransız yapımı|Made in France|ساخت فرانسه
 ZIRHLILARDAKİ SAVUNMA SİSTEMİ · AF ÖRGÜTÜ|DEFENCE SYSTEM ON ARMOURED VEHICLES · AMNESTY|سامانه‌ی دفاعی خودروهای زرهی · عفو بین‌الملل
 Nijerya|Nigeria|نیجریه
@@ -91,7 +91,7 @@ Amerika ve Batı|America and the West|آمریکا و غرب
 31 ARALIK GECESİ|THE NIGHT OF DECEMBER 31|شب ۳۱ دسامبر
 %42|42%|۴۲٪
 ABD'NİN DÜNYA SİLAH İHRACATINDAKİ PAYI|US SHARE OF WORLD ARMS EXPORTS|سهم آمریکا از صادرات سلاح جهان
-İlk beşte üç Batılı|Three in the top five|سه کشور غربی در پنج اول
+İlk beşte üç Batılı|Three in the top five|سه غربی در پنج کشور اول
 ABD, FRANSA, ALMANYA · SIPRI 2021-2025|US, FRANCE, GERMANY · SIPRI 2021-2025|آمریکا، فرانسه، آلمان · سیپری ۲۰۲۱ تا ۲۰۲۵
 Amerika|America|آمریکا
 Fransa|France|فرانسه
@@ -100,7 +100,7 @@ Peki yardım?|And aid?|کمک‌ها چطور؟
 İNSANİ YARDIM, 2025'TE BİR YILDAKİ DEĞİŞİM|HUMANITARIAN AID, ONE-YEAR CHANGE IN 2025|کمک بشردوستانه، تغییر یک‌ساله در ۲۰۲۵
 −%55|−55%|۵۵٪ کمتر
 −%36|−36%|۳۶٪ کمتر
-KAYNAK: GLOBAL HUMANITARIAN ASSISTANCE 2026|SOURCE: GLOBAL HUMANITARIAN ASSISTANCE 2026|SOURCE: GLOBAL HUMANITARIAN ASSISTANCE 2026
+KAYNAK: GLOBAL HUMANITARIAN ASSISTANCE 2026|SOURCE: GLOBAL HUMANITARIAN ASSISTANCE 2026|منبع: GLOBAL HUMANITARIAN ASSISTANCE 2026
 Eski haritalar|The old maps|نقشه‌های قدیمی
 BU TOPRAKLARI KİM YÖNETTİ?|WHO RULED THESE LANDS?|چه کسی بر این سرزمین‌ها حکومت می‌کرد؟
 Masada çizilen sınırlar|Borders drawn at a table|مرزهایی که پشت میز کشیده شد
@@ -109,7 +109,7 @@ Masada çizilen sınırlar|Borders drawn at a table|مرزهایی که پشت �
 FRANSA|FRANCE|فرانسه
 İTALYA|ITALY|ایتالیا
 Filistin|Palestine|فلسطین
-Tek sorumlu Batı değil|Not only the West|غرب تنها مسئول نیست
+Tek sorumlu Batı değil|Not the West alone|غرب تنها مسئول نیست
 YEREL GÜÇLER VE BÖLGE ÜLKELERİ DE VAR|LOCAL POWERS AND COUNTRIES IN THE REGION TOO|قدرت‌های محلی و کشورهای منطقه هم هستند
 Seyirci|Spectator|تماشاگر
 BATI, BU HİKÂYENİN SEYİRCİSİ|IN THIS STORY, THE WEST IS WATCHING|غرب، تماشاگر این داستان
@@ -117,9 +117,9 @@ Aynı gece|Same night|یک شب
 AYNI GÖKYÜZÜ|SAME SKY|یک آسمان
 Havai fişek|Fireworks|آتش‌بازی
 Bomba|Bombs|بمب
-DAHA FAZLA HARİTA HİKÂYESİ İÇİN TAKİP ET|FOLLOW FOR MORE MAP STORIES|داستان‌های بیشتر روی نقشه
-Işıkları Batı'da|Its lights: the West|چراغ‌هایش در غرب
-Dumanı burada|Its smoke: here|دودش اینجا
+DAHA FAZLA HARİTA HİKÂYESİ İÇİN TAKİP ET|FOLLOW FOR MORE MAP STORIES|برای داستان‌های بیشتر، ما را دنبال کنید
+Işıkları Batı'da|Its lights: in the West|چراغ‌هایش در غرب
+Dumanı burada|Its smoke: from here|دودش اینجا
 Seneye daha kısa olsun|A shorter map next year|سال آینده کوتاه‌تر باشد
 31 ARALIK 2026|DECEMBER 31, 2026|۳۱ دسامبر ۲۰۲۶
 AYNI GECE|SAME NIGHT|یک شب، یک آسمان"""
