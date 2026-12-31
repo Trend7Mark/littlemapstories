@@ -1,0 +1,58 @@
+KULLANIM (Türkçe)
+1. ChatGPT'de yeni sohbet aç, stil_ornek.jpg dosyasını ekle, MESAJ 1'i yapıştır.
+2. Aynı sohbette sırayla MESAJ 2 ve MESAJ 3'ü gönder.
+3. Çıkan 5 resmi ya da zip'i buraya at.
+
+================ MESAJ 1 ================
+You are the art department for Little Map Stories, "The Same Night": a serious three-minute map documentary for New Year's Eve 2026. It compares countries at war with the festive lights of America and Western Europe. The film shows a large relief map, and your drawings stand on it as separate cut-out figures.
+I attached a STYLE REFERENCE image with characters and objects from our previous documentary. Match its exact illustration style, proportions, outline weight, colors and shading. Invent original characters and do not copy the reference cast. Nobody may resemble a real person.
+
+Generate separate 1920 × 1080 transparent RGBA PNG sprite sheets, one file per sheet. Each sheet has exactly FOUR isolated sprites in ONE horizontal row. Center one in each equal quarter at x = 240, 720, 1200, 1680. Leave generous clear gutters: nothing may touch the next sprite or the edge, and every figure is complete from head to shoes. Real alpha transparency. No ground, cast shadows, checkerboard, panels, borders, scenery, maps, lettering, letters of any alphabet, numbers, logos, flags, emblems, insignia, stars or religious symbols anywhere. Names are export metadata only.
+
+STYLE: large heads on small bodies as in the reference, dark oval eyes with white highlights, heavy even dark brown outlines, clean two-tone cel shading, soft diagonal sheen. Buildings and objects use the same outlines and shading. Each silhouette must be easy to read at phone size.
+COLOR: rich and saturated: deep teal, warm ochre, brick red, strong navy, bright orange, clean white. No pale, dusty or greyish colors.
+TONE: these are real events. No jokes, no funny poses, no smiling except where the list says so. Faces are serious, calm, worried or tired. Everyone is dignified and nobody looks like a villain, whatever their country. No blood, no wounds, no bodies, no weapons.
+
+Generate sheet1.png and sheet2.png now. Left to right in the exact order below.
+
+SHEET 1 (sheet1.png), places
+gaza_tents | cluster of five worn white and blue tents with patched tarpaulins, shallow puddles, one damaged grey concrete building behind them, no people
+somali_camp | one wide flat-topped acacia tree with three small dome-shaped shelters of branches and colorful cloth beneath it, no people
+sudan_houses | flat-roofed ochre mud-brick houses with two date palms, one house with a collapsed corner, no people
+nigeria_village | four round clay huts with thatched roofs, one roof burnt black with thin smoke, no people
+
+SHEET 2 (sheet2.png), people
+gaza_family | Palestinian mother in a headscarf with a blanket around a small boy, father beside them holding a water container, winter clothes, tired
+somali_mother | Somali woman in a bright orange and teal long veil with a yellow water jerrycan, small daughter holding her hand
+sudan_family | Sudanese father in a white robe and turban, mother in a colorful wrapped cloth, one child, walking to the right with bundles
+nigerian_family | Nigerian farmer father, mother in a patterned wrapper and headscarf, one boy, standing close together, worried
+
+Before delivering, check: two files, four sprites each, real transparency, no text, no flags, nobody smiling.
+
+================ MESAJ 2 ================
+Same style reference, same rules. Generate sheet3.png and sheet4.png now. Left to right in the exact order below.
+
+SHEET 3 (sheet3.png)
+syria_ruins | two damaged multi-storey apartment blocks with missing walls and rubble in front, no people
+syria_return | Syrian grandmother, father and teenage girl arriving with suitcases, looking up, relieved but serious
+cargo_plane | large plain grey four-engine military cargo plane, exact side view facing right, no markings
+sealed_crates | stack of four closed olive green military crates with metal latches, nothing visible inside, no markings
+
+SHEET 4 (sheet4.png)
+western_home | cosy living room corner as a cut-out: lit Christmas tree, brick fireplace, red armchair, warm golden light, no people
+western_family | mother, father and two children in festive sweaters around a small table with food, happy, gentle smiles
+new_year_crowd | group of six people in winter coats seen from the front, looking up at the sky, happy, two raise sparklers
+border_table | two European officials of about 1920 in dark suits and mustaches bending over a table with a blank map, one holds a ruler and the other a pencil, serious
+
+Before delivering, check: two files, four sprites each, real transparency, no text, no flags.
+
+================ MESAJ 3 ================
+Same style reference, same rules. Generate ONE more sheet, sheet5.png, left to right in the exact order below. This is the final image of the film, so take extra care. smoke_tree and festive_tree must have exactly the same outline, height and width, because one turns into the other.
+
+SHEET 5 (sheet5.png)
+smoke_tree | tall column of thick dark smoke that naturally forms the shape of a Christmas tree in five layers, wide at the bottom and pointed at the top, glowing orange embers inside each layer, a small flame at the tip
+festive_tree | green Christmas tree with exactly the same five-layer outline, warm golden lights, red baubles, a plain round glowing light at the tip
+gift_boxes | four wrapped presents in gold and red with ribbons
+empty_aid_box | open plain cardboard aid box, completely empty, seen slightly from above
+
+Before delivering, check: one file, four sprites, real transparency, no text, no flags, no stars or religious symbols.
