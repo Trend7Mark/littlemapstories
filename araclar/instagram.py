@@ -1,6 +1,7 @@
 """Instagram Reels upload through Meta's API (@littlemapstories).
 
     python3 araclar/instagram.py yukle  konular/<konu> [video.mp4]   upload only, prints the container id (nothing is posted)
+    python3 araclar/instagram.py adres  konular/<konu> <url|file with the url>   upload only, Meta fetches the video from a public link (see below)
     python3 araclar/instagram.py hikaye <video.mp4>            upload a story (60 s at most, no caption), nothing is posted
     python3 araclar/instagram.py durum  <container id>
     python3 araclar/instagram.py yayinla <container id>              POSTS the Reel: only after the user's approval
@@ -10,6 +11,9 @@
 
 An unpublished container expires after 24 h, so upload on the day of publishing.
 Keys are never read here: the environment's network secrets add them (graph.facebook.com: "Bearer", rupload.facebook.com: "OAuth").
+When rupload keeps answering ProcessingFailedError whatever the size (31 Dec 2026, over 100 sends), use `adres`: put the file in vidIQ's storage
+(vidiq_video_upload with localFile, run its command, call it again with uploadId) and give Meta the signed videoUrl. It was ready in under two minutes.
+The signed link is a key to the file: keep it in a scratch file, never in the repo.
 The caption is the INSTAGRAM REELS section of YUKLEME.txt; the cover is the video's first frame.
 """
 import json, os, re, subprocess, sys, time
@@ -61,6 +65,14 @@ def upload(konu, video=None):
     send(video, "--form-string", "media_type=REELS", "--form-string", "caption=" + text)
 
 
+def from_url(konu, url):
+    url = open(url).read().strip() if os.path.exists(url) else url
+    c = ok(curl("-X", "POST", f"{API}/{account()}/media", "--form-string", "media_type=REELS", "--form-string", "video_url=" + url,
+                "--form-string", "caption=" + caption(konu)))["id"]
+    print("container", c, flush=True)
+    wait(c)
+
+
 def story(video):
     send(video, "--form-string", "media_type=STORIES")
 
@@ -76,6 +88,10 @@ def send(video, *fields):
         if r.get("success"):
             break
         time.sleep(8)
+    wait(c)
+
+
+def wait(c):
     for _ in range(50):
         s = status(c)
         if s["status_code"] != "IN_PROGRESS":
@@ -128,7 +144,7 @@ def reply(cid, text):
 
 
 if __name__ == "__main__":
-    jobs = {"yukle": upload, "hikaye": story, "durum": lambda c: print(status(c)), "yayinla": publish, "sayilar": numbers, "yorumlar": comments, "cevapla": reply}
+    jobs = {"yukle": upload, "adres": from_url, "hikaye": story, "durum": lambda c: print(status(c)), "yayinla": publish, "sayilar": numbers, "yorumlar": comments, "cevapla": reply}
     if len(sys.argv) < 2 or sys.argv[1] not in jobs or (len(sys.argv) < 3 and sys.argv[1] not in ("sayilar", "yorumlar")):
         sys.exit(__doc__)
     jobs[sys.argv[1]](*sys.argv[2:])
