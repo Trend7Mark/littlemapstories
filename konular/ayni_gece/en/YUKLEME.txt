@@ -1,5 +1,7 @@
-SAME NIGHT (Instagram Reels, @littlemapstories)
+SAME NIGHT · yalnızca @littlemapstories Instagram, 31 Aralık 2026 20:00
+Yükleme: python3 araclar/instagram.py yukle konular/ayni_gece/en konular/ayni_gece/out/en/same_night.mp4
 
+INSTAGRAM REELS
 Tonight, half of the world will count down. The other half will wait to see the morning.
 
 Gaza, Lebanon, Yemen, Somalia, Sudan, Nigeria, Iran, Syria, Cuba. Nine places, one map. And on the other side of it, the New Year's lights of America and the West.
@@ -14,4 +16,5 @@ Drawings and maps are illustrative.
 
 #newyear #gaza #map #world #peace
 
-PINNED COMMENT: Which country should we tell in more depth?
+SABIT YORUM
+Which country should we tell in more depth?
