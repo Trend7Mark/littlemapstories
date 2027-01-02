@@ -22,3 +22,10 @@ Durum: 2 Ocak 2027, 10:00 UTC. Haber saat saat değişiyor: ses üretilmeden ve 
 | ÇELİŞKİ: Suudi sözcünün saldırıyı kınadığı yazıyor | Wikipedia; başka kaynak "derin endişe" diyor | Bu yüzden "hiçbiri" denmedi, "çoğu" dendi |
 | Körfez liderleri önceden Trump'a "vurma" dedi | Axios (tek isimsiz kaynak) | Metinde yok |
 Kullanıcı isteği: metinde Türkiye'den söz edilmeyecek.
+
+## Render öncesi kontrol (2 Ocak, 10:45 UTC): DÜZELTME GEREKİYOR
+- "İran'a düşen bombalar içinse, aynı açıklamalarda tek bir kınama yoktu" cümlesi YANLIŞ izlenim veriyor. İslam İşbirliği Teşkilatı aynı gün iki açıklama yayımladı (kendi sitesinden okundu):
+  - https://www.oic-oci.org/en/news/9604 "Condemns Renewed U.S.-Israeli Aggression Against Iran": derin endişe, kesin ret, İran için dayanışma sözü yok.
+  - https://www.oic-oci.org/en/news/9606 "Strongly Condemns Iranian Attacks on Gulf States and Jordan": "en güçlü ifadelerle" kınama, Körfez ülkeleri ve Ürdün'e "tam ve sarsılmaz dayanışma".
+- Arap Birliği'nin özgün metni okunamadı; videoda kullanılmayacak. Suudi Arabistan'ın iki tarafı da kınadığı bildiriliyor (Wikipedia); "çoğu yalnızca kendi göğünü savundu" cümlesi de kaldırılacak.
+- Hamaney'in akıbeti hâlâ doğrulanmadı; 27'den fazla eyalet ve Bender Abbas'taki dört ölü (bir yaşında kız) Al Jazeera ve UrduPoint'te de var.
