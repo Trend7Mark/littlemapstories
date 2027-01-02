@@ -10,7 +10,9 @@ Durum: 2 Ocak 2027, 10:00 UTC. Haber saat saat değişiyor: ses üretilmeden ve 
 | Gerekçe: suikast planları, kimyasal silah | Trump, Hegseth (Times of Israel, NBC) | |
 | Jim Himes: yakın tehdit görmedi | NBC canlı | |
 | İran'ın karşılığı: İsrail, Kuveyt, Suudi Arabistan, BAE, Katar | Al Jazeera, NBC | Önlenen füzeler var; isabet iddiaları doğrulanmadı |
-| Dubai'de 1 ölü (düşen parçalar) | Dubai yönetimi (NBC) | |
 | Onlarca ölü | İran basını; CNN 49 derledi | Resmî toplam yok |
 | Bender Abbas'ta bir yaşında kız çocuğu | UrduPoint, UK Fact Check | İkinci kez doğrula |
 | On ay önce (28 Şubat 2026), ateşkes, haziran anlaşması | konular/iran_savasi/KAYNAKLAR.md | 8 Temmuz'da ateşkes çöktü |
+| Demokratlar 3 Ocak'ta iki kanadı da alıyor (Senato 56-44) | CNN, Washington Sun, fish4news | Yemin 3 Ocak 20:00 TSİ |
+| Bağlayıcı savaş yetkisi yasası sözü | Jeffries, Schumer (CNN, The Hill) | Oylama hafta başında bekleniyor; HENÜZ OYLANMADI |
+| Trump veto edebilir | CNN, Washington Sun | Vetoyu aşmak için üçte iki gerekir |
