@@ -104,7 +104,7 @@ def spot(f, t, p, s, t0, size=58, dy=0):           # a city: a dot and its name 
 def sA(t):                                         # the split screen of "Aynı Gece"
     f = Dark(t); half(f, t, 0, q1); top_works(f, t, -.9, 140); f.glow(W / 2, 760, 420, WARM, .38); who(f, t, "new_year_crowd", W / 2, 836, 400, -1); f.rule(60, 858, 960, 1, GOLD, 4); title(f, t, -1, n0 + .3, "Yılbaşı gecesi", "31 ARALIK 2026", y=175, s=120, sb=46, band=False)
     k = ease((t - q1 + .15) / .45); smoke(f, t, 180, 1240, 330, -2); smoke(f, t, 900, 1250, 300, -2); who(f, t, "syria_ruins", 250, 1335, 330, -2); who(f, t, "gaza_family", 720, 1340, 400, -2); f.a[862:] = (f.a[862:] * (.42 + .58 * k)).astype(np.uint8)
-    [blast(f, t, x, y, q1 + d, 150, n0 + .3) for x, y, d in ((880, 1060, .3), (170, 1020, 1.0), (520, 1010, 1.7))]; return f
+    [blast(f, t, x, y, q1 + d, 130, n0 + .3) for x, y, d in ((985, 985, .3), (170, 1020, 1.0), (455, 1030, 1.7))]; return f
 KN = Track((n0 - .5, (53.2, 31.6, 27, 18)), (v0 + .4, (53.2, 31.4, 24, 18)))
 def sN(t):                                         # lights over Iran: for two seconds they could be fireworks
     f = Frame(KN(t)); night(f, 1); war(f, "Iran", ease((t - n1 + .15) / .4)); w = [(*f.c.xy(*p), c, d) for p, c, d in ((TEH, (255, 196, 84), 0), (ISF, (255, 170, 96), .5), (MES, (255, 214, 130), .9))]; t < n1 + .5 and fireworks(f, t, w, n0 + .35, 120, n1 - .05)
@@ -130,12 +130,12 @@ def sP(t):
     f = Dark(t); f.glow(W / 2, 950, 560, WARM, .22); who(f, t, "trump", W / 2 - 215 * ease((t - p0 - .9) / .6), 1335, 640, p0 + .05, p1 + .1); who(f, t, "document_pen", 760, 1250, 430, p0 + 1.3, p1 + .1); who(f, t, "document_pen", W / 2, 1335, 470, p1 + .05); f.text(W / 2, 480, "?", 300, ease((t - p1 - .5) / .4), RED, "play", "m")
     title(f, t, p0 + .05, p1 - .02, "Neden şimdi?", "TRUMP: SUİKAST PLANLARI VE KİMYASAL SİLAH", s=130, band=False); title(f, t, p1 + .05, r0 + .15, "Kongre'den itiraz", "JIM HIMES: YAKIN TEHDİT KANITI GÖRMEDİM", s=112, band=False); return f
 KR = Track((r0 - .5, (46.6, 27.6, 35, 16)), (o0 + .4, (46.4, 27.4, 31, 16)))
-GULF = (("Saudi Arabia", "S. Arabistan", (45.0, 24.0), (47.3, 24.2)), ("Kuwait", "Kuveyt", (44.8, 29.3), (47.6, 29.3)), ("Qatar", "Katar", (49.6, 26.6), (51.3, 25.3)), ("United Arab Emirates", "BAE", (54.4, 22.2), (54.5, 24.4)))
+GULF = (("Saudi Arabia", "S. Arabistan", (44.2, 21.4), (47.3, 24.2)), ("Kuwait", "Kuveyt", (43.7, 28.9), (47.6, 29.3)), ("Qatar", "Katar", (50.3, 23.0), (51.3, 25.3)), ("United Arab Emirates", "BAE", (54.6, 21.9), (54.5, 24.4)))
 def sR(t):
     f = Frame(KR(t)); night(f); war(f, "Iran", 1, .5); f.fill(G("Israel"), (120, 184, 226), .85 * ease((t - r1 + .2) / .3), .95, 5); k = ease((t - r2 + .1) / .4); [f.fill(G(n), WARM, .5 * k, .95, 3) for n, *_ in GULF]
     [strike(f, t, a, (34.9 + .2 * (i % 2), 31.9 - .5 * (i % 2)), r0 + .5 + .5 * i, 1.3, RED, "missile", .2 - .04 * i, h=46) for i, a in enumerate(((47.0, 34.3), (48.6, 33.4), (46.4, 35.2)))]
     [strike(f, t, a, g_[3], r2 + .05 + .35 * i, 1.0, RED, "missile", .14, h=42) for i, (a, g_) in enumerate(zip(((50.8, 30.0), (49.6, 31.0), (52.5, 29.0), (55.0, 28.0)), GULF))]
-    country(f, (34.0, 30.2), "İsrail", 50, ease((t - r1 + .1) / .3)); country(f, (54.0, 32.6), "İran", 64, 1); [country(f, g_[2], g_[1], 44, k) for g_ in GULF]
+    country(f, (34.4, 28.4), "İsrail", 50, ease((t - r1 + .1) / .3)); country(f, (54.0, 32.6), "İran", 64, 1); [country(f, g_[2], g_[1], 44, k) for g_ in GULF]
     title(f, t, r0 + .05, o0 + .1, "İran'ın karşılığı", "HEDEF: İSRAİL VE KÖRFEZ'DEKİ AMERİKAN ÜSLERİ", s=120); return f
 KO = Track((o0 - .5, (54.6, 30.0, 20, 18)), (o1, (55.6, 27.4, 11, 18)), (i0 + .4, (55.9, 26.3, 7.4, 18)))
 def sO(t):
@@ -170,7 +170,7 @@ def sY(t):                                         # the map of the New Year's E
     [blast(f, t, *f.c.xy(*p), y2 + .05 + .35 * i, 120, z0 + .2) for i, p in enumerate((TEH, ISF, MES, TEB, BND))]; title(f, t, y0 + .05, y2 - .02, "Bu harita kısalsın", "31 ARALIK'TAKİ TEK DİLEĞİMİZ", s=112); title(f, t, y2 + .05, z0 + .1, "Yeniden yandı", "YILIN İKİNCİ GÜNÜ", s=124); return f
 def sZ(t):
     f = Dark(t); half(f, t, z0, z1); top_works(f, t, z0 - .6, 150); f.glow(W / 2, 760, 420, WARM, .38); who(f, t, "new_year_crowd", W / 2, 836, 400, z0 - .2); f.rule(60, 858, 960, 1, GOLD, 4); k = ease((t - z1 + .1) / .4); title(f, t, z0 + .05, 999, "Kutladı", y=175, s=130, band=False)
-    smoke(f, t, 180, 1240, 330, z0 - 2); smoke(f, t, 905, 1250, 300, z0 - 2); who(f, t, "syria_ruins", 250, 1335, 330, z0 - .2); who(f, t, "iran_family", 760, 1345, 340, z0 - .1); f.a[862:] = (f.a[862:] * (.42 + .58 * k)).astype(np.uint8); [blast(f, t, x, y, z1 + d, 170, END + .3) for x, y, d in ((880, 1060, .1), (160, 1030, .7), (470, 1010, 1.3))]; f.text(W / 2, 868, "Saklandı", 92, k, (248, 160, 120), "play", "m"); return f
+    smoke(f, t, 180, 1240, 330, z0 - 2); smoke(f, t, 905, 1250, 300, z0 - 2); who(f, t, "syria_ruins", 250, 1335, 330, z0 - .2); who(f, t, "iran_family", 760, 1345, 340, z0 - .1); f.a[862:] = (f.a[862:] * (.42 + .58 * k)).astype(np.uint8); [blast(f, t, x, y, z1 + d, 130, END + .3) for x, y, d in ((985, 1000, .1), (150, 1030, .7), (330, 1080, 1.3))]; f.text(W / 2, 868, "Saklandı", 92, k, (248, 160, 120), "play", "m"); return f
 def sT(t):                                         # the smoke tree of the New Year's Eve film, with one name left burning
     f = Dark(t); k = ease((t - END) / .7); g = .8 + .2 * np.sin(t * 5); f.glow(W / 2, 1050, 520, (255, 110, 50), .42 * k); f.sprite("smoke_tree", W / 2 + 3 * np.sin(t * .8), 1330, 930 * (1 + .008 * np.sin(t * 1.1)), k, t=t, shadow=False); f.glow(W / 2, 960, 210, (255, 150, 70), .5 * k * g); f.text(W / 2, 890, "İran", 150, k, CREAM, "play", "m"); title(f, t, END + .1, 999, "Bu harita kısalsın", "BİLGİLER: 2 OCAK 2027 İTİBARIYLA", y=170, s=104, sb=42, band=False); return f
 SHOTS = [(0, sA), (n0, sN), (v0, sV), (k0, sK), (m0, sM), (p0, sP), (r0, sR), (o0, sO), (i0, sI), (j0, sJ), (j2, sS), (d0, sD), (y0, sY), (z0, sZ), (END, sT)]; SHOTS = [(a, S.pins_on_top(s)) for a, s in SHOTS]; DIS = .18
