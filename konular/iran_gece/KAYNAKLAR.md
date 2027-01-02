@@ -16,3 +16,9 @@ Durum: 2 Ocak 2027, 10:00 UTC. Haber saat saat değişiyor: ses üretilmeden ve 
 | Demokratlar 3 Ocak'ta iki kanadı da alıyor (Senato 56-44) | CNN, Washington Sun, fish4news | Yemin 3 Ocak 20:00 TSİ |
 | Bağlayıcı savaş yetkisi yasası sözü | Jeffries, Schumer (CNN, The Hill) | Oylama hafta başında bekleniyor; HENÜZ OYLANMADI |
 | Trump veto edebilir | CNN, Washington Sun | Vetoyu aşmak için üçte iki gerekir |
+| İİT (Genel Sekreter) yalnız İran'ın saldırılarını kınadı | PM News Nigeria, World Today Journal (metnin özeti) | Metinde ABD/İsrail saldırısı geçmiyor; genel "ateşi kesin" çağrısı var. Render öncesi SPA/İİT aslına bak |
+| Arap Birliği de yalnız İran'ın saldırılarını kınadı | Iraqi News (KhanList özeti) | ABD/İsrail saldırısı yalnız arka plan |
+| Malezya ABD/İsrail saldırısını kınadı | Wikipedia (Enver İbrahim) | |
+| ÇELİŞKİ: Suudi sözcünün saldırıyı kınadığı yazıyor | Wikipedia; başka kaynak "derin endişe" diyor | Bu yüzden "hiçbiri" denmedi, "çoğu" dendi |
+| Körfez liderleri önceden Trump'a "vurma" dedi | Axios (tek isimsiz kaynak) | Metinde yok |
+Kullanıcı isteği: metinde Türkiye'den söz edilmeyecek.
